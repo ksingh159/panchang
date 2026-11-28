@@ -325,12 +325,33 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
 
     occ_part = score - lord_part
     # 3. aspects
-    asp = [p for p in _aspecting(ch, house) if p in ("Jupiter", "Saturn", "Mars")]
-    if "Jupiter" in asp:
-        score += 1
-        en.append("Jupiter's aspect falls on this house and protects it.")
-        hi.append("गुरु की दृष्टि इस भाव पर है, जो इसकी रक्षा करती है।")
-    tough = [p for p in asp if p in ("Saturn", "Mars") and p != lord]
+    # Fix 6: aspects from the benefics (Jupiter, Venus, Mercury, a waxing Moon) and from the Lagna lord protect a
+    # house: +1 each, +1 more when the aspecting planet is exalted or in its own sign, nothing when it is
+    # debilitated. The Lagna lord's aspect counts as protective whatever its nature, and is then not also counted
+    # as a harsh aspect.
+    all_asp = _aspecting(ch, house)
+    l1 = ch.lord(1)
+    kind_benefic = {"Jupiter", "Venus", "Mercury"} | ({"Moon"} if _moon_gentle(ch) else set())
+    helpers = [p for p in all_asp if p in kind_benefic or p == l1]
+    for p in helpers:
+        d = dignity(p, ch.sign[p])
+        pts = 0 if d == "debilitated" else 2 if d in ("exalted", "own") else 1
+        score += pts
+        role_en = "the Lagna lord " if p == l1 else ""
+        role_hi = "लग्नेश " if p == l1 else ""
+        strong_en = ", strong by sign," if pts == 2 else ""
+        strong_hi = " (राशि से बली)" if pts == 2 else ""
+        if pts == 0:
+            en.append(f"{_cap(role_en + _pe(p))} aspects this house, but being debilitated it gives little help.")
+            hi.append(f"{role_hi}{_ph(p)} की दृष्टि इस भाव पर है, पर नीच होने से सहायता कम है।")
+        elif p == "Jupiter" and p != l1:
+            en.append(f"Jupiter's aspect{strong_en} falls on this house and protects it.")
+            hi.append(f"गुरु{strong_hi} की दृष्टि इस भाव पर है, जो इसकी रक्षा करती है।")
+        else:
+            en.append(f"{_cap(role_en + _pe(p))}{strong_en} aspects this house, which supports it.")
+            hi.append(f"{role_hi}{_ph(p)}{strong_hi} की दृष्टि इस भाव पर है, जो इसे सहारा देती है।")
+    asp = [p for p in all_asp if p in ("Saturn", "Mars")]
+    tough = [p for p in asp if p != lord and p != l1]
     if tough:
         if house in UPACHAYA:
             en.append(f"The aspect of {_list_en([_pe(p) for p in tough])} adds push and stamina here.")

@@ -29,8 +29,8 @@ SHORT = {"strong": ("strong", "प्रबल"), "good": ("good", "अच्छ
 CONFIDENCE_WORDS = {"high": ("high", "उच्च"), "medium": ("medium", "मध्यम"), "low": ("low", "निम्न")}
 PROMISE_WORDS = {"high": ("high promise", "ऊँची सम्भावना"), "moderate": ("moderate promise", "मध्यम सम्भावना"),
                  "low": ("modest promise", "सीमित सम्भावना")}
-STABILITY_WORDS = {"smooth": ("a smooth path", "सहज मार्ग"), "uneven": ("an uneven path", "उतार-चढ़ाव वाला मार्ग"),
-                   "rough": ("a demanding path", "कठिन मार्ग")}
+STABILITY_WORDS = {"smooth": ("a smooth path", "सहज मार्ग"), "steady": ("a steady path", "स्थिर मार्ग"),
+                   "uneven": ("an uneven path", "उतार-चढ़ाव वाला मार्ग"), "rough": ("a demanding path", "कठिन मार्ग")}
 LEVELS = ["low", "medium", "high"]
 
 TOPIC_VARGA = {"marriage": (7, "varga"), "career": (10, "varga"), "children": (5, "varga"), "property": (4, "varga"),
@@ -86,7 +86,8 @@ FACTOR_TEXT = {
                 ("the 12th house is under strain", "द्वादश भाव पर दबाव है")),
     "trines": (("the houses of fortune (5th, 9th) help", "भाग्य के भाव (पंचम, नवम) सहायक हैं"),
                ("the houses of fortune (5th, 9th) are weak", "भाग्य के भाव (पंचम, नवम) निर्बल हैं")),
-    "raj_yoga": (("a sound Raj or Mahapurusha yoga is formed", "सुदृढ़ राज या महापुरुष योग बना है"), ("", "")),
+    "raj_yoga": (("a sound Raj Yoga is formed", "सुदृढ़ राज योग बना है"), ("", "")),
+    "mahapurusha": (("a Mahapurusha yoga is formed", "महापुरुष योग बना है"), ("", "")),
     "dhana_yoga": (("a Dhana yoga is formed", "धन योग बना है"), ("", "")),
     "harsha_yoga": (("Harsha Yoga is formed", "हर्ष योग बना है"), ("", "")),
     "harsh_in_6th": (("harsh planets in the 6th overcome rivals", "षष्ठ में क्रूर ग्रह शत्रुओं पर विजय देते हैं"), ("", "")),
@@ -119,7 +120,8 @@ NEUTRAL = {
     "d1_1st": ("the Lagna is neutral", "लग्न सामान्य है"),
     "d1_12th": ("the 12th house is neutral", "द्वादश भाव सामान्य है"),
     "trines": ("the houses of fortune are neutral", "भाग्य के भाव सामान्य हैं"),
-    "raj_yoga": ("no sound Raj or Mahapurusha yoga", "कोई सुदृढ़ राज या महापुरुष योग नहीं"),
+    "raj_yoga": ("no sound Raj Yoga", "कोई सुदृढ़ राज योग नहीं"),
+    "mahapurusha": ("no Mahapurusha yoga", "कोई महापुरुष योग नहीं"),
     "dhana_yoga": ("no Dhana yoga is formed", "कोई धन योग नहीं बनता"),
     "harsha_yoga": ("no Harsha Yoga", "हर्ष योग नहीं"),
     "harsh_in_6th": ("no harsh planet in the 6th", "षष्ठ में कोई क्रूर ग्रह नहीं"),
@@ -138,6 +140,8 @@ NEUTRAL = {
 PLANET_FACTOR = {"venus": "Venus", "jupiter_for_bride": "Jupiter", "lord10_strength": None, "sun": "Sun",
                  "lord6_strength": None, "saturn": "Saturn", "mercury": "Mercury", "jupiter": "Jupiter",
                  "lord4_strength": None, "mars": "Mars", "lagna_lord": None, "moon": "Moon"}
+# factors read from a planet's sign alone, which do not change when the Lagna sign changes (fix 5)
+LAGNA_FREE = {"venus", "jupiter_for_bride", "sun", "saturn", "mercury", "jupiter", "mars", "moon"}
 ROLE = {"lord10_strength": 10, "lord6_strength": 6, "lord4_strength": 4, "lagna_lord": 1}
 MOOLATRIKONA = {"Sun": (4, 0, 20), "Moon": (1, 4, 30), "Mars": (0, 0, 12), "Mercury": (5, 16, 20),
                 "Jupiter": (8, 0, 10), "Venus": (6, 0, 15), "Saturn": (10, 0, 20)}
@@ -146,8 +150,17 @@ STRENGTH_LABEL = {"exalted": ("exalted", "उच्च"), "moolatrikona": ("in m
                   "neutral": ("in a neutral sign", "सम राशि में"), "enemy": ("in an enemy's sign", "शत्रु राशि में"),
                   "debilitated": ("debilitated", "नीच"),
                   "debilitated_cancelled": ("debilitated, cancelled by Neecha Bhanga", "नीच, नीचभंग से निरस्त"),
-                  "combust": ("combust", "अस्त"), "combust_in_own_or_exalted": ("strong by sign but combust",
-                                                                              "राशि से बली पर अस्त")}
+                  # fix 1: a combust planet's label names both states
+                  "exalted_combust": ("exalted but combust", "उच्च पर अस्त"),
+                  "moolatrikona_combust": ("in moolatrikona but combust", "मूलत्रिकोण में पर अस्त"),
+                  "own_combust": ("in its own sign but combust", "स्वराशि में पर अस्त"),
+                  "friend_combust": ("in a friend's sign but combust", "मित्र राशि में पर अस्त"),
+                  "neutral_combust": ("in a neutral sign and combust", "सम राशि में और अस्त"),
+                  "enemy_combust": ("in an enemy's sign and combust", "शत्रु राशि में और अस्त"),
+                  "debilitated_combust": ("debilitated and combust", "नीच और अस्त"),
+                  "debilitated_cancelled_combust": ("debilitated (cancelled by Neecha Bhanga) and combust",
+                                                    "नीच (नीचभंग से निरस्त) और अस्त")}
+STRONG_BASE = ("exalted", "moolatrikona", "own")
 
 
 @lru_cache(maxsize=1)
@@ -163,12 +176,13 @@ def _sign(x):
     return (x > 0) - (x < 0)
 
 
-# ------------------------------------------------------------------ planet strength (review B6)
+# ------------------------------------------------------------------ planet strength (review B6, fix 1)
 def strength_state(r, p):
-    """exalted / moolatrikona / own / friend / neutral / enemy / debilitated / debilitated_cancelled / combust /
-    combust_in_own_or_exalted, for the seven planets; Rahu and Ketu are 'neutral'."""
+    """The sign dignity (exalted / moolatrikona / own / friend / neutral / enemy / debilitated /
+    debilitated_cancelled), with "_combust" added when the planet is within its combustion orb of the Sun. Rahu and
+    Ketu are 'neutral'."""
     from ..utils.kundali_houses import dignity
-    from ..utils.kundali_yogas import COMBUST, SEVEN, neecha_bhanga
+    from ..utils.kundali_yogas import SEVEN, neecha_bhanga
     if p not in SEVEN:
         return "neutral"
     s, deg = r.signs[p], r.lons[p] % 30
@@ -176,19 +190,39 @@ def strength_state(r, p):
     mt = MOOLATRIKONA.get(p)
     if mt and s == mt[0] and mt[1] <= deg < mt[2] and base != "exalted":
         base = "moolatrikona"
-    if p != "Sun" and p in COMBUST:
-        gap = abs((r.lons[p] - r.lons["Sun"] + 180) % 360 - 180)
-        if gap < COMBUST[p]:
-            return "combust_in_own_or_exalted" if base in ("exalted", "moolatrikona", "own") else "combust"
     if base == "debilitated":
         if not hasattr(r, "_nb"):
             r._nb = {q for y in neecha_bhanga(r.ch) for q in y["planets"]}
-        return "debilitated_cancelled" if p in r._nb else "debilitated"
-    return base
+        if p in r._nb:
+            base = "debilitated_cancelled"
+    return base + "_combust" if is_combust(r, p) else base
+
+
+def is_combust(r, p):
+    from ..utils.kundali_yogas import COMBUST
+    if p == "Sun" or p not in COMBUST:
+        return False
+    return abs((r.lons[p] - r.lons["Sun"] + 180) % 360 - 180) < COMBUST[p]
 
 
 def strength_value(r, p):
-    return weights()["planet_strength_values"][strength_state(r, p)]
+    """Fix 1: the value of the combined state; Mercury takes only part of the combustion penalty."""
+    v = weights()["planet_strength_values"]
+    st = strength_state(r, p)
+    if st.endswith("_combust") and p == "Mercury":
+        base = v[st[:-len("_combust")]]
+        return base + v["mercury_combust_share"] * (v[st] - base)
+    return v[st]
+
+
+def sound(r, p):
+    """Not debilitated (unless cancelled), not combust unless strong by sign, not in the 6th/8th/12th."""
+    from ..utils.kundali_yogas import DUSTHANA
+    st = strength_state(r, p)
+    base = st[:-len("_combust")] if st.endswith("_combust") else st
+    if base == "debilitated" or (st.endswith("_combust") and base not in STRONG_BASE):
+        return False
+    return r.house_of(p) not in DUSTHANA
 
 
 # ------------------------------------------------------------------ factor values
@@ -225,13 +259,11 @@ def _raj_yoga(r):
     them in a kendra or trikona, neither debilitated (unless cancelled), combust or in the 6th/8th/12th = 1.0; a
     yogakaraka (one planet ruling a kendra other than the Lagna and a trikona other than the Lagna) counts by itself
     under the same soundness test; formed but not sound = 0.5. A full Mahapurusha yoga also counts 1.0."""
-    from ..utils.kundali_yogas import DUSTHANA, KENDRA, TRIKONA
-    def sound(p):
-        return strength_state(r, p) not in ("debilitated", "combust") and r.house_of(p) not in DUSTHANA
+    from ..utils.kundali_yogas import KENDRA, TRIKONA
     found, sound_found = [], []
     for p in {r.lord(h) for h in (4, 7, 10)} & {r.lord(h) for h in (5, 9)}:
         found.append(f"{p} yogakaraka")
-        if sound(p):
+        if sound(r, p):
             sound_found.append(f"{p} yogakaraka")
     kendra = {r.lord(h) for h in (1, 4, 7, 10)}
     trikona = {r.lord(h) for h in (1, 5, 9)}
@@ -246,12 +278,21 @@ def _raj_yoga(r):
                 continue
             found.append(f"{a}-{b} {link}")
             placed = r.house_of(a) in KENDRA | TRIKONA or r.house_of(b) in KENDRA | TRIKONA
-            if sound(a) and sound(b) and (link in ("conj", "exchange") or placed):
+            if sound(r, a) and sound(r, b) and (link in ("conj", "exchange") or placed):
                 sound_found.append(f"{a}-{b} {link}")
-    maha = [y["name"][0] for y in r.yogas if y.get("kind") == "mahapurusha" and y.get("strength") == "full"]
-    if sound_found or maha:
-        return _flag(1.0, "; ".join(sound_found + maha))
+    if sound_found:
+        return _flag(1.0, "; ".join(sound_found))
     return _flag(0.5 if found else 0.0, ("formed but not sound: " + "; ".join(found)) if found else None)
+
+
+def _mahapurusha(r):
+    """Fix 2: the Pancha Mahapurusha yogas as their own factor (no longer inside raj_yoga): a full yoga 1.0, one
+    weakened by combustion 0.5."""
+    full = [y["name"][0] for y in r.yogas if y.get("kind") == "mahapurusha" and y.get("strength") == "full"]
+    mixed = [y["name"][0] for y in r.yogas if y.get("kind") == "mahapurusha" and y.get("strength") == "mixed"]
+    if full:
+        return _flag(1.0, "; ".join(full))
+    return _flag(0.5 if mixed else 0.0, ("weakened by combustion: " + "; ".join(mixed)) if mixed else None)
 
 
 def _dhana(r):
@@ -317,7 +358,8 @@ def factor_values(r, topic):
         return out
     if topic == "career":
         return {"d1_10th": _hf(r, 10), "varga_d10": _flag(_sign(_house(r, 10)["parts"]["varga"]) if r.houses else 0),
-                "lord10_strength": _pf(r, r.lord(10)), "raj_yoga": _raj_yoga(r), "sun": _pf(r, "Sun")}
+                "lord10_strength": _pf(r, r.lord(10)), "raj_yoga": _raj_yoga(r), "mahapurusha": _mahapurusha(r),
+                "sun": _pf(r, "Sun")}
     if topic == "employment":
         shared = shared_job_business(r)
         return {"d1_6th": _hf(r, 6, r.lord(6) in shared), "lord6_strength": _pf(r, r.lord(6), r.lord(6) in shared),
@@ -389,11 +431,23 @@ def factor_phrase(key, value, r, topic=None):
         return (f"{role[0]}{i18n.planet(p, 'en')} is {st[0]}", f"{role[1]}{i18n.planet(p, 'hi')} {st[1]} हैं")
     if value == 0 and key in NEUTRAL:
         return NEUTRAL[key]
+    if key == "raj_yoga" and value < 1:
+        return ("a Raj Yoga is formed but held back by the weakness of its planets",
+                "राज योग बना है पर ग्रहों की निर्बलता से दबा हुआ है")
+    if key == "mahapurusha" and value < 1:
+        return ("a Mahapurusha yoga is formed but dimmed by combustion", "महापुरुष योग बना है पर अस्त होने से मन्द है")
     pos, neg = FACTOR_TEXT.get(key, ((key, key), (key, key)))
     phrase = pos if value > 0 else neg
     if (key.startswith("d1_") or key == "trines") and abs(value) < 0.5:     # a small value is only a lean
         phrase = (phrase[0] + " (mildly)", phrase[1] + " (हल्का)")
     return phrase
+
+
+def stability_label(x):
+    """Fix 4: smooth >= 0.25; steady -0.25..0.25 (the text makes no comment on the path); uneven -0.25..-0.75;
+    demanding ("rough") below -0.75."""
+    b = weights()["shape"]["stability"]
+    return "smooth" if x >= b["smooth"] else "steady" if x >= b["steady"] else "uneven" if x >= b["uneven"]         else "rough"
 
 
 def _label(score):
@@ -438,12 +492,18 @@ def judge(r, topic):
     W = weights()["topics"][topic]
     values = factor_values(r, topic)
     rows = []
+    lflip, vflip = lagna_flips(r), _varga_flips(r, topic)
     for key, f in values.items():
         w, v = W[key]["weight"], f["value"]
+        # fix 5: a factor that changes with a +/-5 minute birth-time error counts at half weight - the varga
+        # factor when the varga check flips, and every Lagna-dependent factor when the Lagna sign flips
+        time_half = (key.startswith("varga_") and (vflip or lflip)) or (lflip and key not in LAGNA_FREE)
+        if time_half:
+            w *= weights()["confidence"]["time_sensitive_weight"]
         rows.append({"key": key, "weight": w, "value": round(v, 2), "contribution": round(w * v, 2),
                      "text": factor_phrase(key, v, r, topic), "source": W[key]["source"], "axis": W[key]["axis"],
                      "promise": f.get("promise"), "stability": f.get("stability"), "detail": f.get("detail"),
-                     "half": f.get("half", False)})
+                     "half": f.get("half", False), "time_half": time_half})
     total_w = sum(x["weight"] for x in rows) or 1
     score = 3 * sum(x["contribution"] for x in rows) / total_w
     cap = weights()["varga_cap"]
@@ -460,7 +520,7 @@ def judge(r, topic):
         case = "but"                                  # very strong birth chart: not capped
     elif varga and varga["value"] < 0:
         case = "agree"
-    elif varga and varga["value"] > 0 and d1 and d1["value"] < 0:
+    elif varga and varga["value"] > 0 and d1 and d1["value"] <= cap["mirror_when_d1_at_most"]:   # fix 3
         capped, case = score > cap["cap_score"], "mirror"
         score = min(score, cap["cap_score"])          # a supportive varga eases the D1 problem, it does not erase it
     label = _label(score)
@@ -504,8 +564,7 @@ def judge(r, topic):
     if top_pos >= sh["spread_threshold"] and top_neg <= -sh["spread_threshold"]:
         stability -= sh["spread_penalty"]
     p_label = "high" if promise >= sh["promise"]["high"] else "moderate" if promise >= sh["promise"]["moderate"] else "low"
-    s_label = "smooth" if stability >= sh["stability"]["smooth"] else "uneven" if stability > sh["stability"]["uneven"] \
-        else "rough"
+    s_label = stability_label(stability)
     # confidence (review C1, C2)
     c = weights()["confidence"]
     level, reasons = 2, []
@@ -532,5 +591,6 @@ def judge(r, topic):
             "varga_case": case, "capped": capped,
             "promise": {"score": round(promise, 2), "label": p_label, "words": PROMISE_WORDS[p_label]},
             "stability": {"score": round(stability, 2), "label": s_label, "words": STABILITY_WORDS[s_label]},
-            "shape": (f"{PROMISE_WORDS[p_label][0]}, {STABILITY_WORDS[s_label][0]}",
-                      f"{PROMISE_WORDS[p_label][1]}, {STABILITY_WORDS[s_label][1]}")}
+            "shape": ((PROMISE_WORDS[p_label][0], PROMISE_WORDS[p_label][1]) if s_label == "steady" else
+                      (f"{PROMISE_WORDS[p_label][0]}, {STABILITY_WORDS[s_label][0]}",
+                       f"{PROMISE_WORDS[p_label][1]}, {STABILITY_WORDS[s_label][1]}"))}

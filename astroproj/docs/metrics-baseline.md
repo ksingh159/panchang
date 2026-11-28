@@ -73,3 +73,17 @@ Headline labels that changed (old -> new) and why:
 - Test 33, business: mixed -> good. B5: the Lagna lord sits in a house of trade and initiative (+0.5).
 - Test 33, children: good -> mixed. B6: Jupiter in an enemy's sign.
 Raj Yoga (B1): still 1.0 in 7 of 8 charts (Amitabh 0.5); 3 of the 7 qualify only through a Mahapurusha yoga, so 5 of 8 without them.
+
+## Fixes before Phase 4 (fix 1-6, 28 Nov 2026)
+| Set | Answers/chart | Words per answer (avg / min / max) | Repeated sentences | Age-inappropriate | Wrongly removed | Unreconciled |
+|---|---|---|---|---|---|---|
+| all 8 | 46, 46, 46, 46, 54, 54, 50, 49 | 15.8 / 1 / 65 | 54.6% | 0 | 0 | 0 |
+
+Repeated sentences rose from ~42-46% to 54.6% because the new aspect sentences ("Jupiter's aspect, strong by sign,
+...") repeat across charts; Phase 4 replaces this text. Headline labels that changed (old -> new), mostly upward
+because benefic and Lagna-lord aspects now count (fix 6):
+Diana property good->strong, education mixed->good; Obama business mixed->good, wealth good->mixed, foreign
+good->strong; Jobs wealth mixed->good (fix 3: his mildly negative 2nd house is no longer capped); Amitabh career
+care->mixed, business care->mixed, wealth mixed->good; Test 17 marriage mixed->good, wealth mixed->good, children
+care->mixed; Test 25 property mixed->good; Test 33 career mixed->good; Test 45 wealth mixed->good, health
+good->strong. Full list with factors: owner-private/review/fixes-judgements.md.

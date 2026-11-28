@@ -2820,3 +2820,90 @@ class JudgementReviewFixTests(TestCase):
         self.assertIn(j["stability"]["label"], ("smooth", "uneven", "rough"))
         self.assertIn("promise", j["shape"][0])
         self.assertIn("path", j["shape"][0])
+
+
+class EngineFixTests(TestCase):
+    """Fixes before Phase 4 (28 Nov 2026): strength values, Mahapurusha factor, A4 cap, stability bands,
+    time-sensitive half weights, benefic and Lagna-lord aspects in house scores."""
+
+    FAMOUS = JudgementLayerTests.FAMOUS
+    _life = JudgementLayerTests._life
+
+    def test_fix1_strength_values_and_mercury_half_penalty(self):
+        from unittest import mock
+        from core.interpret import judge
+        expected = {"exalted_combust": 0.5, "own_combust": 0.0, "neutral_combust": -0.5, "enemy_combust": -0.75,
+                    "debilitated": -1.0, "debilitated_combust": -1.0, "enemy": -0.5, "debilitated_cancelled": 0.0}
+        for state, value in expected.items():
+            with mock.patch.object(judge, "strength_state", return_value=state):
+                self.assertEqual(judge.strength_value(None, "Mars"), value, state)
+        with mock.patch.object(judge, "strength_state", return_value="enemy_combust"):
+            self.assertAlmostEqual(judge.strength_value(None, "Mercury"), -0.625)     # half of the -0.25 penalty
+        with mock.patch.object(judge, "strength_state", return_value="exalted_combust"):
+            self.assertAlmostEqual(judge.strength_value(None, "Mercury"), 0.75)
+        for state, (en, hi) in judge.STRENGTH_LABEL.items():
+            if state.endswith("_combust"):
+                self.assertIn("combust", en)
+                self.assertIn("अस्त", hi)
+                self.assertTrue(en.split(" ")[0] in ("exalted", "in", "debilitated"), en)
+
+    def test_fix2_mahapurusha_is_its_own_factor(self):
+        from core.interpret.judge import weights
+        self.assertEqual(weights()["topics"]["career"]["mahapurusha"]["weight"], 0.4)
+        for key in ("diana", "obama", "jobs", "amitabh"):
+            topics, _ = self._life(key)
+            f = {x["key"]: x for x in topics["career"]["judgement"]["factors"]}
+            self.assertIn("mahapurusha", f)
+            self.assertNotIn("Yoga", f["raj_yoga"]["detail"] or "")    # no Ruchaka/Hamsa/... inside raj_yoga
+
+    def test_fix3_mirror_cap_only_for_a_clearly_negative_house(self):
+        for key in ("diana", "obama", "jobs", "amitabh", "t33", "t45"):
+            topics, _ = self._life(key)
+            for t in topics.values():
+                j = t.get("judgement")
+                if not j or j["varga_case"] != "mirror":
+                    continue
+                d1 = next(f for f in j["factors"] if f["key"].startswith("d1_"))
+                self.assertLessEqual(d1["value"], -0.5, (key, t["key"]))
+
+    def test_fix4_stability_bands(self):
+        from core.interpret.judge import stability_label
+        self.assertEqual([stability_label(x) for x in (0.25, 0.0, -0.25, -0.26, -0.75, -0.76)],
+                         ["smooth", "steady", "steady", "uneven", "uneven", "rough"])
+        topics, _ = self._life("diana")
+        for t in topics.values():
+            j = t.get("judgement")
+            if j and j["stability"]["label"] == "steady":
+                self.assertNotIn("path", j["shape"][0])
+
+    def test_fix5_time_sensitive_factors_count_half(self):
+        from core.interpret.judge import LAGNA_FREE, weights
+        topics, _ = self._life("jobs")                 # Lagna at Leo 29.06: the sign flips with +5 minutes
+        for t in topics.values():
+            j = t.get("judgement")
+            if not j:
+                continue
+            base = weights()["topics"][t["key"]]
+            for f in j["factors"]:
+                self.assertEqual(f["time_half"], f["key"] not in LAGNA_FREE, (t["key"], f["key"]))
+                self.assertAlmostEqual(f["weight"], base[f["key"]]["weight"] * (0.5 if f["time_half"] else 1))
+        diana, _ = self._life("diana")
+        for t in diana.values():
+            for f in (t.get("judgement") or {}).get("factors", []):
+                if not f["key"].startswith("varga_"):
+                    self.assertFalse(f["time_half"], (t["key"], f["key"]))
+
+    def test_fix6_benefic_and_lagna_lord_aspects_count(self):
+        import pytz
+        from core.models import Kundali
+        from core.pdf import kundali_report
+        from core.utils.kundali_houses import houses as read_houses
+        self._life("amitabh")
+        k = Kundali.objects.get(name="amitabh")
+        d = kundali_report.collect(k, pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12)))
+        names = kundali_report.ORDER
+        h10 = read_houses({n: d["planets"][n]["sign"] for n in names}, {n: d["planets"][n]["lon"] for n in names},
+                          d["asc_sign"], d["asc_lon"])[9]
+        self.assertGreaterEqual(h10["parts"]["aspects"], 3)            # exalted Jupiter +2, Lagna lord Saturn +1
+        self.assertIn("Jupiter's aspect, strong by sign", h10["text"][0])
+        self.assertIn("The Lagna lord Saturn aspects this house", h10["text"][0])

@@ -14,15 +14,17 @@
   "varga_cap": {
     "cap_score": 0.74,
     "unless_d1_at_least": 0.75,
-    "_source": "report convention following the classical rule that a varga confirms or weakens the birth-chart promise: a -1 varga caps the headline at 'mixed' unless the birth chart itself is very strong (normalised 0.75 = house score 3+)"
+    "_source": "report convention following the classical rule that a varga confirms or weakens the birth-chart promise: a -1 varga caps the headline at 'mixed' unless the birth chart itself is very strong (normalised 0.75 = house score 3+). Fix 3: the mirror cap (birth chart negative, varga +1 -> at most 'mixed') applies only when the normalised birth-chart house value is -0.5 or lower; a mildly negative house is not capped",
+    "mirror_when_d1_at_most": -0.5
   },
   "confidence": {
     "lagna_edge_degrees": 1.0,
     "birth_time_minutes": 5,
     "lagna_degrees_per_5_minutes": 1.25,
     "disagreement_ratio": 0.5,
-    "_source": "report convention: one level lower when the Lagna sign changes with a +/-5 minute birth time (computed from the actual rising speed, replacing the fixed 1 degree), when a varga factor flips with +/-5 minutes, or when positive and negative factors are close to balanced; never 'high' with fewer than 3 non-zero factors",
-    "min_nonzero_factors_for_high": 3
+    "_source": "report convention: one level lower when the Lagna sign changes with a +/-5 minute birth time (computed from the actual rising speed, replacing the fixed 1 degree), when a varga factor flips with +/-5 minutes, or when positive and negative factors are close to balanced; never 'high' with fewer than 3 non-zero factors. Fix 5: a varga factor that flips with +/-5 minutes, and every Lagna-dependent factor when the Lagna sign flips, counts at time_sensitive_weight (half) of its weight",
+    "min_nonzero_factors_for_high": 3,
+    "time_sensitive_weight": 0.5
   },
   "reconcile": {
     "job_vs_business_margin": 0.75,
@@ -80,7 +82,12 @@
       },
       "raj_yoga": {
         "weight": 0.6,
-        "source": "classical, condition tightened in the review (B1): a kendra lord and a trikona lord (or a yogakaraka) joined by conjunction or exchange, or by mutual aspect with one of them in a kendra or trikona, neither debilitated (unless cancelled), combust or in the 6th/8th/12th = 1.0; formed but weak = 0.5; a full Mahapurusha yoga also counts 1.0",
+        "source": "classical, condition tightened in the review (B1): a kendra lord and a trikona lord (or a yogakaraka) joined by conjunction or exchange, or by mutual aspect with one of them in a kendra or trikona, neither debilitated (unless cancelled), combust or in the 6th/8th/12th = 1.0; formed but weak = 0.5. Mahapurusha yogas are a separate factor since fix 2",
+        "axis": "promise"
+      },
+      "mahapurusha": {
+        "weight": 0.4,
+        "source": "classical (BPHS ch. 75, Pancha Mahapurusha): Mars, Mercury, Jupiter, Venus or Saturn in a kendra in its own or exaltation sign = 1.0; weakened by combustion = 0.5. Own factor since fix 2, so it no longer stands in for a Raj Yoga",
         "axis": "promise"
       },
       "sun": {
@@ -335,11 +342,18 @@
     "friend": 0.5,
     "neutral": 0.0,
     "enemy": -0.5,
-    "debilitated": -0.5,
+    "debilitated": -1.0,
     "debilitated_cancelled": 0.0,
-    "combust": -0.5,
-    "combust_in_own_or_exalted": 0.0,
-    "_source": "report convention, unchanged from phase 3 except two fixes from the review: enemy sign -0.5 (was 0, same as neutral) and debility cancelled by Neecha Bhanga 0 (was -0.5, same as plain debility). Plain debility and enemy sign now both score -0.5; flagged for review. Moolatrikona scores as own sign. Rahu and Ketu score 0."
+    "exalted_combust": 0.5,
+    "moolatrikona_combust": 0.0,
+    "own_combust": 0.0,
+    "friend_combust": 0.0,
+    "neutral_combust": -0.5,
+    "enemy_combust": -0.75,
+    "debilitated_combust": -1.0,
+    "debilitated_cancelled_combust": -0.5,
+    "mercury_combust_share": 0.5,
+    "_source": "report convention, revised after the phase 3 review (fix 1, 28 Nov 2026): exalted+combust +0.5, own (and moolatrikona)+combust 0, neutral+combust -0.5, enemy+combust -0.75, debilitated with or without combustion -1.0, enemy sign -0.5, debility cancelled by Neecha Bhanga 0. Not given in the brief and chosen here (docs/decisions.md): friend+combust 0, cancelled debility+combust -0.5. Mercury takes only half the combustion penalty (mercury_combust_share), because it is so often close to the Sun. Rahu and Ketu score 0."
   },
   "shape": {
     "promise": {
@@ -348,11 +362,12 @@
     },
     "stability": {
       "smooth": 0.25,
+      "steady": -0.25,
       "uneven": -0.75
     },
     "spread_penalty": 0.5,
     "spread_threshold": 0.5,
-    "_source": "report convention (review F1): promise = how high the result can go (lord dignity and placement, karaka, yogas, varga); stability = how smoothly it comes (occupants, aspects, dusthana links, afflictions), minus a penalty when the strongest positive and negative factors are both large"
+    "_source": "report convention (review F1): promise = how high the result can go (lord dignity and placement, karaka, yogas, varga); stability = how smoothly it comes (occupants, aspects, dusthana links, afflictions), minus a penalty when the strongest positive and negative factors are both large. Fix 4: stability bands smooth >= 0.25, steady -0.25..0.25 (no comment in the text), uneven -0.25..-0.75, demanding below -0.75"
   },
   "split_shared_planets": {
     "_source": "review B4: when one planet rules houses on both sides of job-vs-business, its strength counts 50/50 instead of fully on both sides"
