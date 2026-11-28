@@ -374,7 +374,7 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
     """The customer questions for the page: one-line answers with their reasons (the full answers are in the PDF)."""
     from .utils import life_questions
     from .utils.geo import localize_birth
-    from .pdf.kundali_report import historical_level
+    from .pdf.kundali_report import historical_level, lagna_shift
     try:
         birth = localize_birth(kundali.birth_date, kundali.birth_timezone, kundali.birth_lon)
         names = [(d["name"][0] + (" (reduced)" if d["status"] == "reduced" else ""),
@@ -384,7 +384,7 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
             signs=signs, lons=lons, asc=asc, asc_lon=float(asc_lon) if asc_lon is not None else None, retro=retro,
             dashas=structured_dashas, birth=birth, kind=kundali.kundali_type, mangal=mangal, yogas=yogas,
             houses=houses, dosha_names=names, historical=historical_level(birth, datetime.now(birth.tzinfo)),
-            profile=kundali.profile(),
+            profile=kundali.profile(), asc_shift=lagna_shift(kundali),
         )["topics"]
     except Exception:
         logger.exception("Life answers failed for kundali %s", kundali.id)

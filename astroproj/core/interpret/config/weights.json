@@ -1,88 +1,360 @@
 {
   "status": "provisional",
   "_about": "Weights of the judgement layer (docs/engine-upgrade-plan.md, phase 3). FIRST GUESSES until the Phase 6 calibration harness has 50-100 rated charts; they were NOT tuned to make the four famous sample charts look right. Each factor value is in [-1, +1]; a topic's score = 3 * sum(weight * value) / sum(weights), so -3..+3. 'source' says where the weight came from: 'classical emphasis' = the order of importance the Parashari texts give (bhava and its lord first, then the karaka, then the varga for that area); 'report convention' = this site's own choice where the texts give no ranking.",
-  "labels": {"strong": 2.0, "good": 0.75, "mixed": -0.75,
-             "_source": "report convention: equal-width bands on the -3..+3 scale"},
-  "normalise": {"house_d1_divisor": 4,
-                "_source": "report convention: a house's birth-chart score of +/-4 (from kundali_houses) counts as a full +/-1"},
-  "varga_cap": {"cap_score": 0.74, "unless_d1_at_least": 0.75,
-                "_source": "report convention following the classical rule that a varga confirms or weakens the birth-chart promise: a -1 varga caps the headline at 'mixed' unless the birth chart itself is very strong (normalised 0.75 = house score 3+)"},
-  "confidence": {"lagna_edge_degrees": 1.0, "birth_time_minutes": 5, "lagna_degrees_per_5_minutes": 1.25,
-                 "disagreement_ratio": 0.5,
-                 "_source": "report convention: one level lower when the Lagna is within 1 degree of a sign edge, when a varga factor flips with a +/-5 minute birth time, or when positive and negative factors are close to balanced"},
-  "reconcile": {"job_vs_business_margin": 0.75, "career_vs_wealth_gap": 1.5,
-                "_source": "report convention: how far two linked judgements must differ before the text explains the difference"},
+  "labels": {
+    "strong": 2.0,
+    "good": 0.75,
+    "mixed": -0.75,
+    "_source": "report convention: equal-width bands on the -3..+3 scale"
+  },
+  "normalise": {
+    "house_d1_divisor": 4,
+    "_source": "report convention: a house's birth-chart score of +/-4 (from kundali_houses) counts as a full +/-1"
+  },
+  "varga_cap": {
+    "cap_score": 0.74,
+    "unless_d1_at_least": 0.75,
+    "_source": "report convention following the classical rule that a varga confirms or weakens the birth-chart promise: a -1 varga caps the headline at 'mixed' unless the birth chart itself is very strong (normalised 0.75 = house score 3+)"
+  },
+  "confidence": {
+    "lagna_edge_degrees": 1.0,
+    "birth_time_minutes": 5,
+    "lagna_degrees_per_5_minutes": 1.25,
+    "disagreement_ratio": 0.5,
+    "_source": "report convention: one level lower when the Lagna sign changes with a +/-5 minute birth time (computed from the actual rising speed, replacing the fixed 1 degree), when a varga factor flips with +/-5 minutes, or when positive and negative factors are close to balanced; never 'high' with fewer than 3 non-zero factors",
+    "min_nonzero_factors_for_high": 3
+  },
+  "reconcile": {
+    "job_vs_business_margin": 0.75,
+    "career_vs_wealth_gap": 1.5,
+    "_source": "report convention: how far two linked judgements must differ before the text explains the difference"
+  },
   "topics": {
     "marriage": {
-      "d1_7th":           {"weight": 1.5, "source": "classical emphasis: the bhava and its lord come first"},
-      "varga_d9":         {"weight": 1.0, "source": "classical emphasis: the Navamsha confirms the marriage promise"},
-      "venus":            {"weight": 0.8, "source": "classical emphasis: Venus, karaka of marriage"},
-      "jupiter_for_bride":{"weight": 0.5, "source": "tradition: Jupiter as the husband's karaka in a woman's chart"},
-      "upapada_2nd":      {"weight": 0.4, "source": "tradition (Jaimini arudha): malefics in the 2nd from the Upapada"},
-      "mangal_dosha":     {"weight": 0.4, "source": "tradition: an active (uncancelled) Mangal Dosha"}
+      "d1_7th": {
+        "weight": 1.5,
+        "source": "classical emphasis: the bhava and its lord come first",
+        "axis": "split"
+      },
+      "varga_d9": {
+        "weight": 1.0,
+        "source": "classical emphasis: the Navamsha confirms the marriage promise",
+        "axis": "promise"
+      },
+      "venus": {
+        "weight": 0.8,
+        "source": "classical emphasis: Venus, karaka of marriage",
+        "axis": "promise"
+      },
+      "jupiter_for_bride": {
+        "weight": 0.5,
+        "source": "tradition: Jupiter as the husband's karaka in a woman's chart",
+        "axis": "promise"
+      },
+      "upapada_2nd": {
+        "weight": 0.4,
+        "source": "tradition (Jaimini arudha): malefics in the 2nd from the Upapada",
+        "axis": "stability"
+      },
+      "mangal_dosha": {
+        "weight": 0.4,
+        "source": "tradition: an active (uncancelled) Mangal Dosha",
+        "axis": "stability"
+      }
     },
     "career": {
-      "d1_10th":          {"weight": 1.5, "source": "classical emphasis: the bhava and its lord come first"},
-      "varga_d10":        {"weight": 1.0, "source": "classical emphasis: the Dashamsha for career"},
-      "lord10_strength":  {"weight": 0.8, "source": "classical emphasis: the 10th lord's dignity"},
-      "raj_yoga":         {"weight": 0.6, "source": "classical: a fully formed Raj or Mahapurusha yoga"},
-      "sun":              {"weight": 0.3, "source": "classical emphasis: the Sun, karaka of status"}
+      "d1_10th": {
+        "weight": 1.5,
+        "source": "classical emphasis: the bhava and its lord come first",
+        "axis": "split"
+      },
+      "varga_d10": {
+        "weight": 1.0,
+        "source": "classical emphasis: the Dashamsha for career",
+        "axis": "promise"
+      },
+      "lord10_strength": {
+        "weight": 0.8,
+        "source": "classical emphasis: the 10th lord's dignity",
+        "axis": "promise"
+      },
+      "raj_yoga": {
+        "weight": 0.6,
+        "source": "classical, condition tightened in the review (B1): a kendra lord and a trikona lord (or a yogakaraka) joined by conjunction or exchange, or by mutual aspect with one of them in a kendra or trikona, neither debilitated (unless cancelled), combust or in the 6th/8th/12th = 1.0; formed but weak = 0.5; a full Mahapurusha yoga also counts 1.0",
+        "axis": "promise"
+      },
+      "sun": {
+        "weight": 0.3,
+        "source": "classical emphasis: the Sun, karaka of status",
+        "axis": "promise"
+      }
     },
     "employment": {
-      "d1_6th":           {"weight": 1.2, "source": "tradition: the 6th house of service"},
-      "lord6_strength":   {"weight": 0.6, "source": "tradition: the 6th lord's dignity"},
-      "saturn":           {"weight": 0.4, "source": "tradition: Saturn, karaka of service"},
-      "d1_10th":          {"weight": 0.4, "source": "report convention: a job also needs a working 10th house"}
+      "d1_6th": {
+        "weight": 1.2,
+        "source": "tradition: the 6th house of service",
+        "axis": "split"
+      },
+      "lord6_strength": {
+        "weight": 0.6,
+        "source": "tradition: the 6th lord's dignity",
+        "axis": "promise"
+      },
+      "saturn": {
+        "weight": 0.4,
+        "source": "tradition: Saturn, karaka of service",
+        "axis": "promise"
+      },
+      "d1_10th": {
+        "weight": 0.4,
+        "source": "report convention: a job also needs a working 10th house",
+        "axis": "split"
+      },
+      "lagna_lord_service": {
+        "weight": 0.5,
+        "axis": "promise",
+        "source": "classical emphasis, provisional: the Lagna lord in the 6th points to service"
+      },
+      "tenth_lord_in_6": {
+        "weight": 0.5,
+        "axis": "promise",
+        "source": "classical emphasis, provisional: the 10th lord in the 6th points to service"
+      }
     },
     "business": {
-      "d1_7th":           {"weight": 1.0, "source": "tradition: the 7th house of trade and partners"},
-      "d1_3rd":           {"weight": 0.6, "source": "tradition: the 3rd house of initiative"},
-      "mercury":          {"weight": 0.8, "source": "classical emphasis: Mercury, karaka of trade"},
-      "mercury_on_10th":  {"weight": 0.4, "source": "report convention: Mercury linked to the 10th house"},
-      "d1_11th":          {"weight": 0.6, "source": "tradition: the 11th house of gains"}
+      "d1_7th": {
+        "weight": 1.0,
+        "source": "tradition: the 7th house of trade and partners",
+        "axis": "split"
+      },
+      "d1_3rd": {
+        "weight": 0.6,
+        "source": "tradition: the 3rd house of initiative",
+        "axis": "split"
+      },
+      "mercury": {
+        "weight": 0.8,
+        "source": "classical emphasis: Mercury, karaka of trade",
+        "axis": "promise"
+      },
+      "mercury_on_10th": {
+        "weight": 0.4,
+        "source": "report convention: Mercury linked to the 10th house",
+        "axis": "promise"
+      },
+      "d1_11th": {
+        "weight": 0.6,
+        "source": "tradition: the 11th house of gains",
+        "axis": "split"
+      },
+      "lagna_lord_trade": {
+        "weight": 0.5,
+        "axis": "promise",
+        "source": "classical emphasis, provisional: the Lagna lord in the 3rd, 7th, 10th or 11th points to independent work and trade"
+      },
+      "tenth_lord_in_7": {
+        "weight": 0.5,
+        "axis": "promise",
+        "source": "classical emphasis, provisional: the 10th lord in the 7th points to business"
+      }
     },
     "wealth": {
-      "d1_2nd":           {"weight": 1.2, "source": "classical emphasis: the 2nd house of savings"},
-      "d1_11th":          {"weight": 1.2, "source": "classical emphasis: the 11th house of income"},
-      "varga_d2":         {"weight": 0.6, "source": "report convention: lower weight because D2 schemes differ (Uma-Shambhu used here)"},
-      "dhana_yoga":       {"weight": 0.8, "source": "classical: a Dhana or Lakshmi yoga"},
-      "trines":           {"weight": 0.4, "source": "report convention: the 5th and 9th houses (fortune)"}
+      "d1_2nd": {
+        "weight": 1.2,
+        "source": "classical emphasis: the 2nd house of savings",
+        "axis": "split"
+      },
+      "d1_11th": {
+        "weight": 1.2,
+        "source": "classical emphasis: the 11th house of income",
+        "axis": "split"
+      },
+      "varga_d2": {
+        "weight": 0.6,
+        "source": "report convention: lower weight because D2 schemes differ (Uma-Shambhu used here)",
+        "axis": "promise"
+      },
+      "dhana_yoga": {
+        "weight": 0.8,
+        "source": "classical, condition fixed in the review (B3): 1.0 when the 5th or 9th lord takes part (or Lakshmi Yoga); 0.5 when only the 2nd/11th lords form it, because those lords are already counted in the 2nd and 11th house factors",
+        "axis": "promise"
+      },
+      "trines": {
+        "weight": 0.4,
+        "source": "report convention: the 5th and 9th houses (fortune)",
+        "axis": "promise"
+      }
     },
     "children": {
-      "d1_5th":           {"weight": 1.5, "source": "classical emphasis: the bhava and its lord come first"},
-      "varga_d7":         {"weight": 1.0, "source": "classical emphasis: the Saptamsha for children"},
-      "jupiter":          {"weight": 0.8, "source": "classical emphasis: Jupiter, karaka of children"}
+      "d1_5th": {
+        "weight": 1.5,
+        "source": "classical emphasis: the bhava and its lord come first",
+        "axis": "split"
+      },
+      "varga_d7": {
+        "weight": 1.0,
+        "source": "classical emphasis: the Saptamsha for children",
+        "axis": "promise"
+      },
+      "jupiter": {
+        "weight": 0.8,
+        "source": "classical emphasis: Jupiter, karaka of children",
+        "axis": "promise"
+      }
     },
     "property": {
-      "d1_4th":           {"weight": 1.5, "source": "classical emphasis: the bhava and its lord come first"},
-      "varga_d4":         {"weight": 1.0, "source": "classical emphasis: the Chaturthamsha for property"},
-      "lord4_strength":   {"weight": 0.5, "source": "classical emphasis: the 4th lord's dignity"},
-      "mars":             {"weight": 0.5, "source": "tradition: Mars, karaka of land"},
-      "venus":            {"weight": 0.3, "source": "tradition: Venus, karaka of vehicles"}
+      "d1_4th": {
+        "weight": 1.5,
+        "source": "classical emphasis: the bhava and its lord come first",
+        "axis": "split"
+      },
+      "varga_d4": {
+        "weight": 1.0,
+        "source": "classical emphasis: the Chaturthamsha for property",
+        "axis": "promise"
+      },
+      "lord4_strength": {
+        "weight": 0.5,
+        "source": "classical emphasis: the 4th lord's dignity",
+        "axis": "promise"
+      },
+      "mars": {
+        "weight": 0.5,
+        "source": "tradition: Mars, karaka of land",
+        "axis": "promise"
+      },
+      "venus": {
+        "weight": 0.3,
+        "source": "tradition: Venus, karaka of vehicles",
+        "axis": "promise"
+      }
     },
     "education": {
-      "d1_4th":           {"weight": 0.8, "source": "tradition: the 4th house of formal learning"},
-      "d1_5th":           {"weight": 1.0, "source": "classical emphasis: the 5th house of intelligence"},
-      "varga_d24":        {"weight": 0.7, "source": "classical emphasis: the Siddhamsha for learning"},
-      "mercury":          {"weight": 0.6, "source": "classical emphasis: Mercury, karaka of intellect"},
-      "jupiter":          {"weight": 0.6, "source": "classical emphasis: Jupiter, karaka of knowledge"}
+      "d1_4th": {
+        "weight": 0.8,
+        "source": "tradition: the 4th house of formal learning",
+        "axis": "split"
+      },
+      "d1_5th": {
+        "weight": 1.0,
+        "source": "classical emphasis: the 5th house of intelligence",
+        "axis": "split"
+      },
+      "varga_d24": {
+        "weight": 0.7,
+        "source": "classical emphasis: the Siddhamsha for learning",
+        "axis": "promise"
+      },
+      "mercury": {
+        "weight": 0.6,
+        "source": "classical emphasis: Mercury, karaka of intellect",
+        "axis": "promise"
+      },
+      "jupiter": {
+        "weight": 0.6,
+        "source": "classical emphasis: Jupiter, karaka of knowledge",
+        "axis": "promise"
+      }
     },
     "rivals": {
-      "harsh_in_6th":     {"weight": 0.8, "source": "classical: malefics in the 6th (an upachaya) overcome enemies"},
-      "lord6_hidden":     {"weight": 0.6, "source": "classical: the 6th lord in a dusthana (Viparita pattern)"},
-      "harsha_yoga":      {"weight": 0.6, "source": "classical: Harsha Yoga"},
-      "mars":             {"weight": 0.5, "source": "tradition: Mars, courage"},
-      "saturn":           {"weight": 0.4, "source": "tradition: Saturn, endurance"}
+      "harsh_in_6th": {
+        "weight": 0.8,
+        "source": "classical: malefics in the 6th (an upachaya) overcome enemies",
+        "axis": "promise"
+      },
+      "lord6_hidden": {
+        "weight": 0.6,
+        "source": "classical: the 6th lord in a dusthana (Viparita pattern)",
+        "axis": "promise"
+      },
+      "harsha_yoga": {
+        "weight": 0.6,
+        "source": "classical: Harsha Yoga",
+        "axis": "promise"
+      },
+      "mars": {
+        "weight": 0.5,
+        "source": "tradition: Mars, courage",
+        "axis": "promise"
+      },
+      "saturn": {
+        "weight": 0.4,
+        "source": "tradition: Saturn, endurance",
+        "axis": "promise"
+      }
     },
     "health": {
-      "d1_1st":           {"weight": 1.5, "source": "classical emphasis: the Lagna for the body"},
-      "lagna_lord":       {"weight": 1.0, "source": "classical emphasis: the Lagna lord's dignity"},
-      "moon":             {"weight": 0.7, "source": "classical emphasis: the Moon for the mind and vitality"},
-      "sun":              {"weight": 0.5, "source": "classical emphasis: the Sun for vitality"}
+      "d1_1st": {
+        "weight": 1.5,
+        "source": "classical emphasis: the Lagna for the body",
+        "axis": "split"
+      },
+      "lagna_lord": {
+        "weight": 1.0,
+        "source": "classical emphasis: the Lagna lord's dignity",
+        "axis": "promise"
+      },
+      "moon": {
+        "weight": 0.7,
+        "source": "classical emphasis: the Moon for the mind and vitality",
+        "axis": "promise"
+      },
+      "sun": {
+        "weight": 0.5,
+        "source": "classical emphasis: the Sun for vitality",
+        "axis": "promise"
+      },
+      "lords_6_8": {
+        "weight": 0.5,
+        "axis": "stability",
+        "source": "tradition, provisional: the condition of the 6th and 8th lords (in the Lagna: strain; in a dusthana: contained)"
+      },
+      "malefic_in_lagna": {
+        "weight": 0.5,
+        "axis": "stability",
+        "source": "tradition, provisional: a natural malefic in the Lagna without a benefic aspect"
+      }
     },
     "foreign": {
-      "d1_12th":          {"weight": 0.8, "source": "tradition: the 12th house of foreign lands"},
-      "links":            {"weight": 1.0, "source": "tradition: 9th/12th/10th lords and Rahu linked to foreign houses"}
+      "d1_12th": {
+        "weight": 0.8,
+        "source": "tradition: the 12th house of foreign lands",
+        "axis": "split"
+      },
+      "links": {
+        "weight": 1.0,
+        "source": "tradition, condition fixed in the review (B2): independent placements - 12th lord in the 9th or 9th lord in the 12th; 10th lord in the 12th or 12th lord in the 10th; Rahu in the 9th, 10th or 12th; Lagna lord in the 12th or 12th lord in the Lagna; 4th lord in the 12th. Two or more = 1.0, one = 0.5, none = 0",
+        "axis": "promise"
+      }
     }
+  },
+  "planet_strength_values": {
+    "exalted": 1.0,
+    "moolatrikona": 1.0,
+    "own": 1.0,
+    "friend": 0.5,
+    "neutral": 0.0,
+    "enemy": -0.5,
+    "debilitated": -0.5,
+    "debilitated_cancelled": 0.0,
+    "combust": -0.5,
+    "combust_in_own_or_exalted": 0.0,
+    "_source": "report convention, unchanged from phase 3 except two fixes from the review: enemy sign -0.5 (was 0, same as neutral) and debility cancelled by Neecha Bhanga 0 (was -0.5, same as plain debility). Plain debility and enemy sign now both score -0.5; flagged for review. Moolatrikona scores as own sign. Rahu and Ketu score 0."
+  },
+  "shape": {
+    "promise": {
+      "high": 1.5,
+      "moderate": 0.25
+    },
+    "stability": {
+      "smooth": 0.25,
+      "uneven": -0.75
+    },
+    "spread_penalty": 0.5,
+    "spread_threshold": 0.5,
+    "_source": "report convention (review F1): promise = how high the result can go (lord dignity and placement, karaka, yogas, varga); stability = how smoothly it comes (occupants, aspects, dusthana links, afflictions), minus a penalty when the strongest positive and negative factors are both large"
+  },
+  "split_shared_planets": {
+    "_source": "review B4: when one planet rules houses on both sides of job-vs-business, its strength counts 50/50 instead of fully on both sides"
   }
 }

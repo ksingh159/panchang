@@ -33,3 +33,17 @@ kept outside git in `owner-private/samples/`.
 - Confidence lowered near a sign edge, for ±5-minute varga flips and for factors pulling both ways; shown in every
   headline. `report_metrics --no-gate` runs every question for every chart: contradictions 0 there too.
 - `scripts/export_judgements.py` writes the review file for checking before Phase 4.
+
+### Phase 3 review fixes (28 Nov 2026)
+- Reconciliation cites only a side's largest positive factor for strength and largest negative for weakness, or
+  says "has fewer supporting signs" (A1); job-side factors exported (A2); three-case varga sentence and "supports it"
+  wording, with a positive varga against a negative birth chart capped at mixed (A3, A4); the gate-off run keeps
+  profile facts (A5).
+- Stricter Raj Yoga (B1), listed foreign links (B2), Dhana Yoga 0.5 when only the 2nd/11th lords form it (B3), a
+  planet ruling both sides of job-vs-business split 50/50 (B4), Lagna-lord and 10th-lord placement factors (B5),
+  explicit planet-strength table with enemy sign -0.5 and cancelled debility 0 (B6), 6th/8th lords and malefics in
+  the Lagna for health (B7).
+- Confidence: the Lagna sign change at +/-5 minutes from the chart's own rising speed (C1); never "high" with fewer
+  than 3 deciding factors (C2).
+- Promise and stability sub-scores (F1). `calibration/README.md` (format, setbacks as events) and
+  `calibration/notes.md` (Jobs, Amitabh, Diana logged, not tuned).

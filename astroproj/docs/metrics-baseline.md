@@ -15,6 +15,10 @@ Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets 
 | Phase 3 | young (made up) | 54, 54, 50, 49 | 15.7 / 1 / 65 | 44.8% | **0** | **0** | **0** | 15.5–22.2 (19–32 under load) |
 | Phase 3, age gate OFF | famous | 54 | 16.6 / 1 / 64 | 44.8% | 62 (expected: gate off) | 0 | **0** | — |
 | Phase 3, age gate OFF | young (made up) | 54 | 15.8 / 1 / 66 | 47.9% | 16 (expected: gate off) | 0 | **0** | — |
+| Phase 3 review fixes | famous | 46 | 15.9 / 1 / 59 | 40.6% | **0** | **0** | **0** | 19.4–22.9 (under parallel test load) |
+| Phase 3 review fixes | young (made up) | 54, 54, 50, 49 | 15.8 / 1 / 65 | 46.0% | **0** | **0** | **0** | 22.9–32.9 (under load) |
+| Phase 3 review fixes, gate OFF | famous | 54 | 16.4 / 1 / 64 | 42.2% | 62 (expected) | 0 | **0** | — |
+| Phase 3 review fixes, gate OFF | young (made up) | 54, 54, 53, 53 | 15.4 / 1 / 65 | 47.5% | 11 (expected) | 0 | **0** | — |
 
 ## Baseline findings
 - **Contradictions (3):** Steve Jobs, job-vs-business ("employment suits better" while business aptitude is rated
@@ -53,3 +57,19 @@ Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets 
 - Confidence: lowered one step each for a Lagna within 1 degree of a sign edge (Jobs: Leo 29.06 degrees), a varga
   factor that flips with a +/-5 minute birth time, and factors pulling both ways. Shown in every headline.
 - Review export: `scripts/export_judgements.py` -> `owner-private/review/phase3-judgements.md` (and `-gate-off.md`).
+
+## Phase 3 review fixes (A1-A5, B1-B7, C1-C2, F1)
+Headline labels that changed (old -> new) and why:
+- Obama, foreign: strong -> good. B2: only one independent foreign link (Lagna lord / 12th lord), so 0.5 instead of 1.0.
+- Jobs, wealth: good -> mixed. A4: the 2nd house is mildly negative and D2 is +1, so D2 may not lift the headline above mixed.
+- Jobs, children: good -> mixed. B6: Jupiter in an enemy's sign now -0.5 (was 0, same as neutral).
+- Jobs, foreign: good -> mixed. B2: no independent link of the listed kinds (Rahu "related" no longer counts).
+- Amitabh, career: mixed -> needs patience. B1: his Raj Yoga combinations are formed but not sound (0.5, was 1.0).
+- Amitabh, business: mixed -> needs patience. B6 consistency: an exalted but combust planet (Mercury) now scores 0 like an own-sign combust planet (the old code checked exaltation before combustion and scored it +1).
+- Amitabh, wealth: good -> mixed. B3: Dhana Yoga formed only by the 2nd/11th lords counts 0.5.
+- Amitabh, education: good -> mixed. Same Mercury fix as business.
+- Test 17, wealth: good -> mixed. A4, same pattern as Jobs.
+- Test 25, health: strong -> good. B7: a harsh planet in the Lagna without a benefic aspect (-0.5).
+- Test 33, business: mixed -> good. B5: the Lagna lord sits in a house of trade and initiative (+0.5).
+- Test 33, children: good -> mixed. B6: Jupiter in an enemy's sign.
+Raj Yoga (B1): still 1.0 in 7 of 8 charts (Amitabh 0.5); 3 of the 7 qualify only through a Mahapurusha yoga, so 5 of 8 without them.

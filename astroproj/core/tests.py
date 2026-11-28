@@ -2617,9 +2617,13 @@ class JudgementLayerTests(TestCase):
     caps the headline; linked topics never show two flat, conflicting ratings, even with the age gate off."""
 
     FAMOUS = {"diana": ("1961-07-01 19:45", 52.8290, 0.5150, "bride"),
-              "jobs": ("1955-02-24 19:15", 37.7749, -122.4194, "groom")}
+              "jobs": ("1955-02-24 19:15", 37.7749, -122.4194, "groom"),
+              "obama": ("1961-08-04 19:24", 21.3069, -157.8583, "groom"),
+              "amitabh": ("1942-10-11 16:00", 25.4358, 81.8463, "groom"),
+              "t33": ("1993-02-03 05:50", 26.9124, 75.7873, "groom"),       # made-up test native
+              "t45": ("1981-06-30 21:40", 18.5204, 73.8567, "bride")}       # made-up test native
 
-    def _life(self, key, gate=True):
+    def _life(self, key, gate=True, profile=None):
         import pytz
         from core.kundali_calculator import KundaliCalculator
         from core.models import Kundali
@@ -2633,7 +2637,8 @@ class JudgementLayerTests(TestCase):
         k = Kundali.objects.create(name=key, birth_date=local.replace(tzinfo=None), birth_place=key, birth_lat=lat,
                                    birth_lon=lon, birth_timezone=tz, kundali_type=kind,
                                    planetary_positions=d["d1_chart"], divisional_charts=d["divisional_charts"],
-                                   houses=d["houses"], ascendant=d["ascendant"], dashas=d["structured_dashas"])
+                                   houses=d["houses"], ascendant=d["ascendant"], dashas=d["structured_dashas"],
+                                   **(profile or {}))
         save_dashas_to_database(k, d["structured_dashas"])
         now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
         life = kundali_report.life_answers(k, kundali_report.collect(k, now), now, gate=gate)
@@ -2681,12 +2686,13 @@ class JudgementLayerTests(TestCase):
     def test_confidence_is_lowered_near_a_sign_edge_and_shown(self):
         topics, _ = self._life("jobs")                             # Lagna at Leo 29.06 degrees
         j = topics["career"]["judgement"]
-        self.assertIn("Lagna within 1 degree of a sign edge", j["confidence_reasons"])
+        self.assertIn("the Lagna sign changes with a 5-minute birth-time error", j["confidence_reasons"])
         self.assertIn(j["confidence"], ("medium", "low"))
         self.assertIn(f"Confidence: {j['confidence']}.", topics["career"]["summary"][0])
         self.assertIn("विश्वसनीयता", topics["career"]["summary"][1])
         diana, _ = self._life("diana")                             # Lagna at Scorpio 25.11 degrees
-        self.assertNotIn("Lagna within 1 degree of a sign edge", diana["career"]["judgement"]["confidence_reasons"])
+        self.assertNotIn("the Lagna sign changes with a 5-minute birth-time error",
+                         diana["career"]["judgement"]["confidence_reasons"])
 
     def test_varga_flip_with_five_minutes_lowers_confidence(self):
         from core.interpret import judge
@@ -2698,3 +2704,119 @@ class JudgementLayerTests(TestCase):
             self.assertEqual(topics[key]["judgement"]["confidence"], "low" if len(
                 topics[key]["judgement"]["confidence_reasons"]) >= 2 else "medium")
         self.assertTrue(judge.weights()["confidence"]["birth_time_minutes"] == 5)
+
+
+class JudgementReviewFixTests(TestCase):
+    """Fixes from the Phase 3 review (A1-A5, B1-B7, C1-C2, F1)."""
+
+    FAMOUS = JudgementLayerTests.FAMOUS
+    _life = JudgementLayerTests._life
+
+    def test_a1_reconciliation_cites_only_factors_pointing_the_right_way(self):
+        for key in ("diana", "jobs", "obama", "amitabh", "t33"):
+            for gate in (True, False):
+                topics, _ = self._life(key, gate=gate)
+                for t in topics.values():
+                    for rec in t.get("reconciliations", []):
+                        for c in rec.get("cited", []):
+                            if c["role"] == "strength":
+                                self.assertGreater(c["contribution"], 0, (key, rec["pair"], c))
+                            else:
+                                self.assertLess(c["contribution"], 0, (key, rec["pair"], c))
+
+    def test_a2_job_side_factors_are_exposed_and_the_6th_house_is_cited_only_when_positive(self):
+        for key in ("diana", "obama", "jobs", "amitabh"):
+            topics, _ = self._life(key, gate=False)
+            job_side = topics["career"]["judgement_job_side"]
+            d1_6th = next(f for f in job_side["factors"] if f["key"] == "d1_6th")
+            text = topics["career"]["reconciliations"][0]["text"][0]
+            if "the 6th house of service is well supported" in text:
+                self.assertGreater(d1_6th["contribution"], 0, key)
+
+    def test_a3_a4_varga_sentence_matches_the_birth_chart(self):
+        topics, _ = self._life("diana")
+        kids = topics["children"]["judgement"]
+        self.assertEqual(kids["varga_case"], "agree")
+        self.assertIn("agrees with the birth chart", kids["varga_note"][0])
+        for key in ("diana", "jobs", "obama", "amitabh"):
+            topics, _ = self._life(key)
+            for t in topics.values():
+                j = t.get("judgement")
+                if j and j["varga_note"] and "rather than strong" in j["varga_note"][0]:
+                    d1 = next(f for f in j["factors"] if f["key"].startswith("d1_"))
+                    self.assertGreaterEqual(3 * d1["value"], 2.0, (key, t["key"]))
+        amitabh, _ = self._life("amitabh")
+        m = amitabh["marriage"]["judgement"]
+        self.assertEqual(m["varga_case"], "mirror")
+        self.assertIn("is supportive", m["varga_note"][0])
+        self.assertIn("supports it", next(f for f in m["factors"] if f["key"] == "varga_d9")["text"][0])
+        self.assertNotIn(m["label"], ("strong", "good"))
+
+    def test_a5_gate_off_keeps_the_profile(self):
+        married, _ = self._life("t33", gate=False, profile={"marital_status": "married"})
+        self.assertEqual(married["marriage"]["branch"], "harmony")
+        divorced, _ = self._life("t45", gate=False, profile={"marital_status": "divorced"})
+        self.assertEqual(divorced["marriage"]["branch"], "companionship")
+
+    def test_b1_raj_yoga_is_stricter(self):
+        amitabh, _ = self._life("amitabh")
+        raj = next(f for f in amitabh["career"]["judgement"]["factors"] if f["key"] == "raj_yoga")
+        self.assertEqual(raj["value"], 0.5)
+        self.assertIn("formed but not sound", raj["detail"])
+
+    def test_b3_dhana_yoga_is_not_double_counted(self):
+        for key in ("diana", "jobs", "obama", "amitabh"):
+            topics, _ = self._life(key)
+            f = next(x for x in topics["wealth"]["judgement"]["factors"] if x["key"] == "dhana_yoga")
+            if f["value"] == 0.5:
+                self.assertTrue(f["detail"].startswith("Dhana Yoga by"), key)
+
+    def test_b4_jobs_saturn_is_split_between_job_and_business(self):
+        topics, _ = self._life("jobs", gate=False)
+        job = {f["key"]: f for f in topics["career"]["judgement_job_side"]["factors"]}
+        biz = {f["key"]: f for f in topics["business"]["judgement"]["factors"]}
+        self.assertTrue(job["lord6_strength"]["half"])                 # Saturn rules the 6th ...
+        self.assertTrue(job["saturn"]["half"])
+        self.assertTrue(biz["d1_7th"]["half"])                         # ... and the 7th for a Leo Lagna
+
+    def test_b5_b7_new_factors_exist(self):
+        topics, _ = self._life("obama")
+        biz = {f["key"] for f in topics["business"]["judgement"]["factors"]}
+        job = {f["key"] for f in topics["career"]["judgement_job_side"]["factors"]}
+        health = {f["key"] for f in topics["health"]["judgement"]["factors"]}
+        self.assertLessEqual({"lagna_lord_trade", "tenth_lord_in_7"}, biz)
+        self.assertLessEqual({"lagna_lord_service", "tenth_lord_in_6"}, job)
+        self.assertLessEqual({"lords_6_8", "malefic_in_lagna"}, health)
+        for t in topics.values():
+            for f in (t.get("judgement") or {}).get("factors", []):
+                if f["key"] in ("lagna_lord_trade", "tenth_lord_in_7", "lagna_lord_service", "tenth_lord_in_6"):
+                    self.assertEqual(f["weight"], 0.5)
+                    self.assertIn("provisional", f["source"])
+
+    def test_b6_planet_strength_mapping(self):
+        jobs, _ = self._life("jobs")
+        sun = next(f for f in jobs["career"]["judgement"]["factors"] if f["key"] == "sun")
+        self.assertEqual((sun["value"], sun["text"][0]), (-0.5, "Sun is in an enemy's sign"))
+        diana, _ = self._life("diana")
+        jup = next(f for f in diana["children"]["judgement"]["factors"] if f["key"] == "jupiter")
+        self.assertEqual(jup["value"], 0.0)
+        self.assertIn("cancelled by Neecha Bhanga", jup["text"][0])
+
+    def test_c1_c2_confidence(self):
+        jobs, _ = self._life("jobs")
+        self.assertIn("the Lagna sign changes with a 5-minute birth-time error",
+                      jobs["career"]["judgement"]["confidence_reasons"])
+        for key in ("diana", "obama", "jobs", "amitabh"):
+            topics, _ = self._life(key)
+            for t in topics.values():
+                j = t.get("judgement")
+                if j and sum(1 for f in j["factors"] if f["contribution"] != 0) < 3:
+                    self.assertNotEqual(j["confidence"], "high", (key, t["key"]))
+
+    def test_f1_promise_and_stability_are_reported(self):
+        diana, _ = self._life("diana")
+        j = diana["marriage"]["judgement"]
+        self.assertIn(j["promise"]["label"], ("high", "moderate", "low"))
+        self.assertIn(j["stability"]["label"], ("smooth", "uneven", "rough"))
+        self.assertIn("promise", j["shape"][0])
+        self.assertIn("path", j["shape"][0])

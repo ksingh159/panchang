@@ -287,6 +287,7 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
     en.append(pe)
     hi.append(ph)
 
+    lord_part = score                   # the lord: placement (pscore) and dignity, combustion, Neecha Bhanga
     # 2. planets in the house
     occ = [p for p in SEVEN + ("Rahu", "Ketu") if p in ch.sign and ch.sign[p] == sign]
     others = [p for p in occ if p != lord]
@@ -322,6 +323,7 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
                 hi.append(f"{names_hi} भी यहाँ हैं, जो क्रूर ग्रह होने से इस क्षेत्र में दबाव, देरी या टकराव ला "
                           f"सकते हैं।")
 
+    occ_part = score - lord_part
     # 3. aspects
     asp = [p for p in _aspecting(ch, house) if p in ("Jupiter", "Saturn", "Mars")]
     if "Jupiter" in asp:
@@ -340,6 +342,7 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
             hi.append(f"{_list_hi([_ph(p) for p in tough])} की दृष्टि दबाव बढ़ाती है, अतः यहाँ काम अपेक्षा से अधिक "
                       f"समय ले सकते हैं।")
 
+    asp_part = score - lord_part - occ_part
     # 4. the karaka, when it is not the lord
     if karaka != lord:
         kd = dignity(karaka, ch.sign[karaka])
@@ -370,7 +373,8 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
         "house": house, "title": topic, "sign": (_sen(sign), _shi(sign)), "lord": (i18n.planet(lord, "en"), _ph(lord)),
         "occupants": [(i18n.planet(p, "en"), _ph(p)) for p in occ],
         "verdict": verdict, "verdict_label": VERDICT[verdict], "score": score,
-        "parts": {"d1": d1_score, "varga": vscore, "varga_n": HOUSE_VARGA[house], "varga_extra": xscore,
+        "parts": {"d1": d1_score, "lord_place": pscore, "lord_dignity": lord_part - pscore, "occupants": occ_part,
+                  "aspects": asp_part, "karaka": d1_score - lord_part - occ_part - asp_part, "varga": vscore, "varga_n": HOUSE_VARGA[house], "varga_extra": xscore,
                   "varga_extra_n": EXTRA_VARGA.get(house)},
         "text": (" ".join(en), " ".join(hi)), "varga": (ve, vh), "dashas": windows,
     }

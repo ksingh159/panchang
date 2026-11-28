@@ -234,6 +234,18 @@ def _sidereal_positions(jd):
     return out
 
 
+def lagna_shift(k, minutes=5):
+    """(earlier, later): how many degrees the Lagna moves if the birth time is ``minutes`` earlier or later, from this
+    chart's own rising speed (review C1). Used to lower confidence when the Lagna sign would change."""
+    jd = _jd(_birth_local(k))
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+
+    def asc(j):
+        return swe.houses_ex(j, float(k.birth_lat), float(k.birth_lon), b"W", swe.FLG_SIDEREAL)[1][0]
+    a0 = asc(jd)
+    return tuple(((asc(jd + m / 1440) - a0 + 180) % 360) - 180 for m in (-minutes, minutes))
+
+
 def retro_planets(k):
     """Mars to Saturn retrograde at birth (the saved kundali does not store motion)."""
     live = _sidereal_positions(_jd(_birth_local(k)))
@@ -454,7 +466,7 @@ def life_answers(k, data, now, gate=True):
         birth=data["birth"], now=now, kind=getattr(k, "kundali_type", "groom"),
         mangal=(found.get("mangal") or {}).get("mangal"), yogas=data["yogas"], moon_nak=(a["nak"], a["pada"]),
         gana=a.get("gana"), birth_panchang=_birth_panchang(k, data["birth"]), dosha_names=names,
-        profile=k.profile() if hasattr(k, "profile") else {}, gate=gate,
+        profile=k.profile() if hasattr(k, "profile") else {}, gate=gate, asc_shift=lagna_shift(k),
         historical=data.get("historical"))
 
 

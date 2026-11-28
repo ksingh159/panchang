@@ -93,7 +93,7 @@ def level(score):
 class Reading:
     def __init__(self, signs, lons, asc, asc_lon=None, retro=(), dashas=(), birth=None, now=None, kind="groom",
                  mangal=None, yogas=(), houses=None, moon_nak=None, gana=None, birth_panchang=None, profile=None,
-                 gate=True):
+                 gate=True, asc_shift=None):
         self.ch = Chart(signs, lons, asc, retro)
         self.signs, self.lons, self.asc, self.asc_lon = signs, lons, asc, asc_lon
         self.dashas = list(dashas or [])
@@ -108,6 +108,7 @@ class Reading:
         self.profile = profile or {}       # optional marital status / children / occupation: branch and wording only
         self.windows = {}                  # topic -> {"branch", "raw", "kept"} for report_metrics
         self.gate = gate                   # False: every question and window shown (report_metrics' gate-off run)
+        self.asc_shift = asc_shift         # Lagna movement (deg) for -5 / +5 minutes of birth time, for confidence
         self._judgements = {}
 
     # --- basic facts
@@ -208,9 +209,8 @@ class Reading:
 
     def branch(self, topic):
         from ..interpret import stages
-        if not self.gate:                  # the full question set, as for a young native with no profile
-            return {"marriage": "first_marriage_if", "children": "having_if", "education": "studies",
-                    "career": "job"}.get(topic, "default")
+        if not self.gate:     # review A5: only the AGE rules are switched off; profile facts still apply
+            return stages.branch(topic, 25, self.profile)
         return stages.branch(topic, self.age, self.profile)
 
     def judge(self, topic):
@@ -226,8 +226,7 @@ class Reading:
             jb = job_vs_business(self.judge("employment"), self.judge("business"))
             if self.branch("career") == "legacy":      # at this stage it is a look back over the working life
                 jb = dict(jb, text=("Looking at your working life as a whole, " + jb["text"][0][:1].lower() +
-                                    jb["text"][0][1:].replace("Both paths are open:", "both paths are open;")
-                                    .replace("both paths are open:", "both paths are open;"),
+                                    jb["text"][0][1:].replace("both paths are open:", "both paths are open;"),
                                     "पूरे कार्य-जीवन को देखें तो, " + jb["text"][1]))
             self._judgements["job_vs_business"] = jb
         return self._judgements["job_vs_business"]
@@ -1279,6 +1278,8 @@ def _attach_judgements(r, topics):
         j = r.judge(jkey)
         t["judgement"] = j
         t["reconciliations"] = rec.get(key, [])
+        if key in ("career", "business"):        # review A2: the job side of job-vs-business, for the review file
+            t["judgement_job_side"] = r.judge("employment")
         en, hi = t["summary"]
         if j["varga_note"]:
             en, hi = f"{en} {j['varga_note'][0]}", f"{hi} {j['varga_note'][1]}"
