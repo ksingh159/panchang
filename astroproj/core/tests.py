@@ -2390,3 +2390,105 @@ class LifeQuestionsTests(TestCase):
                                    now=datetime(2026, 11, 28), historical="certain")
         self.assertFalse(any(t["timing"] for t in out["topics"]))
         self.assertNotIn("dashas", [t["key"] for t in out["topics"]])
+
+
+class GoldenChartTests(TestCase):
+    """Phase 1 of docs/engine-upgrade-plan.md: the calculation layer is locked. Positions must stay within one
+    arc-second; Lagna, nakshatra, Mahadasha starts and D9/D10 signs must not change. Diana's values match the
+    independent Swiss Ephemeris check in the upgrade brief (Lagna Scorpio 25°06'30", Sun Gemini 16°20'46" ...)."""
+
+    GOLDEN = {
+        "diana": {
+            "birth": ('1961-07-01 19:45', 52.829, 0.515),
+            "asc": 235.108376,
+            "lons": {"Sun": 76.346019, "Moon": 301.720901, "Mars": 128.328675, "Mercury": 69.88436, "Jupiter": 281.780042, "Venus": 31.082804, "Saturn": 274.496966, "Rahu": 124.857868, "Ketu": 304.857868},
+            "nak": {"Sun": 'Ardra', "Moon": 'Dhanishta', "Mars": 'Magha', "Mercury": 'Ardra', "Jupiter": 'Shravana', "Venus": 'Krittika', "Saturn": 'Uttara Ashadha', "Rahu": 'Magha', "Ketu": 'Dhanishta'},
+            "md": [('Mars', '1961-07-01'), ('Rahu', '1964-02-05'), ('Jupiter', '1982-02-04'), ('Saturn', '1998-02-04')],
+            "d9": {'Sun': 10, 'Moon': 6, 'Mars': 2, 'Mercury': 8, 'Jupiter': 0, 'Venus': 9, 'Saturn': 10, 'Rahu': 1, 'Ketu': 7}, "d9asc": 10,
+            "d10": {'Sun': 7, 'Moon': 10, 'Mars': 6, 'Mercury': 5, 'Jupiter': 8, 'Venus': 9, 'Saturn': 6, 'Rahu': 5, 'Ketu': 11},
+        },
+        "obama": {
+            "birth": ('1961-08-04 19:24', 21.3069, -157.8583),
+            "asc": 294.733489,
+            "lons": {"Sun": 109.229572, "Moon": 40.039086, "Mars": 149.258252, "Mercury": 99.013259, "Jupiter": 277.540275, "Venus": 68.471009, "Saturn": 272.012397, "Rahu": 123.986667, "Ketu": 303.986667},
+            "nak": {"Sun": 'Ashlesha', "Moon": 'Rohini', "Mars": 'Uttara Phalguni', "Mercury": 'Pushya', "Jupiter": 'Uttara Ashadha', "Venus": 'Ardra', "Saturn": 'Uttara Ashadha', "Rahu": 'Magha', "Ketu": 'Dhanishta'},
+            "md": [('Moon', '1961-08-04'), ('Mars', '1971-07-25'), ('Rahu', '1978-07-25'), ('Jupiter', '1996-07-24')],
+            "d9": {'Sun': 8, 'Moon': 0, 'Mars': 8, 'Mercury': 5, 'Jupiter': 11, 'Venus': 8, 'Saturn': 9, 'Rahu': 1, 'Ketu': 7}, "d9asc": 4,
+            "d10": {'Sun': 5, 'Moon': 0, 'Mars': 1, 'Mercury': 2, 'Jupiter': 7, 'Venus': 4, 'Saturn': 5, 'Rahu': 5, 'Ketu': 11},
+        },
+        "jobs": {
+            "birth": ('1955-02-24 19:15', 37.7749, -122.4194),
+            "asc": 149.055557,
+            "lons": {"Sun": 312.512439, "Moon": 344.511634, "Mars": 5.854791, "Mercury": 291.126033, "Jupiter": 87.272262, "Venus": 267.936174, "Saturn": 207.926985, "Rahu": 250.174328, "Ketu": 70.174328},
+            "nak": {"Sun": 'Shatabhisha', "Moon": 'Uttara Bhadrapada', "Mars": 'Ashwini', "Mercury": 'Shravana', "Jupiter": 'Punarvasu', "Venus": 'Uttara Ashadha', "Saturn": 'Vishakha', "Rahu": 'Mula', "Ketu": 'Ardra'},
+            "md": [('Saturn', '1955-02-24'), ('Mercury', '1958-03-22'), ('Ketu', '1975-03-22'), ('Venus', '1982-03-22')],
+            "d9": {'Sun': 9, 'Moon': 7, 'Mars': 1, 'Mercury': 3, 'Jupiter': 2, 'Venus': 8, 'Saturn': 2, 'Rahu': 3, 'Ketu': 9}, "d9asc": 8,
+            "d10": {'Sun': 2, 'Moon': 11, 'Mars': 1, 'Mercury': 0, 'Jupiter': 11, 'Venus': 5, 'Saturn': 3, 'Rahu': 11, 'Ketu': 5},
+        },
+        "amitabh": {
+            "birth": ('1942-10-11 16:00', 25.4358, 81.8463),
+            "asc": 301.948288,
+            "lons": {"Sun": 174.381284, "Moon": 190.317127, "Mars": 172.603455, "Mercury": 173.657181, "Jupiter": 90.537353, "Venus": 165.189504, "Saturn": 49.231329, "Rahu": 130.419698, "Ketu": 310.419698},
+            "nak": {"Sun": 'Chitra', "Moon": 'Swati', "Mars": 'Hasta', "Mercury": 'Chitra', "Jupiter": 'Punarvasu', "Venus": 'Hasta', "Saturn": 'Rohini', "Rahu": 'Magha', "Ketu": 'Shatabhisha'},
+            "md": [('Rahu', '1942-10-11'), ('Jupiter', '1955-11-07'), ('Saturn', '1971-11-07'), ('Mercury', '1990-11-06')],
+            "d9": {'Sun': 4, 'Moon': 9, 'Mars': 3, 'Mercury': 4, 'Jupiter': 3, 'Venus': 1, 'Saturn': 2, 'Rahu': 3, 'Ketu': 9}, "d9asc": 6,
+            "d10": {'Sun': 9, 'Moon': 9, 'Mars': 8, 'Mercury': 8, 'Jupiter': 11, 'Venus': 6, 'Saturn': 3, 'Rahu': 7, 'Ketu': 1},
+        },
+    }
+
+    def _calc(self, when, lat, lon):
+        from core.kundali_calculator import KundaliCalculator
+        from core.utils.geo import localize_birth, timezone_for
+        local = localize_birth(datetime.strptime(when, "%Y-%m-%d %H:%M"), timezone_for(lat, lon), lon)
+        return KundaliCalculator(local, lat, lon, local.utcoffset().total_seconds() / 3600).calculate_all_data()
+
+    def test_positions_lagna_nakshatra_dashas_and_vargas_are_unchanged(self):
+        from core.utils import varga
+        arcsec = 1 / 3600
+        for key, g in self.GOLDEN.items():
+            with self.subTest(native=key):
+                d = self._calc(*g["birth"])
+                self.assertAlmostEqual(d["ascendant"]["asc_sidereal"], g["asc"], delta=arcsec)
+                for name, lon in g["lons"].items():
+                    p = d["d1_chart"][name]
+                    gap = abs((p["longitude_sidereal"] - lon + 180) % 360 - 180)
+                    self.assertLessEqual(gap, arcsec, f"{key} {name}")
+                    self.assertEqual(p["nakshatra"], g["nak"][name], f"{key} {name}")
+                    self.assertEqual(varga.varga_sign(p["longitude_sidereal"], 9), g["d9"][name], f"{key} {name} D9")
+                    self.assertEqual(varga.varga_sign(p["longitude_sidereal"], 10), g["d10"][name], f"{key} {name} D10")
+                self.assertEqual(varga.varga_sign(d["ascendant"]["asc_sidereal"], 9), g["d9asc"])
+                self.assertEqual([(b["mahadasha"]["planet"], b["mahadasha"]["start_date"][:10])
+                                  for b in d["structured_dashas"][:4]], [tuple(x) for x in g["md"]])
+
+    def test_diana_matches_the_independent_check_in_the_brief(self):
+        d = self._calc(*self.GOLDEN["diana"]["birth"])
+        def dms(x):
+            x = x % 30
+            s = round(x * 3600)
+            return f"{s // 3600:02d}°{s % 3600 // 60:02d}'{s % 60:02d}\""
+        self.assertEqual((d["ascendant"]["sign_sidereal"], dms(d["ascendant"]["asc_sidereal"])), ("Scorpio", "25°06'30\""))
+        expected = {"Sun": "16°20'46\"", "Moon": "01°43'15\"", "Mars": "08°19'43\"", "Mercury": "09°53'04\"",
+                    "Jupiter": "11°46'48\"", "Venus": "01°04'58\"", "Saturn": "04°29'49\"", "Rahu": "04°51'28\""}
+        for name, want in expected.items():
+            self.assertEqual(dms(d["d1_chart"][name]["longitude_sidereal"]), want, name)
+
+
+class ReportMetricsTests(TestCase):
+    """scripts/report_metrics.py: the measures used to judge each phase of the engine upgrade."""
+
+    def test_sentence_repeat_and_word_counts(self):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            "report_metrics", Path(__file__).resolve().parent.parent / "scripts" / "report_metrics.py")
+        rm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rm)
+        charts = [{"answers": 2, "answer_texts": ["Owning property shows good support. Saturn sits in your tenth house.",
+                                                  "Yes."], "words": [10, 1], "age_inappropriate": ["x"],
+                   "contradictions": []},
+                  {"answers": 1, "answer_texts": ["Owning property shows good support. Venus is strong in your chart."],
+                   "words": [10], "age_inappropriate": [], "contradictions": ["y"]}]
+        s = rm.summarise(charts)
+        self.assertEqual((s["words_min"], s["words_max"]), (1, 10))
+        self.assertEqual(s["repeated_sentence_pct"], 50.0)        # 2 of 4 sentences repeat across the charts
+        self.assertEqual((s["age_inappropriate_windows"], s["contradictions"]), (1, 1))
