@@ -108,9 +108,31 @@ def chart_metrics(name, life, birth, now):
             contra.append("job-vs-business: job suits better, yet business aptitude rated good/strong")
         if job.lower().startswith("independent work") and "need for patience" in apt.split(";")[0]:
             contra.append("job-vs-business: independent work favoured, yet business aptitude weak")
+    # structural checks on the judgement layer (phase 3 onwards)
+    for t in life["topics"]:
+        j = t.get("judgement")
+        if not j:
+            continue
+        varga = next((f for f in j["factors"] if f["key"].startswith("varga_")), None)
+        d1 = next((f for f in j["factors"] if f["key"].startswith("d1_")), None)
+        if varga and varga["value"] < 0 and j["label"] in ("strong", "good"):
+            if not j.get("varga_note"):
+                contra.append(f"{t['key']}: headline {j['label']} with a weak varga and no explanation")
+            if d1 and d1["value"] < 0.75:
+                contra.append(f"{t['key']}: varga cap not applied (birth chart not very strong)")
+    recs = {t["key"]: {x["pair"]: x for x in t.get("reconciliations", [])} for t in life["topics"]}
+    if "career" in topics and "business" in topics and "judgement" in topics["career"]:
+        verdicts = {key: recs.get(key, {}).get("job_vs_business", {}).get("verdict") for key in ("career", "business")}
+        if not all(verdicts.values()):
+            contra.append("job-vs-business: no combined verdict")
+        elif verdicts["career"] != verdicts["business"]:
+            contra.append("job-vs-business: career and business answers give different verdicts")
+        cj, wj = topics["career"]["judgement"], topics.get("wealth", {}).get("judgement")
+        if wj and abs(cj["score"] - wj["score"]) >= 1.5 and "career_vs_wealth" not in recs.get("wealth", {}):
+            contra.append("career-vs-wealth: large gap without an explanation")
     for key, varga in VARGA_FOR.items():
         t = topics.get(key)
-        if t and any(varga in w[0] and "weakens the promise" in w[0] for w in t["why"]) and \
+        if t and "judgement" not in t and any(varga in w[0] and "weakens the promise" in w[0] for w in t["why"]) and \
                 any(g in t["summary"][0] for g in GOOD):
             contra.append(f"{key}: headline good/strong while the {varga} check weakens the promise")
     return {"name": name, "answers": len(answers), "answer_texts": answers, "words": [len(a.split()) for a in answers],
@@ -149,6 +171,7 @@ def main():
     ap.add_argument("--from-json", help="directory of saved <key>-answers.json files (scripts/sample_reports.py)")
     ap.add_argument("--pdf-time", action="store_true")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--no-gate", action="store_true", help="show every question and window for every chart")
     args = ap.parse_args()
     now = datetime.strptime(args.date, "%Y-%m-%d").replace(hour=12)
     natives = {"all": sn.ALL, "famous": sn.FAMOUS, "young": sn.YOUNG}[args.set]
@@ -171,7 +194,8 @@ def main():
         for native in natives:
             k = sample_reports.make(native)
             data = kr.collect(k, aware)
-            c = chart_metrics(native[1], kr.life_answers(k, data, aware), data["birth"].replace(tzinfo=None), now)
+            c = chart_metrics(native[1], kr.life_answers(k, data, aware, gate=not args.no_gate),
+                              data["birth"].replace(tzinfo=None), now)
             if args.pdf_time:
                 t0 = time.time()
                 kr.build(k, lang="en", licensee="Metrics", email="metrics@example.com", order_ref="METRICS", now=aware)

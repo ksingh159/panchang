@@ -355,8 +355,10 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
             hi.append(f"इस क्षेत्र के कारक {_ph(karaka)} निर्बल हैं, अतः यहाँ सब कुछ सहजता से मिलने की आशा न रखें।")
 
     # 5. the divisional chart
+    d1_score = score                    # everything read from the birth chart itself, before the varga check
     vscore, (ve, vh) = _varga_check(ch, house, lord, asc_lon)
     score += vscore
+    xscore = 0
     if house in EXTRA_VARGA:
         xscore, (xe, xh) = _varga_check(ch, house, lord, asc_lon, EXTRA_VARGA[house])
         score += max(-1, min(1, xscore))
@@ -368,6 +370,8 @@ def read_house(ch, house, asc_lon=None, dasha_windows=None, neecha_bhanga=()):
         "house": house, "title": topic, "sign": (_sen(sign), _shi(sign)), "lord": (i18n.planet(lord, "en"), _ph(lord)),
         "occupants": [(i18n.planet(p, "en"), _ph(p)) for p in occ],
         "verdict": verdict, "verdict_label": VERDICT[verdict], "score": score,
+        "parts": {"d1": d1_score, "varga": vscore, "varga_n": HOUSE_VARGA[house], "varga_extra": xscore,
+                  "varga_extra_n": EXTRA_VARGA.get(house)},
         "text": (" ".join(en), " ".join(hi)), "varga": (ve, vh), "dashas": windows,
     }
 

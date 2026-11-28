@@ -92,7 +92,8 @@ def level(score):
 # ----------------------------------------------------------------- the chart, read once
 class Reading:
     def __init__(self, signs, lons, asc, asc_lon=None, retro=(), dashas=(), birth=None, now=None, kind="groom",
-                 mangal=None, yogas=(), houses=None, moon_nak=None, gana=None, birth_panchang=None, profile=None):
+                 mangal=None, yogas=(), houses=None, moon_nak=None, gana=None, birth_panchang=None, profile=None,
+                 gate=True):
         self.ch = Chart(signs, lons, asc, retro)
         self.signs, self.lons, self.asc, self.asc_lon = signs, lons, asc, asc_lon
         self.dashas = list(dashas or [])
@@ -106,6 +107,8 @@ class Reading:
         self.age = ((self.now - self.birth).days / 365.25) if self.birth else None
         self.profile = profile or {}       # optional marital status / children / occupation: branch and wording only
         self.windows = {}                  # topic -> {"branch", "raw", "kept"} for report_metrics
+        self.gate = gate                   # False: every question and window shown (report_metrics' gate-off run)
+        self._judgements = {}
 
     # --- basic facts
     def lord(self, h):
@@ -199,13 +202,35 @@ class Reading:
             return raw
         from ..interpret import stages
         br = self.branch(topic)
-        kept = select(stages.gate(topic, br, cands, self.birth))
+        kept = select(stages.gate(topic, br, cands, self.birth)) if self.gate else raw
         self.windows[topic] = {"branch": br, "raw": raw, "kept": kept}
         return kept
 
     def branch(self, topic):
         from ..interpret import stages
+        if not self.gate:                  # the full question set, as for a young native with no profile
+            return {"marriage": "first_marriage_if", "children": "having_if", "education": "studies",
+                    "career": "job"}.get(topic, "default")
         return stages.branch(topic, self.age, self.profile)
+
+    def judge(self, topic):
+        """The judgement layer's verdict for a topic (core/interpret/judge.py), computed once."""
+        if topic not in self._judgements:
+            from ..interpret.judge import judge
+            self._judgements[topic] = judge(self, topic)
+        return self._judgements[topic]
+
+    def job_vs_business(self):
+        if "job_vs_business" not in self._judgements:
+            from ..interpret.reconcile import job_vs_business
+            jb = job_vs_business(self.judge("employment"), self.judge("business"))
+            if self.branch("career") == "legacy":      # at this stage it is a look back over the working life
+                jb = dict(jb, text=("Looking at your working life as a whole, " + jb["text"][0][:1].lower() +
+                                    jb["text"][0][1:].replace("Both paths are open:", "both paths are open;")
+                                    .replace("both paths are open:", "both paths are open;"),
+                                    "पूरे कार्य-जीवन को देखें तो, " + jb["text"][1]))
+            self._judgements["job_vs_business"] = jb
+        return self._judgements["job_vs_business"]
 
     def period_text(self, w, lang):
         ads = _pls(list(dict.fromkeys(w["ads"])), lang)
@@ -373,7 +398,7 @@ def marriage(r):
     why.append(ul_line)
     if r.houses:
         why.append(pair(r.houses[6]["varga"][0], r.houses[6]["varga"][1]))
-    lvl, words = level(score)
+    lvl, words = r.judge("marriage")["label"], r.judge("marriage")["words"]   # judgement layer
     m = r.mangal
     mangal_line = (pair("Mangal Dosha: not present.", "मंगल दोष: नहीं है।") if not m or not m.get("present") else
                    pair("Mangal Dosha: present but cancelled by a parihara rule.", "मंगल दोष: है, पर परिहार से भंग।")
@@ -563,7 +588,7 @@ def career(r):
                     "bhadra", "amala")
     abroad = r.touches(r.lord(12), 10) or r.house_of(l10) in (9, 12) or r.house_of("Rahu") in (10, 12)
     score = r.hscore(10) + r.strength(l10)[0]
-    lvl, words = level(score)
+    lvl, words = r.judge("career")["label"], r.judge("career")["words"]   # judgement layer
     windows = r.periods([l10, r.lord(11)], occ10 + ["Sun", "Mercury", "Jupiter", "Saturn"], topic="career")   # karakas of the 10th
     qa = [
         _qa("Which career fields suit me?", "कौन-से करियर क्षेत्र उपयुक्त हैं?",
@@ -572,7 +597,7 @@ def career(r):
         _qa("Government or private job?", "सरकारी या निजी नौकरी?",
             f"The chart {sector_t[0]} (government indications {gov}, private {pvt}).",
             f"कुण्डली में {sector_t[1]} (सरकारी संकेत {gov}, निजी {pvt})।"),
-        _qa("Job or independent work?", "नौकरी या स्वतन्त्र कार्य?", _cap(mode[0]) + ".", mode[1] + "।"),
+        _qa("Job or independent work?", "नौकरी या स्वतन्त्र कार्य?", *r.job_vs_business()["text"]),
         _qa("Is the career stable? Are changes indicated?", "क्या करियर स्थिर है? बदलाव के संकेत?",
             ("Changes of role or field are likely at times (" + _and([("a movable sign on the 10th house" if c == "movable"
               else f"{_pl(c, 'en')} in the 10th") for c in change], "en") + "); they can be steps up." if change else
@@ -652,7 +677,7 @@ def business(r):
     aptitude = r.hscore(7) + r.hscore(3) + r.strength("Mercury")[0] + (1 if r.touches("Mercury", 10) else 0)
     success = r.hscore(11) + r.hscore(2) + len(r.yoga("dhana", "lakshmi")) * 2
     partner = r.hscore(7) + r.strength(r.lord(7))[0]
-    _, apt_w = level(aptitude)
+    apt_w = r.judge("business")["words"]
     _, suc_w = level(success)
     _, par_w = level(partner)
     fields = [p for p in dict.fromkeys([r.lord(7), r.lord(10)] + r.occupants(7) + r.occupants(10)) if p in CAREER][:3]
@@ -660,10 +685,9 @@ def business(r):
     windows = r.periods([r.lord(7), r.lord(10), r.lord(11)], ["Mercury"] + r.occupants(7) + r.occupants(11), topic="business")
     qa = [
         _qa("Is business suitable, or is a job better?", "व्यापार उपयुक्त है या नौकरी बेहतर?",
-            f"Business aptitude shows {apt_w[0]}; chances of business gains show {suc_w[0]}. Aptitude is about "
-            f"talent; gains also need timing and effort.",
-            f"व्यापारिक योग्यता में {apt_w[1]}; व्यापार से लाभ में {suc_w[1]}। योग्यता प्रतिभा है; लाभ के लिए समय और "
-            f"परिश्रम भी चाहिए।"),
+            f"Business aptitude shows {apt_w[0]}; chances of business gains show {suc_w[0]}. "
+            + r.job_vs_business()["text"][0],
+            f"व्यापारिक योग्यता में {apt_w[1]}; व्यापार से लाभ में {suc_w[1]}। " + r.job_vs_business()["text"][1]),
         _qa("Which kinds of business?", "किस प्रकार का व्यापार?",
             _cap("; ".join(CAREER[p][0] for p in fields)) + ".", "; ".join(CAREER[p][1] for p in fields) + "।"),
         _qa("Is partnership favourable?", "क्या साझेदारी अनुकूल है?",
@@ -696,7 +720,7 @@ def wealth(r):
     score = sum(r.hscore(h) for h in (2, 11)) + (r.hscore(5) + r.hscore(9) + r.hscore(10)) / 3
     dhana = r.yoga("dhana", "lakshmi")
     score += 2 * len(dhana)
-    lvl, words = level(round(score / 2))
+    lvl, words = r.judge("wealth")["label"], r.judge("wealth")["words"]   # judgement layer
     occ11 = r.occupants(11)
     many = len([p for p in occ11 if p != "Ketu"]) >= 2 or r.sign_of_house(11) % 3 == 2
     sudden = r.touches(r.lord(8), 11) or "Rahu" in occ11 or r.house_of(r.lord(11)) == 8
@@ -792,7 +816,7 @@ def rivals(r):
 def property_(r):
     l4 = r.lord(4)
     score = r.hscore(4) + r.strength(l4)[0] + (1 if r.strength("Mars")[0] >= 1 else 0)
-    lvl, words = level(score)
+    lvl, words = r.judge("property")["label"], r.judge("property")["words"]   # judgement layer
     inherit = r.touches(l4, 8) or r.touches(r.lord(8), 4) or r.house_of(l4) == 9
     dispute = any(p in r.occupants(4) for p in ("Mars", "Saturn", "Rahu")) or r.house_of(l4) == 6
     vehicles = r.strength("Venus")[0] >= 1 or r.touches("Venus", 4)
@@ -828,7 +852,7 @@ def property_(r):
 def children(r):
     l5 = r.lord(5)
     score = r.hscore(5) + r.strength("Jupiter")[0]
-    lvl, words = level(score)
+    lvl, words = r.judge("children")["label"], r.judge("children")["words"]   # judgement layer
     slow = [p for p in r.occupants(5) if p in ("Saturn", "Rahu", "Ketu")] + \
            (["lord"] if r.house_of(l5) in DUSTHANA else [])
     windows = r.periods([l5], ["Jupiter"] + r.occupants(5), min_age=21, topic="children")
@@ -903,7 +927,7 @@ def children(r):
 # ================================================================= H. Education
 def education(r):
     score = r.hscore(4) + r.hscore(5) + (r.strength("Mercury")[0] + r.strength("Jupiter")[0])
-    lvl, words = level(round(score / 2))
+    lvl, words = r.judge("education")["label"], r.judge("education")["words"]   # judgement layer
     higher = r.hscore(9) >= 1 or r.touches("Jupiter", 9)
     tech = any(r.touches(p, h) for p in ("Mars", "Saturn", "Rahu") for h in (4, 5))
     prof = r.strength("Mercury")[0] >= 1 or r.touches("Mercury", 5)
@@ -1005,7 +1029,7 @@ DOSHA_WORDS = {"pitta": pair("warm (pitta) constitution: active, sharp, needs to
 def health(r):
     l1 = r.lord(1)
     score = r.hscore(1) + r.strength(l1)[0] + r.strength("Sun")[0] + r.strength("Moon")[0]
-    lvl, words = level(score)
+    lvl, words = r.judge("health")["label"], r.judge("health")["words"]   # judgement layer
     windows = r.periods([r.lord(6), r.lord(8)], r.occupants(6) + r.occupants(8), limit=2, topic="health")
     qa = [
         _qa("General constitution?", "सामान्य प्रकृति?",
@@ -1231,6 +1255,40 @@ def dashas(r, topics):
                            "उसके बल से पढ़ी गई है, हर कुण्डली के लिए एक जैसा पाठ नहीं।")], "tradition", table, [TRAD])
 
 
+JUDGED = {"marriage": "marriage", "career": "career", "business": "business", "wealth": "wealth",
+          "rivals": "rivals", "property": "property", "children": "children", "education": "education",
+          "foreign": "foreign", "health": "health"}
+
+
+def _attach_judgements(r, topics):
+    """Each topic gets its judgement (score, label, confidence, ranked factors); its headline gets the varga
+    sentence, any reconciliation sentence and the confidence."""
+    from ..interpret import reconcile
+    by_key = {t["key"]: t for t in topics}
+    rec = {"career": [r.job_vs_business()], "business": [r.job_vs_business()], "wealth": [], "marriage": []}
+    cw = reconcile.career_vs_wealth(r.judge("career"), r.judge("wealth"))
+    if cw:
+        rec["wealth"].append(cw)
+    mu = reconcile.marriage_vs_upapada(r.judge("marriage"))
+    if mu:
+        rec["marriage"].append(mu)
+    for key, jkey in JUDGED.items():
+        t = by_key.get(key)
+        if not t:
+            continue
+        j = r.judge(jkey)
+        t["judgement"] = j
+        t["reconciliations"] = rec.get(key, [])
+        en, hi = t["summary"]
+        if j["varga_note"]:
+            en, hi = f"{en} {j['varga_note'][0]}", f"{hi} {j['varga_note'][1]}"
+        for x in t["reconciliations"]:
+            if x["pair"] != "job_vs_business" or (key == "career" and r.branch("career") != "legacy"):
+                en, hi = f"{en} {x['text'][0]}", f"{hi} {x['text'][1]}"
+        t["summary"] = (f"{en} Confidence: {j['confidence_words'][0]}.",
+                        f"{hi} विश्वसनीयता: {j['confidence_words'][1]}।")
+
+
 def _window_record(r, w):
     from ..interpret.stages import age_at
     return {"md": w["md"], "ads": list(dict.fromkeys(w["ads"])), "start": w["start"].date().isoformat(),
@@ -1244,8 +1302,9 @@ def build(**ctx):
     active doshas as (en, hi) for the yoga/dosha summary; ``historical`` drops timing and the dasha topic."""
     _prep_swe()
     dosha_names = ctx.pop("dosha_names", [])
+    gate = ctx.pop("gate", True)
     historical = ctx.pop("historical", None)
-    r = Reading(**ctx)
+    r = Reading(**ctx, gate=gate)
     topics = [marriage(r), career(r), business(r), wealth(r), rivals(r), property_(r), children(r), education(r),
               foreign(r), health(r)]
     for t in topics:                       # branch and windows (with ages) for report_metrics and tests
@@ -1254,6 +1313,7 @@ def build(**ctx):
             t["branch"] = w["branch"]
             t["windows"] = [_window_record(r, x) for x in w["kept"]]
             t["windows_raw"] = [_window_record(r, x) for x in w["raw"]]
+    _attach_judgements(r, topics)
     topics.append(yogas_summary(r, dosha_names))
     if not historical:
         topics.append(dashas(r, topics))

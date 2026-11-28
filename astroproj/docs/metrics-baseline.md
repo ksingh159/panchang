@@ -11,6 +11,10 @@ Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets 
 | Before Phase 2 | young (made up) | 51 | 13.9 / 1 / 44 | 49.6% | 14 | — | 8 | — |
 | Phase 2 | famous | 46 | 15.3 / 1 / 55 | 42.8% | **0** | **0** | 2 | 19.0, 17.1, 14.3, 14.9 |
 | Phase 2 | young (made up) | 54, 54, 50, 49 | 14.5 / 1 / 65 | 45.5% | **0** | **0** | 8 | 18.5, 18.0, 19.5, 19.1 |
+| Phase 3 | famous | 46 | 16.0 / 1 / 71 | 43.1% | **0** | **0** | **0** | 15.3–19.2 (23–27 under parallel test load) |
+| Phase 3 | young (made up) | 54, 54, 50, 49 | 15.7 / 1 / 65 | 44.8% | **0** | **0** | **0** | 15.5–22.2 (19–32 under load) |
+| Phase 3, age gate OFF | famous | 54 | 16.6 / 1 / 64 | 44.8% | 62 (expected: gate off) | 0 | **0** | — |
+| Phase 3, age gate OFF | young (made up) | 54 | 15.8 / 1 / 66 | 47.9% | 16 (expected: gate off) | 0 | **0** | — |
 
 ## Baseline findings
 - **Contradictions (3):** Steve Jobs, job-vs-business ("employment suits better" while business aptitude is rated
@@ -34,3 +38,18 @@ Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets 
   question (no job/independent comparison). The rest (D9/D10/D4 vs headline, job vs business for the young
   natives) are Phase 3's reconciliation work.
 - Words per answer barely moved and repeated sentences are unchanged: that is Phase 4 (narrative layer).
+
+## Phase 3 notes
+- Judgement layer (`core/interpret/judge.py`, weights in `core/interpret/config/weights.json`, status
+  **provisional**, every weight labelled classical emphasis / tradition / report convention; not tuned to the
+  sample charts). Score -3..+3, label, confidence, ranked factors.
+- Varga rule: a -1 varga caps the headline at "mixed" unless the birth-chart house is very strong; one sentence
+  says what happened (Diana: "The birth chart shows strong support for marriage, but the marriage chart (Navamsha,
+  D9) shows it needs more effort, so the overall reading is mixed rather than strong"; Jobs's career likewise with
+  D10).
+- Reconciliation (`core/interpret/reconcile.py`): job vs business gives one combined verdict used in both the career
+  and the business answers; career vs savings and marriage vs Upapada get an explaining sentence when they differ.
+  Contradictions are 0 with the age gate on AND off (every question shown), so nothing was hidden to reach 0.
+- Confidence: lowered one step each for a Lagna within 1 degree of a sign edge (Jobs: Leo 29.06 degrees), a varga
+  factor that flips with a +/-5 minute birth time, and factors pulling both ways. Shown in every headline.
+- Review export: `scripts/export_judgements.py` -> `owner-private/review/phase3-judgements.md` (and `-gate-off.md`).

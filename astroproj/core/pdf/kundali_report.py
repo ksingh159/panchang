@@ -434,7 +434,7 @@ def collect(k, now):
     }
 
 
-def life_answers(k, data, now):
+def life_answers(k, data, now, gate=True):
     """The customer questions (marriage, career ...) for this report, from the data collect() already gathered."""
     from ..utils import life_questions
     planets = data["planets"]
@@ -454,7 +454,7 @@ def life_answers(k, data, now):
         birth=data["birth"], now=now, kind=getattr(k, "kundali_type", "groom"),
         mangal=(found.get("mangal") or {}).get("mangal"), yogas=data["yogas"], moon_nak=(a["nak"], a["pada"]),
         gana=a.get("gana"), birth_panchang=_birth_panchang(k, data["birth"]), dosha_names=names,
-        profile=k.profile() if hasattr(k, "profile") else {},
+        profile=k.profile() if hasattr(k, "profile") else {}, gate=gate,
         historical=data.get("historical"))
 
 

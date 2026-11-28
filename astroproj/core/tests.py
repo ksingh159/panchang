@@ -2610,3 +2610,91 @@ class LifeStageGateTests(TestCase):
         k.refresh_from_db()
         self.assertEqual(k.profile(), {"marital_status": "married", "has_children": "yes",
                                        "occupation": "government_job"})
+
+
+class JudgementLayerTests(TestCase):
+    """Phase 3 (docs/engine-upgrade-plan.md): one scored, reconciled verdict per topic, with confidence; the varga
+    caps the headline; linked topics never show two flat, conflicting ratings, even with the age gate off."""
+
+    FAMOUS = {"diana": ("1961-07-01 19:45", 52.8290, 0.5150, "bride"),
+              "jobs": ("1955-02-24 19:15", 37.7749, -122.4194, "groom")}
+
+    def _life(self, key, gate=True):
+        import pytz
+        from core.kundali_calculator import KundaliCalculator
+        from core.models import Kundali
+        from core.pdf import kundali_report
+        from core.utils.geo import localize_birth, timezone_for
+        from core.view_kundali import save_dashas_to_database
+        when, lat, lon, kind = self.FAMOUS[key]
+        tz = timezone_for(lat, lon)
+        local = localize_birth(datetime.strptime(when, "%Y-%m-%d %H:%M"), tz, lon)
+        d = KundaliCalculator(local, lat, lon, local.utcoffset().total_seconds() / 3600).calculate_all_data()
+        k = Kundali.objects.create(name=key, birth_date=local.replace(tzinfo=None), birth_place=key, birth_lat=lat,
+                                   birth_lon=lon, birth_timezone=tz, kundali_type=kind,
+                                   planetary_positions=d["d1_chart"], divisional_charts=d["divisional_charts"],
+                                   houses=d["houses"], ascendant=d["ascendant"], dashas=d["structured_dashas"])
+        save_dashas_to_database(k, d["structured_dashas"])
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
+        life = kundali_report.life_answers(k, kundali_report.collect(k, now), now, gate=gate)
+        return {t["key"]: t for t in life["topics"]}, life
+
+    def test_weights_are_provisional_and_every_factor_has_a_source(self):
+        from core.interpret.judge import weights
+        w = weights()
+        self.assertEqual(w["status"], "provisional")
+        for topic, factors in w["topics"].items():
+            for key, f in factors.items():
+                self.assertGreater(f["weight"], 0, (topic, key))
+                self.assertTrue(f["source"].startswith(("classical", "tradition", "report convention")), (topic, key))
+
+    def test_diana_marriage_headline_reflects_the_d9_weakness(self):
+        topics, _ = self._life("diana")
+        j = topics["marriage"]["judgement"]
+        d9 = next(f for f in j["factors"] if f["key"] == "varga_d9")
+        self.assertEqual(d9["value"], -1)
+        self.assertNotIn(j["label"], ("strong", "good"))
+        self.assertIn("the marriage chart (Navamsha, D9) shows it needs more effort", j["varga_note"][0])
+        self.assertIn(j["varga_note"][0], topics["marriage"]["summary"][0])
+        self.assertIn("नवमांश", j["varga_note"][1])
+
+    def test_jobs_career_is_capped_by_d10_and_job_vs_business_is_one_verdict_with_the_gate_off(self):
+        topics, life = self._life("jobs", gate=False)
+        career, business = topics["career"], topics["business"]
+        j = career["judgement"]
+        self.assertEqual(next(f for f in j["factors"] if f["key"] == "varga_d10")["value"], -1)
+        self.assertNotIn(j["label"], ("strong", "good"))
+        self.assertIn("career chart (Dashamsha, D10)", j["varga_note"][0])
+        job_answer = next(q for q in career["qa"] if q["q"][0].startswith("Job or independent"))["a"][0]
+        biz_answer = next(q for q in business["qa"] if q["q"][0].startswith("Is business suitable"))["a"][0]
+        self.assertIn(job_answer, biz_answer)                      # the same combined verdict in both places
+        self.assertEqual(career["reconciliations"][0]["verdict"], business["reconciliations"][0]["verdict"])
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            "report_metrics", Path(__file__).resolve().parent.parent / "scripts" / "report_metrics.py")
+        rm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rm)
+        m = rm.chart_metrics("jobs", life, datetime(1955, 2, 24, 19, 15), datetime(2026, 11, 28, 12))
+        self.assertEqual(m["contradictions"], [])
+
+    def test_confidence_is_lowered_near_a_sign_edge_and_shown(self):
+        topics, _ = self._life("jobs")                             # Lagna at Leo 29.06 degrees
+        j = topics["career"]["judgement"]
+        self.assertIn("Lagna within 1 degree of a sign edge", j["confidence_reasons"])
+        self.assertIn(j["confidence"], ("medium", "low"))
+        self.assertIn(f"Confidence: {j['confidence']}.", topics["career"]["summary"][0])
+        self.assertIn("विश्वसनीयता", topics["career"]["summary"][1])
+        diana, _ = self._life("diana")                             # Lagna at Scorpio 25.11 degrees
+        self.assertNotIn("Lagna within 1 degree of a sign edge", diana["career"]["judgement"]["confidence_reasons"])
+
+    def test_varga_flip_with_five_minutes_lowers_confidence(self):
+        from core.interpret import judge
+        topics, _ = self._life("jobs")
+        flips = [k for k, t in topics.items() if t.get("judgement") and
+                 "the varga check changes with a 5-minute birth-time error" in t["judgement"]["confidence_reasons"]]
+        self.assertTrue(flips)                                     # Jobs's Lagna near the edge moves his vargas
+        for key in flips:
+            self.assertEqual(topics[key]["judgement"]["confidence"], "low" if len(
+                topics[key]["judgement"]["confidence_reasons"]) >= 2 else "medium")
+        self.assertTrue(judge.weights()["confidence"]["birth_time_minutes"] == 5)
