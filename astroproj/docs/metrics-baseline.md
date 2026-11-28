@@ -4,10 +4,13 @@ Measured with `python scripts/report_metrics.py --pdf-time` on the four sample n
 Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets are the acceptance criteria in
 `docs/engine-upgrade-plan.md`.
 
-| Phase | Answers/chart | Words per answer (avg / min / max) | Repeated sentences | Age-inappropriate windows | Unreconciled contradictions | PDF build (s, en) |
-|---|---|---|---|---|---|---|
-| Target | — | 80–150 avg | < 10% | 0 | 0 | well under 120 |
-| Baseline (Phase 1, commit after `8ebe6f5`) | 51 | 14.9 / 1 / 44 | 47.2% | 34 | 3 | 16.7, 15.9, 20.3, 19.2 |
+| Phase | Set | Answers/chart | Words per answer (avg / min / max) | Repeated sentences | Age-inappropriate windows | Relevant windows wrongly removed | Unreconciled contradictions | PDF build (s, en) |
+|---|---|---|---|---|---|---|---|---|
+| Target | | — | 80–150 avg | < 10% | 0 | 0 | 0 | well under 120 |
+| Baseline (Phase 1) | famous | 51 | 14.9 / 1 / 44 | 47.2% | 34 | — | 3 | 16.7, 15.9, 20.3, 19.2 |
+| Before Phase 2 | young (made up) | 51 | 13.9 / 1 / 44 | 49.6% | 14 | — | 8 | — |
+| Phase 2 | famous | 46 | 15.3 / 1 / 55 | 42.8% | **0** | **0** | 2 | 19.0, 17.1, 14.3, 14.9 |
+| Phase 2 | young (made up) | 54, 54, 50, 49 | 14.5 / 1 / 65 | 45.5% | **0** | **0** | 8 | 18.5, 18.0, 19.5, 19.1 |
 
 ## Baseline findings
 - **Contradictions (3):** Steve Jobs, job-vs-business ("employment suits better" while business aptitude is rated
@@ -19,3 +22,15 @@ Obama, Steve Jobs, Amitabh Bachchan), English, report date 28 Nov 2026. Targets 
   and D9/D10 signs for all four natives. Diana matches the independent check in the brief exactly (Lagna Scorpio
   25°06′30″, Sun 16°20′46″, Moon 1°43′15″, Mars 8°19′43″, Mercury 9°53′04″, Jupiter 11°46′48″, Venus 1°04′58″,
   Saturn 4°29′49″, Rahu 4°51′28″).
+
+## Phase 2 notes
+- Life-stage gate (`core/interpret/stages.py`, `core/interpret/config/life_stages.json`): every topic's windows pass
+  through a branch chosen from age and the optional profile; windows starting before the branch's lower age are
+  clipped, later ones dropped. Age-inappropriate windows 34 → 0 (famous) and 14 → 0 (young).
+- Relevant windows wrongly removed: 0. The young natives keep marriage at 25 (27–31), children at 33 (35–36),
+  companionship at 45 (from now) and studies at 17 (age 20, which the ungated engine had hidden behind windows at
+  37–39).
+- Contradictions: Steve Jobs's job-vs-business pair disappeared because at 71 the career topic now asks the legacy
+  question (no job/independent comparison). The rest (D9/D10/D4 vs headline, job vs business for the young
+  natives) are Phase 3's reconciliation work.
+- Words per answer barely moved and repeated sentences are unchanged: that is Phase 4 (narrative layer).

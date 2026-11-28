@@ -67,6 +67,8 @@
             </div>
         </details>
 
+        {% include "kundali/_profile_fields.html" %}
+
         <button type="submit">{% translate "Generate Kundali" %}</button>
     </form>
     {% if not user.is_authenticated %}

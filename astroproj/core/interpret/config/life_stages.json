@@ -1,0 +1,51 @@
+{
+  "_about": "Life-stage gate for the kundali reading (docs/engine-upgrade-plan.md, phase 2). For each topic, the branch decides which question is asked and the age range (at the start of a dasha window) in which a window is relevant. Windows starting earlier are clipped to the lower age; windows starting later are dropped. Blank or 'prefer not to say' profile answers use the age-based default, and the wording then stays conditional ('if you are married...').",
+  "stages": [
+    {"key": "under_18", "below": 18},
+    {"key": "18_35", "below": 35},
+    {"key": "35_50", "below": 50},
+    {"key": "50_65", "below": 65},
+    {"key": "65_plus", "below": 200}
+  ],
+  "max_window_age": 85,
+  "topics": {
+    "marriage": {
+      "blank_first_marriage_below_age": 40,
+      "branches": {
+        "first_marriage":        {"window_age": [18, 45]},
+        "first_marriage_single": {"window_age": [18, 70]},
+        "first_marriage_if":     {"window_age": [18, 45]},
+        "harmony":               {"window_age": [18, 85]},
+        "harmony_if":            {"window_age": [18, 85]},
+        "companionship":         {"window_age": [18, 80]}
+      }
+    },
+    "children": {
+      "having_up_to_age": 45,
+      "blank_having_up_to_age": 42,
+      "branches": {
+        "having":     {"window_age": [22, 42]},
+        "having_if":  {"window_age": [22, 42]},
+        "welfare":    {"window_age": [22, 85]},
+        "welfare_if": {"window_age": [22, 85]},
+        "family":     {"window_age": [18, 85]}
+      }
+    },
+    "education": {
+      "studies_below_age": 30,
+      "branches": {
+        "studies":  {"window_age": [5, 30]},
+        "learning": {"window_age": [18, 85]}
+      }
+    },
+    "career": {
+      "legacy_from_age": 65,
+      "branches": {
+        "first_job":  {"window_age": [18, 65]},
+        "job":        {"window_age": [18, 65]},
+        "job_search": {"window_age": [18, 65]},
+        "legacy":     {"window_age": [60, 85]}
+      }
+    }
+  }
+}

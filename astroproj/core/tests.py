@@ -2492,3 +2492,121 @@ class ReportMetricsTests(TestCase):
         self.assertEqual((s["words_min"], s["words_max"]), (1, 10))
         self.assertEqual(s["repeated_sentence_pct"], 50.0)        # 2 of 4 sentences repeat across the charts
         self.assertEqual((s["age_inappropriate_windows"], s["contradictions"]), (1, 1))
+
+
+class LifeStageGateTests(TestCase):
+    """Phase 2 (docs/engine-upgrade-plan.md): the life-stage gate keeps the windows that matter at each age and drops
+    the rest; the optional profile picks the question but never changes a calculation. The four natives are
+    made up (not real people); on 28 Nov 2026 they are 17, 25, 33 and 45."""
+
+    NATIVES = {
+        "17": ("2009-04-14", "07:20", 25.3176, 82.9739, "groom",
+               {"marital_status": "single", "has_children": "no", "occupation": "student"}),
+        "25": ("2001-08-22", "13:05", 26.8467, 80.9462, "bride",
+               {"marital_status": "single", "has_children": "no", "occupation": "private_job"}),
+        "33": ("1993-02-03", "05:50", 26.9124, 75.7873, "groom",
+               {"marital_status": "married", "has_children": "no", "occupation": "private_job"}),
+        "45": ("1981-06-30", "21:40", 18.5204, 73.8567, "bride",
+               {"marital_status": "divorced", "has_children": "", "occupation": "business"}),
+    }
+    SENSIBLE = {("marriage", "first_marriage"): (18, 45), ("marriage", "first_marriage_if"): (18, 45),
+                ("children", "having"): (22, 42), ("children", "having_if"): (22, 42),
+                ("education", "studies"): (0, 30), ("career", "first_job"): (18, 65), ("career", "job"): (18, 65)}
+
+    def _topics(self, key, profile=None, birth=None):
+        import pytz
+        from core.models import Kundali
+        from core.pdf import kundali_report
+        d, t, lat, lon, kind, prof = birth or self.NATIVES[key]
+        post = {"name": f"Native {key}", "birth_date": d, "birth_time": t, "lat": lat, "lon": lon,
+                "timezone": "Asia/Kolkata", "kundali_type": kind, **(prof if profile is None else profile)}
+        self.assertEqual(self.client.post("/kundali/generate", post).status_code, 302)
+        k = Kundali.objects.order_by("-id").first()
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
+        return {t["key"]: t for t in kundali_report.life_answers(k, kundali_report.collect(k, now), now)["topics"]}, k
+
+    def _no_relevant_window_dropped(self, t):
+        lo, hi = self.SENSIBLE.get((t["key"], t["branch"]), (0, 85))
+        kept = {(w["md"], w["end"]) for w in t["windows"]}
+        for w in t["windows_raw"]:
+            if w["age_start"] <= hi and w["age_end"] >= lo:
+                self.assertIn((w["md"], w["end"]), kept, (t["key"], w))
+
+    def test_relevant_windows_are_kept_at_17_25_33_and_45(self):
+        t17, _ = self._topics("17")
+        self.assertEqual(t17["education"]["branch"], "studies")
+        self.assertTrue(t17["education"]["windows"])                        # studies at 17: kept
+        self.assertTrue(all(w["age_start"] <= 30 for w in t17["education"]["windows"]))
+        self.assertEqual(t17["career"]["branch"], "first_job")
+        self.assertTrue(all(w["age_start"] >= 18 for w in t17["career"]["windows"]))
+        t25, _ = self._topics("25")
+        self.assertEqual(t25["marriage"]["branch"], "first_marriage")
+        self.assertTrue(t25["marriage"]["windows"])                         # marriage at 25: kept
+        self.assertTrue(all(18 <= w["age_start"] <= 45 for w in t25["marriage"]["windows"]))
+        self.assertIn("about age", t25["marriage"]["qa"][0]["a"][0])
+        t33, _ = self._topics("33")
+        self.assertEqual((t33["children"]["branch"], t33["marriage"]["branch"]), ("having", "harmony"))
+        self.assertTrue(t33["children"]["windows"])                         # children at 33: kept
+        self.assertTrue(all(w["age_start"] <= 42 for w in t33["children"]["windows"]))
+        t45, _ = self._topics("45")
+        self.assertEqual(t45["marriage"]["branch"], "companionship")
+        self.assertTrue(t45["marriage"]["windows"])                         # remarriage / companionship at 45: kept
+        text = " ".join(q["a"][0] + " " + q["q"][0] for q in t45["marriage"]["qa"]).lower()
+        for word in ("blame", "fault", "failed", "failure", "divorce"):
+            self.assertNotIn(word, text)
+        for topics in (t17, t25, t33, t45):
+            for key in ("marriage", "children", "education", "career"):
+                self._no_relevant_window_dropped(topics[key])
+
+    def test_over_60_gets_no_first_marriage_children_or_studies_windows(self):
+        topics, _ = self._topics("amitabh", birth=("1942-10-11", "16:00", 25.4358, 81.8463, "groom", {}))
+        self.assertEqual(topics["marriage"]["branch"], "harmony_if")
+        self.assertEqual(topics["career"]["branch"], "legacy")
+        self.assertEqual(topics["education"]["branch"], "learning")
+        self.assertEqual(topics["children"]["branch"], "welfare_if")
+        self.assertNotIn("first period that supports marriage", topics["marriage"]["qa"][0]["a"][0])
+        for t in topics.values():
+            self.assertTrue(all(w["age_start"] <= 85 for w in t.get("windows", [])), t["key"])
+
+    def test_blank_profile_keeps_the_wording_conditional(self):
+        t25, _ = self._topics("25", profile={})
+        self.assertEqual(t25["marriage"]["branch"], "first_marriage_if")
+        self.assertIn("If you are not yet married", t25["marriage"]["qa"][0]["a"][0])
+        t45, _ = self._topics("45", profile={"marital_status": "prefer_not"})
+        self.assertEqual(t45["marriage"]["branch"], "harmony_if")
+        self.assertIn("If you are married", t45["marriage"]["qa"][0]["a"][0])
+
+    def test_profile_never_changes_a_calculation(self):
+        from core.view_kundali import chart_yogas_doshas, get_structured_dashas, _running_periods
+        _, with_profile = self._topics("33")
+        _, without = self._topics("33", profile={})
+        for field in ("planetary_positions", "ascendant", "divisional_charts", "dashas", "houses"):
+            self.assertEqual(getattr(with_profile, field), getattr(without, field), field)
+        houses = [chart_yogas_doshas(k, _running_periods(get_structured_dashas(k)))["houses"]
+                  for k in (with_profile, without)]
+        self.assertEqual([(h["house"], h["score"], h["verdict"]) for h in houses[0]],
+                         [(h["house"], h["score"], h["verdict"]) for h in houses[1]])
+        self.assertEqual(with_profile.profile(), {"marital_status": "married", "has_children": "no",
+                                                  "occupation": "private_job"})
+        self.assertEqual(without.profile(), {})
+
+    def test_profile_fields_on_both_forms_with_validation(self):
+        from core.models import Kundali
+        r = self.client.get("/kundali/create")
+        self.assertContains(r, "Optional. Helps us tailor the reading to your stage of life.")
+        self.assertContains(r, 'value="prefer_not"')
+        _, k = self._topics("25", profile={"marital_status": "prefer_not", "occupation": "astronaut"})
+        self.assertEqual((k.marital_status, k.occupation), ("prefer_not", ""))     # unknown value ignored
+        self.assertEqual(k.profile(), {})                                           # neither is relied on
+        owner = User.objects.create_user("buyer", "buyer@example.com", "pw-12345!")
+        Kundali.objects.filter(pk=k.pk).update(user=owner)
+        self.client.force_login(owner)
+        with override_settings(DEBUG=True):            # the test gateway is offered only in development
+            r = self.client.get(f"/pay/kundali/{k.id}/")
+            self.assertContains(r, "Optional. Helps us tailor the reading to your stage of life.")
+            self.client.post(f"/pay/kundali/{k.id}/", {"name": "Buyer", "email": "buyer@example.com", "lang": "en",
+                                                       "gateway": "dev", "marital_status": "married",
+                                                       "has_children": "yes", "occupation": "government_job"})
+        k.refresh_from_db()
+        self.assertEqual(k.profile(), {"marital_status": "married", "has_children": "yes",
+                                       "occupation": "government_job"})

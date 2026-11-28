@@ -11,3 +11,14 @@ kept outside git in `owner-private/samples/`.
   windows, unreconciled contradictions and PDF build time.
 - Baseline: 51 answers per chart, 14.9 words on average, 47.2% repeated sentences, 34 age-inappropriate windows,
   3 contradictions, 16–20 s per English PDF.
+
+### Phase 2 — age and life-stage gate (28 Nov 2026)
+- Optional profile on the kundali (marital status, children, occupation; each with "prefer not to say"), asked on the
+  create-kundali form and the PDF checkout; migration `0023_kundali_profile`. It changes only the question branch
+  and wording, never a calculation (tested).
+- Life-stage gate: marriage (first marriage / married-life harmony / companionship, conditional wording when the
+  profile is blank), children (having / welfare / family), education (studies / learning), career (first job /
+  job / job search / legacy). Windows outside the branch's age range are clipped or dropped.
+- Four made-up young natives (17, 25, 33, 45) added to the samples; `report_metrics` now also counts relevant
+  windows wrongly removed.
+- Metrics: age-inappropriate windows 34 → 0 (famous) and 14 → 0 (young); wrongly removed 0; PDF build 14–20 s.

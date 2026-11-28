@@ -3979,3 +3979,57 @@ msgstr "आपकी कुण्डली से संक्षिप्त �
 
 msgid "Technical details"
 msgstr "तकनीकी विवरण"
+
+msgid "About you (optional)"
+msgstr "आपके बारे में (वैकल्पिक)"
+
+msgid "Marital status"
+msgstr "वैवाहिक स्थिति"
+
+msgid "Children"
+msgstr "सन्तान"
+
+msgid "Occupation"
+msgstr "व्यवसाय"
+
+msgid "Single"
+msgstr "अविवाहित"
+
+msgid "Married"
+msgstr "विवाहित"
+
+msgid "Divorced or separated"
+msgstr "तलाकशुदा या अलग"
+
+msgid "Widowed"
+msgstr "विधुर / विधवा"
+
+msgid "Prefer not to say"
+msgstr "बताना नहीं चाहते"
+
+msgid "Yes"
+msgstr "हाँ"
+
+msgid "Student"
+msgstr "विद्यार्थी"
+
+msgid "Government job"
+msgstr "सरकारी नौकरी"
+
+msgid "Private job"
+msgstr "निजी नौकरी"
+
+msgid "Business or self-employed"
+msgstr "व्यापार या स्वरोज़गार"
+
+msgid "Homemaker"
+msgstr "गृहिणी / गृहस्थ"
+
+msgid "Looking for work"
+msgstr "काम की तलाश में"
+
+msgid "Retired"
+msgstr "सेवानिवृत्त"
+
+msgid "Optional. Helps us tailor the reading to your stage of life."
+msgstr "वैकल्पिक। इससे पठन को आपके जीवन के चरण के अनुसार ढालने में सहायता मिलती है।"

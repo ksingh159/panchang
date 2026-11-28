@@ -1,0 +1,20 @@
+{% load i18n %}{# Optional profile: chooses the reading's wording for the stage of life; never changes a calculation. #}
+<fieldset class="profile-fields">
+    <legend>{% translate "About you (optional)" %}</legend>
+    <label>{% translate "Marital status" %}
+        <select name="marital_status">
+            <option value="">-</option>
+            {% for value, label in profile_choices.marital_status %}<option value="{{ value }}" {% if profile_values.marital_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+    <label>{% translate "Children" %}
+        <select name="has_children">
+            <option value="">-</option>
+            {% for value, label in profile_choices.has_children %}<option value="{{ value }}" {% if profile_values.has_children == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+    <label>{% translate "Occupation" %}
+        <select name="occupation">
+            <option value="">-</option>
+            {% for value, label in profile_choices.occupation %}<option value="{{ value }}" {% if profile_values.occupation == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+    <small class="muted">{% translate "Optional. Helps us tailor the reading to your stage of life." %}</small>
+</fieldset>

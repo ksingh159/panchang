@@ -31,7 +31,7 @@ def kundali_form(request):
         from .views.user_views import rate_limit
         return rate_limit('kundali-generate', 20)(generate_kundali)(request)
     from .utils.kundali_seo_content import kundali_context
-    return render(request, 'kundali/create_kundali.html', {"seo": kundali_context()})
+    return render(request, 'kundali/create_kundali.html', {**Kundali.profile_form_context(request.POST or None),"seo": kundali_context()})
 
 
 @login_required
@@ -106,7 +106,7 @@ def generate_kundali(request):
             kundali_type = request.POST.get('kundali_type', 'groom')
             
             if not name or not birth_date_str:
-                return render(request, 'kundali/create_kundali.html', {
+                return render(request, 'kundali/create_kundali.html', {**Kundali.profile_form_context(request.POST or None),
                     'error': 'Name and birth date are required',
                     'form_data': request.POST
                 })
@@ -152,6 +152,9 @@ def generate_kundali(request):
                 gunmilan=kundali_data.get('gunmilan', {})
             )
             
+            kundali.set_profile(request.POST)          # optional; wording only, never the calculation
+            kundali.save(update_fields=list(Kundali.PROFILE_FIELDS))
+
             # Save dashas to DashaPeriod model for better querying
             save_dashas_to_database(kundali, kundali_data.get('structured_dashas', []))
             if not request.user.is_authenticated:
@@ -161,7 +164,7 @@ def generate_kundali(request):
         
         except Exception:
             logger.exception("Kundali generation failed")
-            return render(request, 'kundali/create_kundali.html', {
+            return render(request, 'kundali/create_kundali.html', {**Kundali.profile_form_context(request.POST or None),
                 'error': 'Could not create the kundali. Please check the date, time and place and try again.',
                 'form_data': request.POST
             })
@@ -381,6 +384,7 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
             signs=signs, lons=lons, asc=asc, asc_lon=float(asc_lon) if asc_lon is not None else None, retro=retro,
             dashas=structured_dashas, birth=birth, kind=kundali.kundali_type, mangal=mangal, yogas=yogas,
             houses=houses, dosha_names=names, historical=historical_level(birth, datetime.now(birth.tzinfo)),
+            profile=kundali.profile(),
         )["topics"]
     except Exception:
         logger.exception("Life answers failed for kundali %s", kundali.id)

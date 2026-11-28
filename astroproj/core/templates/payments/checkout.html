@@ -48,6 +48,7 @@
           <input name="email" type="email" value="{{ form.email }}" required autocomplete="email"></label>
         <label>{% translate "Mobile (optional)" %}
           <input name="phone" type="tel" value="{{ form.phone }}" maxlength="20" autocomplete="tel"></label>
+        {% if kundali %}{% include "kundali/_profile_fields.html" %}{% endif %}
         <fieldset class="pay-choice">
           <legend>{% translate "Language of the PDF" %}</legend>
           <label><input type="radio" name="lang" value="en" {% if form.lang != 'hi' %}checked{% endif %}> English</label>

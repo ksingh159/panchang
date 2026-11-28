@@ -173,6 +173,41 @@ class Kundali(models.Model):
     # Indicate if this Kundali is for bride or groom
     kundali_type = models.CharField(max_length=10, choices=BRIDE_OR_GROOM, default='groom')
 
+    # Optional profile (engine upgrade phase 2). It only chooses which question branch and wording the reading
+    # uses; it never changes a calculation. Blank or "prefer not to say" = the age-based default.
+    MARITAL_CHOICES = [('single', _('Single')), ('married', _('Married')),
+                       ('divorced', _('Divorced or separated')), ('widowed', _('Widowed')),
+                       ('prefer_not', _('Prefer not to say'))]
+    CHILDREN_CHOICES = [('yes', _('Yes')), ('no', _('No')), ('prefer_not', _('Prefer not to say'))]
+    OCCUPATION_CHOICES = [('student', _('Student')), ('government_job', _('Government job')),
+                          ('private_job', _('Private job')), ('business', _('Business or self-employed')),
+                          ('homemaker', _('Homemaker')), ('looking', _('Looking for work')),
+                          ('retired', _('Retired')), ('other', _('Other')), ('prefer_not', _('Prefer not to say'))]
+    marital_status = models.CharField(max_length=12, choices=MARITAL_CHOICES, blank=True, default='')
+    has_children = models.CharField(max_length=12, choices=CHILDREN_CHOICES, blank=True, default='')
+    occupation = models.CharField(max_length=16, choices=OCCUPATION_CHOICES, blank=True, default='')
+
+    PROFILE_FIELDS = ('marital_status', 'has_children', 'occupation')
+
+    def profile(self):
+        """{field: value} with blanks and 'prefer not to say' removed: what the reading may rely on."""
+        return {f: getattr(self, f) for f in self.PROFILE_FIELDS if getattr(self, f) not in ('', 'prefer_not')}
+
+    @classmethod
+    def profile_form_context(cls, values=None):
+        """Context for templates/kundali/_profile_fields.html."""
+        return {"profile_choices": {"marital_status": cls.MARITAL_CHOICES, "has_children": cls.CHILDREN_CHOICES,
+                                    "occupation": cls.OCCUPATION_CHOICES},
+                "profile_values": {f: (values or {}).get(f, "") for f in cls.PROFILE_FIELDS}}
+
+    def set_profile(self, data):
+        """Take the three optional answers from a form; unknown values are ignored (left blank)."""
+        allowed = {'marital_status': self.MARITAL_CHOICES, 'has_children': self.CHILDREN_CHOICES,
+                   'occupation': self.OCCUPATION_CHOICES}
+        for field, choices in allowed.items():
+            value = (data.get(field) or '').strip()
+            setattr(self, field, value if value in dict(choices) else '')
+
     # -------------------- Calculated fields --------------------
     planetary_positions = models.JSONField(default=dict)   # D1 planetary positions
     divisional_charts = models.JSONField(default=dict)     # D2, D3, D4, D5, D7, D9, D12
