@@ -55,6 +55,8 @@ def varga_sign(lon, n):
     odd = sign % 2 == 0        # Aries (index 0) is an odd sign
     if n == 1:
         return sign
+    if n not in FACTORS:
+        raise ValueError(f"D{n} is not a supported divisional chart (supported: {FACTORS})")
     if n == 30:
         for upper, s in (ODD_D30 if odd else EVEN_D30):
             if deg < upper:
@@ -92,7 +94,7 @@ def varga_sign(lon, n):
         return (_movable_fixed_dual(sign, 0, 4, 8) + part) % 12
     if n == 60:
         return (sign + part) % 12
-    return (sign * n + part) % 12   # any other D-n: cyclical
+    raise ValueError(f"D{n} is not a supported divisional chart (supported: {FACTORS})")
 
 
 def parashari_hora(lon):
@@ -118,11 +120,13 @@ def varga_degree(lon, n):
 
 
 def position(lon, n):
+    """One planet in the D-n chart. ``nakshatra`` is the natal (D1) nakshatra: the stretched varga longitude has no
+    nakshatra of its own, and showing one made a planet appear to change nakshatra from chart to chart."""
     sign = varga_sign(lon, n)
     degree = varga_degree(lon, n)
     vlon = sign * 30 + degree
     return {"sign_index": sign, "sign": SIGNS[sign], "degree": round(degree, 6), "longitude_sidereal": round(vlon, 6),
-            "longitude_raw": vlon, "nakshatra": NAKSHATRAS[int(vlon // (360 / 27)) % 27]}
+            "longitude_raw": vlon, "nakshatra": NAKSHATRAS[int((lon % 360) // (360 / 27)) % 27]}
 
 
 def charts(planet_lons, asc_lon):
@@ -152,7 +156,8 @@ def charts_for_kundali(kundali):
     lons = {name: (p or {}).get("longitude_sidereal") for name, p in d1.items()}
     asc_lon = (kundali.ascendant or {}).get("asc_sidereal")
     if asc_lon is None:
-        sign = (kundali.ascendant or {}).get("sign_sidereal", "Aries")
-        asc_lon = SIGNS.index(sign) * 30 + float((kundali.ascendant or {}).get("degree_in_sign") or 0) \
-            if sign in SIGNS else 0
+        sign = (kundali.ascendant or {}).get("sign_sidereal")
+        if sign not in SIGNS:        # no Lagna saved: show no vargas rather than ones drawn from a guessed Aries
+            return {}, {}
+        asc_lon = SIGNS.index(sign) * 30 + float((kundali.ascendant or {}).get("degree_in_sign") or 0)
     return charts(lons, asc_lon)

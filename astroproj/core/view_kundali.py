@@ -120,7 +120,8 @@ def generate_kundali(request):
             
             # Make timezone aware for calculations
             tz = pytz.timezone(timezone_str)
-            birth_datetime_local = tz.localize(birth_dt_naive)
+            from .utils.geo import localize_birth
+            birth_datetime_local = localize_birth(birth_dt_naive, timezone_str, lon)   # local mean time before 1906
             
             # Calculate timezone offset in hours for the calculator
             tz_offset = birth_datetime_local.utcoffset().total_seconds() / 3600.0
@@ -330,10 +331,10 @@ def chart_yogas_doshas(kundali, structured_dashas=()):
     how strong the planets are and in which dashas it acts. Remedies stay in the PDF."""
     from .utils import kundali_yogas as ky, dosha_page
     from .utils.dosha_remedies import gand_mool, individual_doshas, mangal_dosha
-    from .pdf.kundali_report import DOSHA_INFO, _DoshaChart
+    from .pdf.kundali_report import DOSHA_INFO, _DoshaChart, retro_planets
     chart = ky.chart_from_kundali(kundali)
     if not chart:
-        return {"yogas": [], "doshas": [], "overview": []}
+        return {"yogas": [], "doshas": [], "overview": [], "houses": []}
     signs, lons, asc = chart
     found = individual_doshas(_DoshaChart(signs, lons, asc))
     extra = {}
@@ -353,10 +354,37 @@ def chart_yogas_doshas(kundali, structured_dashas=()):
             doshas.append({"key": key, "name": title, "meaning": dosha_page.MEANING[key], "status": status,
                            "facts": dosha_page.facts(key, signs, lons, asc, extra.get(key)),
                            "dashas": _dasha_windows(dosha_page.planets_of(key, signs), structured_dashas)})
-    yogas = ky.find_yogas(signs, lons, asc)
+    retro = retro_planets(kundali)
+    yogas = ky.find_yogas(signs, lons, asc, retro=retro)
     for y in yogas:
         y["dashas"] = _dasha_windows([p for p in y["planets"]], structured_dashas)
-    return {"yogas": yogas, "doshas": doshas, "overview": ky.overview(signs, lons, asc, yogas)}
+    from .utils import kundali_houses
+    asc_lon = (kundali.ascendant or {}).get("asc_sidereal")
+    houses = kundali_houses.houses(signs, lons, asc, float(asc_lon) if asc_lon is not None else None,
+                                   lambda planets: _dasha_windows(planets, structured_dashas))
+    return {"yogas": yogas, "doshas": doshas, "overview": ky.overview(signs, lons, asc, yogas, retro=retro), "houses": houses,
+            "answers": _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses,
+                                    structured_dashas)}
+
+
+def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses, structured_dashas):
+    """The customer questions for the page: one-line answers with their reasons (the full answers are in the PDF)."""
+    from .utils import life_questions
+    from .utils.geo import localize_birth
+    from .pdf.kundali_report import historical_level
+    try:
+        birth = localize_birth(kundali.birth_date, kundali.birth_timezone, kundali.birth_lon)
+        names = [(d["name"][0] + (" (reduced)" if d["status"] == "reduced" else ""),
+                  d["name"][1] + (" (न्यून)" if d["status"] == "reduced" else ""))
+                 for d in doshas if d["status"] != "cancelled"]
+        return life_questions.build(
+            signs=signs, lons=lons, asc=asc, asc_lon=float(asc_lon) if asc_lon is not None else None, retro=retro,
+            dashas=structured_dashas, birth=birth, kind=kundali.kundali_type, mangal=mangal, yogas=yogas,
+            houses=houses, dosha_names=names, historical=historical_level(birth, datetime.now(birth.tzinfo)),
+        )["topics"]
+    except Exception:
+        logger.exception("Life answers failed for kundali %s", kundali.id)
+        return []
 
 
 def shani_periods(kundali):
@@ -418,8 +446,8 @@ def _birth_month(request, kundali):
     from .utils import panchang_store as ps, prefs
     try:
         b = kundali.birth_date
-        utc = (b.astimezone(pytz.utc) if b.tzinfo else pytz.timezone(kundali.birth_timezone or 'UTC').localize(b)
-               .astimezone(pytz.utc)).replace(tzinfo=None)
+        from .utils.geo import localize_birth
+        utc = localize_birth(b, kundali.birth_timezone, kundali.birth_lon).astimezone(pytz.utc).replace(tzinfo=None)
         m = ps.lunar_month_at(utc) or {}
     except Exception:
         return {}

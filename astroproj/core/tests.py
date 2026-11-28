@@ -1226,9 +1226,28 @@ class KundaliYogaTests(TestCase):
         self.assertEqual(found["bhadra"]["strength"], "mixed")
         self.assertTrue(found["sarala"] and found["anapha"] and found["vasi"])
         overview = " ".join(l[0] for l in ky.overview(signs, lons, 8, list(found.values())))
-        self.assertIn("Sun, Mercury, Jupiter together in the 7th house", overview)
-        self.assertIn("Career and status: Dharma-Karmadhipati Yoga", overview)
-        self.assertIn("Saturn (Capricorn, 2nd house)", overview)
+        self.assertIn("The Sun, Mercury and Jupiter gather in your 7th house", overview)
+        self.assertIn("For career and status, the chart has Dharma-Karmadhipati Yoga", overview)
+        self.assertIn("Saturn (own sign Capricorn, 2nd house)", overview)
+
+    def test_twelve_houses_are_read_and_checked_in_their_varga(self):
+        from core.utils import kundali_houses as kh
+        lons = {"Sun": 75.0, "Moon": 100.0, "Mars": 340.0, "Mercury": 83.7, "Jupiter": 70.0, "Venus": 45.0,
+                "Saturn": 285.0, "Rahu": 290.0, "Ketu": 110.0}
+        signs = {k: int(v // 30) for k, v in lons.items()}
+        hs = kh.houses(signs, lons, 8, asc_lon=250.0)
+        self.assertEqual([h["house"] for h in hs], list(range(1, 13)))
+        # 7th house: Gemini, lord Mercury sitting in it, confirmed in the D9 marriage chart
+        seventh = hs[6]
+        self.assertEqual(seventh["lord"][0], "Mercury")
+        self.assertIn("Mercury sits right here", seventh["text"][0])
+        self.assertIn("Navamsha (D9), the chart for marriage", seventh["varga"][0])
+        self.assertIn("नवमांश (D9)", seventh["varga"][1])
+        self.assertIn("Dashamsha (D10)", hs[9]["varga"][0])
+        self.assertIn("Saptamsha (D7)", hs[4]["varga"][0])
+        for h in hs:
+            self.assertIn(h["verdict"], ("strong", "good", "mixed", "care"))
+            self.assertTrue(h["text"][1])
 
     def test_bhadra_yoga_text_is_not_vishti(self):
         from core.utils.kundali_yogas import INFO
@@ -2190,3 +2209,184 @@ class SearchConsoleFixTests(TestCase):
     def test_no_crawlable_fake_paths_in_inline_js(self):
         html = self.client.get("/").content.decode()
         self.assertNotIn("/prefix/", html)
+
+
+class KundaliAuditFixTests(TestCase):
+    """Fixes from the 28 Nov 2026 review of the Obama and Diana sample PDFs."""
+
+    def test_wide_same_sign_joining_is_reduced_and_says_how_far(self):
+        from core.pdf.kundali_report import _DoshaChart
+        from core.utils.dosha_remedies import individual_doshas
+        # Obama: Mars Leo 29°15', Rahu Leo 3°59' - same sign, 25° apart
+        wide = individual_doshas(_DoshaChart({"Mars": 4, "Rahu": 4, "Ketu": 10},
+                                             {"Mars": 149.26, "Rahu": 123.99, "Ketu": 303.99}, 9))["angarak"]
+        self.assertEqual(wide["severity"], "low")
+        self.assertIn("25°16′ apart (a wide joining", wide["reasons"][0])
+        close = individual_doshas(_DoshaChart({"Mars": 4, "Rahu": 4, "Ketu": 10},
+                                              {"Mars": 128.0, "Rahu": 123.99, "Ketu": 303.99}, 9))["angarak"]
+        self.assertEqual(close["severity"], "medium")
+        from core.utils import milan_hi
+        from django.utils import translation
+        with translation.override("hi"):
+            hi = milan_hi.sentence(wide["reasons"][0])
+        self.assertIn("दूर की युति", hi)
+        self.assertNotIn("Mars", hi)
+
+    def test_debilitated_jupiter_only_reduces_mangal_dosha(self):
+        from core.utils.dosha_remedies import mangal_dosha
+        # Capricorn Lagna with Jupiter in it (debilitated); Mars in Cancer, 7th from the Lagna
+        m = mangal_dosha({"Mars": 3, "Jupiter": 9}, {}, 9, refs=("Lagna",))
+        self.assertNotIn("jupiter_lagna", [k for k, _ in m["parihara"]])
+        self.assertIn("jupiter_lagna_weak", [k for k, _ in m["reducers"]])
+        from core.pdf.kundali_report import mangal_reasons_text
+        self.assertTrue(any("आंशिक" in line for line in mangal_reasons_text(m, "hi")))
+
+    def test_single_chart_text_does_not_claim_a_partner_check(self):
+        from core.pdf.kundali_report import DOSHA_INFO
+        self.assertIn("not part of this single-chart report", DOSHA_INFO["mangal"][1][0])
+
+
+class KundaliAuditFixTests2(TestCase):
+    """Second review (28 Nov 2026): historical charts, retrograde strength, varga safeguards."""
+
+    def test_historical_levels(self):
+        from core.pdf.kundali_report import historical_level
+        now = datetime(2026, 11, 28)
+        self.assertEqual(historical_level(datetime(1869, 10, 2), now), "certain")
+        self.assertEqual(historical_level(datetime(1900, 1, 1), now), "likely")
+        self.assertIsNone(historical_level(datetime(1961, 8, 4), now))
+
+    def test_retrograde_adds_cheshta_bala_without_changing_the_label(self):
+        from core.utils.kundali_yogas import Chart, planet_strength
+        signs = {"Sun": 4, "Moon": 1, "Mars": 4, "Mercury": 3, "Jupiter": 9, "Venus": 2, "Saturn": 9,
+                 "Rahu": 4, "Ketu": 10}
+        lons = {k: v * 30 + 15 for k, v in signs.items()}
+        lons["Sun"] = 130.0
+        plain = planet_strength(Chart(signs, lons, 9), "Saturn")
+        retro = planet_strength(Chart(signs, lons, 9, retro={"Saturn"}), "Saturn")
+        self.assertEqual(plain[0], retro[0])
+        self.assertIn("Cheshta Bala", retro[1][0])
+        self.assertIn("more intense", retro[1][0])
+        self.assertIn("वक्री", retro[1][1])
+
+    def test_varga_safeguards(self):
+        from core.utils import varga
+        with self.assertRaises(ValueError):
+            varga.varga_sign(100.0, 8)
+        # nakshatra in every varga is the natal one (100° = Pushya)
+        self.assertEqual(varga.position(100.0, 9)["nakshatra"], varga.position(100.0, 1)["nakshatra"])
+        # D30 boundaries: odd sign (Aries) and even sign (Taurus)
+        for deg, sign in ((4.999, 0), (5.0, 10), (10.0, 8), (18.0, 2), (25.0, 6), (29.999, 6)):
+            self.assertEqual(varga.varga_sign(deg, 30), sign, deg)
+        for deg, sign in ((4.999, 1), (5.0, 5), (12.0, 11), (20.0, 9), (25.0, 7)):
+            self.assertEqual(varga.varga_sign(30 + deg, 30), sign, deg)
+
+        class NoLagna:
+            planetary_positions = {"Sun": {"longitude_sidereal": 10.0}}
+            ascendant = {}
+        self.assertEqual(varga.charts_for_kundali(NoLagna()), ({}, {}))
+
+
+class HistoricalTimeD24AndNeechaBhangaTests(TestCase):
+    """Owner's decisions of 28 Nov 2026: local mean time before standard time, D24 as in the textbooks,
+    Neechabhanga Raja Yoga by Phaladeepika ch. 7."""
+
+    def test_birth_before_standard_time_uses_the_birthplaces_local_mean_time(self):
+        from core.utils.geo import localize_birth
+        gandhi = localize_birth(datetime(1869, 10, 2, 7, 12), "Asia/Kolkata", 69.6293)
+        self.assertEqual(gandhi.tzname(), "LMT")
+        self.assertEqual(int(gandhi.utcoffset().total_seconds()), round(69.6293 / 15 * 3600))   # +4:38:31
+        einstein = localize_birth(datetime(1879, 3, 14, 11, 30), "Europe/Berlin", 9.9876)
+        self.assertEqual(einstein.tzname(), "LMT")
+        modi = localize_birth(datetime(1950, 9, 17, 11, 0), "Asia/Kolkata", 72.6386)
+        self.assertEqual(modi.utcoffset().total_seconds(), 5.5 * 3600)
+        from core.kundali_calculator import KundaliCalculator
+        asc = KundaliCalculator(gandhi, 21.6417, 69.6293, gandhi.utcoffset().total_seconds() / 3600)\
+            .calculate_all_data()["ascendant"]
+        self.assertEqual(asc["sign_sidereal"], "Libra")          # the published chart; Kolkata time gave Virgo
+
+    def test_d24_counts_from_leo_for_odd_signs_and_cancer_for_even(self):
+        from core.utils.varga import varga_sign
+        self.assertEqual(varga_sign(0.1, 24), 4)        # Aries, 1st part -> Leo
+        self.assertEqual(varga_sign(30.1, 24), 3)       # Taurus, 1st part -> Cancer
+        self.assertEqual(varga_sign(1.3, 24), 5)        # Aries, 2nd part -> Virgo
+
+    def test_neecha_bhanga_names_the_phaladeepika_verse(self):
+        from core.utils import kundali_yogas as ky
+        # Capricorn Lagna: Jupiter debilitated in it, Saturn (its sign lord) there too
+        signs = {"Sun": 4, "Moon": 1, "Mars": 4, "Mercury": 3, "Jupiter": 9, "Venus": 2, "Saturn": 9,
+                 "Rahu": 4, "Ketu": 10}
+        lons = {k: v * 30 + 15 for k, v in signs.items()}
+        nb = [y for y in ky.find_yogas(signs, lons, 9) if y["key"] == "neecha_bhanga"]
+        text = " ".join(r[0] for r in nb[0]["reasons"]) if nb and nb[0].get("reasons") else str(nb)
+        self.assertIn("Phaladeepika 7.26", text)
+        self.assertIn("Phaladeepika 7.30", text)
+
+    def test_fifth_house_is_also_read_in_d24(self):
+        from core.utils import kundali_houses as kh
+        signs = {"Sun": 4, "Moon": 1, "Mars": 4, "Mercury": 3, "Jupiter": 9, "Venus": 2, "Saturn": 9,
+                 "Rahu": 4, "Ketu": 10}
+        lons = {k: v * 30 + 15 for k, v in signs.items()}
+        fifth = kh.houses(signs, lons, 9, asc_lon=280.0)[4]
+        self.assertIn("Siddhamsha (D24)", fifth["varga"][0])
+        self.assertIn("सिद्धांश (D24)", fifth["varga"][1])
+
+
+class LifeQuestionsTests(TestCase):
+    """Customer questions (owner, 28 Nov 2026): plain answers, probable timing, reasons and basis, in both
+    languages; the page shows the short form, the PDF the full one."""
+
+    def _make(self):
+        res = self.client.post("/kundali/generate", {"name": "Sample", "birth_date": "2000-05-15", "birth_time": "10:30",
+                                                     "lat": "25.3176", "lon": "82.9739", "timezone": "Asia/Kolkata",
+                                                     "kundali_type": "bride"})
+        self.assertEqual(res.status_code, 302)
+        return res["Location"]
+
+    def test_every_topic_answers_in_both_languages_with_a_basis(self):
+        from core.models import Kundali
+        from core.view_kundali import chart_yogas_doshas, get_structured_dashas, _running_periods
+        self._make()
+        k = Kundali.objects.get()
+        topics = chart_yogas_doshas(k, _running_periods(get_structured_dashas(k)))["answers"]
+        keys = [t["key"] for t in topics]
+        for key in ("marriage", "career", "business", "wealth", "rivals", "property", "children", "education",
+                    "foreign", "health", "yogas", "dashas"):
+            self.assertIn(key, keys)
+        for t in topics:
+            self.assertTrue(t["summary"][0] and t["summary"][1], t["key"])
+            for q in t["qa"]:
+                self.assertTrue(q["a"][1], (t["key"], q["q"][0]))
+                self.assertNotRegex(q["a"][1], r"[A-Za-z]{5,} [a-z]{4,}", (t["key"], q["q"][0]))   # no English left
+            if t["key"] not in ("dashas", "yogas"):
+                self.assertTrue(t["reference"], t["key"])
+        marriage = topics[keys.index("marriage")]
+        self.assertTrue(marriage["timing"])                 # a young chart gets a probable period
+        self.assertNotIn("divorce", " ".join(q["a"][0] for q in marriage["qa"]).lower())
+        health = topics[keys.index("health")]
+        self.assertIn("not a medical reading", health["caveats"][0][0])
+
+    def test_page_shows_short_answers_and_pdf_has_the_chapters(self):
+        url = self._make()
+        r = self.client.get(url)
+        self.assertContains(r, "Your questions answered")
+        self.assertContains(r, "Technical details")
+        r = self.client.get("/hi" + url)
+        self.assertContains(r, "आपके प्रश्नों के उत्तर")
+        from core.models import Kundali
+        from core.pdf import kundali_report
+        k = Kundali.objects.get()
+        import pytz
+        data = kundali_report.collect(k, pytz.utc.localize(datetime(2026, 11, 28)))
+        life = kundali_report.life_answers(k, data, pytz.utc.localize(datetime(2026, 11, 28)))
+        self.assertEqual(len(life["personality"]), 12)
+
+    def test_historical_chart_has_no_timing(self):
+        from core.utils import life_questions
+        signs = {"Sun": 4, "Moon": 1, "Mars": 4, "Mercury": 3, "Jupiter": 9, "Venus": 2, "Saturn": 9,
+                 "Rahu": 4, "Ketu": 10}
+        lons = {k: v * 30 + 15 for k, v in signs.items()}
+        out = life_questions.build(signs=signs, lons=lons, asc=9, birth=datetime(1869, 10, 2),
+                                   now=datetime(2026, 11, 28), historical="certain")
+        self.assertFalse(any(t["timing"] for t in out["topics"]))
+        self.assertNotIn("dashas", [t["key"] for t in out["topics"]])

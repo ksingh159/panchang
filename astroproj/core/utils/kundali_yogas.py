@@ -69,8 +69,9 @@ def _aspects(planet, frm, to):
 class Chart:
     """signs: {planet: sign index 0-11}, lons: {planet: sidereal longitude}, asc: Lagna sign index."""
 
-    def __init__(self, signs, lons, asc):
+    def __init__(self, signs, lons, asc, retro=()):
         self.sign, self.lon, self.asc = dict(signs), dict(lons), asc
+        self.retro = set(retro)          # retrograde planets (Mars to Saturn), when the caller knows them
 
     def house(self, planet):
         return _count(self.asc, self.sign[planet])
@@ -267,11 +268,18 @@ INFO = {
                 "बारहवें भाव (व्यय, हानि) का स्वामी कठिन भाव (6, 8, 12) में है, अतः एक कष्ट दूसरे को काटता है। इससे "
                 "सोच-समझकर खर्च, बचत, स्वतन्त्रता और सदाचार की सम्भावना बढ़ती है।")),
     "neecha_bhanga": (("Neecha Bhanga Raj Yoga", "नीचभंग राज योग"), "raj",
-                      ("A planet is in its sign of weakness (debilitated), but its weakness is cancelled because "
-                       "the lord of that sign, or the planet exalted there, sits in a kendra. The matters of that "
-                       "planet can be a struggle early on and tend to turn into a strength later.",
-                       "कोई ग्रह अपनी नीच राशि में है, पर उस राशि का स्वामी या वहाँ उच्च होने वाला ग्रह केन्द्र में है, अतः "
-                       "नीचत्व भंग होता है। उस ग्रह के विषयों में आरम्भ में संघर्ष और बाद में वही शक्ति बनने की सम्भावना।")),
+                      ("A planet is in its sign of weakness (debilitated), but its weakness is cancelled by one of "
+                       "the Neechabhanga Raja Yoga rules of Phaladeepika (ch. 7, vv. 26-30): the lord of that sign or "
+                       "of its exaltation sign in a kendra, those two lords in kendras from each other, the sign lord's "
+                       "aspect, or the planet itself in a kendra. The rule that applies is listed below. The matters of that planet can be a "
+                       "struggle early on and tend to turn into a strength later. Cancellation does not make the "
+                       "planet equal to an exalted one: its results still depend on the houses it rules, its company, "
+                       "aspects and dasha.",
+                       "कोई ग्रह अपनी नीच राशि में है, पर फलदीपिका (अ. 7, श्लोक 26-30) के नीचभंग राज योग के किसी नियम से "
+                       "उसका नीचत्व भंग होता है: उस राशि या उसकी उच्च राशि का स्वामी केन्द्र में, ये दोनों स्वामी परस्पर केन्द्र "
+                       "में, राशि स्वामी की दृष्टि, या ग्रह स्वयं केन्द्र में। लागू नियम नीचे दिया है। उस ग्रह के विषयों में "
+                       "आरम्भ में संघर्ष और बाद में वही शक्ति बनने की सम्भावना। नीचभंग से ग्रह उच्च के समान नहीं हो जाता: फल "
+                       "फिर भी उसके भावों, युति, दृष्टि और दशा पर निर्भर है।")),
     "maha_parivartana": (("Maha Parivartana Yoga", "महा परिवर्तन योग"), "raj",
                          ("Two planets sit in each other's signs and both houses involved are good ones (not the "
                           "3rd, 6th, 8th or 12th). The two areas of life named below support each other, which "
@@ -339,7 +347,25 @@ def _nature(planets):
             f"{g[1]} सौम्य (शुभ) और {h[1]} क्रूर (पाप): मिश्रित रूप, कुछ परिश्रम के साथ शुभ फल"), "mixed"
 
 
+RETRO_MALEFIC = {"Mars", "Saturn"}
+
+
 def planet_strength(ch, planet):
+    """(label, (English, Hindi) sentence): the plain dignity, plus retrograde motion when known.
+    Retrograde adds motional strength (Cheshta Bala) but does not by itself make a planet strong overall, so the
+    label stays the dignity's; for natural malefics the texts add that the results are more intense."""
+    label, (en, hi) = _dignity_strength(ch, planet)
+    if planet in getattr(ch, "retro", ()):
+        if planet in RETRO_MALEFIC:
+            en += "; retrograde, which adds motional strength (Cheshta Bala) and makes its results more intense"
+            hi += "; वक्री, जिससे चेष्टा बल बढ़ता है और फल अधिक तीव्र होते हैं"
+        else:
+            en += "; retrograde, which adds motional strength (Cheshta Bala)"
+            hi += "; वक्री, जिससे चेष्टा बल बढ़ता है"
+    return label, (en, hi)
+
+
+def _dignity_strength(ch, planet):
     """(label, (English, Hindi) sentence) for one planet's plain dignity: strong, good, average or weak."""
     s = ch.sign[planet]
     pe, ph = _p(planet)
@@ -355,7 +381,8 @@ def planet_strength(ch, planet):
                          f"{ph}: मिश्रित ({'उच्च' if EXALT.get(planet) == s else 'स्वराशि'} {sh} बल देती है, पर सूर्य से "
                          f"{gap:.0f}° पर अस्त है)")
     if planet in COMBUST and gap < COMBUST[planet]:
-        return "weak", (f"{pe}: weak (combust, {gap:.0f}° from the Sun)", f"{ph}: निर्बल (अस्त, सूर्य से {gap:.0f}°)")
+        return "weak", (f"{pe}: weakened by combustion ({gap:.0f}° from the Sun), though its sign is not a weak one",
+                        f"{ph}: अस्त होने से निर्बल (सूर्य से {gap:.0f}°), यद्यपि राशि निर्बल नहीं")
     if s in OWN.get(planet, ()):
         return "strong", (f"{pe}: strong (own sign {se})", f"{ph}: बलवान (स्वराशि {sh})")
     if LORD[s] in FRIENDS.get(planet, ()):
@@ -590,22 +617,47 @@ def raj_dhana(ch):
 
 
 def neecha_bhanga(ch):
+    """Neechabhanga Raja Yoga by Phaladeepika ch. 7, each condition named with its verse:
+        7.26  the lord of the debilitation sign, or the lord of the planet's exaltation sign (uchchanatha), in a kendra
+              from the Lagna or the Moon; the planet exalted in the debilitation sign is the widely taught reading
+              of uchchanatha and is checked too
+        7.27  the lord of the debilitation sign and the lord of the exaltation sign in kendras from each other
+        7.28  the debilitated planet aspected by the lord of its debilitation sign
+        7.30  the debilitated planet itself in a kendra from the Lagna or the Moon"""
     reasons, planets = [], []
+    bases = ((ch.asc, ("Lagna", "लग्न")), (ch.sign["Moon"], ("Moon", "चन्द्र")))
+
+    def kendra_from_base(planet):
+        return next(((be, bh) for base, (be, bh) in bases if _count(base, ch.sign[planet]) in KENDRA), None)
+
     for p in SEVEN:
         s = ch.sign[p]
         if DEBIL[p] != s:
             continue
         helpers = []
-        for helper, what in ((LORD[s], ("lord of its sign", "राशि स्वामी")),
-                             (EXALTED_IN.get(s), ("planet exalted in that sign", "उस राशि में उच्च होने वाला ग्रह"))):
-            if not helper or helper == p:
+        dl, el = LORD[s], LORD[EXALT[p]]          # lord of the debilitation sign, lord of the exaltation sign
+        for helper, what in ((dl, ("lord of its sign", "राशि स्वामी", "7.26")),
+                             (el, ("lord of its exaltation sign", "उच्च राशि का स्वामी", "7.26")),
+                             (EXALTED_IN.get(s), ("planet exalted in that sign", "उस राशि में उच्च होने वाला ग्रह",
+                                                  "7.26, as widely read"))):
+            if not helper or helper == p or any(h[2] == helper for h in helpers):
                 continue
-            for base, (be, bh) in ((ch.asc, ("Lagna", "लग्न")), (ch.sign["Moon"], ("Moon", "चन्द्र"))):
-                n = _count(base, ch.sign[helper])
-                if n in KENDRA:
-                    helpers.append((f"{_p(helper)[0]} ({what[0]}) is in a kendra from the {be}",
-                                    f"{_p(helper)[1]} ({what[1]}) {bh} से केन्द्र में"))
-                    break
+            at = kendra_from_base(helper)
+            if at:
+                helpers.append((f"{_p(helper)[0]} ({what[0]}) is in a kendra from the {at[0]} (Phaladeepika {what[2]})",
+                                f"{_p(helper)[1]} ({what[1]}) {at[1]} से केन्द्र में (फलदीपिका {what[2]})", helper))
+        if p not in (dl, el) and dl != el and _count(ch.sign[dl], ch.sign[el]) in KENDRA:
+            helpers.append((f"{_p(dl)[0]} (lord of its sign) and {_p(el)[0]} (lord of its exaltation sign) are in "
+                            f"kendras from each other (Phaladeepika 7.27)",
+                            f"{_p(dl)[1]} (राशि स्वामी) और {_p(el)[1]} (उच्च राशि का स्वामी) परस्पर केन्द्र में "
+                            f"(फलदीपिका 7.27)", None))
+        if dl != p and ch.sign[dl] != s and _aspects(dl, ch.sign[dl], s):
+            helpers.append((f"{_p(dl)[0]}, the lord of its sign, aspects it (Phaladeepika 7.28)",
+                            f"राशि स्वामी {_p(dl)[1]} की इस पर दृष्टि है (फलदीपिका 7.28)", None))
+        at = kendra_from_base(p)
+        if at:
+            helpers.append((f"{_p(p)[0]} itself is in a kendra from the {at[0]} (Phaladeepika 7.30)",
+                            f"{_p(p)[1]} स्वयं {at[1]} से केन्द्र में (फलदीपिका 7.30)", None))
         if helpers:
             pe, ph = _p(p)
             se, sh = _s(s)
@@ -663,11 +715,11 @@ def shakata(ch):
     return []
 
 
-def find_yogas(signs, lons, asc):
+def find_yogas(signs, lons, asc, retro=()):
     """All yogas in the chart, in ORDER. signs/lons need the seven planets plus Rahu and Ketu."""
     if any(p not in signs or p not in lons for p in SEVEN):
         return []
-    ch = Chart(signs, lons, asc)
+    ch = Chart(signs, lons, asc, retro)
     found = (mahapurusha(ch) + moon_yogas(ch) + amala(ch) + sun_yogas(ch) + raj_dhana(ch) + neecha_bhanga(ch)
              + parivartana(ch) + lakshmi(ch) + saraswati(ch) + shakata(ch))
     for y in found:
@@ -687,54 +739,122 @@ THEMES = (
 )
 
 
-def overview(signs, lons, asc, yogas):
-    """Plain lines (English, Hindi) that read the chart as a whole: planets in strong or weak signs, houses where
-    planets gather, and what the yogas found add up to by theme."""
+def _pn_en(p, start=False):
+    name = _p(p)[0]
+    return (("The " if start else "the ") + name) if p in ("Sun", "Moon") else name
+
+
+def _and_en(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _and_hi(items):
+    items = list(items)
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " और " + items[-1]
+
+
+THEME_SENTENCE = {
+    "Career and status": ("For career and status", "करियर और पद के लिए"),
+    "Money and savings": ("For money and savings", "धन और बचत के लिए"),
+    "Mind, skill and learning": ("For the mind, skills and learning", "बुद्धि, कौशल और विद्या के लिए"),
+    "Overcoming difficulty": ("For overcoming difficulties", "कठिनाइयों पर विजय के लिए"),
+    "Initiative and character": ("For initiative and character", "पहल और स्वभाव के लिए"),
+}
+
+
+def overview(signs, lons, asc, yogas, retro=()):
+    """A few plain sentences (English, Hindi) that read the chart as a whole: the strongest and weakest planets,
+    houses where planets gather, and what the yogas found add up to, area by area."""
     if any(p not in signs for p in SEVEN):
         return []
-    ch = Chart(signs, lons, asc)
+    ch = Chart(signs, lons, asc, retro)
     out = []
-    for label, test in ((("Planets in their own or exaltation sign", "स्वराशि या उच्च राशि के ग्रह"),
-                         lambda p: ch.own_or_exalted(p)),
-                        (("Planets in their debilitation sign", "नीच राशि के ग्रह"),
-                         lambda p: DEBIL[p] == ch.sign[p])):
-        ps = [p for p in SEVEN if test(p)]
-        if ps:
-            out.append((f"{label[0]}: " + "; ".join(f"{_p(p)[0]} ({_s(ch.sign[p])[0]}, {_ord(ch.house(p))} house)"
-                                                    for p in ps),
-                        f"{label[1]}: " + "; ".join(f"{_p(p)[1]} ({_s(ch.sign[p])[1]}, {HI_ORD[ch.house(p)]} भाव में)"
-                                                    for p in ps)))
+    cancelled = {p for y in yogas if y["key"] == "neecha_bhanga" and y["strength"] != "cancelled"
+                 for p in y["planets"]}
+    strong = [p for p in SEVEN if ch.own_or_exalted(p) and planet_strength(ch, p)[0] == "strong"]
+    if strong:
+        en = _and_en(f"{_pn_en(p)} ({'exalted' if EXALT.get(p) == ch.sign[p] else 'own sign'} "
+                     f"{_s(ch.sign[p])[0]}, {_ord(ch.house(p))} house)" for p in strong)
+        hi = _and_hi(f"{_p(p)[1]} ({_s(ch.sign[p])[1]} में {'उच्च' if EXALT.get(p) == ch.sign[p] else 'स्वराशि'}, "
+                     f"{HI_ORD[ch.house(p)]} भाव)" for p in strong)
+        one = len(strong) == 1
+        out.append((f"{en[:1].upper() + en[1:]} {'is' if one else 'are'} strong by sign, so "
+                    f"{'its' if one else 'their'} houses are among the most dependable parts of your chart.",
+                    f"{hi} राशि से बलवान {'है' if one else 'हैं'}, अतः {'इसके' if one else 'इनके'} भाव आपकी कुण्डली "
+                    f"के सबसे भरोसेमंद हिस्सों में हैं।"))
+        moving = [p for p in strong if p in ch.retro]
+        if moving:
+            one = len(moving) == 1
+            out.append((f"{_and_en(_pn_en(p) for p in moving)[:1].upper()}{_and_en(_pn_en(p) for p in moving)[1:]} "
+                        f"{'is' if one else 'are'} also retrograde, which adds motional strength (Cheshta Bala); the "
+                        f"overall result still depends on the whole chart and the house {'it rules' if one else 'they rule'}.",
+                        f"{_and_hi(_p(p)[1] for p in moving)} वक्री भी {'है' if one else 'हैं'}, जिससे चेष्टा बल बढ़ता है; "
+                        f"समग्र फल फिर भी पूरी कुण्डली और {'इसके' if one else 'इनके'} भावों पर निर्भर है।"))
+    for p in SEVEN:
+        if ch.own_or_exalted(p) and planet_strength(ch, p)[0] == "mixed":
+            gap = abs((ch.lon[p] - ch.lon["Sun"] + 180) % 360 - 180)
+            dig = ("exalted in", "उच्च") if EXALT.get(p) == ch.sign[p] else ("in its own sign", "स्वराशि")
+            out.append((f"{_pn_en(p, True)} is {dig[0]} {_s(ch.sign[p])[0]}, which gives strength, but it is combust "
+                        f"({gap:.0f}° from the Sun), so its strength is mixed.",
+                        f"{_p(p)[1]} {_s(ch.sign[p])[1]} में {dig[1]} होने से बल पाता है, पर सूर्य से {gap:.0f}° पर अस्त है, "
+                        f"अतः इसका बल मिश्रित है।"))
+    for p in SEVEN:
+        if DEBIL[p] == ch.sign[p]:
+            base_en = (f"{_pn_en(p, True)} is debilitated in {_s(ch.sign[p])[0]} in your {_ord(ch.house(p))} house")
+            base_hi = f"{_p(p)[1]} आपके {HI_ORD[ch.house(p)]} भाव में {_s(ch.sign[p])[1]} राशि में नीच के हैं"
+            if p in cancelled:
+                out.append((base_en + ", but the weakness is cancelled (Neecha Bhanga), so after early struggle "
+                                      "it can rise and give good results.",
+                            base_hi + ", पर यह नीचता भंग है (नीच भंग), अतः आरम्भिक संघर्ष के बाद यह उठकर अच्छा फल "
+                                      "दे सकता है।"))
+            else:
+                out.append((base_en + ", so the areas it rules need extra care and patience.",
+                            base_hi + ", अतः इसके स्वामित्व वाले क्षेत्रों में अधिक ध्यान और धैर्य चाहिए।"))
     by_house = {}
     for p in SEVEN + ("Rahu", "Ketu"):
         if p in ch.sign:
             by_house.setdefault(ch.house(p), []).append(p)
     for h, ps in sorted(by_house.items()):
         if len(ps) >= 3:
-            n = (", ".join(_p(p)[0] for p in ps), ", ".join(_p(p)[1] for p in ps))
             t = HOUSE_TOPIC[h]
-            out.append((f"{n[0]} together in {_house_en(h)} ({t[0]}): this area of life is a main stage of the chart",
-                        f"{n[1]} एक साथ {_house_hi(h)} ({t[1]}) में: जीवन का यह क्षेत्र इस कुण्डली का मुख्य मंच है"))
+            out.append((f"{_and_en(_pn_en(p) for p in ps)[:1].upper()}{_and_en(_pn_en(p) for p in ps)[1:]} gather in "
+                        f"your {_ord(h)} house ({t[0]}), so this part of life will take up much of your time and "
+                        f"attention.",
+                        f"{_and_hi(_p(p)[1] for p in ps)} एक साथ आपके {HI_ORD[h]} भाव ({t[1]}) में हैं, अतः जीवन का यह "
+                        f"क्षेत्र आपका बहुत समय और ध्यान लेगा।"))
     by_key = {y["key"]: y for y in yogas if y["strength"] != "cancelled"}
     for (te, th), keys in THEMES:
         found = [by_key[k] for k in keys if k in by_key]
         if not found:
             continue
-        names = (", ".join(y["name"][0] for y in found), ", ".join(y["name"][1] for y in found))
+        names_en, names_hi = _and_en(y["name"][0] for y in found), _and_hi(y["name"][1] for y in found)
         planets = list(dict.fromkeys(p for y in found for p in y["planets"] if p in SEVEN))
         soft = [p for p in planets if planet_strength(ch, p)[0] in ("weak", "mixed")]
-        line = (f"{te}: {names[0]}", f"{th}: {names[1]}")
-        if planets:
-            pn = (", ".join(_p(p)[0] for p in planets), ", ".join(_p(p)[1] for p in planets))
-            line = (line[0] + f" (through {pn[0]})", line[1] + f" ({pn[1]} के द्वारा)")
-        if soft:
-            sn = (", ".join(_p(p)[0] for p in soft), ", ".join(_p(p)[1] for p in soft))
-            line = (line[0] + f". {sn[0]} {'is' if len(soft) == 1 else 'are'} not at full strength, so expect "
-                              f"results with some delay or effort",
-                    line[1] + f"। {sn[1]} पूर्ण बल में नहीं, अतः फल कुछ देरी या परिश्रम से")
-        out.append(line)
+        by_en = f", formed by {_and_en(_pn_en(p) for p in planets)}" if planets else ""
+        by_hi = f" ({_and_hi(_p(p)[1] for p in planets)} से बने)" if planets else ""
+        if te == "Watch out for":
+            en = f"One pattern to watch: {names_en}{by_en}. It can bring periods of strain in the areas involved."
+            hi = f"सावधानी का एक योग: {names_hi}{by_hi}। इससे सम्बन्धित क्षेत्रों में कुछ समय तनाव रह सकता है।"
+            if len(found) > 1:
+                en = (f"Patterns to watch: {names_en}{by_en}. They can bring periods of strain in the areas "
+                      f"involved.")
+                hi = f"सावधानी के योग: {names_hi}{by_hi}। इनसे सम्बन्धित क्षेत्रों में कुछ समय तनाव रह सकता है।"
+        else:
+            lead_en, lead_hi = THEME_SENTENCE[te]
+            many = len(found) > 1
+            en = f"{lead_en}, the chart has {names_en}{by_en}."
+            hi = f"{lead_hi} कुण्डली में {names_hi}{by_hi} {'हैं' if many else 'है'}।"
+            if soft:
+                one = len(soft) == 1
+                en += (f" Because {_and_en(_pn_en(p) for p in soft)} {'is' if one else 'are'} weakened here (by "
+                       f"debility, combustion or sign), expect these results with some delay or extra effort.")
+                hi += (f" {_and_hi(_p(p)[1] for p in soft)} यहाँ निर्बल {'है' if one else 'हैं'} (नीच, अस्त या राशि से), "
+                       f"अतः ये फल कुछ देरी या अधिक परिश्रम से मिलेंगे।")
+        out.append((en, hi))
     if yogas:
-        out.append(("Together these are classical indications that raise or lower the chance of results in each "
-                    "area; they do not fix an income, a job or any outcome.",
+        out.append(("Read together, these are classical indications that make results in each area more or less "
+                    "likely; they do not fix an income, a job or any outcome.",
                     "ये सब मिलकर शास्त्रीय संकेत हैं जो हर क्षेत्र में फल की सम्भावना बढ़ाते या घटाते हैं; ये किसी आय, नौकरी "
                     "या परिणाम को निश्चित नहीं करते।"))
     return out

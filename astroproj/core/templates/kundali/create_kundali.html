@@ -36,7 +36,9 @@
 
         <div class="form-group">
             <label>{% translate "Birth Time:" %}</label>
-            <input type="time" name="birth_time" value="{{ form_data.birth_time|default:'12:00' }}" required>
+            {# No default: a pre-filled 12:00 leaves the picker on PM, so typing 9:05 saved 21:05 #}
+            <input type="time" name="birth_time" value="{{ form_data.birth_time|default:'' }}" required>
+            <small class="muted">{% translate "Check AM / PM before you continue." %}</small>
         </div>
 
         <div class="form-group">

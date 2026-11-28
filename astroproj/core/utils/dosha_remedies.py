@@ -184,6 +184,37 @@ def _same_sign(k, a, b):
     return pa and pb and pa.get("zodiac_sign") == pb.get("zodiac_sign")
 
 
+# Two planets in one sign are joined (yuti) in the Parashari sense. Further apart than this they are still joined,
+# but the joining is wide and its effect milder, so the dosha is shown as reduced. The 10° boundary is this site's
+# convention (the report says so); it is not a classical rule.
+WIDE_ORB = 10
+
+
+def dm(gap):
+    """25.27 -> '25°16′'."""
+    d, m = divmod(round(gap * 60), 60)
+    return f"{d}°{m:02d}′"
+
+
+def _joined(k, a, b):
+    """(reason, wide) when a and b share a sign, else None. The reason gives how far apart they are."""
+    if not _same_sign(k, a, b):
+        return None
+    la, lb = _lon(k, a), _lon(k, b)
+    if la is None or lb is None:
+        return f"{a} conjunct {b}", False
+    gap = abs((la - lb + 180) % 360 - 180)
+    if gap > WIDE_ORB:
+        return f"{a} and {b} in the same sign but {dm(gap)} apart (a wide joining, so the effect is milder)", True
+    return f"{a} and {b} in the same sign, {dm(gap)} apart (a close joining)", False
+
+
+def _joins(k, pairs):
+    """(reasons, all_wide) for the pairs that share a sign."""
+    found = [j for j in (_joined(k, a, b) for a, b in pairs) if j]
+    return [r for r, _ in found], bool(found) and all(w for _, w in found)
+
+
 def _dosha(present, title, reasons, key, cancelled=False, severity=None, message=None):
     return {
         "present": bool(present), "cancelled": bool(cancelled), "severity": severity,
@@ -303,27 +334,25 @@ def individual_doshas(k):
             out["kaal_sarp"] = _dosha(True, "Kaal Sarp Dosha",
                                       ["All seven planets are hemmed between Rahu and Ketu"], "kaal_sarp", severity="high")
     sun_h, rahu_h, ketu_h, sat_h = _house(k, "Sun"), _house(k, "Rahu"), _house(k, "Ketu"), _house(k, "Saturn")
-    pitra = []
-    if _same_sign(k, "Sun", "Rahu") or _same_sign(k, "Sun", "Ketu"):
-        pitra.append("Sun conjunct Rahu/Ketu")
+    pitra, pitra_wide = _joins(k, [("Sun", "Rahu"), ("Sun", "Ketu")])
     if 9 in (rahu_h, ketu_h):
         pitra.append("Rahu/Ketu in the 9th house (house of ancestors)")
+        pitra_wide = False
     if sun_h == 9 and _same_sign(k, "Sun", "Saturn"):
         pitra.append("Sun and Saturn together in the 9th house")
+        pitra_wide = False
     if pitra:
-        out["pitra"] = _dosha(True, "Pitra Dosha", pitra, "pitra", severity="medium")
-    grahan = [f"{p} conjunct {n}" for p in ("Sun", "Moon") for n in ("Rahu", "Ketu") if _same_sign(k, p, n)]
-    if grahan:
-        out["grahan"] = _dosha(True, "Grahan Dosha", grahan, "grahan", severity="medium")
-    if _same_sign(k, "Jupiter", "Rahu") or _same_sign(k, "Jupiter", "Ketu"):
-        out["guru_chandal"] = _dosha(True, "Guru Chandal Dosha", ["Jupiter conjunct Rahu/Ketu"], "guru_chandal",
-                                     severity="medium")
-    if _same_sign(k, "Saturn", "Rahu"):
-        out["shrapit"] = _dosha(True, "Shrapit Dosha", ["Saturn conjunct Rahu"], "shrapit", severity="medium")
-    if _same_sign(k, "Mars", "Rahu"):
-        out["angarak"] = _dosha(True, "Angarak Dosha", ["Mars conjunct Rahu"], "angarak", severity="medium")
-    if _same_sign(k, "Saturn", "Moon"):
-        out["vish"] = _dosha(True, "Vish Yoga", ["Saturn conjunct Moon"], "vish", severity="medium")
+        out["pitra"] = _dosha(True, "Pitra Dosha", pitra, "pitra", severity="low" if pitra_wide else "medium")
+    # A joining wider than WIDE_ORB still forms the dosha but in a milder form (severity "low" = shown as reduced).
+    for key, title, pairs in (
+            ("grahan", "Grahan Dosha", [(p, n) for p in ("Sun", "Moon") for n in ("Rahu", "Ketu")]),
+            ("guru_chandal", "Guru Chandal Dosha", [("Jupiter", "Rahu"), ("Jupiter", "Ketu")]),
+            ("shrapit", "Shrapit Dosha", [("Saturn", "Rahu")]),
+            ("angarak", "Angarak Dosha", [("Mars", "Rahu")]),
+            ("vish", "Vish Yoga", [("Saturn", "Moon")])):
+        reasons, wide = _joins(k, pairs)
+        if reasons:
+            out[key] = _dosha(True, title, reasons, key, severity="low" if wide else "medium")
     moon = _planet(k, "Moon")
     if moon.get("zodiac_sign") in RASHIS:
         mi = RASHIS.index(moon["zodiac_sign"])
@@ -383,6 +412,7 @@ SIGN_EN = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scor
 # in Muhurta Chintamani commentaries and the Mangal Dosha parihara lists of the Kerala and Kashi traditions
 SIGN_HOUSE_EXCEPTIONS = {1: {0}, 4: {0, 7}, 7: {3, 9}, 8: {8, 11}, 12: {1, 6}}
 MARS_COMBUST_ORB = 17   # Surya Siddhanta orb for Mars
+BENEFIC_DEBIL = {"Jupiter": 9, "Venus": 5}   # Capricorn, Virgo
 
 
 def _from(sign, base):
@@ -415,13 +445,23 @@ def mangal_dosha(signs, lons, asc_sign, refs=("Lagna", "Moon", "Venus")):
         full.append(("exception", f"Mars in {SIGN_EN[mars]} in house {mars_house} is a listed exception"))
     if asc_sign in (3, 4):
         full.append(("yogakaraka", f"For {SIGN_EN[asc_sign]} Lagna, Mars is the yogakaraka and does not harm"))
+    def protect(benefic, key, text):
+        """A benefic's protection cancels the dosha; a debilitated benefic only reduces it."""
+        if signs.get(benefic) == BENEFIC_DEBIL[benefic]:
+            weak.append((key + "_weak", f"{text}, but {benefic} is debilitated in {SIGN_EN[BENEFIC_DEBIL[benefic]]}, "
+                                        f"so its protection is partial"))
+        else:
+            full.append((key, text))
+
     jup = signs.get("Jupiter")
     if jup is not None and _from(mars, jup) in (1, 5, 7, 9):
-        full.append(("jup_with", "Jupiter is with Mars") if jup == mars else
-                    ("jup_aspect", f"Jupiter aspects Mars (Mars is {_from(mars, jup)}th from Jupiter)"))
+        if jup == mars:
+            protect("Jupiter", "jup_with", "Jupiter is with Mars")
+        else:
+            protect("Jupiter", "jup_aspect", f"Jupiter aspects Mars (Mars is {_from(mars, jup)}th from Jupiter)")
     for benefic in ("Jupiter", "Venus"):
         if signs.get(benefic) == asc_sign:
-            full.append((f"{benefic.lower()}_lagna", f"{benefic} in the Lagna protects the chart"))
+            protect(benefic, f"{benefic.lower()}_lagna", f"{benefic} in the Lagna protects the chart")
     if mars == 3:
         weak.append(("debilitated", "Mars is debilitated in Cancer and weak"))
     if lons.get("Sun") is not None and lons.get("Mars") is not None:

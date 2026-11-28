@@ -3952,3 +3952,30 @@ msgstr "आज का पंचांग"
 
 msgid "Varanasi and Delhi"
 msgstr "वाराणसी और दिल्ली"
+
+msgid "Your twelve houses"
+msgstr "आपके बारह भाव"
+
+msgid "Each house is read from its lord, the planets in it and aspecting it, and its natural significator, then checked in the divisional chart that rules that area of life (D9 for marriage, D10 for career, D7 for children and so on)."
+msgstr "हर भाव को उसके स्वामी, उसमें बैठे और उस पर दृष्टि डालने वाले ग्रहों तथा उसके नैसर्गिक कारक से पढ़ा गया है, फिर जीवन के उस क्षेत्र की वर्ग कुण्डली में जाँचा गया है (विवाह के लिए D9, कर्म के लिए D10, सन्तान के लिए D7 आदि)।"
+
+msgid "Lord"
+msgstr "स्वामी"
+
+msgid "Planets here"
+msgstr "यहाँ के ग्रह"
+
+msgid "Divisional chart check"
+msgstr "वर्ग कुण्डली से पुष्टि"
+
+msgid "Check AM / PM before you continue."
+msgstr "आगे बढ़ने से पहले AM / PM जाँच लें।"
+
+msgid "Your questions answered"
+msgstr "आपके प्रश्नों के उत्तर"
+
+msgid "Short answers from your chart. The PDF report gives the full answer to every question, the probable timing, the reasons and the remedies."
+msgstr "आपकी कुण्डली से संक्षिप्त उत्तर। PDF रिपोर्ट में हर प्रश्न का पूरा उत्तर, सम्भावित समय, कारण और उपाय दिए गए हैं।"
+
+msgid "Technical details"
+msgstr "तकनीकी विवरण"

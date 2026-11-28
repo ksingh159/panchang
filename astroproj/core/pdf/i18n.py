@@ -27,7 +27,7 @@ NAK_ALIASES = {"Moola": "Mula", "Dhanishtha": "Dhanishta", "Shatabhishak": "Shat
 VARGAS = {
     # key: (English name, Hindi name, what it is read for)
     "d1": ("Rashi (D1)", "राशि (D1)", ("Body, life as a whole", "शरीर और सम्पूर्ण जीवन")),
-    "d2": ("Hora (D2)", "होरा (D2)", ("Wealth and family resources", "धन और कुटुम्ब")),
+    "d2": ("Hora (D2, Uma-Shambhu)", "होरा (D2, उमा-शम्भु)", ("Wealth and family resources", "धन और कुटुम्ब")),
     "d3": ("Drekkana (D3)", "द्रेष्काण (D3)", ("Siblings, courage", "भाई-बहन, पराक्रम")),
     "d4": ("Chaturthamsha (D4)", "चतुर्थांश (D4)", ("Property, home, fortune", "भूमि, भवन, भाग्य")),
     "d5": ("Panchamsha (D5)", "पंचमांश (D5)", ("Fame, authority, mantra", "यश, अधिकार, मन्त्र")),
@@ -42,7 +42,7 @@ VARGAS = {
     "d30": ("Trimshamsha (D30)", "त्रिंशांश (D30)", ("Misfortune, health troubles", "अरिष्ट और रोग")),
     "d40": ("Khavedamsha (D40)", "खवेदांश (D40)", ("Maternal legacy, auspicious effects", "मातृ पक्ष, शुभाशुभ")),
     "d45": ("Akshavedamsha (D45)", "अक्षवेदांश (D45)", ("Paternal legacy, character", "पितृ पक्ष, चरित्र")),
-    "d60": ("Shashtiamsha (D60)", "षष्ट्यंश (D60)", ("Past karma, the finest reading of all", "पूर्व कर्म, सूक्ष्मतम फल")),
+    "d60": ("Shashtiamsha (D60)", "षष्ट्यंश (D60)", ("Past karma; needs an exact birth time", "पूर्व कर्म; सटीक जन्म समय आवश्यक")),
 }
 VARGA_FACTORS = {k: int(k[1:]) for k in VARGAS}
 
@@ -69,6 +69,8 @@ WORDS = {
                       "व्यक्तिगत प्रति। पुनर्विक्रय या वितरण वर्जित।"),
     # kundali chapters
     "ch_birth": ("Birth Details", "जन्म विवरण"),
+    "ch_you": ("You at a Glance", "आपका व्यक्तित्व"),
+    "ch_answers": ("Your Questions Answered", "आपके प्रश्नों के उत्तर"),
     "ch_planets": ("Planetary Positions", "ग्रह स्थिति"),
     "ch_lagna": ("Lagna and Chandra Charts", "लग्न और चन्द्र कुण्डली"),
     "ch_vargas": ("Divisional Charts (Shodashavarga)", "षोडशवर्ग कुण्डलियाँ"),

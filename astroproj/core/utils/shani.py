@@ -127,7 +127,6 @@ def for_kundali(k, years=100):
     moon = ((k.planetary_positions or {}).get("Moon") or {}).get("longitude_sidereal")
     if moon is None:
         return []
-    tz = pytz.timezone(k.birth_timezone or "Asia/Kolkata")
-    bd = k.birth_date
-    local = bd.astimezone(tz) if bd.tzinfo else tz.localize(bd)
+    from .geo import localize_birth
+    local = localize_birth(k.birth_date, k.birth_timezone, k.birth_lon)    # local mean time before standard time
     return lifetime(local.astimezone(pytz.utc), int(float(moon) % 360 // 30), years)

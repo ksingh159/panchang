@@ -44,9 +44,11 @@ MEANING = {
                 "शनि (विलम्ब, कर्म) राहु के साथ एक ही राशि में है। इससे उस भाव के विषयों में विलम्ब और भारी उत्तरदायित्व की "
                 "सम्भावना रहती है, मुख्यतः शनि और राहु की दशा में।"),
     "angarak": ("Mars (energy, anger) is in the same sign as Rahu. It can show as anger, haste and a higher "
-                "chance of accidents or injuries, so care with fire, vehicles and machines helps.",
+                "chance of accidents or injuries, so care with fire, vehicles and machines helps. Angarak Dosha is a "
+                "later traditional classification, not a yoga named in BPHS or Phaladeepika.",
                 "मंगल (ऊर्जा, क्रोध) राहु के साथ एक ही राशि में है। इससे क्रोध, जल्दबाज़ी और दुर्घटना या चोट की सम्भावना बढ़ती "
-                "है, अतः अग्नि, वाहन और मशीनों में सावधानी लाभ देती है।"),
+                "है, अतः अग्नि, वाहन और मशीनों में सावधानी लाभ देती है। अंगारक दोष परवर्ती परम्परा का वर्गीकरण है, बृहत् "
+                "पाराशर होरा शास्त्र या फलदीपिका में नामित योग नहीं।"),
     "vish": ("Saturn (heaviness) is in the same sign as the Moon (mind). It can show as worry, low mood or a "
              "serious, cautious nature, mostly in the dashas of the Moon and Saturn and during Sade Sati.",
              "शनि (भारीपन) चन्द्र (मन) के साथ एक ही राशि में है। इससे चिन्ता, उदासी या गम्भीर, सतर्क स्वभाव की सम्भावना रहती "
@@ -67,13 +69,23 @@ def _house(signs, asc, p):
     return (signs[p] - asc) % 12 + 1
 
 
-def _together(signs, asc, a, b):
-    """'The Sun and Rahu are both in Leo, in the 5th house.'"""
+def _together(signs, asc, a, b, lons=None):
+    """'The Sun and Rahu are both in Leo, in the 5th house, 4° apart: a close joining.'"""
+    from .dosha_remedies import WIDE_ORB, dm
     pa, pb = (i18n.planet(a, "en"), i18n.planet(a, "hi")), (i18n.planet(b, "en"), i18n.planet(b, "hi"))
     s = signs[a]
     h = _house(signs, asc, a)
-    return (f"{pa[0]} and {pb[0]} are both in {i18n.sign(s, 'en')}, in the {_ord(h)} house",
-            f"{pa[1]} और {pb[1]} दोनों {i18n.sign(s, 'hi')} राशि में, {h}वें भाव में")
+    en = f"{pa[0]} and {pb[0]} are both in {i18n.sign(s, 'en')}, in the {_ord(h)} house"
+    hi = f"{pa[1]} और {pb[1]} दोनों {i18n.sign(s, 'hi')} राशि में, {h}वें भाव में"
+    if lons and a in lons and b in lons:
+        gap = abs((lons[a] - lons[b] + 180) % 360 - 180)
+        if gap > WIDE_ORB:
+            en += f", {dm(gap)} apart: a wide joining, so the effect is milder"
+            hi += f", {dm(gap)} दूर: दूर की युति, अतः प्रभाव हल्का"
+        else:
+            en += f", {dm(gap)} apart: a close joining"
+            hi += f", {dm(gap)} की दूरी पर: निकट युति"
+    return en, hi
 
 
 def _at(signs, asc, p):
@@ -88,9 +100,9 @@ def facts(key, signs, lons, asc, extra=None):
              "guru_chandal": [("Jupiter", "Rahu"), ("Jupiter", "Ketu")], "shrapit": [("Saturn", "Rahu")],
              "angarak": [("Mars", "Rahu")], "vish": [("Moon", "Saturn")]}
     if key in pairs:
-        return [_together(signs, asc, a, b) for a, b in pairs[key] if signs[a] == signs[b]]
+        return [_together(signs, asc, a, b, lons) for a, b in pairs[key] if signs[a] == signs[b]]
     if key == "pitra":
-        out = [_together(signs, asc, "Sun", n) for n in ("Rahu", "Ketu") if signs["Sun"] == signs[n]]
+        out = [_together(signs, asc, "Sun", n, lons) for n in ("Rahu", "Ketu") if signs["Sun"] == signs[n]]
         for n in ("Rahu", "Ketu"):
             if _house(signs, asc, n) == 9:
                 e, h = _at(signs, asc, n)

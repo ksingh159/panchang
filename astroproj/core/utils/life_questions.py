@@ -1,0 +1,1094 @@
+# core/utils/life_questions.py
+"""
+Plain answers to the questions people actually ask of a kundali: marriage, career, business, money, rivals,
+property, children, education, foreign lands, health, personality, yogas and doshas, and the dasha periods.
+
+Nothing here is a new calculation engine. Every answer is read from what the site already computes:
+    kundali_houses.houses()        the twelve houses, each scored from its lord, occupants, aspects, karaka and varga
+    kundali_yogas.find_yogas()     yogas with their strength;  planet_strength() for dignity / combustion / retrograde
+    dosha_remedies.mangal_dosha()  Mangal Dosha with its parihara
+    the saved Vimshottari dashas   for "when"; marriage also uses the Jupiter-Saturn double transit
+
+Each topic says what basis it rests on, in three kinds (``basis``):
+    "classical"  a rule from a named text, cited only where the citation is one the site already relies on
+    "tradition"  a rule commonly taught in Parashari practice, with no single verse to cite
+    "editorial"  the site's own way of weighing several indications together (e.g. the support levels)
+Timing is always a probable period with the dasha (and transit) that supports it, never a date.
+
+All text is (English, Hindi) pairs from the same rule results. Wording follows the site's rule: indications
+"raise the chance", they do not promise; nothing frightening, nothing medical.
+"""
+from datetime import datetime, timedelta
+
+import swisseph as swe
+
+from ..pdf import i18n
+from . import kundali_houses as kh
+from .kundali_yogas import (DEBIL, EXALT, HOUSE_TOPIC, HI_ORD, KENDRA, LORD, OWN, SEVEN, SPECIAL_ASPECTS, TRIKONA,
+                            DUSTHANA, Chart, _count, _ord, planet_strength)
+
+NINE = SEVEN + ("Rahu", "Ketu")
+UPACHAYA = {3, 6, 10, 11}
+GENTLE = {"Jupiter", "Venus", "Mercury"}
+HARSH = {"Sun", "Mars", "Saturn", "Rahu", "Ketu"}
+
+
+# ----------------------------------------------------------------- small words
+def _pl(p, lang):
+    return i18n.planet(p, lang)
+
+
+def _sg(s, lang):
+    return i18n.sign(s, lang)
+
+
+def _hen(n):
+    return f"{_ord(n)} house"
+
+
+def _hhi(n):
+    return f"{HI_ORD[n]} भाव"
+
+
+def _and(items, lang):
+    items = [i for i in items if i]
+    if not items:
+        return ""
+    if len(items) == 1:
+        return items[0]
+    return ", ".join(items[:-1]) + (" and " if lang == "en" else " और ") + items[-1]
+
+
+def _pls(ps, lang):
+    return _and([_pl(p, lang) for p in ps], lang)
+
+
+def _cap(t):
+    return t[:1].upper() + t[1:]
+
+
+def pair(en, hi):
+    return (en, hi)
+
+
+MONTHS_HI = ["जन.", "फर.", "मार्च", "अप्रै.", "मई", "जून", "जुला.", "अग.", "सित.", "अक्टू.", "नव.", "दिस."]
+
+
+def _when(d, lang):
+    return d.strftime("%b %Y") if lang == "en" else f"{MONTHS_HI[d.month - 1]} {d.year}"
+
+
+# Support levels (editorial): the sum of the indications for a topic, read as words
+def level(score):
+    if score >= 4:
+        return "strong", pair("strong support", "प्रबल समर्थन")
+    if score >= 1:
+        return "good", pair("good support", "अच्छा समर्थन")
+    if score >= -1:
+        return "mixed", pair("mixed indications", "मिश्रित संकेत")
+    return "care", pair("a need for patience and effort", "धैर्य और परिश्रम की आवश्यकता")
+
+
+# ----------------------------------------------------------------- the chart, read once
+class Reading:
+    def __init__(self, signs, lons, asc, asc_lon=None, retro=(), dashas=(), birth=None, now=None, kind="groom",
+                 mangal=None, yogas=(), houses=None, moon_nak=None, gana=None, birth_panchang=None):
+        self.ch = Chart(signs, lons, asc, retro)
+        self.signs, self.lons, self.asc, self.asc_lon = signs, lons, asc, asc_lon
+        self.dashas = list(dashas or [])
+        self.birth = birth.replace(tzinfo=None) if birth and birth.tzinfo else birth
+        self.now = (now or datetime.now()).replace(tzinfo=None)
+        self.kind = kind or "groom"
+        self.mangal = mangal
+        self.yogas = list(yogas or [])
+        self.houses = houses or kh.houses(signs, lons, asc, asc_lon)
+        self.moon_nak, self.gana, self.panchang = moon_nak, gana, birth_panchang or {}
+        self.age = ((self.now - self.birth).days / 365.25) if self.birth else None
+
+    # --- basic facts
+    def lord(self, h):
+        return self.ch.lord(h)
+
+    def house_of(self, p):
+        return self.ch.house(p)
+
+    def sign_of_house(self, h):
+        return (self.asc + h - 1) % 12
+
+    def occupants(self, h):
+        return [p for p in NINE if p in self.signs and self.house_of(p) == h]
+
+    def aspecting(self, h):
+        """Planets (of the seven) casting a full aspect on house h from another sign."""
+        target = self.sign_of_house(h)
+        out = []
+        for p in SEVEN:
+            n = _count(self.signs[p], target)
+            if self.signs[p] != target and (n == 7 or n in SPECIAL_ASPECTS.get(p, ())):
+                out.append(p)
+        return out
+
+    def touches(self, p, h):
+        """p occupies, aspects or rules house h."""
+        return self.house_of(p) == h or p in self.aspecting(h) or self.lord(h) == p
+
+    def strength(self, p):
+        """(score, label) of a planet's dignity: strong 2, good 1, average/mixed 0, weak -1."""
+        if p not in SEVEN:
+            return 0, "average"
+        label = planet_strength(self.ch, p)[0]
+        return {"strong": 2, "good": 1, "average": 0, "mixed": 0, "weak": -1}.get(label, 0), label
+
+    def hscore(self, h):
+        return self.houses[h - 1]["score"] if self.houses else 0
+
+    def hverdict(self, h):
+        return self.houses[h - 1]["verdict"] if self.houses else "mixed"
+
+    def yoga(self, *keys):
+        return [y for y in self.yogas if y["key"] in keys and y.get("strength") != "cancelled"]
+
+    def strength_note(self, p, lang):
+        return planet_strength(self.ch, p)[1][0 if lang == "en" else 1] if p in SEVEN else _pl(p, lang)
+
+    # --- timing
+    def periods(self, primary, secondary=(), min_age=None, limit=3, horizon=25):
+        """Coming Antardashas in which the Mahadasha and Antardasha lords carry the topic. ``primary`` are the
+        house lords (2 points each), ``secondary`` the occupants and karakas (1 point); a period counts from 3
+        points, so both lords must take part. Consecutive periods of one Mahadasha are merged."""
+        prim, sec = set(primary), set(secondary) - set(primary)
+        pts = lambda p: 2 if p in prim else 1 if p in sec else 0
+        end_horizon = self.now + timedelta(days=365.25 * horizon)
+        start_floor = self.birth + timedelta(days=365.25 * min_age) if (min_age and self.birth) else None
+        found = []
+        for block in self.dashas:
+            md = block.get("mahadasha") or {}
+            for ad in block.get("antardashas") or []:
+                s, e = ad.get("start_date"), ad.get("end_date")
+                if not s or not e or e < self.now or s > end_horizon:
+                    continue
+                if start_floor and e < start_floor:
+                    continue
+                score = pts(md.get("planet")) + pts(ad.get("planet"))
+                # the Antardasha lord must carry the topic itself: a Mahadasha lord alone would make the whole
+                # Mahadasha (up to 20 years) one 'period', which says nothing
+                if score < 2 or not pts(ad.get("planet")):
+                    continue
+                s = max(s, self.now, start_floor or s)
+                if found and found[-1]["md"] == md.get("planet") and abs((found[-1]["end"] - s).days) <= 2:
+                    found[-1]["end"] = e
+                    found[-1]["ads"].append(ad.get("planet"))
+                    found[-1]["score"] = max(found[-1]["score"], score)
+                else:
+                    found.append({"md": md.get("planet"), "ads": [ad.get("planet")], "start": s, "end": e,
+                                  "score": score})
+        strong = [w for w in found if w["score"] >= 3]
+        pool = strong if len(strong) >= 2 else found
+        return sorted(pool[:limit] if pool is strong else (strong + [w for w in found if w["score"] < 3])[:limit],
+                      key=lambda w: w["start"])
+
+    def period_text(self, w, lang):
+        ads = _pls(list(dict.fromkeys(w["ads"])), lang)
+        if lang == "en":
+            return (f"{_when(w['start'], 'en')} - {_when(w['end'], 'en')}: {_pl(w['md'], 'en')} Mahadasha, "
+                    f"{ads} Antardasha")
+        return (f"{_when(w['start'], 'hi')} - {_when(w['end'], 'hi')}: {_pl(w['md'], 'hi')} महादशा, "
+                f"{ads} अन्तर्दशा")
+
+    def double_transit(self, w, house):
+        """True when, in some month of the window, Jupiter and Saturn both occupy or aspect the house (from the
+        Lagna) or the sign of its lord. A widely used modern timing rule (popularised by K.N. Rao)."""
+        targets = {self.sign_of_house(house), self.signs[self.lord(house)]}
+        d = w["start"]
+        while d <= w["end"]:
+            jd = swe.julday(d.year, d.month, d.day, 12.0)
+            j = int(swe.calc_ut(jd, swe.JUPITER, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0] // 30)
+            s = int(swe.calc_ut(jd, swe.SATURN, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0] // 30)
+            hit = lambda planet, sign: any(sign == t or _count(sign, t) in ({7} | SPECIAL_ASPECTS[planet])
+                                           for t in targets)
+            if hit("Jupiter", j) and hit("Saturn", s):
+                return d
+            d += timedelta(days=30)
+        return None
+
+
+def _prep_swe():
+    from .panchang_engine import EPHE_PATH
+    swe.set_ephe_path(EPHE_PATH)
+    swe.set_sid_mode(swe.SIDM_LAHIRI)
+
+
+# ----------------------------------------------------------------- one topic
+def topic(key, title, summary, qa, why, caveats, basis, timing=None, reference=None):
+    return {"key": key, "title": title, "summary": summary, "qa": qa, "timing": timing or [], "why": why,
+            "caveats": caveats, "basis": basis, "reference": reference or []}
+
+
+def _qa(q_en, q_hi, a_en, a_hi):
+    return {"q": (q_en, q_hi), "a": (a_en, a_hi)}
+
+
+def _house_line(r, h):
+    """'7th house in Taurus, lord Venus in the 10th; verdict Supportive' as (en, hi)."""
+    s, lord = r.sign_of_house(h), r.lord(h)
+    v = r.houses[h - 1]["verdict_label"] if r.houses else ("", "")
+    return pair(f"{_cap(_hen(h))} in {_sg(s, 'en')}, lord {_pl(lord, 'en')} in the {_hen(r.house_of(lord))}"
+                f" ({v[0]})",
+                f"{_hhi(h)} {_sg(s, 'hi')} राशि में, स्वामी {_pl(lord, 'hi')} {_hhi(r.house_of(lord))} में ({v[1]})")
+
+
+def _timing_lines(r, windows, lang_pair=True, note=None):
+    out = [pair(r.period_text(w, "en"), r.period_text(w, "hi")) for w in windows]
+    if not out:
+        out = [pair("No coming dasha period links the main planets of this area strongly; results come through "
+                    "steady effort rather than one marked period.",
+                    "आने वाली कोई दशा इस क्षेत्र के मुख्य ग्रहों को प्रबलता से नहीं जोड़ती; फल किसी एक विशेष समय के बजाय "
+                    "निरन्तर प्रयास से आते हैं।")]
+    if note:
+        out.append(note)
+    return out
+
+
+TRAD = pair("Commonly taught Parashari rules (house, lord, occupants, aspects, karaka, varga); no single verse.",
+            "प्रचलित पाराशरी नियम (भाव, भावेश, स्थित ग्रह, दृष्टि, कारक, वर्ग); कोई एक श्लोक नहीं।")
+LEVELS_NOTE = pair("The support level is this report's own summary of several indications, not a classical term.",
+                   "समर्थन का स्तर कई संकेतों का इस रिपोर्ट का अपना सार है, शास्त्रीय शब्द नहीं।")
+
+
+# ================================================================= A. Marriage
+SPOUSE_SIGN = {  # element of the 7th sign: traditional colour of the partner's nature
+    "fire": pair("energetic, direct and self-respecting", "ऊर्जावान, स्पष्टवादी और स्वाभिमानी"),
+    "earth": pair("practical, steady and dependable", "व्यावहारिक, स्थिर और भरोसेमंद"),
+    "air": pair("communicative, sociable and thoughtful", "बातचीत में कुशल, मिलनसार और विचारशील"),
+    "water": pair("caring, emotional and intuitive", "स्नेही, भावुक और अन्तर्ज्ञानी"),
+}
+SPOUSE_PLANET = {
+    "Sun": pair("dignified, with a strong sense of self", "गरिमामय, आत्मसम्मान वाले"),
+    "Moon": pair("gentle and sensitive", "कोमल और संवेदनशील"),
+    "Mars": pair("active and assertive", "सक्रिय और दृढ़"),
+    "Mercury": pair("youthful, clever and talkative", "युवा मन वाले, चतुर और बातूनी"),
+    "Jupiter": pair("principled and wise", "सिद्धान्तवादी और समझदार"),
+    "Venus": pair("attractive, affectionate and artistic", "आकर्षक, स्नेही और कलाप्रिय"),
+    "Saturn": pair("mature and serious, possibly older", "परिपक्व और गम्भीर, सम्भवतः आयु में बड़े"),
+    "Rahu": pair("unconventional, possibly from a different background", "अलग सोच वाले, सम्भवतः भिन्न पृष्ठभूमि से"),
+    "Ketu": pair("reserved and inward-looking", "संकोची और अन्तर्मुखी"),
+}
+ELEMENT = ["fire", "earth", "air", "water"] * 3
+
+
+def _upapada(r):
+    """Upapada Lagna: the arudha of the 12th house (count from the 12th to its lord, the same again; if that lands
+    in the 12th itself or the 7th from it, take the 10th from there). Jaimini / Parashari arudha method."""
+    h12 = r.sign_of_house(12)
+    lord_sign = r.signs[LORD[h12]]
+    n = _count(h12, lord_sign)
+    ul = (lord_sign + n - 1) % 12
+    if ul == h12 or ul == (h12 + 6) % 12:
+        ul = (ul + 9) % 12
+    return ul
+
+
+def marriage(r):
+    lord7 = r.lord(7)
+    karakas = ["Venus"] + (["Jupiter"] if r.kind == "bride" else [])
+    s7, occ7 = r.sign_of_house(7), [p for p in r.occupants(7)]
+    score = r.hscore(7)
+    why, delay, early = [], [], []
+    why.append(_house_line(r, 7))
+    for k in karakas:
+        why.append(pair(f"Karaka - {r.strength_note(k, 'en')}", f"कारक - {r.strength_note(k, 'hi')}"))
+        score += r.strength(k)[0]
+    # delay / early indications (commonly taught)
+    if "Saturn" in occ7 or "Saturn" in r.aspecting(7) or r.signs["Saturn"] == r.signs[lord7]:
+        delay.append(pair("Saturn touches the 7th house or its lord", "शनि सप्तम भाव या सप्तमेश को प्रभावित करते हैं"))
+    if r.house_of(lord7) in DUSTHANA:
+        delay.append(pair(f"7th lord {_pl(lord7, 'en')} sits in the {_hen(r.house_of(lord7))}",
+                          f"सप्तमेश {_pl(lord7, 'hi')} {_hhi(r.house_of(lord7))} में"))
+    if r.strength("Venus")[1] in ("weak", "mixed"):
+        delay.append(pair("Venus is not fully strong", "शुक्र पूर्ण बली नहीं"))
+    if any(p in GENTLE for p in occ7) or "Jupiter" in r.aspecting(7):
+        early.append(pair("a gentle planet or Jupiter's aspect supports the 7th house",
+                          "सौम्य ग्रह या गुरु की दृष्टि सप्तम भाव को सहारा देती है"))
+    if r.house_of(lord7) in KENDRA | TRIKONA and r.strength(lord7)[0] >= 1:
+        early.append(pair("the 7th lord is well placed and strong", "सप्तमेश शुभ स्थान में और बली है"))
+    pace = ("delayed" if len(delay) >= 2 and len(delay) > len(early) else
+            "early" if len(early) >= 2 and not delay else "timely")
+    pace_t = {"delayed": pair("later than average, after some patience", "औसत से कुछ देर से, धैर्य के बाद"),
+              "early": pair("at a comfortable, possibly early age", "सहज, सम्भवतः कम आयु में"),
+              "timely": pair("at the usual age", "सामान्य आयु में")}[pace]
+    # timing: lords of 7 and 2 (family), Venus, occupants of 7; from age 20
+    windows = r.periods([lord7, r.lord(2)], karakas + occ7, min_age=20)
+    dt_note = None
+    if windows:
+        for w in windows:
+            w["dt"] = r.double_transit(w, 7)
+        best = next((w for w in windows if w.get("dt")), windows[0])
+        if best.get("dt"):
+            dt_note = pair(f"Jupiter and Saturn both touch your 7th house or its lord around {_when(best['dt'], 'en')} "
+                           f"(the 'double transit'), which strengthens the period {_when(best['start'], 'en')} - "
+                           f"{_when(best['end'], 'en')}.",
+                           f"लगभग {_when(best['dt'], 'hi')} में गुरु और शनि दोनों आपके सप्तम भाव या सप्तमेश को स्पर्श करते हैं "
+                           f"('दोहरा गोचर'), जिससे {_when(best['start'], 'hi')} - {_when(best['end'], 'hi')} की अवधि और "
+                           f"प्रबल होती है।")
+    # spouse nature
+    nat_en = [SPOUSE_SIGN[ELEMENT[s7]][0]] + [SPOUSE_PLANET[p][0] for p in occ7]
+    nat_hi = [SPOUSE_SIGN[ELEMENT[s7]][1]] + [SPOUSE_PLANET[p][1] for p in occ7]
+    # harmony and strain
+    harmony = []
+    if "Jupiter" in r.aspecting(7) or "Jupiter" in occ7:
+        harmony.append(pair("Jupiter's influence on the 7th house", "सप्तम भाव पर गुरु का प्रभाव"))
+    v = r.houses[6]["varga"][0] if r.houses else ""
+    d9_ok = "confirms" in v
+    if d9_ok:
+        harmony.append(pair("the Navamsha (D9) confirming the 7th house", "नवमांश (D9) द्वारा सप्तम भाव की पुष्टि"))
+    strain = [p for p in occ7 if p in ("Mars", "Saturn", "Rahu", "Ketu", "Sun")]
+    ul = _upapada(r)
+    ul2 = (ul + 1) % 12
+    ul2_occ = [p for p in NINE if r.signs.get(p) == ul2]
+    ul_harsh = [p for p in ul2_occ if p in HARSH]
+    ul_line = pair(f"Upapada Lagna (the house of marriage by arudha) is {_sg(ul, 'en')}; the 2nd from it "
+                   f"({_sg(ul2, 'en')}) holds {_pls(ul2_occ, 'en') or 'no planet'}",
+                   f"उपपद लग्न (आरूढ़ से विवाह का भाव) {_sg(ul, 'hi')} है; उससे दूसरी राशि ({_sg(ul2, 'hi')}) में "
+                   f"{_pls(ul2_occ, 'hi') or 'कोई ग्रह नहीं'}")
+    why.append(ul_line)
+    if r.houses:
+        why.append(pair(r.houses[6]["varga"][0], r.houses[6]["varga"][1]))
+    lvl, words = level(score)
+    m = r.mangal
+    mangal_line = (pair("Mangal Dosha: not present.", "मंगल दोष: नहीं है।") if not m or not m.get("present") else
+                   pair("Mangal Dosha: present but cancelled by a parihara rule.", "मंगल दोष: है, पर परिहार से भंग।")
+                   if m.get("cancelled") else
+                   pair("Mangal Dosha: present in a reduced form.", "मंगल दोष: न्यून रूप में है।")
+                   if m.get("severity") == "low" else
+                   pair("Mangal Dosha: present; match it with the partner's chart in Kundali Milan.",
+                        "मंगल दोष: है; कुण्डली मिलान में जीवनसाथी की कुण्डली से मिलाएँ।"))
+    first = windows[0] if windows else None
+    ages = None
+    if first and r.birth:
+        ages = (int((first["start"] - r.birth).days / 365.25), int((first["end"] - r.birth).days / 365.25))
+    age_en = f" The first supportive period falls at about age {ages[0]}-{ages[1]}." if ages and r.age < 40 else ""
+    age_hi = f" पहली सहायक अवधि लगभग {ages[0]}-{ages[1]} वर्ष की आयु में है।" if ages and r.age < 40 else ""
+    qa = [
+        _qa("When is marriage likely?", "विवाह कब सम्भावित है?",
+            ((f"Periods that support marriage or partnership: {r.period_text(first, 'en')}." if r.age and r.age > 40
+              else f"The first period that supports marriage is {r.period_text(first, 'en')}.") if first else
+             "No coming dasha period links the marriage planets strongly; it depends more on effort and choice.")
+            + (" " + dt_note[0] if dt_note else ""),
+            ((f"विवाह या साझेदारी की सहायक अवधि: {r.period_text(first, 'hi')}।" if r.age and r.age > 40
+              else f"विवाह का समर्थन करने वाली पहली अवधि {r.period_text(first, 'hi')} है।") if first else
+             "कोई आने वाली दशा विवाह के ग्रहों को प्रबलता से नहीं जोड़ती; यह प्रयास और चुनाव पर अधिक निर्भर है।")
+            + (" " + dt_note[1] if dt_note else "")),
+        _qa("Early, timely or delayed?", "जल्दी, समय पर या देर से?",
+            f"The chart leans to marriage {pace_t[0]}." + (f" Reasons for delay: {_and([d[0] for d in delay], 'en')}."
+                                                        if delay else "") + age_en,
+            f"कुण्डली {pace_t[1]} विवाह की ओर झुकती है।" + (f" विलम्ब के कारण: {_and([d[1] for d in delay], 'hi')}।"
+                                                         if delay else "") + age_hi),
+        _qa("What does the chart say about married life?", "दाम्पत्य जीवन के बारे में क्या संकेत हैं?",
+            f"The 7th house shows {words[0]}." + (f" Harmony is helped by {_and([h[0] for h in harmony], 'en')}."
+                                                  if harmony else ""),
+            f"सप्तम भाव में {words[1]} है।" + (f" सामंजस्य में सहायक: {_and([h[1] for h in harmony], 'hi')}।"
+                                              if harmony else "")),
+        _qa("What is the partner's nature, traditionally?", "परम्परा के अनुसार जीवनसाथी का स्वभाव?",
+            f"Traditionally the 7th house in {_sg(s7, 'en')} describes a partner who is {_and(nat_en, 'en')}.",
+            f"परम्परा में {_sg(s7, 'hi')} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {_and(nat_hi, 'hi')} हों।"),
+        _qa("Are there obstacles or strain?", "क्या बाधा या तनाव के संकेत हैं?",
+            (f"{_pls(strain, 'en')} in the 7th house can bring friction at times; patience, clear talk and shared "
+             f"goals help." if strain else "No harsh planet sits in the 7th house.")
+            + (f" Harsh planets next to the Upapada ({_pls(ul_harsh, 'en')}) call for care in keeping the marriage "
+               f"steady; they are not a prediction of separation." if ul_harsh else ""),
+            (f"सप्तम भाव में {_pls(strain, 'hi')} कभी-कभी टकराव ला सकते हैं; धैर्य, स्पष्ट बातचीत और साझा लक्ष्य "
+             f"सहायक हैं।" if strain else "सप्तम भाव में कोई क्रूर ग्रह नहीं है।")
+            + (f" उपपद से दूसरे स्थान में क्रूर ग्रह ({_pls(ul_harsh, 'hi')}) विवाह को स्थिर रखने में सावधानी माँगते हैं; "
+               f"यह अलगाव का फलकथन नहीं है।" if ul_harsh else "")),
+        _qa("Mangal Dosha and matching", "मंगल दोष और मिलान", mangal_line[0] + " For a partner's chart, use Kundali "
+            "Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"),
+    ]
+    summary = pair(f"Marriage: {words[0]}; the chart leans to marriage {pace_t[0]}." +
+                   (f" First supportive period: {_when(first['start'], 'en')} - {_when(first['end'], 'en')}." if first
+                    else ""),
+                   f"विवाह: {words[1]}; विवाह {pace_t[1]} होने का झुकाव।" +
+                   (f" पहली सहायक अवधि: {_when(first['start'], 'hi')} - {_when(first['end'], 'hi')}।" if first else ""))
+    caveats = [pair("A probable period is when the planets support marriage; the actual date depends on your own "
+                    "decisions and circumstances.",
+                    "सम्भावित अवधि वह समय है जब ग्रह विवाह का समर्थन करते हैं; वास्तविक तिथि आपके निर्णय और परिस्थितियों "
+                    "पर निर्भर है।"),
+               pair("If you are already married, read these periods as times that strengthen the marriage.",
+                    "यदि विवाह हो चुका है, तो इन अवधियों को दाम्पत्य को सुदृढ़ करने वाला समय समझें।")]
+    if r.age and r.age > 45:
+        caveats.append(pair("At this age the periods describe partnership and family harmony more than a first "
+                            "marriage.", "इस आयु में ये अवधियाँ पहले विवाह से अधिक साझेदारी और पारिवारिक सामंजस्य बताती हैं।"))
+    basis = [TRAD, pair("Timing: Vimshottari dasha of the 7th and 2nd lords and Venus; the Jupiter-Saturn 'double "
+                        "transit' is a modern timing rule (K.N. Rao), not a classical verse.",
+                        "समय: सप्तमेश, द्वितीयेश और शुक्र की विंशोत्तरी दशा; गुरु-शनि 'दोहरा गोचर' आधुनिक नियम है "
+                        "(के.एन. राव), शास्त्रीय श्लोक नहीं।"),
+             pair("Upapada: Jaimini / Parashari arudha method.", "उपपद: जैमिनी / पाराशरी आरूढ़ पद्धति।"), LEVELS_NOTE]
+    return topic("marriage", pair("Marriage and relationships", "विवाह एवं दाम्पत्य जीवन"), summary, qa, why, caveats,
+                 "tradition", _timing_lines(r, windows, note=dt_note), basis)
+
+
+# ================================================================= B. Career
+CAREER = {
+    "Sun": pair("government, administration, management, medicine, politics",
+                "सरकारी सेवा, प्रशासन, प्रबन्धन, चिकित्सा, राजनीति"),
+    "Moon": pair("public dealing, hospitality, nursing, food, travel, water-related work",
+                 "जन सम्पर्क, आतिथ्य, नर्सिंग, खाद्य, यात्रा, जल से जुड़े कार्य"),
+    "Mars": pair("engineering, police and defence, sports, surgery, land and construction",
+                 "इंजीनियरिंग, पुलिस और रक्षा, खेल, शल्य चिकित्सा, भूमि और निर्माण"),
+    "Mercury": pair("commerce, accounts, writing, teaching, IT, communication, trade",
+                    "वाणिज्य, लेखा, लेखन, अध्यापन, आईटी, संचार, व्यापार"),
+    "Jupiter": pair("teaching, law, finance and banking, advisory work, religion",
+                    "अध्यापन, कानून, वित्त और बैंकिंग, परामर्श, धर्म"),
+    "Venus": pair("arts, media, fashion, design, luxury goods, hospitality",
+                  "कला, मीडिया, फैशन, डिज़ाइन, विलासिता की वस्तुएँ, आतिथ्य"),
+    "Saturn": pair("industry, manufacturing, mining, oil, labour, large organisations, service",
+                   "उद्योग, विनिर्माण, खनन, तेल, श्रम, बड़े संगठन, सेवा"),
+    "Rahu": pair("technology, foreign companies, research, unconventional fields",
+                 "तकनीक, विदेशी कम्पनियाँ, शोध, अपरम्परागत क्षेत्र"),
+    "Ketu": pair("research, coding, healing, spiritual work", "शोध, कोडिंग, उपचार, आध्यात्मिक कार्य"),
+}
+
+
+def career(r):
+    from . import varga
+    l10 = r.lord(10)
+    occ10 = r.occupants(10)
+    # Brihat Jataka ch. 10 (Karmajiva): the lord of the navamsha sign held by the 10th lord shows the source of work
+    nav_sign = varga.varga_sign(r.lons[l10], 9)
+    source = LORD[nav_sign]
+    fields = list(dict.fromkeys([source] + [p for p in occ10 if p in CAREER] + [l10]))[:3]
+    # government vs private: a defined combination (tradition-specific, no single classical rule)
+    gov, pvt, gov_why, pvt_why = 0, 0, [], []
+    for p in ("Sun", "Moon"):
+        if r.touches(p, 10) or r.signs[l10] in OWN[p]:
+            gov += 1 + (1 if r.strength(p)[0] >= 1 else 0)
+            gov_why.append(pair(f"{_pl(p, 'en')} is linked with the 10th house", f"{_pl(p, 'hi')} दशम भाव से जुड़े हैं"))
+    if r.touches("Jupiter", 10):
+        gov += 1
+        gov_why.append(pair("Jupiter is linked with the 10th house", "गुरु दशम भाव से जुड़े हैं"))
+    if r.strength("Sun")[0] >= 1 and r.house_of("Sun") in KENDRA:
+        gov += 1
+        gov_why.append(pair("a strong Sun in a kendra", "केन्द्र में बली सूर्य"))
+    if r.houses and "Dashamsha" in r.houses[9]["varga"][0] and "Sun" in (l10, source):
+        gov += 1
+    for p in ("Mercury", "Saturn", "Rahu", "Venus"):
+        if r.house_of(p) == 10 or l10 == p:
+            pvt += 1
+            pvt_why.append(pair(f"{_pl(p, 'en')} rules or sits in the 10th house", f"{_pl(p, 'hi')} दशमेश या दशम में"))
+    sector = ("government" if gov >= pvt + 2 else "private" if pvt >= gov + 1 else "either")
+    sector_t = {"government": pair("leans to government or public-sector work", "सरकारी या सार्वजनिक क्षेत्र की ओर झुकाव"),
+                "private": pair("leans to private-sector or independent work", "निजी क्षेत्र या स्वतन्त्र कार्य की ओर झुकाव"),
+                "either": pair("does not lean clearly either way; both are open", "किसी एक ओर स्पष्ट झुकाव नहीं; दोनों खुले हैं")}[sector]
+    # job vs independent: 6th (service) against 7th + 3rd (trade, initiative) and Mercury
+    job = r.hscore(6) + r.strength(r.lord(6))[0]
+    own = (r.hscore(7) + r.hscore(3)) / 2 + r.strength("Mercury")[0]
+    mode = pair("employment (a job) suits better than running your own work", "स्वतन्त्र कार्य से अधिक नौकरी अनुकूल") \
+        if job > own + 1 else pair("independent work or business suits as well as or better than a job",
+                                   "नौकरी जितना या उससे अधिक स्वतन्त्र कार्य/व्यापार अनुकूल") if own > job + 1 else \
+        pair("both a job and independent work are open; the dashas decide which phase favours which",
+             "नौकरी और स्वतन्त्र कार्य दोनों खुले हैं; कौन-सा चरण किसके अनुकूल है, यह दशाएँ तय करती हैं")
+    movable = r.sign_of_house(10) % 3 == 0
+    change = [p for p in occ10 if p in ("Rahu", "Ketu")] + (["movable"] if movable else [])
+    leader = r.yoga("raj", "dharma_karma", "yogakaraka", "neecha_bhanga", "ruchaka", "shasha", "hamsa", "malavya",
+                    "bhadra", "amala")
+    abroad = r.touches(r.lord(12), 10) or r.house_of(l10) in (9, 12) or r.house_of("Rahu") in (10, 12)
+    score = r.hscore(10) + r.strength(l10)[0]
+    lvl, words = level(score)
+    windows = r.periods([l10, r.lord(11)], occ10 + ["Sun", "Mercury", "Jupiter", "Saturn"])   # karakas of the 10th
+    qa = [
+        _qa("Which career fields suit me?", "कौन-से करियर क्षेत्र उपयुक्त हैं?",
+            f"Fields of {_and([_pl(p, 'en') for p in fields], 'en')}: " + "; ".join(CAREER[p][0] for p in fields if p in CAREER) + ".",
+            f"{_and([_pl(p, 'hi') for p in fields], 'hi')} के क्षेत्र: " + "; ".join(CAREER[p][1] for p in fields if p in CAREER) + "।"),
+        _qa("Government or private job?", "सरकारी या निजी नौकरी?",
+            f"The chart {sector_t[0]} (government indications {gov}, private {pvt}).",
+            f"कुण्डली में {sector_t[1]} (सरकारी संकेत {gov}, निजी {pvt})।"),
+        _qa("Job or independent work?", "नौकरी या स्वतन्त्र कार्य?", _cap(mode[0]) + ".", mode[1] + "।"),
+        _qa("Is the career stable? Are changes indicated?", "क्या करियर स्थिर है? बदलाव के संकेत?",
+            ("Changes of role or field are likely at times (" + _and([("a movable sign on the 10th house" if c == "movable"
+              else f"{_pl(c, 'en')} in the 10th") for c in change], "en") + "); they can be steps up." if change else
+             "The 10th house shows a steady course; changes come mainly with the dasha periods below."),
+            ("कभी-कभी भूमिका या क्षेत्र में बदलाव सम्भव (" + _and([("दशम में चर राशि" if c == "movable" else
+              f"दशम में {_pl(c, 'hi')}") for c in change], "hi") + "); ये उन्नति के कदम भी हो सकते हैं।" if change else
+             "दशम भाव स्थिर मार्ग दिखाता है; बदलाव मुख्यतः नीचे की दशाओं में आते हैं।")),
+        _qa("Promotion, leadership, authority?", "पदोन्नति, नेतृत्व, अधिकार?",
+            (f"Yes, the chart has {_and([y['name'][0] for y in leader[:3]], 'en')}, which raise the chance of rising "
+             f"to responsibility." if leader else "No Raj Yoga is formed; growth comes through steady work and skill.")
+            ,
+            (f"हाँ, कुण्डली में {_and([y['name'][1] for y in leader[:3]], 'hi')} हैं, जो उत्तरदायित्व तक पहुँचने की "
+             f"सम्भावना बढ़ाते हैं।" if leader else "कोई राज योग नहीं बनता; उन्नति निरन्तर कार्य और कौशल से आती है।")),
+        _qa("Work abroad?", "विदेश में काम?",
+            "There are links between the 10th house and the 12th or 9th house / Rahu, which raise the chance of work "
+            "abroad or with foreign companies." if abroad else "No strong link for work abroad; work is more likely "
+            "in your own country.",
+            "दशम भाव का द्वादश या नवम भाव / राहु से सम्बन्ध है, जो विदेश या विदेशी कम्पनियों में काम की सम्भावना बढ़ाता "
+            "है।" if abroad else "विदेश में काम का प्रबल सम्बन्ध नहीं; काम अपने देश में अधिक सम्भावित है।"),
+    ]
+    why = [_house_line(r, 10),
+           pair(f"10th lord {_pl(l10, 'en')} is in {_sg(nav_sign, 'en')} in the Navamsha, ruled by {_pl(source, 'en')}: "
+                f"the source of work (Brihat Jataka ch. 10, Karmajiva)",
+                f"दशमेश {_pl(l10, 'hi')} नवमांश में {_sg(nav_sign, 'hi')} में, जिसके स्वामी {_pl(source, 'hi')}: आजीविका "
+                f"का स्रोत (बृहज्जातक अ. 10, कर्माजीव)")]
+    why += gov_why + pvt_why
+    if r.houses:
+        why.append(pair(r.houses[9]["varga"][0], r.houses[9]["varga"][1]))
+    summary = pair(f"Career: {words[0]}; suited fields of {_pls(fields[:2], 'en')}; {sector_t[0]}.",
+                   f"करियर: {words[1]}; {_pls(fields[:2], 'hi')} के क्षेत्र अनुकूल; {sector_t[1]}।")
+    caveats = [pair("Fields are traditional significations; your training and interest decide the actual job.",
+                    "क्षेत्र पारम्परिक कारकत्व हैं; वास्तविक नौकरी आपकी शिक्षा और रुचि तय करती है।"),
+               pair("The government/private lean is a weighing of several indications; no single classical rule "
+                    "decides it.", "सरकारी/निजी झुकाव कई संकेतों का आकलन है; कोई एक शास्त्रीय नियम इसे तय नहीं करता।")]
+    basis = [pair("Source of work: Brihat Jataka ch. 10 (Karmajiva).", "आजीविका का स्रोत: बृहज्जातक अ. 10 (कर्माजीव)।"),
+             TRAD, LEVELS_NOTE]
+    return topic("career", pair("Career, profession and employment", "करियर एवं नौकरी"), summary, qa, why, caveats,
+                 "classical", _timing_lines(r, windows), basis)
+
+
+# ================================================================= C. Business
+def business(r):
+    aptitude = r.hscore(7) + r.hscore(3) + r.strength("Mercury")[0] + (1 if r.touches("Mercury", 10) else 0)
+    success = r.hscore(11) + r.hscore(2) + len(r.yoga("dhana", "lakshmi")) * 2
+    partner = r.hscore(7) + r.strength(r.lord(7))[0]
+    _, apt_w = level(aptitude)
+    _, suc_w = level(success)
+    _, par_w = level(partner)
+    fields = [p for p in dict.fromkeys([r.lord(7), r.lord(10)] + r.occupants(7) + r.occupants(10)) if p in CAREER][:3]
+    loss = [h for h in (2, 11) if r.lord(h) and r.house_of(r.lord(h)) in (8, 12)]
+    windows = r.periods([r.lord(7), r.lord(10), r.lord(11)], ["Mercury"] + r.occupants(7) + r.occupants(11))
+    qa = [
+        _qa("Is business suitable, or is a job better?", "व्यापार उपयुक्त है या नौकरी बेहतर?",
+            f"Business aptitude shows {apt_w[0]}; chances of business gains show {suc_w[0]}. Aptitude is about "
+            f"talent; gains also need timing and effort.",
+            f"व्यापारिक योग्यता में {apt_w[1]}; व्यापार से लाभ में {suc_w[1]}। योग्यता प्रतिभा है; लाभ के लिए समय और "
+            f"परिश्रम भी चाहिए।"),
+        _qa("Which kinds of business?", "किस प्रकार का व्यापार?",
+            _cap("; ".join(CAREER[p][0] for p in fields)) + ".", "; ".join(CAREER[p][1] for p in fields) + "।"),
+        _qa("Is partnership favourable?", "क्या साझेदारी अनुकूल है?",
+            f"Partnership (7th house) shows {par_w[0]}." + (" Keep agreements in writing." if partner < 1 else ""),
+            f"साझेदारी (सप्तम भाव) में {par_w[1]}।" + (" समझौते लिखित में रखें।" if partner < 1 else "")),
+        _qa("Are losses or instability indicated?", "क्या हानि या अस्थिरता के संकेत हैं?",
+            (f"The lord of the {_and([_hen(h) for h in loss], 'en')} sits in a house of expense or change, so keep "
+             f"reserves and avoid over-borrowing." if loss else "No marked sign of business losses; ordinary care "
+             "with money is enough."),
+            (f"{_and([_hhi(h) for h in loss], 'hi')} का स्वामी व्यय या परिवर्तन के भाव में है, अतः बचत रखें और अधिक ऋण "
+             f"से बचें।" if loss else "व्यापारिक हानि का विशेष संकेत नहीं; धन में सामान्य सावधानी पर्याप्त है।")),
+        _qa("When is it good to start or expand?", "आरम्भ या विस्तार का अच्छा समय?",
+            ("Periods that support it: " + "; ".join(r.period_text(w, "en") for w in windows) + ".") if windows else
+            "No coming period links the business planets strongly; start when you are ready and the plan is sound.",
+            ("सहायक अवधियाँ: " + "; ".join(r.period_text(w, "hi") for w in windows) + "।") if windows else
+            "कोई आने वाली अवधि व्यापार के ग्रहों को प्रबलता से नहीं जोड़ती; तैयारी और योजना पक्की होने पर आरम्भ करें।"),
+    ]
+    why = [_house_line(r, 7), _house_line(r, 3), _house_line(r, 11), _house_line(r, 2),
+           pair(r.strength_note('Mercury', 'en'), r.strength_note('Mercury', 'hi'))]
+    summary = pair(f"Business - aptitude: {apt_w[0]}; gains: {suc_w[0]}; partnership: {par_w[0]}.",
+                   f"व्यापार - योग्यता: {apt_w[1]}; लाभ: {suc_w[1]}; साझेदारी: {par_w[1]}।")
+    caveats = [pair("A favourable chart does not replace a sound plan, capital and market research.",
+                    "अनुकूल कुण्डली ठोस योजना, पूँजी और बाज़ार की जानकारी का स्थान नहीं लेती।")]
+    return topic("business", pair("Business and entrepreneurship", "व्यापार एवं व्यवसाय"), summary, qa, why, caveats,
+                 "tradition", _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= D. Wealth
+def wealth(r):
+    score = sum(r.hscore(h) for h in (2, 11)) + (r.hscore(5) + r.hscore(9) + r.hscore(10)) / 3
+    dhana = r.yoga("dhana", "lakshmi")
+    score += 2 * len(dhana)
+    lvl, words = level(round(score / 2))
+    occ11 = r.occupants(11)
+    many = len([p for p in occ11 if p != "Ketu"]) >= 2 or r.sign_of_house(11) % 3 == 2
+    sudden = r.touches(r.lord(8), 11) or "Rahu" in occ11 or r.house_of(r.lord(11)) == 8
+    spend = r.house_of(r.lord(2)) == 12 or r.house_of(r.lord(11)) == 12 or r.hscore(12) <= -2
+    windows = r.periods([r.lord(2), r.lord(11)], ["Jupiter"] + occ11 + r.occupants(2))
+    qa = [
+        _qa("Will wealth accumulate?", "क्या धन संचय होगा?",
+            f"Savings and income show {words[0]}." + (f" The chart has {_and([y['name'][0] for y in dhana], 'en')}, "
+                                                      f"which raises the chance of building wealth." if dhana else ""),
+            f"बचत और आय में {words[1]}।" + (f" कुण्डली में {_and([y['name'][1] for y in dhana], 'hi')} है, जो धन "
+                                          f"संचय की सम्भावना बढ़ाता है।" if dhana else "")),
+        _qa("Regular income?", "नियमित आय?", f"The 11th house (income) shows {level(r.hscore(11))[1][0]}.",
+            f"एकादश भाव (आय) में {level(r.hscore(11))[1][1]}।"),
+        _qa("Several sources of income?", "आय के कई स्रोत?",
+            "Yes, more than one source of income is indicated." if many else "Income is more likely from one main "
+            "source.", "हाँ, एक से अधिक आय स्रोत के संकेत हैं।" if many else "आय मुख्यतः एक स्रोत से सम्भावित है।"),
+        _qa("Sudden gains?", "अचानक लाभ?",
+            "The 8th or Rahu links with the 11th house, which raises the chance of sudden or unexpected gains; treat "
+            "them as a bonus, not a plan." if sudden else "No strong sign of sudden gains; wealth comes through "
+            "steady work.", "अष्टम या राहु का एकादश से सम्बन्ध अचानक लाभ की सम्भावना बढ़ाता है; इन्हें योजना नहीं, "
+            "अतिरिक्त मानें।" if sudden else "अचानक लाभ का प्रबल संकेत नहीं; धन निरन्तर कार्य से आता है।"),
+        _qa("Expenses and instability?", "व्यय और अस्थिरता?",
+            "Spending can run high (the 2nd or 11th lord is in the 12th, or the 12th house is stressed); a budget "
+            "and savings habit help." if spend else "No marked sign of heavy expenses.",
+            "व्यय अधिक हो सकता है (द्वितीयेश या एकादशेश द्वादश में, या द्वादश भाव पीड़ित); बजट और बचत की आदत सहायक।"
+            if spend else "भारी व्यय का विशेष संकेत नहीं।"),
+    ]
+    why = [_house_line(r, 2), _house_line(r, 11), _house_line(r, 5), _house_line(r, 9)]
+    if r.houses:
+        why.append(pair(r.houses[1]["varga"][0], r.houses[1]["varga"][1]))
+    summary = pair(f"Wealth: {words[0]}" + (f"; {dhana[0]['name'][0]} present" if dhana else "") + ".",
+                   f"धन: {words[1]}" + (f"; {dhana[0]['name'][1]} उपस्थित" if dhana else "") + "।")
+    caveats = [pair("No chart guarantees money; these are tendencies that savings and good decisions turn into results.",
+                    "कोई कुण्डली धन की गारंटी नहीं देती; ये प्रवृत्तियाँ हैं जिन्हें बचत और सही निर्णय फल में बदलते हैं।")]
+    return topic("wealth", pair("Wealth, income and financial stability", "धन एवं आर्थिक स्थिति"), summary, qa, why,
+                 caveats, "tradition", _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= E. Rivals
+def rivals(r):
+    l6 = r.lord(6)
+    occ6 = r.occupants(6)
+    win = (sum(1 for p in occ6 if p in HARSH) + (1 if r.house_of(l6) in DUSTHANA else 0) +
+           (1 if r.strength("Mars")[0] >= 1 else 0) + (1 if r.strength("Saturn")[0] >= 1 else 0) +
+           len(r.yoga("harsha")) * 2)
+    strong_opp = r.house_of(l6) in KENDRA and r.strength(l6)[0] >= 1 and win < 2
+    exams = win + (r.hscore(5) > 0) + (r.strength("Mercury")[0] >= 1)
+    dispute = r.house_of(l6) in (7, 12) or ("Rahu" in occ6 and r.hscore(6) < 0)
+    work = r.house_of(l6) == 10 or l6 == r.lord(10)
+    windows = r.periods([l6], occ6 + ["Mars"], limit=2)
+    qa = [
+        _qa("Can I overcome competitors?", "क्या प्रतिस्पर्धियों पर विजय मिलेगी?",
+            "Yes, the chart gives a good capacity to overcome rivals and obstacles." if win >= 2 else
+            "Rivals can be handled with preparation; avoid needless confrontations.",
+            "हाँ, कुण्डली शत्रु और बाधाओं पर विजय की अच्छी क्षमता देती है।" if win >= 2 else
+            "तैयारी से प्रतिस्पर्धियों से निपटा जा सकता है; अनावश्यक टकराव से बचें।"),
+        _qa("Strong opposition?", "प्रबल विरोध?",
+            "Opponents can be capable; stay well prepared and keep your work documented." if strong_opp else
+            "No sign of unusually strong opposition.",
+            "विरोधी सक्षम हो सकते हैं; पूरी तैयारी रखें और अपना कार्य लिखित रखें।" if strong_opp else
+            "असामान्य रूप से प्रबल विरोध का संकेत नहीं।"),
+        _qa("Competitive examinations?", "प्रतियोगी परीक्षाएँ?",
+            "Support for success in competitive exams is good." if exams >= 3 else
+            "Success comes with steady, well-planned preparation.",
+            "प्रतियोगी परीक्षाओं में सफलता का अच्छा समर्थन है।" if exams >= 3 else
+            "सफलता निरन्तर और योजनाबद्ध तैयारी से आती है।"),
+        _qa("Disputes or litigation?", "विवाद या मुकदमे?",
+            "There is some tendency to disputes; settling matters by agreement usually works better than a long "
+            "fight. This is not a prediction of legal trouble." if dispute else "No marked tendency to disputes.",
+            "विवाद की कुछ प्रवृत्ति है; लम्बे संघर्ष के बजाय समझौते से मामले सुलझाना प्रायः बेहतर रहता है। यह कानूनी "
+            "समस्या का फलकथन नहीं है।" if dispute else "विवाद की विशेष प्रवृत्ति नहीं।"),
+        _qa("Workplace conflicts?", "कार्यस्थल पर टकराव?",
+            "The 6th lord is linked with the 10th house: friction with colleagues can arise; clear roles help."
+            if work else "No special sign of workplace conflict.",
+            "षष्ठेश का दशम से सम्बन्ध: सहकर्मियों से कभी-कभी टकराव; स्पष्ट भूमिकाएँ सहायक।" if work else
+            "कार्यस्थल पर टकराव का विशेष संकेत नहीं।"),
+    ]
+    why = [_house_line(r, 6), pair(r.strength_note('Mars', 'en'), r.strength_note('Mars', 'hi')),
+           pair(r.strength_note('Saturn', 'en'), r.strength_note('Saturn', 'hi'))]
+    summary = pair("Rivals and obstacles: " + ("good capacity to overcome them." if win >= 2 else
+                                               "manageable with preparation."),
+                   "शत्रु और बाधाएँ: " + ("विजय की अच्छी क्षमता।" if win >= 2 else "तैयारी से नियन्त्रण योग्य।"))
+    caveats = [pair("Ordinary competition is not the same as serious disputes; nothing here predicts danger.",
+                    "सामान्य प्रतिस्पर्धा गम्भीर विवाद नहीं है; यहाँ कुछ भी खतरे का फलकथन नहीं है।")]
+    return topic("rivals", pair("Rivals, competition and disputes", "शत्रु, प्रतियोगिता एवं विवाद"), summary, qa, why,
+                 caveats, "tradition", _timing_lines(r, windows, note=pair(
+                     "These are periods when competition is more active; with preparation they also bring wins.",
+                     "इन अवधियों में प्रतिस्पर्धा अधिक सक्रिय रहती है; तैयारी से इनमें विजय भी मिलती है।")),
+                 [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= F. Property
+def property_(r):
+    l4 = r.lord(4)
+    score = r.hscore(4) + r.strength(l4)[0] + (1 if r.strength("Mars")[0] >= 1 else 0)
+    lvl, words = level(score)
+    inherit = r.touches(l4, 8) or r.touches(r.lord(8), 4) or r.house_of(l4) == 9
+    dispute = any(p in r.occupants(4) for p in ("Mars", "Saturn", "Rahu")) or r.house_of(l4) == 6
+    vehicles = r.strength("Venus")[0] >= 1 or r.touches("Venus", 4)
+    windows = r.periods([l4], ["Moon", "Mars", "Venus"] + r.occupants(4))   # karakas of the 4th
+    qa = [
+        _qa("Is owning a house indicated?", "क्या अपना घर बनने का संकेत है?",
+            f"Owning property shows {words[0]}.", f"सम्पत्ति के स्वामित्व में {words[1]}।"),
+        _qa("Inherited property?", "पैतृक सम्पत्ति?",
+            "There is a link between the 4th house and the 8th or 9th, which raises the chance of family or inherited "
+            "property." if inherit else "No strong sign of inherited property; property comes mainly from your own "
+            "effort.", "चतुर्थ भाव का अष्टम या नवम से सम्बन्ध पैतृक सम्पत्ति की सम्भावना बढ़ाता है।" if inherit else
+            "पैतृक सम्पत्ति का प्रबल संकेत नहीं; सम्पत्ति मुख्यतः अपने प्रयास से।"),
+        _qa("Property disputes?", "सम्पत्ति विवाद?",
+            "Check papers carefully before buying; some chance of disagreements over property." if dispute else
+            "No marked sign of property disputes.", "खरीदने से पहले कागज़ ध्यान से जाँचें; सम्पत्ति पर मतभेद की कुछ "
+            "सम्भावना।" if dispute else "सम्पत्ति विवाद का विशेष संकेत नहीं।"),
+        _qa("Vehicles and comforts?", "वाहन और सुख-सुविधा?",
+            "Venus supports vehicles and comforts." if vehicles else "Comforts come steadily with income.",
+            "शुक्र वाहन और सुख-सुविधा का समर्थन करते हैं।" if vehicles else "सुख-सुविधा आय के साथ धीरे-धीरे आती है।"),
+    ]
+    why = [_house_line(r, 4), pair(f"Land - {r.strength_note('Mars', 'en')}", f"भूमि - {r.strength_note('Mars', 'hi')}"),
+           pair(f"Vehicles - {r.strength_note('Venus', 'en')}", f"वाहन - {r.strength_note('Venus', 'hi')}")]
+    if r.houses:
+        why.append(pair(r.houses[3]["varga"][0], r.houses[3]["varga"][1]))
+    summary = pair(f"Property: {words[0]}.", f"सम्पत्ति: {words[1]}।")
+    caveats = [pair("No chart guarantees buying property; the periods show when the effort is better supported.",
+                    "कोई कुण्डली सम्पत्ति खरीद की गारंटी नहीं देती; अवधियाँ बताती हैं कि कब प्रयास को अधिक सहारा है।")]
+    return topic("property", pair("Property, land, house and vehicles", "भूमि, भवन एवं वाहन"), summary, qa, why,
+                 caveats, "tradition", _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= G. Children and family
+def children(r):
+    l5 = r.lord(5)
+    score = r.hscore(5) + r.strength("Jupiter")[0]
+    lvl, words = level(score)
+    slow = [p for p in r.occupants(5) if p in ("Saturn", "Rahu", "Ketu")] + \
+           (["lord"] if r.house_of(l5) in DUSTHANA else [])
+    windows = r.periods([l5], ["Jupiter"] + r.occupants(5), min_age=21)
+    family = level(r.hscore(2))[1]
+    mother, father = level(r.hscore(4) + r.strength("Moon")[0])[1], level(r.hscore(9) + r.strength("Sun")[0])[1]
+    duties = r.house_of("Saturn") in (2, 4) or r.lord(10) == r.lord(4)
+    qa = [
+        _qa("What does the chart say about children?", "सन्तान के बारे में क्या संकेत हैं?",
+            f"The 5th house and Jupiter show {words[0]}.", f"पंचम भाव और गुरु में {words[1]} है।"),
+        _qa("Any delay?", "क्या विलम्ब?",
+            "Some patience may be needed (" + _and([("the 5th lord in a hidden house" if s == "lord" else
+                                                     f"{_pl(s, 'en')} in the 5th") for s in slow], "en") +
+            "). For any health concern, consult a doctor." if slow else "No marked sign of delay.",
+            "कुछ धैर्य की आवश्यकता हो सकती है (" + _and([("पंचमेश दुःस्थान में" if s == "lord" else
+                                                          f"पंचम में {_pl(s, 'hi')}") for s in slow], "hi") +
+            ")। स्वास्थ्य सम्बन्धी किसी चिन्ता के लिए चिकित्सक से मिलें।" if slow else "विलम्ब का विशेष संकेत नहीं।"),
+        _qa("Family life?", "पारिवारिक जीवन?", f"The 2nd house (family) shows {family[0]}.",
+            f"द्वितीय भाव (कुटुम्ब) में {family[1]}।"),
+        _qa("Relationship with parents?", "माता-पिता से सम्बन्ध?",
+            f"With the mother (4th house, Moon): {mother[0]}; with the father (9th house, Sun): {father[0]}.",
+            f"माता से (चतुर्थ भाव, चन्द्र): {mother[1]}; पिता से (नवम भाव, सूर्य): {father[1]}।"),
+        _qa("Are family responsibilities prominent?", "क्या पारिवारिक उत्तरदायित्व प्रमुख हैं?",
+            "Yes, family duties are likely to weigh noticeably in life." if duties else "Family duties are of the "
+            "usual kind.", "हाँ, पारिवारिक उत्तरदायित्व जीवन में उल्लेखनीय रहेंगे।" if duties else
+            "पारिवारिक उत्तरदायित्व सामान्य प्रकार के हैं।"),
+    ]
+    why = [_house_line(r, 5), pair(r.strength_note('Jupiter', 'en'), r.strength_note('Jupiter', 'hi'))]
+    if r.houses:
+        why.append(pair(r.houses[4]["varga"][0].split(". In the Siddhamsha")[0],
+                        r.houses[4]["varga"][1].split("। विद्या की सिद्धांश")[0]))
+    summary = pair(f"Children and family: {words[0]}.", f"सन्तान और परिवार: {words[1]}।")
+    caveats = [pair("This is a traditional reading, never a medical or fertility prediction.",
+                    "यह पारम्परिक विचार है, कभी भी चिकित्सकीय या प्रजनन सम्बन्धी फलकथन नहीं।")]
+    return topic("children", pair("Children and family", "संतान एवं परिवार"), summary, qa, why, caveats, "tradition",
+                 _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= H. Education
+def education(r):
+    score = r.hscore(4) + r.hscore(5) + (r.strength("Mercury")[0] + r.strength("Jupiter")[0])
+    lvl, words = level(round(score / 2))
+    higher = r.hscore(9) >= 1 or r.touches("Jupiter", 9)
+    tech = any(r.touches(p, h) for p in ("Mars", "Saturn", "Rahu") for h in (4, 5))
+    prof = r.strength("Mercury")[0] >= 1 or r.touches("Mercury", 5)
+    acad = r.strength("Jupiter")[0] >= 1 or r.touches("Jupiter", 5)
+    breaks = [p for p in r.occupants(4) + r.occupants(5) if p in ("Rahu", "Ketu", "Saturn")]
+    abroad = r.touches(r.lord(12), 4) or r.touches(r.lord(12), 9) or r.house_of("Rahu") in (4, 9, 12) and higher
+    kinds_en = [k for k, ok in (("technical", tech), ("professional (commerce, law, management)", prof),
+                                ("academic", acad)) if ok]
+    kinds_hi = [k for k, ok in (("तकनीकी", tech), ("व्यावसायिक (वाणिज्य, कानून, प्रबन्धन)", prof), ("शैक्षणिक", acad)) if ok]
+    qa = [
+        _qa("Learning aptitude?", "सीखने की क्षमता?", f"Learning shows {words[0]} (Mercury: {r.strength('Mercury')[1]}, "
+            f"Jupiter: {r.strength('Jupiter')[1]}).", f"विद्या में {words[1]} है।"),
+        _qa("Which fields of study?", "किन विषयों में पढ़ाई?",
+            (_cap(_and(kinds_en, "en")) + " studies are supported.") if kinds_en else "Any field you are drawn to; "
+            "no single kind stands out.", (_and(kinds_hi, "hi") + " शिक्षा का समर्थन है।") if kinds_hi else
+            "जिस विषय में रुचि हो; कोई एक प्रकार विशेष नहीं।"),
+        _qa("Higher studies?", "उच्च शिक्षा?", "Higher studies are supported." if higher else
+            "Higher studies are possible with steady effort.", "उच्च शिक्षा का समर्थन है।" if higher else
+            "निरन्तर प्रयास से उच्च शिक्षा सम्भव।"),
+        _qa("Breaks in education?", "पढ़ाई में रुकावट?",
+            f"{_pls(breaks, 'en')} in the 4th or 5th house can bring a break or change of subject; it can be made up."
+            if breaks else "No marked sign of breaks.",
+            f"चतुर्थ या पंचम में {_pls(breaks, 'hi')} पढ़ाई में विराम या विषय-परिवर्तन ला सकते हैं; इसकी भरपाई सम्भव है।"
+            if breaks else "रुकावट का विशेष संकेत नहीं।"),
+        _qa("Education abroad?", "विदेश में शिक्षा?", "There is a link for study abroad." if abroad else
+            "No strong link for study abroad.", "विदेश में शिक्षा का सम्बन्ध है।" if abroad else
+            "विदेश में शिक्षा का प्रबल सम्बन्ध नहीं।"),
+    ]
+    why = [_house_line(r, 4), _house_line(r, 5), _house_line(r, 9)]
+    if r.houses and "Siddhamsha" in r.houses[4]["varga"][0]:
+        why.append(pair("In the Siddhamsha (D24)" + r.houses[4]["varga"][0].split("In the Siddhamsha (D24)")[1],
+                        "विद्या की सिद्धांश (D24)" + r.houses[4]["varga"][1].split("विद्या की सिद्धांश (D24)")[1]))
+    windows = r.periods([r.lord(4), r.lord(5)], ["Mercury", "Jupiter"], limit=2)
+    summary = pair(f"Education: {words[0]}" + (f"; {kinds_en[0]} studies supported" if kinds_en else "") + ".",
+                   f"शिक्षा: {words[1]}" + (f"; {kinds_hi[0]} शिक्षा का समर्थन" if kinds_hi else "") + "।")
+    return topic("education", pair("Education and higher studies", "शिक्षा एवं विद्या"), summary, qa, why,
+                 [pair("Interest and hard work count for more than any placement.", "किसी भी ग्रह स्थिति से अधिक रुचि और "
+                       "परिश्रम मायने रखते हैं।")], "tradition", _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
+
+
+# ================================================================= I. Foreign
+def foreign(r):
+    l12, l9 = r.lord(12), r.lord(9)
+    travel = r.touches(l12, 9) or r.touches(l9, 12) or r.house_of("Rahu") in (9, 12) or r.house_of(l12) in (1, 9)
+    work = r.touches(r.lord(10), 12) or r.house_of(l12) == 10 or r.house_of("Rahu") == 10
+    settle = r.house_of(r.lord(1)) == 12 or r.house_of(r.lord(4)) == 12 or r.house_of(l12) in (1, 4)
+    windows = r.periods([l12, l9], ["Rahu"], limit=3)
+    kind = ("settlement" if settle and (travel or work) else "work" if work else "travel" if travel else "none")
+    kind_t = {"settlement": pair("long stays or settling abroad", "विदेश में लम्बा निवास या बसना"),
+              "work": pair("work abroad or with foreign links", "विदेश में या विदेशी सम्बन्धों से काम"),
+              "travel": pair("travel abroad rather than settling", "बसने के बजाय विदेश यात्रा"),
+              "none": pair("life mainly in your own country", "जीवन मुख्यतः अपने देश में")}[kind]
+    qa = [
+        _qa("Is foreign travel indicated?", "क्या विदेश यात्रा का संकेत है?",
+            "Yes." if travel or work or settle else "Not strongly; trips are possible but not a theme of the chart.",
+            "हाँ।" if travel or work or settle else "प्रबल नहीं; यात्राएँ सम्भव हैं पर कुण्डली का मुख्य विषय नहीं।"),
+        _qa("Work abroad?", "विदेश में काम?", "Indicated." if work else "Not strongly indicated.",
+            "संकेत है।" if work else "प्रबल संकेत नहीं।"),
+        _qa("Settling abroad or only travel?", "विदेश में बसना या केवल यात्रा?",
+            f"The chart leans to {kind_t[0]}.", f"कुण्डली {kind_t[1]} की ओर झुकती है।"),
+    ]
+    why = [_house_line(r, 12), _house_line(r, 9), pair(f"Rahu in the {_hen(r.house_of('Rahu'))}",
+                                                       f"राहु {_hhi(r.house_of('Rahu'))} में")]
+    summary = pair(f"Foreign lands: the chart leans to {kind_t[0]}.", f"विदेश: कुण्डली {kind_t[1]} की ओर झुकती है।")
+    return topic("foreign", pair("Foreign travel and settlement", "विदेश यात्रा एवं विदेश में निवास"), summary, qa,
+                 why, [pair("Visa rules, family and work decide the actual move.", "वास्तविक प्रवास वीज़ा नियम, परिवार "
+                            "और काम तय करते हैं।")], "tradition", _timing_lines(r, windows), [TRAD])
+
+
+# ================================================================= J. Health
+SIGN_DOSHA = ["pitta", "vata", "mixed", "kapha", "pitta", "vata", "mixed", "kapha", "pitta", "vata", "mixed", "kapha"]
+DOSHA_WORDS = {"pitta": pair("warm (pitta) constitution: active, sharp, needs to avoid overheating and anger",
+                             "उष्ण (पित्त) प्रकृति: सक्रिय, तीक्ष्ण; अधिक गर्मी और क्रोध से बचें"),
+               "vata": pair("airy (vata) constitution: quick, light, needs regular routine and rest",
+                            "वात प्रकृति: तेज़, हल्की; नियमित दिनचर्या और विश्राम आवश्यक"),
+               "kapha": pair("steady (kapha) constitution: strong stamina, needs exercise and light food",
+                             "कफ प्रकृति: अच्छी सहनशक्ति; व्यायाम और हल्का भोजन आवश्यक"),
+               "mixed": pair("balanced (mixed) constitution", "सम (मिश्रित) प्रकृति")}
+
+
+def health(r):
+    l1 = r.lord(1)
+    score = r.hscore(1) + r.strength(l1)[0] + r.strength("Sun")[0] + r.strength("Moon")[0]
+    lvl, words = level(score)
+    windows = r.periods([r.lord(6), r.lord(8)], r.occupants(6) + r.occupants(8), limit=2)
+    qa = [
+        _qa("General constitution?", "सामान्य प्रकृति?",
+            f"Traditionally ({_sg(r.asc, 'en')} Lagna): {DOSHA_WORDS[SIGN_DOSHA[r.asc]][0]}.",
+            f"परम्परा में ({_sg(r.asc, 'hi')} लग्न): {DOSHA_WORDS[SIGN_DOSHA[r.asc]][1]}।"),
+        _qa("Vitality and resilience?", "ओज और रोग-प्रतिरोध?",
+            f"Vitality (Lagna, its lord {_pl(l1, 'en')}, Sun, Moon) shows {words[0]}.",
+            f"ओज (लग्न, लग्नेश {_pl(l1, 'hi')}, सूर्य, चन्द्र) में {words[1]}।"),
+        _qa("When to take extra care?", "कब अधिक ध्यान रखें?",
+            ("In " + "; ".join(r.period_text(w, "en") for w in windows) + ", give rest, routine and check-ups more "
+             "attention.") if windows else "No particular period stands out; keep a steady routine.",
+            ("इन अवधियों में विश्राम, दिनचर्या और जाँच पर अधिक ध्यान दें: " + "; ".join(r.period_text(w, "hi") for w in windows)
+             + "।") if windows else "कोई विशेष अवधि नहीं; नियमित दिनचर्या रखें।"),
+    ]
+    why = [_house_line(r, 1), pair(r.strength_note('Sun', 'en'), r.strength_note('Sun', 'hi')),
+           pair(r.strength_note('Moon', 'en'), r.strength_note('Moon', 'hi'))]
+    summary = pair(f"Health and vitality: {words[0]}.", f"स्वास्थ्य और ओज: {words[1]}।")
+    caveats = [pair("This is not a medical reading. It never diagnoses illness or predicts lifespan; see a doctor "
+                    "for any health question.", "यह चिकित्सकीय विचार नहीं है। यह न रोग बताता है न आयु; स्वास्थ्य के किसी "
+                    "भी प्रश्न के लिए चिकित्सक से मिलें।")]
+    return topic("health", pair("Health and vitality", "स्वास्थ्य एवं आयुबल"), summary, qa, why, caveats, "tradition",
+                 _timing_lines(r, windows), [TRAD, pair("Sign constitutions (pitta, vata, kapha) as traditionally "
+                                                        "assigned to the signs.", "राशियों की पारम्परिक प्रकृति (पित्त, वात, कफ)।")])
+
+
+# ================================================================= K. Personality (12 items)
+LAGNA_TRAITS = [
+    pair("active build, quick movements; bold, pioneering, impatient at times", "सक्रिय देह, तेज़ गति; साहसी, अग्रणी, कभी अधीर"),
+    pair("sturdy, pleasant looks; calm, patient, fond of comfort and beauty", "मज़बूत, सुखद रूप; शान्त, धैर्यवान, सुख और सौन्दर्य प्रिय"),
+    pair("slim, expressive; curious, talkative, quick to learn", "दुबली, भावपूर्ण देह; जिज्ञासु, बातूनी, जल्दी सीखने वाले"),
+    pair("soft, round features; caring, emotional, attached to home", "कोमल, गोल चेहरा; स्नेही, भावुक, घर से जुड़े"),
+    pair("dignified, strong presence; generous, proud, a natural leader", "गरिमामय, प्रभावी उपस्थिति; उदार, स्वाभिमानी, स्वाभाविक नेता"),
+    pair("neat, youthful look; careful, analytical, helpful", "सुव्यवस्थित, युवा रूप; सावधान, विश्लेषक, सहायक"),
+    pair("balanced, graceful; fair-minded, diplomatic, sociable", "सन्तुलित, सुन्दर; न्यायप्रिय, कूटनीतिक, मिलनसार"),
+    pair("intense eyes, strong will; deep, private, determined", "गहरी आँखें, दृढ़ इच्छा; गम्भीर, निजी, दृढ़ निश्चयी"),
+    pair("tall or open look; optimistic, principled, fond of learning and travel", "लम्बा या खुला रूप; आशावादी, सिद्धान्तवादी, ज्ञान और यात्रा प्रिय"),
+    pair("lean, serious look; practical, hard-working, ambitious", "दुबली, गम्भीर छवि; व्यावहारिक, परिश्रमी, महत्वाकांक्षी"),
+    pair("tall, distinctive; independent, idealistic, humanitarian", "लम्बे, विशिष्ट; स्वतन्त्र, आदर्शवादी, मानवतावादी"),
+    pair("soft, dreamy eyes; kind, imaginative, spiritual", "कोमल, स्वप्निल आँखें; दयालु, कल्पनाशील, आध्यात्मिक"),
+]
+MOON_TRAITS = [
+    pair("quick feelings, enthusiastic, gets over things fast", "तीव्र भावनाएँ, उत्साही, बातें जल्दी भूलने वाले"),
+    pair("steady, contented, loyal in feeling", "स्थिर, सन्तुष्ट, भावना में निष्ठावान"),
+    pair("restless mind, witty, needs variety", "चंचल मन, विनोदी, विविधता चाहने वाले"),
+    pair("deeply sensitive, nurturing, moody at times", "अति संवेदनशील, पालन करने वाले, कभी मनमौजी"),
+    pair("warm-hearted, proud, likes appreciation", "उदार हृदय, स्वाभिमानी, प्रशंसा प्रिय"),
+    pair("thoughtful, a worrier at times, practical in feeling", "विचारशील, कभी चिन्तित, भावना में व्यावहारिक"),
+    pair("seeks harmony, dislikes conflict, gracious", "सामंजस्य चाहने वाले, टकराव से दूर, शालीन"),
+    pair("intense, private feelings, strong intuition", "गहरी, निजी भावनाएँ, प्रबल अन्तर्ज्ञान"),
+    pair("cheerful, frank, values freedom", "प्रसन्नचित्त, स्पष्टवादी, स्वतन्त्रता प्रिय"),
+    pair("reserved, responsible, controls feelings", "संयमी, उत्तरदायी, भावनाओं पर नियन्त्रण"),
+    pair("detached, friendly, thinks of the wider good", "तटस्थ, मित्रवत, व्यापक हित सोचने वाले"),
+    pair("compassionate, dreamy, absorbs others' moods", "करुणामय, स्वप्निल, दूसरों के भाव ग्रहण करने वाले"),
+]
+GANA_WORDS = {"Deva": pair("Deva gana: gentle, generous, refined", "देव गण: सौम्य, उदार, परिष्कृत"),
+              "Manushya": pair("Manushya gana: balanced, practical, ambitious", "मनुष्य गण: सन्तुलित, व्यावहारिक, महत्वाकांक्षी"),
+              "Rakshasa": pair("Rakshasa gana: bold, independent, strong-willed", "राक्षस गण: साहसी, स्वतन्त्र, दृढ़ इच्छा वाले")}
+VARA_WORDS = {
+    "Sunday": pair("born on Sunday (the Sun's day): self-reliant, dignified", "रविवार (सूर्य का दिन): आत्मनिर्भर, गरिमामय"),
+    "Monday": pair("born on Monday (the Moon's day): gentle, sociable", "सोमवार (चन्द्र का दिन): कोमल, मिलनसार"),
+    "Tuesday": pair("born on Tuesday (Mars's day): energetic, courageous", "मंगलवार (मंगल का दिन): ऊर्जावान, साहसी"),
+    "Wednesday": pair("born on Wednesday (Mercury's day): clever, good with words", "बुधवार (बुध का दिन): चतुर, वाक्पटु"),
+    "Thursday": pair("born on Thursday (Jupiter's day): wise, respected", "गुरुवार (गुरु का दिन): ज्ञानी, सम्मानित"),
+    "Friday": pair("born on Friday (Venus's day): artistic, pleasant", "शुक्रवार (शुक्र का दिन): कलाप्रिय, मधुर"),
+    "Saturday": pair("born on Saturday (Saturn's day): patient, hard-working", "शनिवार (शनि का दिन): धैर्यवान, परिश्रमी"),
+}
+
+
+def personality(r):
+    """The twelve personality items: section K's ten, plus birth nakshatra/pada and birth panchang."""
+    l1, moon = r.lord(1), r.signs["Moon"]
+    in1 = [p for p in r.occupants(1)]
+    most = max(range(1, 13), key=lambda h: (len(r.occupants(h)), -h))
+    rep = level(r.hscore(10) + r.strength("Sun")[0])[1]
+    spirit = r.touches("Jupiter", 9) or r.house_of("Ketu") in (9, 12) or r.hscore(12) >= 2 or r.house_of(r.lord(9)) == 12
+    talent = max(SEVEN, key=lambda p: (r.strength(p)[0], r.touches(p, 5)))
+    resp = r.strength("Saturn")[0] >= 1 or r.house_of("Saturn") in KENDRA
+    items = [
+        ("appearance", pair("Appearance and build", "रूप और शारीरिक बनावट"),
+         pair(f"{_sg(r.asc, 'en')} Lagna: {LAGNA_TRAITS[r.asc][0]}." + (f" {_pls(in1, 'en')} in the Lagna also colour "
+              f"the looks." if in1 else ""), f"{_sg(r.asc, 'hi')} लग्न: {LAGNA_TRAITS[r.asc][1]}।" +
+              (f" लग्न में {_pls(in1, 'hi')} भी रूप पर प्रभाव डालते हैं।" if in1 else ""))),
+        ("temperament", pair("Temperament and emotions", "स्वभाव और भावनाएँ"),
+         pair(f"Moon in {_sg(moon, 'en')}: {MOON_TRAITS[moon][0]}.", f"चन्द्र {_sg(moon, 'hi')} में: {MOON_TRAITS[moon][1]}।")),
+        ("intellect", pair("Intelligence and memory", "बुद्धि और स्मरण शक्ति"),
+         pair(f"Mercury ({r.strength('Mercury')[1]}) and the 5th house ({level(r.hscore(5))[1][0]}) shape the intellect.",
+              f"बुध और पंचम भाव ({level(r.hscore(5))[1][1]}) बुद्धि को आकार देते हैं।")),
+        ("communication", pair("Communication and decisions", "संवाद और निर्णय"),
+         pair(f"The 2nd house (speech) shows {level(r.hscore(2))[1][0]}; the 3rd (initiative) {level(r.hscore(3))[1][0]}.",
+              f"द्वितीय भाव (वाणी) में {level(r.hscore(2))[1][1]}; तृतीय (पहल) में {level(r.hscore(3))[1][1]}।")),
+        ("habits", pair("Habits and behaviour", "आदतें और व्यवहार"),
+         pair(f"The Lagna lord {_pl(l1, 'en')} sits in the {_hen(r.house_of(l1))} ({HOUSE_TOPIC[r.house_of(l1)][0]}), "
+              f"where much of your energy goes.", f"लग्नेश {_pl(l1, 'hi')} {_hhi(r.house_of(l1))} "
+              f"({HOUSE_TOPIC[r.house_of(l1)][1]}) में हैं, जहाँ आपकी अधिक ऊर्जा लगती है।")),
+        ("reputation", pair("Social standing and reputation", "सामाजिक प्रतिष्ठा"),
+         pair(f"The 10th house and the Sun show {rep[0]}.", f"दशम भाव और सूर्य में {rep[1]}।")),
+        ("spiritual", pair("Spiritual inclination", "आध्यात्मिक रुचि"),
+         pair("A clear spiritual leaning (Jupiter, the 9th or 12th house, or Ketu)." if spirit else
+              "Spiritual interest of the usual kind; it can grow with age.",
+              "स्पष्ट आध्यात्मिक झुकाव (गुरु, नवम या द्वादश भाव, या केतु)।" if spirit else
+              "सामान्य आध्यात्मिक रुचि; आयु के साथ बढ़ सकती है।")),
+        ("talents", pair("Talents and interests", "प्रतिभा और रुचियाँ"),
+         pair(f"The strongest planet, {_pl(talent, 'en')}, points to {CAREER[talent][0]}.",
+              f"सबसे बली ग्रह {_pl(talent, 'hi')}, {CAREER[talent][1]} की ओर संकेत करते हैं।")),
+        ("character", pair("Character and responsibility", "चरित्र और उत्तरदायित्व"),
+         pair("A strong sense of duty (Saturn well placed)." if resp else "Responsibility grows with experience.",
+              "कर्तव्य की प्रबल भावना (शनि शुभ स्थिति में)।" if resp else "अनुभव के साथ उत्तरदायित्व बढ़ता है।")),
+        ("tendencies", pair("General life tendencies", "जीवन की सामान्य प्रवृत्तियाँ"),
+         pair(f"Most planets gather in the {_hen(most)} ({HOUSE_TOPIC[most][0]}), a main stage of life.",
+              f"सबसे अधिक ग्रह {_hhi(most)} ({HOUSE_TOPIC[most][1]}) में हैं, जो जीवन का मुख्य क्षेत्र है।")),
+    ]
+    if r.moon_nak:
+        name, pada = r.moon_nak
+        g = GANA_WORDS.get(r.gana)
+        items.append(("nakshatra", pair("Birth nakshatra and pada", "जन्म नक्षत्र और चरण"),
+                      pair(f"{i18n.nakshatra(name, 'en')}, pada {pada}" + (f"; {g[0]}" if g else "") + ".",
+                           f"{i18n.nakshatra(name, 'hi')}, चरण {pada}" + (f"; {g[1]}" if g else "") + "।")))
+    vara = (r.panchang or {}).get("weekday") or (r.birth.strftime("%A") if r.birth else None)
+    vara = vara if vara in VARA_WORDS else (r.birth.strftime("%A") if r.birth else None)
+    if vara in VARA_WORDS:
+        tithi = (r.panchang or {}).get("paksha_tithi")
+        items.append(("panchang", pair("Birth panchang", "जन्म पंचांग"),
+                      pair(f"{_cap(VARA_WORDS[vara][0])}" + (f"; tithi {tithi}" if isinstance(tithi, str) else "") + ".",
+                           f"{VARA_WORDS[vara][1]}" + (f"; तिथि {i18n.terms(tithi, 'hi')}" if isinstance(tithi, str)
+                                                      else "") + "।")))
+    return [{"key": k, "title": t, "text": x} for k, t, x in items]
+
+
+# ================================================================= L. Yogas and doshas, M. Dashas
+RANK = {"full": 0, "mixed": 1, "weak": 2}
+KIND_ORDER = {"raj": 0, "mahapurusha": 1, "dhana": 2, "chandra": 3, "surya": 3, "other": 4, "challenge": 5}
+
+
+def yogas_summary(r, doshas):
+    live = [y for y in r.yogas if y.get("strength") != "cancelled"]
+    ranked = sorted(live, key=lambda y: (RANK.get(y.get("strength"), 1), KIND_ORDER.get(y.get("kind"), 4)))
+    main = [y for y in ranked if y.get("kind") in ("raj", "mahapurusha", "dhana") and y.get("strength") == "full"][:5]
+    minor = [y for y in ranked if y not in main and y.get("kind") != "challenge"]
+    hard = [y for y in ranked if y.get("kind") == "challenge"]
+    qa = [
+        _qa("Which yogas matter most?", "कौन-से योग सबसे महत्वपूर्ण हैं?",
+            (f"The most significant: {_and([y['name'][0] for y in main], 'en')}. Others ({len(minor)}) are milder."
+             if main else "No major Raj, Mahapurusha or Dhana yoga is fully formed; the chart works through steady "
+             "effort."),
+            (f"सबसे महत्वपूर्ण: {_and([y['name'][1] for y in main], 'hi')}। अन्य ({len(minor)}) हल्के हैं।" if main else
+             "कोई प्रमुख राज, महापुरुष या धन योग पूर्ण रूप से नहीं बनता; कुण्डली निरन्तर प्रयास से फल देती है।")),
+        _qa("Which doshas need attention?", "किन दोषों पर ध्यान दें?",
+            (f"{_and([d[0] for d in doshas], 'en')}." if doshas else "None of the checked doshas is active."),
+            (f"{_and([d[1] for d in doshas], 'hi')}।" if doshas else "जाँचे गए दोषों में से कोई सक्रिय नहीं।")),
+    ]
+    if hard:
+        qa.append(_qa("Any difficult yogas?", "कोई कठिन योग?", f"{_and([y['name'][0] for y in hard], 'en')}: read the "
+                      f"details in the Yogas chapter; they describe periods of strain, not fixed outcomes.",
+                      f"{_and([y['name'][1] for y in hard], 'hi')}: विवरण योग अध्याय में; ये तनाव के समय बताते हैं, "
+                      f"निश्चित परिणाम नहीं।"))
+    summary = pair(f"Yogas: {len(main)} major" + (f" ({_and([y['name'][0] for y in main[:2]], 'en')})" if main else "")
+                   + f"; doshas needing attention: {len(doshas)}.",
+                   f"योग: {len(main)} प्रमुख" + (f" ({_and([y['name'][1] for y in main[:2]], 'hi')})" if main else "")
+                   + f"; ध्यान योग्य दोष: {len(doshas)}।")
+    why = [pair(f"{y['name'][0]}: {y.get('strength')}", f"{y['name'][1]}: {y.get('strength')}") for y in ranked[:8]]
+    return topic("yogas", pair("Yogas, doshas and remedies", "योग, दोष एवं उपाय"), summary, qa, why,
+                 [pair("A yoga's name is not a promise; it acts mainly in its planets' dashas. Remedies are traditional "
+                       "upayas and do not guarantee an outcome.", "योग का नाम कोई गारंटी नहीं; यह मुख्यतः अपने ग्रहों की "
+                       "दशा में फल देता है। उपाय पारम्परिक हैं और परिणाम की गारंटी नहीं देते।")], "classical",
+                 reference=[pair("Mahapurusha yogas: BPHS ch. 75. Neechabhanga Raja Yoga: Phaladeepika ch. 7. Other "
+                                 "yogas: BPHS, Phaladeepika and Saravali as listed in the Yogas chapter.",
+                                 "महापुरुष योग: बृ.पा.हो.शा. अ. 75। नीचभंग राज योग: फलदीपिका अ. 7। अन्य योग: योग अध्याय में "
+                                 "दिए बृ.पा.हो.शा., फलदीपिका और सारावली।")])
+
+
+AREA = {1: pair("self and health", "स्वयं और स्वास्थ्य"), 2: pair("money and family", "धन और कुटुम्ब"),
+        3: pair("effort and siblings", "पराक्रम और भाई-बहन"), 4: pair("home and property", "घर और सम्पत्ति"),
+        5: pair("children and studies", "सन्तान और विद्या"), 6: pair("competition and service", "प्रतिस्पर्धा और सेवा"),
+        7: pair("marriage and partnership", "विवाह और साझेदारी"), 8: pair("change and research", "परिवर्तन और शोध"),
+        9: pair("fortune and teachers", "भाग्य और गुरु"), 10: pair("career and status", "करियर और पद"),
+        11: pair("income and gains", "आय और लाभ"), 12: pair("expenses and foreign lands", "व्यय और विदेश")}
+
+
+def _lord_areas(r, p):
+    ruled = [h for h in range(1, 13) if r.lord(h) == p]
+    sits = r.house_of(p)
+    return ruled, sits
+
+
+def dashas(r, topics):
+    md = ad = None
+    for block in r.dashas:
+        m = block.get("mahadasha") or {}
+        if m.get("start_date") and m["start_date"] <= r.now < m["end_date"]:
+            md = m
+            ad = next((a for a in block.get("antardashas") or [] if a["start_date"] <= r.now < a["end_date"]), None)
+    qa = []
+    for label, d in (("Mahadasha", md), ("Antardasha", ad)):
+        if not d:
+            continue
+        p = d["planet"]
+        ruled, sits = _lord_areas(r, p)
+        areas = list(dict.fromkeys(ruled + [sits]))
+        yogas = [y for y in r.yogas if p in y.get("planets", []) and y.get("strength") != "cancelled"]
+        st = r.strength(p)[1]
+        tone = pair("supportive", "सहायक") if r.strength(p)[0] >= 1 else pair("mixed, needing effort", "मिश्रित, परिश्रम अपेक्षित")
+        hi_label = "महादशा" if label == "Mahadasha" else "अन्तर्दशा"
+        qa.append(_qa(f"What does the current {_pl(p, 'en')} {label} bring?",
+                      f"वर्तमान {_pl(p, 'hi')} {hi_label} क्या लाती है?",
+                      f"{_when(d['start_date'], 'en')} - {_when(d['end_date'], 'en')}. It brings forward "
+                      f"{'; '.join(AREA[h][0] for h in areas)}" + (" (the houses it rules and occupies)") +
+                      f". {_pl(p, 'en')} is {st} here, so the period is {tone[0]}." +
+                      (f" It also activates {_and([y['name'][0] for y in yogas[:3]], 'en')}." if yogas else ""),
+                      f"{_when(d['start_date'], 'hi')} - {_when(d['end_date'], 'hi')}। यह "
+                      f"{'; '.join(AREA[h][1] for h in areas)} को आगे लाती है (जिन भावों के ये स्वामी हैं और जहाँ बैठे हैं)। "
+                      f"अतः यह अवधि {tone[1]} है।" +
+                      (f" यह {_and([y['name'][1] for y in yogas[:3]], 'hi')} को भी जगाती है।" if yogas else "")))
+    table = []
+    for t in topics:
+        if t["key"] in ("marriage", "career", "business", "property", "rivals") and t["timing"]:
+            table.append(pair(f"{t['title'][0]}: {t['timing'][0][0]}", f"{t['title'][1]}: {t['timing'][0][1]}"))
+    summary = (pair(f"Now: {_pl(md['planet'], 'en')} Mahadasha" + (f", {_pl(ad['planet'], 'en')} Antardasha" if ad else "")
+                    + ".", f"अभी: {_pl(md['planet'], 'hi')} महादशा" + (f", {_pl(ad['planet'], 'hi')} अन्तर्दशा" if ad else "")
+                    + "।") if md else pair("Dasha periods are listed in the Dasha chapter.", "दशाएँ दशा अध्याय में दी गई हैं।"))
+    return topic("dashas", pair("Mahadasha, Antardasha and key periods", "दशा एवं जीवन के महत्वपूर्ण काल"), summary, qa,
+                 [], [pair("Each period is read from the houses its planet rules and occupies and from its strength, "
+                           "not a generic text for every chart.", "हर अवधि उसके ग्रह के स्वामित्व वाले और स्थित भावों और "
+                           "उसके बल से पढ़ी गई है, हर कुण्डली के लिए एक जैसा पाठ नहीं।")], "tradition", table, [TRAD])
+
+
+# ================================================================= everything
+def build(**ctx):
+    """{"topics": [...], "personality": [...]} for one chart. ``ctx`` as in Reading(); ``dosha_names`` lists the
+    active doshas as (en, hi) for the yoga/dosha summary; ``historical`` drops timing and the dasha topic."""
+    _prep_swe()
+    dosha_names = ctx.pop("dosha_names", [])
+    historical = ctx.pop("historical", None)
+    r = Reading(**ctx)
+    topics = [marriage(r), career(r), business(r), wealth(r), rivals(r), property_(r), children(r), education(r),
+              foreign(r), health(r)]
+    topics.append(yogas_summary(r, dosha_names))
+    if not historical:
+        topics.append(dashas(r, topics))
+    else:
+        for t in topics:
+            t["timing"] = []
+            t["qa"] = [q for q in t["qa"] if not q["q"][0].startswith(("When", "Any delay", "When to"))]
+    return {"topics": topics, "personality": personality(r)}

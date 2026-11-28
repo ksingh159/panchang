@@ -70,6 +70,12 @@
     .yoga-box { margin-top:20px; }
     .yoga-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
     .yoga-item { background:#fffaf0; border:1px solid #e6c9a0; border-radius:6px; padding:10px; }
+    .answers { margin:16px 0; }
+    .answer-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:12px; }
+    .answer { background:#fffaf0; border:1px solid #e6c9a0; border-radius:6px; padding:10px; }
+    .answer p { margin:6px 0; }
+    .answer details summary { cursor:pointer; color:#8b4513; font-size:13px; }
+    .answer details ul { margin:6px 0 0 18px; padding:0; font-size:13px; }
     .yoga-item .pill { margin-left:6px; font-size:11px; }
     .yoga-item .muted { margin-top:2px; font-size:13px; }
     .yoga-item.dosha { border-color:#e3b0a0; }
@@ -274,6 +280,25 @@
         </div>
     </aside>
 
+    {% if chart_yogas.answers %}
+    <section class="answers">
+        <h2>🙏 {% translate "Your questions answered" %}</h2>
+        <p class="muted">{% translate "Short answers from your chart. The PDF report gives the full answer to every question, the probable timing, the reasons and the remedies." %}</p>
+        <div class="answer-grid">
+            {% for t in chart_yogas.answers %}
+            <div class="answer">
+                <strong>{{ t.title|pick }}</strong>
+                <p>{{ t.summary|pick }}</p>
+                {% if t.why %}<details><summary>{% translate "Technical details" %}</summary>
+                    <ul>{% for w in t.why %}<li>{{ w|pick }}</li>{% endfor %}</ul>
+                    {% if t.reference %}<p class="muted">{% for r in t.reference %}{{ r|pick }} {% endfor %}</p>{% endif %}
+                </details>{% endif %}
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
     <!-- Chart + Planet Info -->
     <div class="chart-section">
         <!-- Chart Container -->
@@ -313,6 +338,29 @@
         <div class="yoga-overview">
             <h3>{% translate "The chart as a whole" %}</h3>
             <ul class="yoga-facts">{% for line in chart_yogas.overview %}<li>{{ line|pick }}</li>{% endfor %}</ul>
+        </div>
+        {% endif %}
+        {% if chart_yogas.houses %}
+        <div class="yoga-overview">
+            <h3>{% translate "Your twelve houses" %}</h3>
+            <p class="muted">{% translate "Each house is read from its lord, the planets in it and aspecting it, and its natural significator, then checked in the divisional chart that rules that area of life (D9 for marriage, D10 for career, D7 for children and so on)." %}</p>
+        </div>
+        <div class="yoga-grid">
+            {% for h in chart_yogas.houses %}
+            <div class="yoga-item{% if h.verdict == 'care' %} dosha{% endif %}">
+                <strong>{{ h.house }}. {{ h.title|pick }}</strong>
+                {% if h.verdict == "strong" %}<span class="pill good">{{ h.verdict_label|pick }}</span>
+                {% elif h.verdict == "good" %}<span class="pill good">{{ h.verdict_label|pick }}</span>
+                {% elif h.verdict == "mixed" %}<span class="pill">{{ h.verdict_label|pick }}</span>
+                {% else %}<span class="pill bad">{{ h.verdict_label|pick }}</span>{% endif %}
+                <div class="muted">{{ h.sign|pick }} · {% translate "Lord" %}: {{ h.lord|pick }}{% if h.occupants %} · {% translate "Planets here" %}: {% for o in h.occupants %}{{ o|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</div>
+                <p>{{ h.text|pick }}</p>
+                <div class="yoga-sub">{% translate "Divisional chart check" %}</div>
+                <div class="muted">{{ h.varga|pick }}</div>
+                {% if h.dashas %}<div class="yoga-sub">{% translate "Most active in" %}</div>
+                <div class="muted">{% for w in h.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
+            </div>
+            {% endfor %}
         </div>
         {% endif %}
         <div class="yoga-grid">

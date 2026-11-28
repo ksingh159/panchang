@@ -25,9 +25,12 @@ class KundaliCalculator:
 
         birth_utc = birth_datetime.astimezone(pytz.UTC)
         self.jd_ut = swe.julday(birth_utc.year, birth_utc.month, birth_utc.day, 
-                               birth_utc.hour + birth_utc.minute/60.0)
+                               birth_utc.hour + birth_utc.minute/60.0 + birth_utc.second/3600.0)
 
-        self.ayanamsa = swe.get_ayanamsa_ut(self.jd_ut)
+        # True Lahiri ayanamsa (with nutation), the same value swe.FLG_SIDEREAL uses.
+        # swe.get_ayanamsa_ut() leaves nutation out, while calc_ut() positions include it,
+        # so subtracting it put the Moon up to ~17" off and moved dasha dates by up to ~2 days.
+        self.ayanamsa = swe.get_ayanamsa_ex_ut(self.jd_ut, swe.FLG_SWIEPH)[1]
 
 
         # Houses calculation
@@ -280,6 +283,9 @@ class KundaliCalculator:
             
             structured_dashas = []
             current_date = self.birth_datetime
+            # The birth mahadasha began before birth; its antardashas run from that start.
+            elapsed_years = current_dasha_duration * percent_completed
+            birth_md_start = self.birth_datetime - timedelta(days=elapsed_years * 365.25)
             
             # Calculate next 9 mahadashas (complete 120-year cycle)
             for i in range(9):
@@ -303,7 +309,20 @@ class KundaliCalculator:
                 }
                 
                 # Calculate antardashas for this mahadasha
-                antardashas = self._calculate_antardashas(current_date, duration_years, planet)
+                if i == 0:
+                    # Lay out the full mahadasha from its real start, then keep only what falls after birth
+                    antardashas = []
+                    for ad in self._calculate_antardashas(birth_md_start, total_duration, planet):
+                        if datetime.fromisoformat(ad["end_date"]) <= self.birth_datetime:
+                            continue
+                        if datetime.fromisoformat(ad["start_date"]) < self.birth_datetime:
+                            ad["start_date"] = self.birth_datetime.isoformat()
+                            ad["duration_years"] = round(
+                                (datetime.fromisoformat(ad["end_date"]) - self.birth_datetime).total_seconds()
+                                / 86400 / 365.25, 4)
+                        antardashas.append(ad)
+                else:
+                    antardashas = self._calculate_antardashas(current_date, duration_years, planet)
                 
                 structured_dashas.append({
                     "mahadasha": mahadasha_data,

@@ -19,6 +19,34 @@ def _tf():
     return TimezoneFinder()
 
 
+INDIA_STANDARD_TIME_FROM = (1906, 1, 1)    # IST was adopted on 1 Jan 1906
+INDIAN_ZONES = {"Asia/Kolkata", "Asia/Calcutta"}
+
+
+def uses_local_mean_time(aware, tzname):
+    """True when the tz database has no real standard time for this birth: before IST in India (it gives Howrah or
+    Madras mean time for the whole country), or wherever it says LMT (one city's mean time for a whole zone, e.g.
+    Berlin's for all Germany before 1893). People then kept their own town's clock, i.e. its local mean time."""
+    if tzname in INDIAN_ZONES and (aware.year, aware.month, aware.day) < INDIA_STANDARD_TIME_FROM:
+        return True
+    return aware.tzname() == "LMT"
+
+
+def localize_birth(naive, tzname, lon):
+    """An aware birth time. Before standard time, the clock was the birthplace's local mean time (longitude / 15),
+    so that offset is used instead of the zone's (capital-city) mean time. ``naive`` may already be aware."""
+    import pytz
+    from datetime import timedelta, timezone as dt_timezone
+    tz = pytz.timezone(tzname or "Asia/Kolkata")
+    if naive.tzinfo is not None:
+        naive = naive.astimezone(tz).replace(tzinfo=None)
+    aware = tz.localize(naive)
+    if lon is not None and uses_local_mean_time(aware, tzname or "Asia/Kolkata"):
+        offset = timedelta(seconds=round(float(lon) / 15 * 3600))
+        return naive.replace(tzinfo=dt_timezone(offset, "LMT"))
+    return aware
+
+
 def timezone_for(lat, lon, default="Asia/Kolkata"):
     """IANA timezone at a coordinate (historical offsets/DST are then handled by pytz)."""
     try:

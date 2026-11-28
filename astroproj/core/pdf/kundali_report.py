@@ -65,10 +65,12 @@ GANA_HI = {"Deva": "देव", "Manushya": "मनुष्य", "Rakshasa": "�
 DOSHA_INFO = {
     "mangal": (("Mangal Dosha", "मंगल दोष"),
                ("Mars in the 1st, 4th, 7th, 8th or 12th house from the Lagna, Moon or Venus is said to strain married "
-                "life. Every parihara (cancellation) rule is checked below, and the dosha is also weighed against the "
-                "partner's chart: two Manglik charts balance each other.",
+                "life. Every parihara (cancellation) rule is checked below. In Kundali Milan the partner's chart is "
+                "weighed too (two Manglik charts balance each other); that check is not part of this single-chart "
+                "report.",
                 "लग्न, चन्द्र या शुक्र से 1, 4, 7, 8 या 12वें भाव में मंगल दाम्पत्य जीवन में तनाव देता है। नीचे प्रत्येक "
-                "परिहार (भंग) नियम जाँचा गया है। जीवनसाथी की कुण्डली भी देखी जाती है: दोनों मांगलिक हों तो दोष सम हो जाता है।")),
+                "परिहार (भंग) नियम जाँचा गया है। कुण्डली मिलान में जीवनसाथी की कुण्डली भी देखी जाती है (दोनों मांगलिक हों तो दोष "
+                "सम हो जाता है); वह जाँच इस एकल कुण्डली रिपोर्ट का भाग नहीं है।")),
     "gand_mool": (("Gand Mool Dosha", "गण्ड मूल दोष"),
                   ("Birth with the Moon in Ashwini, Magha, Mula (Ketu) or Ashlesha, Jyeshtha, Revati (Mercury), the "
                    "nakshatras at the junction of water and fire signs. The Mool shanti is done when the Moon returns "
@@ -80,8 +82,12 @@ DOSHA_INFO = {
                   ("All seven planets lie on one side of the Rahu-Ketu axis: effort meets obstacles until the "
                    "dosha is pacified.", "सातों ग्रह राहु-केतु अक्ष के एक ओर हों तो प्रयासों में बाधा आती है।")),
     "pitra": (("Pitra Dosha", "पितृ दोष"),
-              ("Afflictions to the Sun or the 9th house, the house of ancestors.",
-               "सूर्य या पूर्वजों के नवम भाव पर पीड़ा।")),
+              ("Afflictions to the Sun or the 9th house, the house of ancestors. This report checks the common "
+               "signs: the Sun with Rahu or Ketu, Rahu or Ketu in the 9th house, or the Sun with Saturn there. Some "
+               "traditions weigh more factors, such as the 9th lord, so 'absent' means none of these signs is present.",
+               "सूर्य या पूर्वजों के नवम भाव पर पीड़ा। यह रिपोर्ट सामान्य लक्षण जाँचती है: सूर्य के साथ राहु या केतु, नवम भाव "
+               "में राहु या केतु, या वहाँ सूर्य के साथ शनि। कुछ परम्पराएँ नवमेश जैसे और कारक भी देखती हैं, अतः 'अनुपस्थित' का "
+               "अर्थ है कि इनमें से कोई लक्षण नहीं है।")),
     "grahan": (("Grahan Dosha", "ग्रहण दोष"),
                ("The Sun or Moon joined by Rahu or Ketu, as in an eclipse.",
                 "सूर्य या चन्द्र के साथ राहु या केतु, जैसे ग्रहण में।")),
@@ -91,8 +97,10 @@ DOSHA_INFO = {
     "shrapit": (("Shrapit Dosha", "शापित दोष"),
                 ("Saturn with Rahu: delays and heavy karmic tests.", "शनि के साथ राहु: विलम्ब और कठिन कर्म परीक्षा।")),
     "angarak": (("Angarak Dosha", "अंगारक दोष"),
-                ("Mars with Rahu: anger, haste and accidents need care.",
-                 "मंगल के साथ राहु: क्रोध, जल्दबाज़ी और दुर्घटना से सावधानी।")),
+                ("Mars with Rahu in one sign: anger, haste and accidents need care. Angarak Dosha is a later "
+                 "traditional classification; BPHS and Phaladeepika do not define it as a named yoga.",
+                 "एक राशि में मंगल के साथ राहु: क्रोध, जल्दबाज़ी और दुर्घटना से सावधानी। अंगारक दोष परवर्ती परम्परा का "
+                 "वर्गीकरण है; बृहत् पाराशर होरा शास्त्र और फलदीपिका इसे नामित योग के रूप में परिभाषित नहीं करते।")),
     "vish": (("Vish Yoga", "विष योग"),
              ("Saturn with the Moon: a heavy, anxious mind.", "चन्द्र के साथ शनि: भारी और चिन्तित मन।")),
     "kemadruma": (("Kemadruma Yoga", "केमद्रुम योग"),
@@ -130,10 +138,15 @@ REMEDIES_HI = {
 NOTES = {
     "en": [
         "Planet positions are sidereal (Lahiri ayanamsa) from the Swiss Ephemeris; houses are whole-sign from the Lagna.",
+        "Rahu and Ketu are the true nodes. Software that uses the mean node can place them up to about 1.5° away.",
+        "Two planets in one sign are joined (yuti). This report calls a joining close within 10° and wide beyond it, "
+        "and shows a dosha from a wide joining as reduced; the 10° boundary is the report's own convention, not a "
+        "classical rule. Retrograde planets keep their usual aspects; retrograde motion only adds to their strength.",
         "Divisional charts follow the Parashari definitions of Brihat Parashara Hora Shastra (the 'Traditional "
         "Parasara' options in Jagannatha Hora), the same as the charts on the website. The Hora (D2) is Jagannatha "
         "Hora's default Uma-Shambhu hora (P.V.R. Narasimha Rao's reading of Parashara); in the older Sun/Moon hora "
-        "every planet sits in Leo or Cancer.",
+        "every planet sits in Leo or Cancer. The Siddhamsha (D24) counts from Leo for planets in odd signs and from "
+        "Cancer for those in even signs (BPHS ch. 6), the reading followed by most textbooks and software.",
         "The transit chart shows the sky on the printed date over your Lagna; transits change daily.",
         "Vimshottari dasha starts from the Moon's nakshatra at birth; dates depend on an accurate birth time. "
         "A birth time off by a few minutes can move the dasha dates by weeks and change the higher divisional charts.",
@@ -147,10 +160,14 @@ NOTES = {
         "are strong; a weak or afflicted planet gives a weaker result.",
     ],
     "hi": [
+        "राहु और केतु सत्य (ट्रू) पात हैं। मध्यम (मीन) पात लेने वाले सॉफ़्टवेयर में इनकी स्थिति लगभग 1.5° तक भिन्न हो सकती है।",
+        "एक राशि में दो ग्रह युति में होते हैं। यह रिपोर्ट 10° के भीतर की युति को निकट और उससे अधिक को दूर कहती है, और दूर "
+        "की युति से बने दोष को न्यून दिखाती है; 10° की सीमा इस रिपोर्ट की अपनी परिपाटी है, शास्त्रीय नियम नहीं। वक्री ग्रहों की "
+        "दृष्टि सामान्य ही रहती है; वक्री गति केवल उनका बल बढ़ाती है।",
         "ग्रह स्थिति स्विस एफेमेरिस से निरयण (लाहिरी अयनांश) में है; भाव लग्न से सम्पूर्ण राशि पद्धति में हैं।",
         "वर्ग कुण्डलियाँ बृहत् पाराशर होरा शास्त्र की पाराशरी विधि से हैं (जगन्नाथ होरा के 'Traditional Parasara' "
         "विकल्प), वेबसाइट की कुण्डलियों के समान। होरा (D2) जगन्नाथ होरा की डिफ़ॉल्ट उमा-शम्भु होरा है (पी.वी.आर. "
-        "नरसिंह राव द्वारा पराशर की व्याख्या); पुरानी सूर्य-चन्द्र होरा में हर ग्रह सिंह या कर्क में ही आता है।",
+        "नरसिंह राव द्वारा पराशर की व्याख्या); पुरानी सूर्य-चन्द्र होरा में हर ग्रह सिंह या कर्क में ही आता है। सिद्धांश (D24) विषम राशि के ग्रहों के लिए सिंह से और सम राशि के ग्रहों के लिए कर्क से गिना जाता है (बृ.पा.हो.शा. अ. 6), जिसे अधिकांश पाठ्यपुस्तकें और सॉफ़्टवेयर मानते हैं।",
         "गोचर कुण्डली मुद्रण तिथि के आकाश को आपके लग्न पर दर्शाती है; गोचर प्रतिदिन बदलता है।",
         "विंशोत्तरी दशा जन्म के चन्द्र नक्षत्र से आरम्भ होती है; तिथियाँ सही जन्म समय पर निर्भर हैं। कुछ मिनट का "
         "अन्तर दशा तिथियों को सप्ताहों तक खिसका सकता है और सूक्ष्म वर्ग कुण्डलियाँ बदल सकता है।",
@@ -187,9 +204,17 @@ def _fmt_date(dt, lang):
 
 
 def _birth_local(k):
-    tz = pytz.timezone(k.birth_timezone or "Asia/Kolkata")
-    bd = k.birth_date
-    return bd.astimezone(tz) if bd.tzinfo else tz.localize(bd)
+    from ..utils.geo import localize_birth
+    return localize_birth(k.birth_date, k.birth_timezone, k.birth_lon)
+
+
+def _utc_label(dt):
+    """UTC+05:30, or UTC+04:38:30 for a local mean time."""
+    secs = int(dt.utcoffset().total_seconds())
+    sign, secs = ("+" if secs >= 0 else "-"), abs(secs)
+    h, rem = divmod(secs, 3600)
+    m, s = divmod(rem, 60)
+    return f"UTC{sign}{h:02d}:{m:02d}" + (f":{s:02d}" if s else "")
 
 
 def _jd(dt):
@@ -200,13 +225,19 @@ def _jd(dt):
 def _sidereal_positions(jd):
     """{planet: (longitude, speed)} sidereal Lahiri, Ketu opposite the true node, as in the kundali calculator."""
     swe.set_sid_mode(swe.SIDM_LAHIRI)
-    ayan = swe.get_ayanamsa_ut(jd)
+    ayan = swe.get_ayanamsa_ex_ut(jd, swe.FLG_SWIEPH)[1]   # true ayanamsa (with nutation), as in KundaliCalculator
     out = {}
     for name, pid in SWE_IDS.items():
         pos, _ = swe.calc_ut(jd, pid, swe.FLG_SWIEPH | swe.FLG_SPEED)
         out[name] = ((pos[0] - ayan) % 360, pos[3])
     out["Ketu"] = ((out["Rahu"][0] + 180) % 360, out["Rahu"][1])
     return out
+
+
+def retro_planets(k):
+    """Mars to Saturn retrograde at birth (the saved kundali does not store motion)."""
+    live = _sidereal_positions(_jd(_birth_local(k)))
+    return {n for n in ("Mars", "Mercury", "Jupiter", "Venus", "Saturn") if live[n][1] < 0}
 
 
 def _fit(pdf, text, width, size, style=""):
@@ -235,6 +266,10 @@ MANGAL_HI = {
     "jup_aspect": "गुरु की मंगल पर दृष्टि है", "jupiter_lagna": "लग्न में गुरु कुण्डली की रक्षा करता है",
     "venus_lagna": "लग्न में शुक्र कुण्डली की रक्षा करता है", "debilitated": "मंगल कर्क में नीच और निर्बल है",
     "combust": "मंगल सूर्य के समीप अस्त है", "moon_with": "चन्द्र मंगल के साथ है (चन्द्र-मंगल योग)",
+    "jup_with_weak": "गुरु मंगल के साथ है, पर गुरु मकर में नीच है, अतः रक्षा आंशिक है",
+    "jup_aspect_weak": "गुरु की मंगल पर दृष्टि है, पर गुरु मकर में नीच है, अतः रक्षा आंशिक है",
+    "jupiter_lagna_weak": "लग्न में गुरु रक्षा करता है, पर मकर में नीच होने से रक्षा आंशिक है",
+    "venus_lagna_weak": "लग्न में शुक्र रक्षा करता है, पर कन्या में नीच होने से रक्षा आंशिक है",
 }
 REF_HI = {"Lagna": "लग्न", "Moon": "चन्द्र", "Venus": "शुक्र"}
 REASON_HI = {
@@ -330,8 +365,12 @@ def collect(k, now):
         }
     asc_lon = (k.ascendant or {}).get("asc_sidereal")
     if asc_lon is None:
-        asc_lon = (i18n.sign_index((k.ascendant or {}).get("sign_sidereal", "Aries")) or 0) * 30
+        idx = i18n.sign_index((k.ascendant or {}).get("sign_sidereal") or "")
+        if idx is None:      # never guess a Lagna: a wrong one would make every house in the report wrong
+            raise ValueError(f"Kundali {getattr(k, 'pk', '?')} has no Lagna; recalculate it before building a report")
+        asc_lon = idx * 30 + float((k.ascendant or {}).get("degree_in_sign") or 0)
     asc_sign = int(asc_lon // 30)
+    retro = {n for n in ("Mars", "Mercury", "Jupiter", "Venus", "Saturn") if planets[n]["retro"]}
     moon = planets["Moon"]
     nak_i = int(moon["lon"] // (360 / 27))
 
@@ -363,7 +402,7 @@ def collect(k, now):
     lons = {n: planets[n]["lon"] for n in ORDER}
     doshas = individual_doshas(_DoshaChart(signs, lons, asc_sign))
     from ..utils.kundali_yogas import find_yogas, overview
-    yogas = find_yogas(signs, lons, asc_sign)
+    yogas = find_yogas(signs, lons, asc_sign, retro=retro)
     from ..utils.dosha_remedies import REMEDIES as _R, gand_mool, mangal_dosha
     mars_house = (planets["Mars"]["sign"] - asc_sign) % 12 + 1
     mangal = mangal_dosha(signs, lons, asc_sign)
@@ -383,7 +422,8 @@ def collect(k, now):
     return {
         "birth": birth, "planets": planets, "asc_lon": asc_lon, "asc_sign": asc_sign, "vargas": vargas,
         "transits": transits, "dashas": dashas, "current": current, "doshas": doshas, "yogas": yogas,
-        "yoga_overview": overview(signs, lons, asc_sign, yogas), "mars_house": mars_house,
+        "yoga_overview": overview(signs, lons, asc_sign, yogas, retro=retro), "mars_house": mars_house,
+        "historical": historical_level(birth, now),
         "sade_sati": sade_sati(moon["sign"], transits["Saturn"]["sign"]),
         "shani": _shani_periods(k, now),
         "avakhada": {
@@ -392,6 +432,55 @@ def collect(k, now):
             "yoni": YONI[nak_index(nak_name)] if nak_index(nak_name) is not None else "",
         },
     }
+
+
+def life_answers(k, data, now):
+    """The customer questions (marriage, career ...) for this report, from the data collect() already gathered."""
+    from ..utils import life_questions
+    planets = data["planets"]
+    signs = {n: planets[n]["sign"] for n in ORDER}
+    lons = {n: planets[n]["lon"] for n in ORDER}
+    retro = {n for n in ("Mars", "Mercury", "Jupiter", "Venus", "Saturn") if planets[n]["retro"]}
+    found = data["doshas"]
+    names = []
+    for key, (title, _about) in DOSHA_INFO.items():
+        d = found.get(key)
+        if d and d.get("present") and not d.get("cancelled"):
+            names.append((title[0] + (" (reduced)" if d.get("severity") == "low" else ""),
+                          title[1] + (" (न्यून)" if d.get("severity") == "low" else "")))
+    a = data["avakhada"]
+    return life_questions.build(
+        signs=signs, lons=lons, asc=data["asc_sign"], asc_lon=data["asc_lon"], retro=retro, dashas=data["dashas"],
+        birth=data["birth"], now=now, kind=getattr(k, "kundali_type", "groom"),
+        mangal=(found.get("mangal") or {}).get("mangal"), yogas=data["yogas"], moon_nak=(a["nak"], a["pada"]),
+        gana=a.get("gana"), birth_panchang=_birth_panchang(k, data["birth"]), dosha_names=names,
+        historical=data.get("historical"))
+
+
+HISTORICAL_LIKELY, HISTORICAL_CERTAIN = 125, 130     # years since birth
+
+
+def historical_level(birth, now):
+    """None for a living person's chart; 'likely' from 125 years after birth, 'certain' from 130.
+    A shorter-lived person cannot be detected this way; their chart reads as a living one."""
+    years = (now.date() - birth.date()).days / 365.25
+    return "certain" if years >= HISTORICAL_CERTAIN else "likely" if years >= HISTORICAL_LIKELY else None
+
+
+HISTORICAL_TEXT = {
+    "likely": ("This chart may be historical: the birth date is more than 125 years ago. Current-life predictions "
+               "are left out (the running dasha, Sade Sati now and the life-stage plans). Dasha and transit dates "
+               "beyond a lifetime are astronomical extensions, not predictions.",
+               "यह कुण्डली ऐतिहासिक हो सकती है: जन्म तिथि 125 वर्ष से अधिक पुरानी है। वर्तमान जीवन के फलकथन (चल रही दशा, "
+               "अभी की साढ़े साती और जीवन-चरण की योजनाएँ) छोड़ दिए गए हैं। जीवनकाल के बाद की दशा और गोचर तिथियाँ केवल "
+               "खगोलीय गणना हैं, फलकथन नहीं।"),
+    "certain": ("This is a historical chart: the birth date is more than 130 years ago. Current-life predictions "
+                "are left out (the running dasha, Sade Sati now and the life-stage plans). Dasha and transit dates "
+                "beyond a lifetime are astronomical extensions, not predictions.",
+                "यह ऐतिहासिक कुण्डली है: जन्म तिथि 130 वर्ष से अधिक पुरानी है। वर्तमान जीवन के फलकथन (चल रही दशा, अभी "
+                "की साढ़े साती और जीवन-चरण की योजनाएँ) छोड़ दिए गए हैं। जीवनकाल के बाद की दशा और गोचर तिथियाँ केवल "
+                "खगोलीय गणना हैं, फलकथन नहीं।"),
+}
 
 
 def _shani_periods(k, now):
@@ -417,6 +506,62 @@ def _birth_panchang(k, birth):
 # Chapters
 # ---------------------------------------------------------------------------
 
+def _chapter_you(pdf, data, lang, number):
+    pk = lambda pair: i18n.pick(pair, lang)
+    intro = ("Twelve sides of your nature, read from the Lagna, the Moon, the birth nakshatra and the birth "
+             "panchang. They are tendencies, never a judgement of character from one placement."
+             if lang == "en" else
+             "आपके स्वभाव के बारह पक्ष, लग्न, चन्द्र, जन्म नक्षत्र और जन्म पंचांग से। ये प्रवृत्तियाँ हैं, किसी एक ग्रह स्थिति "
+             "से चरित्र का निर्णय नहीं।")
+    pdf.chapter(number, i18n.w("ch_you", lang), intro)
+    for item in data["life"]["personality"]:
+        pdf.need(16)
+        pdf.h3(pk(item["title"]))
+        pdf.para(pk(item["text"]), size=9.8, align="L")
+
+
+ANSWER_WORDS = {
+    "en": {"timing": "Probable timing", "why": "Why the chart says this", "keep": "Keep in mind",
+           "basis": "Basis"},
+    "hi": {"timing": "सम्भावित समय", "why": "कुण्डली ऐसा क्यों कहती है", "keep": "ध्यान रखें", "basis": "आधार"},
+}
+
+
+def _chapter_answers(pdf, data, lang, number):
+    """The customer questions, each with a short answer first and the planetary reasons after it."""
+    pk = lambda pair: i18n.pick(pair, lang)
+    W = ANSWER_WORDS[lang]
+    intro = ("The questions people most often ask, answered from your chart. Each answer comes first in plain "
+             "words; the planetary reasons, timing and the basis of each rule follow it. Indications raise or lower "
+             "the chance of a result; they are not promises."
+             if lang == "en" else
+             "लोग जो प्रश्न सबसे अधिक पूछते हैं, आपकी कुण्डली से उनके उत्तर। हर उत्तर पहले सरल शब्दों में है; उसके बाद "
+             "ग्रहों के कारण, समय और हर नियम का आधार। संकेत फल की सम्भावना बढ़ाते या घटाते हैं; ये वादे नहीं हैं।")
+    pdf.chapter(number, i18n.w("ch_answers", lang), intro)
+    for t in data["life"]["topics"]:
+        pdf.need(45)
+        pdf.h2(pk(t["title"]))
+        pdf.callout("", pk(t["summary"]), color=MAROON)
+        for q in t["qa"]:
+            pdf.need(14)
+            pdf.para(pk(q["q"]), size=10, style="B", color=MAROON, align="L")
+            pdf.para(pk(q["a"]), size=9.8, align="L")
+        if t["timing"]:
+            pdf.need(14)
+            pdf.h3(W["timing"])
+            pdf.bullets([pk(x) for x in t["timing"]], size=9.4, color=GREEN)
+        if t["why"]:
+            pdf.h3(W["why"])
+            pdf.bullets([pk(x) for x in t["why"]], size=8.6, color=MUTED)
+        if t["caveats"]:
+            pdf.h3(W["keep"])
+            pdf.bullets([pk(x) for x in t["caveats"]], size=8.8, color=SAFFRON)
+        if t["reference"]:
+            pdf.para(W["basis"] + ": " + " ".join(pk(x) for x in t["reference"]), size=8, style="I", color=MUTED,
+                     align="L")
+        pdf.ln(2)
+
+
 def _month_key(k):
     """The owner's lunar month system (profile setting); Purnimanta by default, as in Kashi."""
     profile = getattr(getattr(k, "user", None), "profile", None)
@@ -430,7 +575,9 @@ def _chapter_birth(pdf, k, data, lang):
     pdf.kv_table([
         (L("name"), k.name),
         (L("birth_date"), _fmt_date(b, lang) + f"  ({i18n.terms(b.strftime('%A'), lang)})"),
-        (L("birth_time"), b.strftime("%H:%M") + f"  (UTC{b.strftime('%z')[:3]}:{b.strftime('%z')[3:]})"),
+        (L("birth_time"), b.strftime("%H:%M") + f"  ({_utc_label(b)})" +
+         (("  · local mean time of the birthplace (before standard time)" if lang == "en" else
+           "  · जन्म स्थान का स्थानीय माध्य समय (मानक समय से पहले)") if b.tzname() == "LMT" else "")),
         (L("birth_place"), k.birth_place),
         (L("coords"), f"{k.birth_lat:.4f}°, {k.birth_lon:.4f}°"),
         (L("timezone"), k.birth_timezone),
@@ -459,9 +606,9 @@ def _chapter_birth(pdf, k, data, lang):
     ])
 
 
-def _chapter_planets(pdf, data, lang):
+def _chapter_planets(pdf, data, lang, number=2):
     L = lambda key: i18n.w(key, lang)
-    pdf.chapter(2, L("ch_planets"))
+    pdf.chapter(number, L("ch_planets"))
     planets = data["planets"]
     asc = data["asc_sign"]
     cards = [("Ascendant", {"lon": data["asc_lon"], "sign": asc, "nakshatra": i18n.NAKSHATRAS[int(data["asc_lon"] // (360 / 27))][0],
@@ -529,10 +676,10 @@ def _chapter_planets(pdf, data, lang):
                     L("dignity")], rows, widths=(17, 19, 22, 34, 12, 18, 22, 26), size=8.2)
 
 
-def _chapter_lagna(pdf, data, lang):
+def _chapter_lagna(pdf, data, lang, number=3):
     L = lambda key: i18n.w(key, lang)
     size = 80
-    pdf.chapter(3, L("ch_lagna"), min_space=size + 45)
+    pdf.chapter(number, L("ch_lagna"), min_space=size + 45)
     pdf.need(size + 22)
     placements = {n: (p["sign"], p["retro"]) for n, p in data["planets"].items()}
     y = pdf.get_y() + 2
@@ -561,10 +708,14 @@ def _chapter_vargas(pdf, data, lang, number=7):
     from ..utils import varga
     L = lambda key: i18n.w(key, lang)
     intro = ("Each divisional chart magnifies one area of life. Read a planet's strength in the Rashi chart "
-             "together with its place in the varga for that subject. A planet in the same sign as in the Rashi "
-             "chart is vargottama and gains strength." if lang == "en" else
+             "together with its place in the varga for that subject. A planet in the same sign in the Rashi and the "
+             "Navamsha (D9) is vargottama and gains strength; in the other vargas a planet in its Rashi sign is "
+             "marked 'same as D1'. The finer charts (D16 and above) change within minutes of birth time, so trust "
+             "them only when the birth time is exact." if lang == "en" else
              "प्रत्येक वर्ग कुण्डली जीवन के एक क्षेत्र को सूक्ष्मता से दिखाती है। ग्रह का बल राशि कुण्डली और "
-             "सम्बन्धित वर्ग दोनों में देखें। राशि कुण्डली वाली ही राशि में स्थित ग्रह वर्गोत्तम होकर बली होता है।")
+             "सम्बन्धित वर्ग दोनों में देखें। राशि और नवमांश (D9) में एक ही राशि में स्थित ग्रह वर्गोत्तम होकर बली होता है; "
+             "अन्य वर्गों में राशि कुण्डली वाली राशि को 'D1 जैसी' लिखा गया है। सूक्ष्म वर्ग (D16 और ऊपर) जन्म समय के कुछ "
+             "मिनटों में बदल जाते हैं, अतः इन पर तभी भरोसा करें जब जन्म समय सटीक हो।")
     pdf.chapter(number, L("ch_vargas"), intro)
     keys = [k for k in i18n.VARGAS if k != "d1"]
     size = 66
@@ -576,6 +727,7 @@ def _chapter_vargas(pdf, data, lang, number=7):
     block_h = 9 + size + 6
     planets = data["planets"]
     vargottama = "Vargottama" if lang == "en" else "वर्गोत्तम"
+    same_d1 = "Same as D1" if lang == "en" else "D1 जैसी"
     for key in keys:
         factor = i18n.VARGA_FACTORS[key]
         v = data["vargas"][key]
@@ -602,7 +754,8 @@ def _chapter_vargas(pdf, data, lang, number=7):
             sign = v["placements"][name][0]
             dign = _dignity(name, sign, lang)
             if sign == planets[name]["sign"]:
-                dign = f"{dign}, {vargottama}" if dign else vargottama
+                mark = vargottama if key == "d9" else same_d1
+                dign = f"{dign}, {mark}" if dign else mark
             retro = v["placements"][name][1] and name not in ("Rahu", "Ketu")
             rows.append((i18n.planet(name, lang) + ("*" if retro else ""), sign,
                          varga.varga_degree(planets[name]["lon"], factor), (sign - v["asc"]) % 12 + 1, dign, name))
@@ -636,6 +789,18 @@ def _chapter_vargas(pdf, data, lang, number=7):
         pdf.line(table_x, bottom, table_x + table_w, bottom)
         pdf.set_text_color(*INK)
         pdf.set_y(top + block_h)
+        if key == "d2":
+            sun_h = [i18n.planet(n, lang) for n in ORDER if varga.parashari_hora(planets[n]["lon"]) == 4]
+            moon_h = [i18n.planet(n, lang) for n in ORDER if varga.parashari_hora(planets[n]["lon"]) == 3]
+            pdf.para(("The chart above is the Uma-Shambhu hora (Jagannatha Hora's default). In the classical "
+                      "Sun/Moon hora (BPHS 6.5-6) every planet falls in Leo or Cancer: "
+                      f"Sun's hora (Leo): {', '.join(sun_h) or '-'}; Moon's hora (Cancer): {', '.join(moon_h) or '-'}.")
+                     if lang == "en" else
+                     ("ऊपर की कुण्डली उमा-शम्भु होरा है (जगन्नाथ होरा का डिफ़ॉल्ट)। शास्त्रीय सूर्य-चन्द्र होरा (बृ.पा.हो.शा. "
+                      "6.5-6) में हर ग्रह सिंह या कर्क में आता है: "
+                      f"सूर्य की होरा (सिंह): {', '.join(sun_h) or '-'}; चन्द्र की होरा (कर्क): {', '.join(moon_h) or '-'}।"),
+                     size=8.6, color=MUTED, align="L")
+            pdf.ln(2)
     pdf.font(8, "I")
     pdf.set_text_color(*MUTED)
     pdf.cell(0, 4, "* " + L("retro"), new_x="LMARGIN", new_y="NEXT")
@@ -664,7 +829,12 @@ def _chapter_transit(pdf, data, lang, now, number=6):
                      L("retro") if t["retro"] else L("direct")])
     pdf.grid_table([L("planet"), L("sign"), L("degree"), L("from_lagna"), L("from_moon"), L("motion")], rows,
                    widths=(28, 30, 30, 28, 28, 26), size=8.8)
-    pdf.callout(L("sade_sati"), _sade_sati_text(data["sade_sati"], lang), color=SAFFRON)
+    if data["historical"]:
+        pdf.para("The sky on the printed date only, for reference; it is not a prediction for a historical chart."
+                 if lang == "en" else "केवल मुद्रण तिथि का आकाश, सन्दर्भ के लिए; ऐतिहासिक कुण्डली के लिए यह फलकथन नहीं है।",
+                 size=9, color=MUTED, align="L")
+    else:
+        pdf.callout(L("sade_sati"), _sade_sati_text(data["sade_sati"], lang), color=SAFFRON)
 
 
 def _sade_sati_text(text, lang):
@@ -704,11 +874,13 @@ def _chapter_shani(pdf, k, data, lang, number=8):
         if len(p["phases"]) > 1:
             parts = [(f"{pk(p['kind'])} · {pk(ph['name'])}", ph["start"], ph["end"]) for ph in p["phases"]]
         for label, a, b in parts:
-            if p["running"]:
+            if p["running"] and not data["historical"]:
                 hi.add(len(rows))
             rows.append([label, _fmt_date(a, lang), _fmt_date(b, lang), f"{_years(data, a)}-{_years(data, b)}"])
     pdf.grid_table(["Period" if lang == "en" else "अवधि", i18n.w("starts", lang), i18n.w("ends", lang), age], rows,
                    widths=(80, 34, 34, 22), size=8.6, highlight=hi)
+    if data["historical"]:      # the lifetime table stays; plans for 'now' and 'later' do not apply
+        return
 
     nxt = G.next_period(periods)
     if nxt:
@@ -751,6 +923,10 @@ def _chapter_shani(pdf, k, data, lang, number=8):
     pdf.bullets([pk(t) for t in G.REMEDIES], size=9.4, color=SAFFRON)
 
 
+DASHA_YEARS = {"Ketu": 7, "Venus": 20, "Sun": 6, "Moon": 10, "Mars": 7, "Rahu": 18, "Jupiter": 16, "Saturn": 19,
+               "Mercury": 17}
+
+
 def _years(data, d):
     b = data["birth"].date()
     return d.year - b.year - ((d.month, d.day) < (b.month, b.day))
@@ -764,7 +940,7 @@ def _chapter_dasha(pdf, data, lang, number=5):
              "विंशोत्तरी दशा 120 वर्षों को नौ ग्रहों में बाँटती है, जो जन्म के चन्द्र नक्षत्र के स्वामी से आरम्भ होती है। "
              "प्रत्येक महादशा में नौ अन्तर्दशाएँ और प्रत्येक अन्तर्दशा में नौ प्रत्यन्तर दशाएँ होती हैं।")
     pdf.chapter(number, L("ch_dasha"), intro)
-    cur = data["current"]
+    cur = {} if data["historical"] else data["current"]
     if cur.get("md"):
         md, ad, pd = cur["md"], cur.get("ad"), cur.get("pd")
         text = f"{L('mahadasha')}: {i18n.planet(md['planet'], lang)} ({_fmt_date(md['start_date'], lang)} - " \
@@ -783,20 +959,29 @@ def _chapter_dasha(pdf, data, lang, number=5):
         md = block.get("mahadasha") or {}
         if md.get("start_date") and md.get("end_date"):
             segs.append(((md["end_date"] - md["start_date"]).days, PLANET_COLORS.get(md.get("planet"), MAROON),
-                         i18n.planet_abbr(md["planet"], lang), f"{md['start_date'].year % 100:02d}-{md['end_date'].year % 100:02d}"))   # %y fails before 1900 on Windows
+                         i18n.planet_abbr(md["planet"], lang), f"'{md['start_date'].year % 100:02d}-'{md['end_date'].year % 100:02d}"))   # %y fails before 1900 on Windows
     if segs:
         first, last = data["dashas"][0]["mahadasha"], data["dashas"][-1]["mahadasha"]
         pdf.timeline(segs, _fmt_date(first["start_date"], lang), _fmt_date(last["end_date"], lang))
     rows, hi = [], set()
     for i, block in enumerate(data["dashas"]):
         md = block.get("mahadasha") or {}
-        if md.get("is_current"):
+        if md.get("is_current") and not data["historical"]:
             hi.add(i)
         rows.append([i18n.planet(md.get("planet", ""), lang), _fmt_date(md.get("start_date"), lang),
                      _fmt_date(md.get("end_date"), lang), f"{md.get('duration_years', 0):.1f}",
                      i18n.pick(DASHA_THEME.get(md.get("planet"), ("", "")), lang)])
     pdf.grid_table([L("mahadasha"), L("starts"), L("ends"), L("years"), L("read_for")], rows,
                    widths=(22, 24, 24, 13, 87), size=8.2, highlight=hi)
+    first = (data["dashas"][0].get("mahadasha") or {}) if data["dashas"] else {}
+    full = DASHA_YEARS.get(first.get("planet"))
+    if full and first.get("duration_years", full) < full - 0.01:
+        left = first["duration_years"]
+        left = f"{left:.2f}" if round(left, 1) >= full else f"{left:.1f}"   # 9.98 of 10, not 10.0 of 10
+        pdf.para(f"The {first['planet']} Mahadasha had already begun before birth; the table shows only the "
+                 f"balance left at birth ({left} of its {full} years)." if lang == "en" else
+                 f"{i18n.planet(first['planet'], 'hi')} महादशा जन्म से पहले ही आरम्भ हो चुकी थी; तालिका में जन्म के समय "
+                 f"शेष भाग ({full} में से {left} वर्ष) दिया है।", size=8.6, color=MUTED, align="L")
 
     if cur.get("pds"):
         pdf.h2(f"{L('pratyantar')}: {i18n.planet(cur['md']['planet'], lang)} / {i18n.planet(cur['ad']['planet'], lang)}")
@@ -890,8 +1075,11 @@ def _chapter_dosha(pdf, data, lang, number=4):
             pdf.font(9.4, "B")
             pdf.cell(0, 5, L("why"), new_x="LMARGIN", new_y="NEXT")
             reasons = d.get("reasons") or []
-            if lang == "hi":
-                reasons = [REASON_HI.get(r, r) for r in reasons]
+            if lang == "hi" and key not in ("mangal", "gand_mool"):     # those two get their own Hindi below
+                from django.utils import translation
+                from ..utils import milan_hi
+                with translation.override("hi"):                     # planet names come from the Hindi catalogue
+                    reasons = [REASON_HI.get(r) or milan_hi.sentence(r) for r in reasons]
             if key == "mangal":
                 reasons = mangal_reasons_text(d["mangal"], lang)
             elif key == "gand_mool" and lang == "hi":
@@ -974,6 +1162,7 @@ def build(k, *, lang, licensee, email, order_ref, now=None):
     tz = pytz.timezone(k.birth_timezone or "Asia/Kolkata")
     now = now or datetime.now(tz)
     data = collect(k, now)
+    data["life"] = life_answers(k, data, now)
     title = i18n.w("kundali_title", lang)
     pdf = Book(lang=lang, title=f"{title} - {k.name}", running_title=f"{title} · {k.name}", licensee=licensee,
                email=email, order_ref=order_ref, printed_on=_fmt_date(now, lang))
@@ -987,18 +1176,24 @@ def build(k, *, lang, licensee, email, order_ref, now=None):
     ], images=["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"])
     pdf.contents_page()
     _chapter_birth(pdf, k, data, lang)
-    _chapter_planets(pdf, data, lang)
-    _chapter_lagna(pdf, data, lang)
-    _chapter_yoga(pdf, data, lang)       # yogas and doshas straight after the main chart and planets
-    _chapter_dosha(pdf, data, lang, number=5)
-    _chapter_dasha(pdf, data, lang, number=6)
-    _chapter_transit(pdf, data, lang, now, number=7)
-    _chapter_shani(pdf, k, data, lang, number=8)
-    _chapter_vargas(pdf, data, lang, number=9)     # divisional charts last
+    if data["historical"]:
+        pdf.callout("Historical chart" if lang == "en" else "ऐतिहासिक कुण्डली",
+                    i18n.pick(HISTORICAL_TEXT[data["historical"]], lang), color=MAROON)
+    # For the customer first: who you are and the questions people ask; the pandit's technical chapters after.
+    _chapter_you(pdf, data, lang, number=2)
+    _chapter_answers(pdf, data, lang, number=3)
+    _chapter_planets(pdf, data, lang, number=4)
+    _chapter_lagna(pdf, data, lang, number=5)
+    _chapter_yoga(pdf, data, lang, number=6)
+    _chapter_dosha(pdf, data, lang, number=7)
+    _chapter_dasha(pdf, data, lang, number=8)
+    _chapter_transit(pdf, data, lang, now, number=9)
+    _chapter_shani(pdf, k, data, lang, number=10)
+    _chapter_vargas(pdf, data, lang, number=11)     # divisional charts last
     pdf.font(10)
     notes_h = sum(len(pdf.multi_cell(pdf.body_w - 5, 5.3, n, dry_run=True, output="LINES")) * 5.3 + 1.6
                   for n in NOTES[lang])
-    pdf.chapter(10, i18n.w("ch_notes", lang), min_space=notes_h + 75)   # the notes and colophon stay together
+    pdf.chapter(12, i18n.w("ch_notes", lang), min_space=notes_h + 75)   # the notes and colophon stay together
     pdf.bullets(NOTES[lang], size=10)
     pdf.colophon()
     raw = bytes(pdf.output())
