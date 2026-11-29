@@ -3689,3 +3689,80 @@ class ReportRepetitionTests(TestCase):
             if re.search(r"\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu|Lagna)\b", t):
                 self.assertIn(" · ", t, t)
         self.assertLessEqual(sum(t.count("समर्थन") for t in drawn), 8)
+
+
+class ReleaseFixTests(TestCase):
+    """Final release fixes (29 Nov 2026): one strength scale everywhere a planet's strength is printed, the nearer
+    window first unless the later one is clearly stronger, and no awkward joiners."""
+
+    FAMOUS = dict(CompositionTests.CHARTS, sonia=("1946-12-09 21:30", 45.7833, 11.5833, "bride"))
+    PROFILES = CompositionTests.PROFILES
+    _full = ReportSectionsTests._full
+    _cache = {}
+
+    def reports(self):
+        if not ReleaseFixTests._cache:
+            for key in ("sonia", "t25", "t17", "diana", "jobs", "obama", "amitabh", "t33", "t45"):
+                ReleaseFixTests._cache[key] = self._full(key)
+        return ReleaseFixTests._cache
+
+    def test_printed_strength_matches_the_judgement_layer(self):
+        from core.interpret import judge
+        from core.pdf import kundali_report as kr
+        from core.pdf import i18n
+        from core.utils.kundali_yogas import STRENGTH_LABEL, STRENGTH_WORD, strength_word
+        from core.utils.life_questions import Reading
+        seven = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn")
+        hi_name = {i18n.planet(p, "hi"): p for p in seven}
+        hi_word = {v[1]: k for k, v in STRENGTH_WORD.items()}
+        checked = 0
+        for key, (life, data, k) in self.reports().items():
+            pl = data["planets"]
+            r = Reading({n: pl[n]["sign"] for n in kr.ORDER}, {n: pl[n]["lon"] for n in kr.ORDER}, data["asc_sign"])
+            texts = [x for t in life["topics"] for x in t["why"]]
+            texts += [n for y in data["yogas"] for n in y.get("strength_notes") or []]
+            for en, hi in texts:
+                for p, word, state in re.findall(r"\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn): "
+                                                 r"(strong|good|average|weakened|weak) \((.)", en):
+                    self.assertEqual(word, strength_word(judge.strength_value(r, p)), (key, en))
+                    self.assertIn(f"{p}: {word} ({STRENGTH_LABEL[judge.strength_state(r, p)][0]},", en, key)
+                    checked += 1
+                for name, word in re.findall(r"(\S+): (" + "|".join(hi_word) + r") \(", hi):
+                    if name in hi_name:
+                        self.assertEqual(hi_word[word], strength_word(judge.strength_value(r, hi_name[name])), (key, hi))
+                        checked += 1
+            for p in seven:                       # the planet table's dignity column, both languages
+                st = judge.strength_state(r, p)
+                base = st[:-len("_combust")] if st.endswith("_combust") else st
+                for i, lang in ((0, "en"), (1, "hi")):
+                    self.assertTrue(kr._dignity(p, pl[p]["sign"], lang, kr._d1_state(data, p))
+                                    .startswith(kr.DIGNITY_SHORT[base][i]), (key, p, lang))
+        self.assertGreater(checked, 60)
+        t25 = self.reports()["t25"][0]
+        why = " ".join(x[0] for t in t25["topics"] for x in t["why"])
+        self.assertIn("Venus: weakened (in an enemy's sign, Cancer)", why)
+        self.assertNotIn("Venus: average (in Cancer)", why)
+
+    def test_nearer_window_first_unless_the_later_is_clearly_stronger(self):
+        later_seen = 0
+        for key, (life, data, k) in self.reports().items():
+            for t in life["topics"]:
+                ws = t.get("windows") or []
+                if len(ws) < 2:
+                    continue
+                if ws[0]["start"] > ws[1]["start"]:
+                    self.assertTrue(ws[0]["later_stronger"], (key, t["key"], ws))
+                    self.assertRegex(t["opening"][0], r"later, in \d{4}|comes later, in \d{4}|the later one",
+                                     (key, t["key"]))
+                    self.assertRegex(t["opening"][0], r"nearer", (key, t["key"]))
+                    later_seen += 1
+                else:
+                    self.assertFalse(ws[0]["later_stronger"], (key, t["key"]))
+        self.assertGreater(later_seen, 0)
+
+    def test_no_awkward_joiners(self):
+        for key, (life, data, k) in self.reports().items():
+            for t in life["topics"]:
+                for x in [t.get("opening", ("", ""))[0]] + [q["para"][0] for q in t["qa"] if q.get("para")]:
+                    self.assertNotRegex(x, r"the plain step for your \d+\w\w house", key)
+                    self.assertNotRegex(x, r"as your \d+\w\w house( of [^,]+)?, under \w+, shows", key)

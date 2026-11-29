@@ -178,3 +178,14 @@ be reversed quickly.
     translated (पूर्ण, आंशिक ...); Scorpio "निजी" -> "अंतर्मुखी"; cover label "प्रस्तुत:" above the name. A test builds
     the Hindi PDF and checks every drawn string: English is allowed only for the customer's own details, the time
     zone, the bilingual planet headings ("चन्द्र · Moon") and the quoted Jagannatha Hora option 'Traditional Parasara'.
+51. **One strength scale** (release fix, 29 Nov 2026): `kundali_yogas.dignity_state()` is the only planet-strength
+    state (dignity incl. friend/neutral/enemy, moolatrikona, cancelled debility, combustion); the judgement layer
+    and every printed strength use it, with the word from the judgement value: strong +1, good +0.5, average 0,
+    weakened -0.5, weak -1 ("Venus: weakened (in an enemy's sign, Cancer)"). The "Why" bullets, the yoga
+    chapter's strength notes and the planet table's dignity column all print it. The yoga formation rules keep
+    their legacy labels internally so no yoga verdict changes. A test checks the printed word against the
+    judgement layer for 9 charts in English and Hindi.
+52. **Window order:** the nearer of the two windows comes first, unless the later one is clearly stronger (its own
+    lord, or the two lords together, score higher); then the opening says "the strongest window is later, in
+    <years>; a nearer one comes in <years>".
+53. Joiners "the plain step for your Nth house" and "as your Nth house, under <planet>, shows" removed.

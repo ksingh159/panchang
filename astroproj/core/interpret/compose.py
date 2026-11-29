@@ -985,10 +985,17 @@ def opening(r, t, historical=False):
             kind = "health" if topic == "health" else "main"
             if windows:
                 w1, d1 = _window_text(windows[0], lang, r)
+                later = windows[0].get("later_stronger") and len(windows) > 1
                 shared = kind == "main" and _shared_before(r, topic, windows[0].get("key")) >= 2
-                sents.append(_end(_cap(fill(pick(r, qid, "open", frames["open_main_shared" if shared else
-                                                                         f"open_{kind}"])[i],
-                                            {"win": w1, "dasha": d1, "area": area})), lang))
+                if later:          # final release fix 2: name both, the later one as the strongest
+                    _, d2 = _window_text(windows[1], lang, r)
+                    sents.append(_end(_cap(fill(pick(r, qid, "open", frames[f"open_{kind}_later"])[i],
+                                                {"years1": _years(windows[0]), "dasha1": d1, "area": area,
+                                                 "years2": _years(windows[1]), "dasha2": d2})), lang))
+                else:
+                    sents.append(_end(_cap(fill(pick(r, qid, "open", frames["open_main_shared" if shared else
+                                                                             f"open_{kind}"])[i],
+                                                {"win": w1, "dasha": d1, "area": area})), lang))
                 # the reconciling sentence follows the main window it is about, before any backup
                 if topic == "health" and windows[0].get("key") in others:
                     sents.append(_end(_cap(fill(pick(r, qid, "reconcile", frames["reconcile_from_health"])[i],
@@ -997,7 +1004,7 @@ def opening(r, t, historical=False):
                 elif windows[0].get("key") in health:
                     sents.append(_end(_cap(fill(pick(r, qid, "reconcile", frames["reconcile_with_health"])[i],
                                                 {"years": _years(windows[0])})), lang))
-                if len(windows) > 1:
+                if len(windows) > 1 and not later:
                     w2, d2 = _window_text(windows[1], lang, r)
                     sents.append(_end(_cap(fill(pick(r, qid, "backup", frames[f"open_{kind}_backup"])[i],
                                                 {"win": w2, "dasha": d2, "area": area})), lang))

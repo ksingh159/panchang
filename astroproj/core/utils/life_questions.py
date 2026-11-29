@@ -147,8 +147,8 @@ class Reading:
         """(score, label) of a planet's dignity: strong 2, good 1, average/mixed 0, weak -1."""
         if p not in SEVEN:
             return 0, "average"
-        label = planet_strength(self.ch, p)[0]
-        return {"strong": 2, "good": 1, "average": 0, "mixed": 0, "weak": -1}.get(label, 0), label
+        label = planet_strength(self.ch, p)[0]          # the judgement layer's scale (final release fix 1)
+        return {"strong": 2, "good": 1, "average": 0, "weakened": -1, "weak": -1}[label], label
 
     def hscore(self, h):
         return self.houses[h - 1]["score"] if self.houses else 0
@@ -211,7 +211,16 @@ class Reading:
             return (-w["pts_ad"], -w["score"], 0 if w["start"] <= soon else 1, -w["link"], shared, -st, w["start"])
 
         def select(found):
-            return sorted(found, key=rank)[:limit]
+            """The best two by rank, then the nearer one first unless the later one is clearly stronger (its own
+            lord, or the two lords together, score higher): then it stays first, marked "later_stronger"."""
+            top = [dict(w) for w in sorted(found, key=rank)[:limit]]
+            if len(top) == 2 and top[1]["start"] < top[0]["start"]:
+                a, b = top
+                if (a["pts_ad"], a["score"]) > (b["pts_ad"], b["score"]):
+                    a["later_stronger"] = True
+                else:
+                    top = [b, a]
+            return top
 
         floor = self.birth + timedelta(days=365.25 * min_age) if (min_age and self.birth) else None
         raw = select([dict(w, start=max(w["start"], floor)) if floor else w for w in cands
@@ -505,7 +514,7 @@ def marriage(r):
     if r.house_of(lord7) in DUSTHANA:
         delay.append(pair(f"7th lord {_pl(lord7, 'en')} sits in the {_hen(r.house_of(lord7))}",
                           f"सप्तमेश {_pl(lord7, 'hi')} {_hhi(r.house_of(lord7))} में"))
-    if r.strength("Venus")[1] in ("weak", "mixed"):
+    if r.strength("Venus")[1] in ("weak", "weakened"):
         delay.append(pair("Venus is not fully strong", "शुक्र पूर्ण बली नहीं"))
     if any(p in GENTLE for p in occ7) or "Jupiter" in r.aspecting(7):
         early.append(pair("a gentle planet or Jupiter's aspect supports the 7th house",
@@ -1673,7 +1682,8 @@ def _window_record(r, w):
     from ..interpret.stages import age_at
     return {"md": w["md"], "ads": list(dict.fromkeys(w["ads"])), "start": w["start"].date().isoformat(),
             "end": w["end"].date().isoformat(), "age_start": round(age_at(r.birth, w["start"]), 1) if r.birth else None,
-            "age_end": round(age_at(r.birth, w["end"]), 1) if r.birth else None}
+            "age_end": round(age_at(r.birth, w["end"]), 1) if r.birth else None,
+            "score": w.get("score"), "later_stronger": bool(w.get("later_stronger"))}
 
 
 # ================================================================= everything

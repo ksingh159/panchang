@@ -261,14 +261,31 @@ def _fit(pdf, text, width, size, style=""):
         size -= 0.3
 
 
-def _dignity(planet, sign, lang):
+DIGNITY_SHORT = {"exalted": ("exalted", "उच्च"), "moolatrikona": ("moolatrikona", "मूलत्रिकोण"),
+                 "own": ("own sign", "स्वराशि"), "friend": ("friend's sign", "मित्र राशि"),
+                 "neutral": ("neutral sign", "सम राशि"), "enemy": ("enemy's sign", "शत्रु राशि"),
+                 "debilitated": ("debilitated", "नीच"), "debilitated_cancelled": ("debilitated, cancelled", "नीचभंग")}
+
+
+def _dignity(planet, sign, lang, state=None):
+    """The dignity column: the one strength state (kundali_yogas.dignity_state) for the birth chart, or the
+    sign-only dignity for a divisional chart. Rahu and Ketu are left blank."""
+    from ..utils.kundali_houses import dignity
     if planet not in EXALTED:
         return ""
-    if EXALTED[planet] == sign:
-        return i18n.w("exalted", lang)
-    if (EXALTED[planet] + 6) % 12 == sign:
-        return i18n.w("debilitated", lang)
-    return i18n.w("own", lang) if sign in OWN[planet] else ""
+    st = state or dignity(planet, sign)
+    base = st[:-len("_combust")] if st.endswith("_combust") else st
+    word = DIGNITY_SHORT[base][0 if lang == "en" else 1]
+    return word + ((", combust" if lang == "en" else ", अस्त") if st.endswith("_combust") else "")
+
+
+def _d1_state(data, name):
+    """The birth-chart strength state of a planet, from the same function the judgement layer uses."""
+    from ..utils.kundali_yogas import Chart, dignity_state
+    if "_chart" not in data:
+        pl = data["planets"]
+        data["_chart"] = Chart({n: pl[n]["sign"] for n in ORDER}, {n: pl[n]["lon"] for n in ORDER}, data["asc_sign"])
+    return dignity_state(data["_chart"], name) if name in EXALTED else None
 
 
 MANGAL_HI = {
@@ -789,7 +806,7 @@ def _chapter_planets(pdf, data, lang, number=2):
         pdf.cell(col_w - 24, 6, f"{i18n.planet(name, lang)}  ·  {other}")
         pdf.set_text_color(*INK)
         pdf.font(8.6)
-        dign = _dignity(name, p["sign"], lang)
+        dign = _dignity(name, p["sign"], lang, _d1_state(data, name))
         line1 = f"{i18n.sign(p['sign'], lang)} {_dms(p['lon'])}  ·  {L('house')} {house}"
         line2 = f"{i18n.nakshatra(p['nakshatra'], lang)} {L('pada')} {p['pada']}  ·  {L('lord_short')}: " \
                 f"{i18n.planet(SIGN_LORDS[p['sign']], lang)}"
@@ -821,7 +838,7 @@ def _chapter_planets(pdf, data, lang, number=2):
         rows.append([i18n.planet(name, lang), i18n.sign(p["sign"], lang), _dms(p["lon"]),
                      f"{i18n.nakshatra(p['nakshatra'], lang)} ({p['pada']})", (p["sign"] - asc) % 12 + 1,
                      i18n.planet(SIGN_LORDS[p["sign"]], lang),
-                     L("retro") if p["retro"] else L("direct"), _dignity(name, p["sign"], lang)])
+                     L("retro") if p["retro"] else L("direct"), _dignity(name, p["sign"], lang, _d1_state(data, name))])
     pdf.grid_table([L("planet"), L("sign"), L("degree"), L("nakshatra"), L("house"), L("lord"), L("motion"),
                     L("dignity")], rows, widths=(17, 19, 22, 34, 12, 18, 22, 26), size=8.2)
 

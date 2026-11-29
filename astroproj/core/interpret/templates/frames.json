@@ -512,10 +512,6 @@
       "आपके {meaning} के {nth} भाव को देखकर, जिसके स्वामी {lord} हैं"
     ],
     [
-      "as your {nth} house of {meaning}, under {lord}, shows",
-      "जैसा {lord} के स्वामित्व वाला आपका {meaning} का {nth} भाव दिखाता है"
-    ],
-    [
       "judged from your {nth} house, which {lord} rules from your {lord_nth} house",
       "आपके {nth} भाव से आँकते हुए, जिसके स्वामी {lord} आपके {lord_nth} भाव में हैं"
     ],
@@ -658,10 +654,6 @@
       "आपके {nth} भाव के लिए एक समझदारी भरा कदम: {do}"
     ],
     [
-      "{do}, the plain step for your {nth} house",
-      "{do}; यह आपके {nth} भाव के लिए सीधा कदम है"
-    ],
-    [
       "to keep {lord}'s area in good order, {do}",
       "{lord} के क्षेत्र को व्यवस्थित रखने के लिए, {do}"
     ]
@@ -734,10 +726,6 @@
     [
       "a sensible step for your {nth} house: {do}",
       "आपके {nth} भाव के लिए एक समझदारी भरा कदम: {do}"
-    ],
-    [
-      "{do}, the plain step for your {nth} house",
-      "{do}; यह आपके {nth} भाव के लिए सीधा कदम है"
     ],
     [
       "to keep {lord}'s area in good order, {do}",
@@ -814,10 +802,6 @@
       "आपके {nth} भाव के लिए एक समझदारी भरा कदम: {do}"
     ],
     [
-      "{do}, the plain step for your {nth} house",
-      "{do}; यह आपके {nth} भाव के लिए सीधा कदम है"
-    ],
-    [
       "to keep {lord}'s area in good order, {do}",
       "{lord} के क्षेत्र को व्यवस्थित रखने के लिए, {do}"
     ]
@@ -878,6 +862,34 @@
     [
       "{lord}, the ruler of your {nth} house of {meaning}, sits in your {lord_nth} house, and the house itself is in {sign}",
       "आपके {meaning} के {nth} भाव के स्वामी {lord} आपके {lord_nth} भाव में बैठे हैं, और यह भाव {sign} राशि में है"
+    ]
+  ],
+  "open_main_later": [
+    [
+      "The strongest window for {area} is later, in {years1}, during {dasha1}; a nearer one comes in {years2}, during {dasha2}",
+      "{area} के लिए सबसे प्रबल समय बाद में, {years1} में है, {dasha1} के दौरान; उससे निकट का समय {years2} में आता है, {dasha2} के दौरान"
+    ],
+    [
+      "For {area} the strongest window comes later, in {years1} ({dasha1}); a nearer one comes in {years2} ({dasha2})",
+      "{area} के लिए सबसे प्रबल समय बाद में, {years1} ({dasha1}) में आता है; निकट का समय {years2} ({dasha2}) में है"
+    ],
+    [
+      "The best stretch for {area} is the later one, {years1}, in {dasha1}; a nearer, smaller one comes in {years2}, in {dasha2}",
+      "{area} के लिए सबसे अच्छा समय बाद वाला है, {years1}, {dasha1} में; निकट का, कुछ हल्का समय {years2} में, {dasha2} में आता है"
+    ]
+  ],
+  "open_health_later": [
+    [
+      "The stretch that most calls for extra care is later, in {years1}, during {dasha1}; a nearer one comes in {years2}, during {dasha2}; neither is a medical prediction",
+      "सबसे अधिक ध्यान माँगने वाला समय बाद में, {years1} में है, {dasha1} के दौरान; उससे निकट का समय {years2} में, {dasha2} के दौरान; इनमें से कोई चिकित्सकीय फलकथन नहीं है"
+    ],
+    [
+      "Extra care matters most later, in {years1} ({dasha1}), and also in the nearer {years2} ({dasha2}); this is not a medical prediction",
+      "अधिक ध्यान सबसे अधिक बाद में, {years1} ({dasha1}) में, और निकट के {years2} ({dasha2}) में भी चाहिए; यह चिकित्सकीय फलकथन नहीं है"
+    ],
+    [
+      "Pace yourself most carefully later, in {years1} ({dasha1}); a nearer stretch comes in {years2} ({dasha2}); read both as reminders, not medical predictions",
+      "बाद में, {years1} ({dasha1}) में सबसे सावधानी से चलें; निकट का समय {years2} ({dasha2}) में आता है; दोनों को स्मरण मानें, चिकित्सकीय फलकथन नहीं"
     ]
   ]
 }

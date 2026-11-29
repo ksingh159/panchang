@@ -143,23 +143,7 @@ PLANET_FACTOR = {"venus": "Venus", "jupiter_for_bride": "Jupiter", "lord10_stren
 # factors read from a planet's sign alone, which do not change when the Lagna sign changes (fix 5)
 LAGNA_FREE = {"venus", "jupiter_for_bride", "sun", "saturn", "mercury", "jupiter", "mars", "moon"}
 ROLE = {"lord10_strength": 10, "lord6_strength": 6, "lord4_strength": 4, "lagna_lord": 1}
-MOOLATRIKONA = {"Sun": (4, 0, 20), "Moon": (1, 4, 30), "Mars": (0, 0, 12), "Mercury": (5, 16, 20),
-                "Jupiter": (8, 0, 10), "Venus": (6, 0, 15), "Saturn": (10, 0, 20)}
-STRENGTH_LABEL = {"exalted": ("exalted", "उच्च"), "moolatrikona": ("in moolatrikona", "मूलत्रिकोण में"),
-                  "own": ("in its own sign", "स्वराशि में"), "friend": ("in a friend's sign", "मित्र राशि में"),
-                  "neutral": ("in a neutral sign", "सम राशि में"), "enemy": ("in an enemy's sign", "शत्रु राशि में"),
-                  "debilitated": ("debilitated", "नीच"),
-                  "debilitated_cancelled": ("debilitated, cancelled by Neecha Bhanga", "नीच, नीचभंग से निरस्त"),
-                  # fix 1: a combust planet's label names both states
-                  "exalted_combust": ("exalted but combust", "उच्च पर अस्त"),
-                  "moolatrikona_combust": ("in moolatrikona but combust", "मूलत्रिकोण में पर अस्त"),
-                  "own_combust": ("in its own sign but combust", "स्वराशि में पर अस्त"),
-                  "friend_combust": ("in a friend's sign but combust", "मित्र राशि में पर अस्त"),
-                  "neutral_combust": ("in a neutral sign and combust", "सम राशि में और अस्त"),
-                  "enemy_combust": ("in an enemy's sign and combust", "शत्रु राशि में और अस्त"),
-                  "debilitated_combust": ("debilitated and combust", "नीच और अस्त"),
-                  "debilitated_cancelled_combust": ("debilitated (cancelled by Neecha Bhanga) and combust",
-                                                    "नीच (नीचभंग से निरस्त) और अस्त")}
+from ..utils.kundali_yogas import MOOLATRIKONA, STRENGTH_LABEL  # noqa: E402  (one definition)
 STRONG_BASE = ("exalted", "moolatrikona", "own")
 
 
@@ -178,24 +162,10 @@ def _sign(x):
 
 # ------------------------------------------------------------------ planet strength (review B6, fix 1)
 def strength_state(r, p):
-    """The sign dignity (exalted / moolatrikona / own / friend / neutral / enemy / debilitated /
-    debilitated_cancelled), with "_combust" added when the planet is within its combustion orb of the Sun. Rahu and
-    Ketu are 'neutral'."""
-    from ..utils.kundali_houses import dignity
-    from ..utils.kundali_yogas import SEVEN, neecha_bhanga
-    if p not in SEVEN:
-        return "neutral"
-    s, deg = r.signs[p], r.lons[p] % 30
-    base = dignity(p, s)
-    mt = MOOLATRIKONA.get(p)
-    if mt and s == mt[0] and mt[1] <= deg < mt[2] and base != "exalted":
-        base = "moolatrikona"
-    if base == "debilitated":
-        if not hasattr(r, "_nb"):
-            r._nb = {q for y in neecha_bhanga(r.ch) for q in y["planets"]}
-        if p in r._nb:
-            base = "debilitated_cancelled"
-    return base + "_combust" if is_combust(r, p) else base
+    """The sign dignity with "_combust" when within the orb: kundali_yogas.dignity_state(), the one source every
+    printed strength also uses (final release fix 1)."""
+    from ..utils.kundali_yogas import dignity_state
+    return dignity_state(r.ch, p)
 
 
 def is_combust(r, p):
@@ -206,13 +176,9 @@ def is_combust(r, p):
 
 
 def strength_value(r, p):
-    """Fix 1: the value of the combined state; Mercury takes only part of the combustion penalty."""
-    v = weights()["planet_strength_values"]
-    st = strength_state(r, p)
-    if st.endswith("_combust") and p == "Mercury":
-        base = v[st[:-len("_combust")]]
-        return base + v["mercury_combust_share"] * (v[st] - base)
-    return v[st]
+    """The value of the combined state; Mercury takes only part of the combustion penalty."""
+    from ..utils.kundali_yogas import state_value
+    return state_value(p, strength_state(r, p))
 
 
 def sound(r, p):

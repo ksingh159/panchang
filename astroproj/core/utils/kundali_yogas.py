@@ -350,11 +350,79 @@ def _nature(planets):
 RETRO_MALEFIC = {"Mars", "Saturn"}
 
 
+MOOLATRIKONA = {"Sun": (4, 0, 20), "Moon": (1, 4, 30), "Mars": (0, 0, 12), "Mercury": (5, 16, 20),
+                "Jupiter": (8, 0, 10), "Venus": (6, 0, 15), "Saturn": (10, 0, 20)}
+STRENGTH_LABEL = {"exalted": ("exalted", "उच्च"), "moolatrikona": ("in moolatrikona", "मूलत्रिकोण में"),
+                  "own": ("in its own sign", "स्वराशि में"), "friend": ("in a friend's sign", "मित्र राशि में"),
+                  "neutral": ("in a neutral sign", "सम राशि में"), "enemy": ("in an enemy's sign", "शत्रु राशि में"),
+                  "debilitated": ("debilitated", "नीच"),
+                  "debilitated_cancelled": ("debilitated, cancelled by Neecha Bhanga", "नीच, नीचभंग से निरस्त"),
+                  # a combust planet's label names both states
+                  "exalted_combust": ("exalted but combust", "उच्च पर अस्त"),
+                  "moolatrikona_combust": ("in moolatrikona but combust", "मूलत्रिकोण में पर अस्त"),
+                  "own_combust": ("in its own sign but combust", "स्वराशि में पर अस्त"),
+                  "friend_combust": ("in a friend's sign but combust", "मित्र राशि में पर अस्त"),
+                  "neutral_combust": ("in a neutral sign and combust", "सम राशि में और अस्त"),
+                  "enemy_combust": ("in an enemy's sign and combust", "शत्रु राशि में और अस्त"),
+                  "debilitated_combust": ("debilitated and combust", "नीच और अस्त"),
+                  "debilitated_cancelled_combust": ("debilitated (cancelled by Neecha Bhanga) and combust",
+                                                    "नीच (नीचभंग से निरस्त) और अस्त")}
+# the word printed for a strength value (final release fix 1: the same scale as the judgement layer)
+STRENGTH_WORD = {"strong": ("strong", "बलवान"), "good": ("good", "अच्छा"), "average": ("average", "सामान्य"),
+                 "weakened": ("weakened", "कमज़ोर"), "weak": ("weak", "निर्बल")}
+
+
+def dignity_state(ch, p):
+    """The ONE planet-strength state, used by the judgement layer and by every printed strength: exalted /
+    moolatrikona / own / friend / neutral / enemy / debilitated / debilitated_cancelled, with "_combust" added
+    within the combustion orb. Rahu and Ketu are 'neutral'."""
+    from .kundali_houses import dignity
+    if p not in SEVEN:
+        return "neutral"
+    s, deg = ch.sign[p], ch.lon[p] % 30
+    base = dignity(p, s)
+    mt = MOOLATRIKONA.get(p)
+    if mt and s == mt[0] and mt[1] <= deg < mt[2] and base != "exalted":
+        base = "moolatrikona"
+    if base == "debilitated":
+        if not hasattr(ch, "_nb"):
+            ch._nb = {q for y in neecha_bhanga(ch) for q in y["planets"]}
+        if p in ch._nb:
+            base = "debilitated_cancelled"
+    combust = p != "Sun" and p in COMBUST and abs((ch.lon[p] - ch.lon["Sun"] + 180) % 360 - 180) < COMBUST[p]
+    return base + "_combust" if combust else base
+
+
+def state_value(p, st):
+    """The judgement layer's value for a state (weights.json); Mercury takes only part of the combustion penalty."""
+    from ..interpret.judge import weights
+    v = weights()["planet_strength_values"]
+    if st.endswith("_combust") and p == "Mercury":
+        base = v[st[:-len("_combust")]]
+        return base + v["mercury_combust_share"] * (v[st] - base)
+    return v[st]
+
+
+def strength_word(value):
+    """strong (+1), good (+0.5), average (0), weakened (-0.5), weak (-1)."""
+    return ("strong" if value >= 0.75 else "good" if value >= 0.25 else "average" if value > -0.25 else
+            "weakened" if value > -0.75 else "weak")
+
+
 def planet_strength(ch, planet):
-    """(label, (English, Hindi) sentence): the plain dignity, plus retrograde motion when known.
-    Retrograde adds motional strength (Cheshta Bala) but does not by itself make a planet strong overall, so the
-    label stays the dignity's; for natural malefics the texts add that the results are more intense."""
-    label, (en, hi) = _dignity_strength(ch, planet)
+    """(label, (English, Hindi) sentence): the judgement layer's strength word with its state and sign, plus
+    retrograde motion when known. Retrograde adds motional strength (Cheshta Bala) but does not by itself make a
+    planet strong overall; for natural malefics the texts add that the results are more intense."""
+    st = dignity_state(ch, planet)
+    label = strength_word(state_value(planet, st))
+    pe, ph = _p(planet)
+    se, sh = _s(ch.sign[planet])
+    en = f"{pe}: {STRENGTH_WORD[label][0]} ({STRENGTH_LABEL[st][0]}, {se})"
+    hi = f"{ph}: {STRENGTH_WORD[label][1]} ({STRENGTH_LABEL[st][1]}, {sh})"
+    if st.endswith("_combust"):
+        gap = abs((ch.lon[planet] - ch.lon["Sun"] + 180) % 360 - 180)
+        en += f", {gap:.0f}° from the Sun"
+        hi += f", सूर्य से {gap:.0f}°"
     if planet in getattr(ch, "retro", ()):
         if planet in RETRO_MALEFIC:
             en += "; retrograde, which adds motional strength (Cheshta Bala) and makes its results more intense"
@@ -366,7 +434,8 @@ def planet_strength(ch, planet):
 
 
 def _dignity_strength(ch, planet):
-    """(label, (English, Hindi) sentence) for one planet's plain dignity: strong, good, average or weak."""
+    """Legacy labels used ONLY inside the yoga rules below (strong / good / average / mixed / weak), kept so the
+    yoga verdicts do not change; nothing printed comes from here any more (planet_strength() is the printed one)."""
     s = ch.sign[planet]
     pe, ph = _p(planet)
     se, sh = _s(s)
@@ -772,7 +841,7 @@ def overview(signs, lons, asc, yogas, retro=()):
     out = []
     cancelled = {p for y in yogas if y["key"] == "neecha_bhanga" and y["strength"] != "cancelled"
                  for p in y["planets"]}
-    strong = [p for p in SEVEN if ch.own_or_exalted(p) and planet_strength(ch, p)[0] == "strong"]
+    strong = [p for p in SEVEN if ch.own_or_exalted(p) and _dignity_strength(ch, p)[0] == "strong"]
     if strong:
         en = _and_en(f"{_pn_en(p)} ({'exalted' if EXALT.get(p) == ch.sign[p] else 'own sign'} "
                      f"{_s(ch.sign[p])[0]}, {_ord(ch.house(p))} house)" for p in strong)
@@ -792,7 +861,7 @@ def overview(signs, lons, asc, yogas, retro=()):
                         f"{_and_hi(_p(p)[1] for p in moving)} वक्री भी {'है' if one else 'हैं'}, जिससे चेष्टा बल बढ़ता है; "
                         f"समग्र फल फिर भी पूरी कुण्डली और {'इसके' if one else 'इनके'} भावों पर निर्भर है।"))
     for p in SEVEN:
-        if ch.own_or_exalted(p) and planet_strength(ch, p)[0] == "mixed":
+        if ch.own_or_exalted(p) and _dignity_strength(ch, p)[0] == "mixed":
             gap = abs((ch.lon[p] - ch.lon["Sun"] + 180) % 360 - 180)
             dig = ("exalted in", "उच्च") if EXALT.get(p) == ch.sign[p] else ("in its own sign", "स्वराशि")
             out.append((f"{_pn_en(p, True)} is {dig[0]} {_s(ch.sign[p])[0]}, which gives strength, but it is combust "
@@ -830,7 +899,7 @@ def overview(signs, lons, asc, yogas, retro=()):
             continue
         names_en, names_hi = _and_en(y["name"][0] for y in found), _and_hi(y["name"][1] for y in found)
         planets = list(dict.fromkeys(p for y in found for p in y["planets"] if p in SEVEN))
-        soft = [p for p in planets if planet_strength(ch, p)[0] in ("weak", "mixed")]
+        soft = [p for p in planets if _dignity_strength(ch, p)[0] in ("weak", "mixed")]
         by_en = f", formed by {_and_en(_pn_en(p) for p in planets)}" if planets else ""
         by_hi = f" ({_and_hi(_p(p)[1] for p in planets)} से बने)" if planets else ""
         if te == "Watch out for":
