@@ -2941,19 +2941,17 @@ class CompositionTests(TestCase):
                     yield key, t, q
 
     def test_every_answer_is_short_and_every_topic_has_an_opening_in_both_languages(self):
-        n, long_enough = 0, 0
+        n = 0
         for key, t, q in self.answers():
             self.assertIn("para", q, (key, q["q"][0]))
             en, hi = q["para"]
             words = len(en.split())
-            self.assertTrue(20 <= words <= 90, (key, q["qid"], words))      # final review 3: 40-90 is the target
-            long_enough += words >= 40
+            self.assertTrue(40 <= words <= 90, (key, q["qid"], words))      # final review 3
             self.assertRegex(hi, r"[ऀ-ॿ]", (key, q["qid"]))
             self.assertNotRegex(hi, r"[A-Za-z]{3,}", (key, q["qid"]))
             self.assertNotIn("{", en + hi, (key, q["qid"]))
             n += 1
         self.assertGreater(n, 350)
-        self.assertGreaterEqual(long_enough / n, 0.9)
         for key, topics in self.lives().items():
             for t in topics.values():
                 en, hi = t["opening"]
@@ -2961,22 +2959,25 @@ class CompositionTests(TestCase):
                 self.assertNotRegex(hi, r"[A-Za-z]{3,}", (key, t["key"]))
                 self.assertNotIn("{", en + hi, (key, t["key"]))
 
-    def test_reason_and_opening_sentences_are_mostly_chart_specific(self):
-        """The reason sentences and the topic openings carry the chart; the direct answer and the practical tip
-        are fixed per question by design since the final review, so they are not counted here."""
+    def test_few_sentences_repeat_across_the_eight_charts(self):
+        """Owner's decision (29 Nov 2026): at most 15% of all answer sentences may appear in two or more of the
+        eight charts, and at most 11% of the reason and opening sentences. Direct answers and tips get 6 variants
+        and one fact of the chart each; the figures at the time were 9.5% and 9.1%."""
         from core.interpret.compose import sentences
-        rows = []
+        rows = []                                   # (chart, sentence, is it a reason/opening sentence)
         for key, topics in self.lives().items():
             for t in topics.values():
-                rows += [(key, s) for s in sentences(t["opening"][0]) if len(s.split()) >= 4]
+                rows += [(key, s, True) for s in sentences(t["opening"][0]) if len(s.split()) >= 4]
                 for q in t["qa"]:
                     ss = [s for s in sentences(q["para"][0]) if len(s.split()) >= 4]
-                    rows += [(key, s) for s in ss[1:-1]]
+                    rows += [(key, s, 0 < j < len(ss) - 1) for j, s in enumerate(ss)]
         seen = {}
-        for key, s in rows:
+        for key, s, _ in rows:
             seen.setdefault(s, set()).add(key)
-        repeated = sum(1 for key, s in rows if len(seen[s]) >= 2)
-        self.assertLess(repeated / len(rows), 0.15)
+        share = lambda rs: sum(1 for r in rs if len(seen[r[1]]) >= 2) / len(rs)
+        self.assertLessEqual(share(rows), 0.15)
+        self.assertLessEqual(share([r for r in rows if r[2]]), 0.11)
+
 
     def test_no_reason_cites_a_factor_pointing_the_wrong_way(self):
         checked = 0
@@ -3055,12 +3056,15 @@ class CompositionTests(TestCase):
                     self.assertRegex(hi, r"[ऀ-ॿ]", path)
         self.assertGreater(count, 400)
         frames = json.loads((folder / "frames.json").read_text(encoding="utf-8"))
+        for fam, lst in frames["direct"].items():                 # owner's decision: 5-6 direct-answer variants
+            self.assertGreaterEqual(len(lst), 5, fam)
+        self.assertGreaterEqual(len(frames["tip_time"]), 5)
         for key, node in frames.items():
             if key.startswith("_"):
                 continue
             lists = node.values() if isinstance(node, dict) else [node]
             for lst in lists:
-                self.assertTrue(3 <= len(lst) <= 4, key)
+                self.assertTrue(3 <= len(lst) <= 6, key)
         topics = json.loads((folder / "topics.json").read_text(encoding="utf-8"))
         for topic, by in topics["consequence"].items():
             for st, lst in by.items():

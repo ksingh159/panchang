@@ -17,6 +17,14 @@
       [
         "Yes, the chart supports it: {a}",
         "हाँ, कुण्डली इसका समर्थन करती है: {a}"
+      ],
+      [
+        "Yes, it is indicated: {a}",
+        "हाँ, इसका संकेत है: {a}"
+      ],
+      [
+        "To answer plainly, yes: {a}",
+        "स्पष्ट कहें तो, हाँ: {a}"
       ]
     ],
     "no": [
@@ -35,6 +43,14 @@
       [
         "Not as a main theme: {a}",
         "मुख्य विषय के रूप में नहीं: {a}"
+      ],
+      [
+        "Not in a marked way: {a}",
+        "विशेष रूप से नहीं: {a}"
+      ],
+      [
+        "To answer plainly, no: {a}",
+        "स्पष्ट कहें तो, नहीं: {a}"
       ]
     ],
     "plain": [
@@ -53,6 +69,14 @@
       [
         "The direct answer: {a}",
         "सीधा उत्तर: {a}"
+      ],
+      [
+        "To answer plainly, {a}",
+        "स्पष्ट कहें तो, {a}"
+      ],
+      [
+        "Here is the answer: {a}",
+        "उत्तर यह है: {a}"
       ]
     ]
   },
@@ -190,16 +214,16 @@
   ],
   "when_reason": [
     [
-      "These dates come from {dasha}, whose planets carry this area in your chart",
-      "ये तिथियाँ {dasha} से आती हैं, जिसके ग्रह आपकी कुण्डली में यह क्षेत्र सँभालते हैं"
+      "These dates come from {dasha}, and {ad_role}",
+      "ये तिथियाँ {dasha} से आती हैं, और {ad_role}"
     ],
     [
-      "That stretch is {dasha}, when the planets of this area are in charge",
-      "वह समय {dasha} है, जब इस क्षेत्र के ग्रह सक्रिय रहते हैं"
+      "That stretch is {dasha}; {ad_role}, which ties it to this area",
+      "वह समय {dasha} है; {ad_role}, जो इसे इस क्षेत्र से जोड़ता है"
     ],
     [
-      "The window is {dasha}, which links the planets of this area",
-      "यह समय {dasha} है, जो इस क्षेत्र के ग्रहों को जोड़ती है"
+      "The window is {dasha}, and it counts here because {ad_role}",
+      "यह समय {dasha} है, और यह यहाँ इसलिए गिना जाता है क्योंकि {ad_role}"
     ]
   ],
   "timing_last": [
@@ -358,30 +382,30 @@
   ],
   "reconcile_with_health": [
     [
-      "The same stretch is also marked for extra care with health in this report: read it as a busy, rewarding period that also needs rest",
-      "यही समय इस रिपोर्ट में स्वास्थ्य के लिए अधिक ध्यान का भी है: इसे व्यस्त, फलदायी पर विश्राम माँगने वाला समय समझें"
+      "The same stretch, {years}, is also marked for extra care with health in this report: read it as a busy, rewarding period that also needs rest",
+      "यही समय, {years}, इस रिपोर्ट में स्वास्थ्य के लिए अधिक ध्यान का भी है: इसे व्यस्त, फलदायी पर विश्राम माँगने वाला समय समझें"
     ],
     [
-      "This report also asks for extra care with health in that stretch, so treat it as a rewarding, busy time that needs good rest",
-      "इसी समय में रिपोर्ट स्वास्थ्य पर अधिक ध्यान भी कहती है, अतः इसे फलदायी, व्यस्त और अच्छे विश्राम वाला समय मानें"
+      "This report also asks for extra care with health in {years}, so treat those years as rewarding and busy, with good rest",
+      "इस रिपोर्ट में {years} में स्वास्थ्य पर अधिक ध्यान भी कहा गया है, अतः उन वर्षों को फलदायी, व्यस्त और अच्छे विश्राम वाला मानें"
     ],
     [
-      "Health asks for extra care in the same years, so a busy, rewarding period should still leave room for rest",
-      "उन्हीं वर्षों में स्वास्थ्य अधिक ध्यान माँगता है, अतः व्यस्त, फलदायी समय में भी विश्राम के लिए जगह रखें"
+      "Health asks for extra care in {years} too, so a busy, rewarding period should still leave room for rest",
+      "{years} में स्वास्थ्य भी अधिक ध्यान माँगता है, अतः व्यस्त, फलदायी समय में भी विश्राम के लिए जगह रखें"
     ]
   ],
   "reconcile_from_health": [
     [
-      "The same stretch is a supportive one for {area} elsewhere in this report: a busy, rewarding period that also needs rest",
-      "यही समय इस रिपोर्ट में {area} के लिए सहायक भी है: व्यस्त, फलदायी पर विश्राम माँगने वाला समय"
+      "The same stretch, {years}, is a supportive one for {area} elsewhere in this report: a busy, rewarding period that also needs rest",
+      "यही समय, {years}, इस रिपोर्ट में {area} के लिए सहायक भी है: व्यस्त, फलदायी पर विश्राम माँगने वाला समय"
     ],
     [
-      "It is also the best stretch for {area} in this report, so read it as busy and rewarding, with rest built in",
-      "यही समय इस रिपोर्ट में {area} के लिए सबसे अच्छा भी है, अतः इसे व्यस्त और फलदायी, विश्राम सहित, समझें"
+      "{years} is also the best stretch for {area} in this report, so read it as busy and rewarding, with rest built in",
+      "{years} इस रिपोर्ट में {area} के लिए सबसे अच्छा समय भी है, अतः इसे व्यस्त और फलदायी, विश्राम सहित, समझें"
     ],
     [
-      "That same stretch favours {area}, which is why rest matters: it is a full, rewarding time",
-      "वही समय {area} के लिए अनुकूल है, इसीलिए विश्राम महत्वपूर्ण है: यह भरा-पूरा, फलदायी समय है"
+      "Those same years, {years}, favour {area}, which is why rest matters: it is a full, rewarding time",
+      "वही वर्ष, {years}, {area} के लिए अनुकूल हैं, इसीलिए विश्राम महत्वपूर्ण है: यह भरा-पूरा, फलदायी समय है"
     ]
   ],
   "open_main_shared": [
@@ -396,6 +420,90 @@
     [
       "{win}, during {dasha}, comes up again here: it is the coming sub-period whose planets carry {area} most strongly, as they carry several other areas of your life",
       "{win}, {dasha} के दौरान, यहाँ फिर आता है: यह वह आने वाली उप-अवधि है जिसके ग्रह {area} को सबसे प्रबलता से सँभालते हैं, जैसे वे आपके जीवन के कई अन्य क्षेत्रों को सँभालते हैं"
+    ]
+  ],
+  "direct_detail": [
+    [
+      "reading your {nth} house of {meaning}, ruled by {lord}",
+      "आपके {meaning} के {nth} भाव को देखकर, जिसके स्वामी {lord} हैं"
+    ],
+    [
+      "as your {nth} house of {meaning}, under {lord}, shows",
+      "जैसा {lord} के स्वामित्व वाला आपका {meaning} का {nth} भाव दिखाता है"
+    ],
+    [
+      "judged from your {nth} house, which {lord} rules from your {lord_nth} house",
+      "आपके {nth} भाव से आँकते हुए, जिसके स्वामी {lord} आपके {lord_nth} भाव में हैं"
+    ],
+    [
+      "going by your {nth} house of {meaning}, in {sign}",
+      "{sign} राशि वाले आपके {meaning} के {nth} भाव के अनुसार"
+    ],
+    [
+      "on the evidence of your {nth} house, ruled by {lord}",
+      "आपके {nth} भाव के प्रमाण से, जिसके स्वामी {lord} हैं"
+    ],
+    [
+      "as {lord}, the ruler of your {nth} house of {meaning}, shows",
+      "जैसा आपके {meaning} के {nth} भाव के स्वामी {lord} दिखाते हैं"
+    ]
+  ],
+  "tip_time": [
+    [
+      "{do} during your current {md} period, which runs until {md_end}",
+      "आपकी वर्तमान {md} दशा में, जो {md_end} तक चलती है, {do}"
+    ],
+    [
+      "over the rest of your {md} period, until {md_end}, {do}",
+      "{md_end} तक चलने वाली {md} दशा के शेष समय में, {do}"
+    ],
+    [
+      "at {age}, {do}",
+      "{age} वर्ष की आयु में, {do}"
+    ],
+    [
+      "with {lord} ruling your {nth} house of {meaning}, {do}",
+      "आपके {meaning} के {nth} भाव के स्वामी {lord} हैं, अतः {do}"
+    ],
+    [
+      "for your {nth} house of {meaning}, ruled by {lord}, the practical step is this: {do}",
+      "{lord} के स्वामित्व वाले आपके {meaning} के {nth} भाव के लिए व्यावहारिक कदम यह है: {do}"
+    ],
+    [
+      "{do}, a step that fits this stage of life at {age}",
+      "{do}; {age} वर्ष की आयु के इस चरण में यह कदम उपयुक्त है"
+    ]
+  ],
+  "tip_fact": [
+    [
+      "at {age}, {do}",
+      "{age} वर्ष की आयु में, {do}"
+    ],
+    [
+      "with {lord} ruling your {nth} house of {meaning}, {do}",
+      "आपके {meaning} के {nth} भाव के स्वामी {lord} हैं, अतः {do}"
+    ],
+    [
+      "for your {nth} house of {meaning}, ruled by {lord}, the practical step is this: {do}",
+      "{lord} के स्वामित्व वाले आपके {meaning} के {nth} भाव के लिए व्यावहारिक कदम यह है: {do}"
+    ],
+    [
+      "{do}, a step that fits this stage of life at {age}",
+      "{do}; {age} वर्ष की आयु के इस चरण में यह कदम उपयुक्त है"
+    ]
+  ],
+  "tip_lord": [
+    [
+      "with {lord} ruling your {nth} house of {meaning}, {do}",
+      "आपके {meaning} के {nth} भाव के स्वामी {lord} हैं, अतः {do}"
+    ],
+    [
+      "for your {nth} house of {meaning}, ruled by {lord}, the practical step is this: {do}",
+      "{lord} के स्वामित्व वाले आपके {meaning} के {nth} भाव के लिए व्यावहारिक कदम यह है: {do}"
+    ],
+    [
+      "{do}, with your {nth} house, ruled by {lord}, in mind",
+      "{lord} के स्वामित्व वाले अपने {nth} भाव को ध्यान में रखते हुए {do}"
     ]
   ]
 }

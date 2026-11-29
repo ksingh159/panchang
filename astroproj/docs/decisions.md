@@ -140,9 +140,12 @@ be reversed quickly.
     each question then gives its direct answer, its own reason as a separate sentence and one tip (25-89 words, 96%
     within 40-90). No reason or frame is repeated inside a topic. "Smooth" is capped at "steady" when an answer of the
     topic reports friction (marriage also: harsh planet on the 7th, Upapada strain or a weak Navamsha).
-42. **Trade-off:** with the reason split off, the direct answers and tips are fixed lines per question, so 44% of all
-    sentences recur across the 8 sample charts (under 10% before). Reason and opening sentences, which carry the
-    chart, recur at 11%; the test now measures those (under 15%).
+42. **Repetition across charts** (owner's decision, 29 Nov 2026): at most 15% of all answer sentences may recur
+    across the 8 sample charts, at most 11% of reason and opening sentences. Direct answers have 6 frame variants
+    plus one chart fact (the house the answer is read from, its meaning and ruler); tips have 6 frames, each with a
+    chart fact (the running period and its end, the age now, or the house's ruler), chosen by chart hash. The tip
+    lines themselves are unchanged. A tip that already points to a time ("then", "those years") gets no period fact.
+    Figures then: 9.5% of answer sentences, 9.1% of reason/opening sentences; answers 40-90 words.
 43. **Age gate:** from 60 with no marital status, marriage reads as family harmony and companionship (no "supports
     marriage" window, no chart matching); children as children's and grandchildren's progress unless the customer
     said none; competitive exams dropped. From 70, business reads as managing what you have built. Top 10 for 65+

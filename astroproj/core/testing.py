@@ -104,24 +104,6 @@ import swisseph as swe
 from datetime import datetime
 import pytz
 
-lon, lat, alt = 75.8777, 19.0760, 50000  # Mumbai
-dt = datetime(1993, 12, 22, 12, 35)
-jd = swe.julday(dt.year, dt.month, dt.day, 0.0, swe.GREG_CAL)
-
-geopos = [lon, lat, alt]
-
-# Compute sunrise and sunset
-ret_rise, rise_tuple = swe.rise_trans(jd, swe.SUN, swe.CALC_RISE, geopos, 1013.25, 15)
-ret_set, set_tuple   = swe.rise_trans(jd, swe.SUN, swe.CALC_SET,  geopos, 1013.25, 15)
-
-# Extract only the Julian Day
-jd_rise = rise_tuple[0]
-jd_set  = set_tuple[0]
-
-# Convert to Y, M, D, Hour in UTC
-sunrise_utc = swe.revjul(jd_rise, swe.GREG_CAL)
-sunset_utc  = swe.revjul(jd_set,  swe.GREG_CAL)
-
 def jd_to_datetime(revjul_result):
     y, m, d, h = revjul_result
     hr = int(h)
@@ -129,16 +111,36 @@ def jd_to_datetime(revjul_result):
     sc = int((((h - hr) * 60) - mn) * 60)
     return datetime(y, m, d, hr, mn, sc)
 
-sunrise_dt = jd_to_datetime(sunrise_utc)
-sunset_dt  = jd_to_datetime(sunset_utc)
 
-# Convert to local timezone
-tz = pytz.timezone("Asia/Kolkata")
-sunrise_local = pytz.utc.localize(sunrise_dt).astimezone(tz)
-sunset_local  = pytz.utc.localize(sunset_dt).astimezone(tz)
+if __name__ == "__main__":       # a scratch script: run it by hand, never on import
+    lon, lat, alt = 75.8777, 19.0760, 50000  # Mumbai
+    dt = datetime(1993, 12, 22, 12, 35)
+    jd = swe.julday(dt.year, dt.month, dt.day, 0.0, swe.GREG_CAL)
 
-print("🌅 Sunrise (Local):", sunrise_local)
-print("🌇 Sunset  (Local):", sunset_local)
+    geopos = [lon, lat, alt]
+
+    # Compute sunrise and sunset
+    ret_rise, rise_tuple = swe.rise_trans(jd, swe.SUN, swe.CALC_RISE, geopos, 1013.25, 15)
+    ret_set, set_tuple   = swe.rise_trans(jd, swe.SUN, swe.CALC_SET,  geopos, 1013.25, 15)
+
+    # Extract only the Julian Day
+    jd_rise = rise_tuple[0]
+    jd_set  = set_tuple[0]
+
+    # Convert to Y, M, D, Hour in UTC
+    sunrise_utc = swe.revjul(jd_rise, swe.GREG_CAL)
+    sunset_utc  = swe.revjul(jd_set,  swe.GREG_CAL)
+
+    sunrise_dt = jd_to_datetime(sunrise_utc)
+    sunset_dt  = jd_to_datetime(sunset_utc)
+
+    # Convert to local timezone
+    tz = pytz.timezone("Asia/Kolkata")
+    sunrise_local = pytz.utc.localize(sunrise_dt).astimezone(tz)
+    sunset_local  = pytz.utc.localize(sunset_dt).astimezone(tz)
+
+    print("🌅 Sunrise (Local):", sunrise_local)
+    print("🌇 Sunset  (Local):", sunset_local)
 
 
 

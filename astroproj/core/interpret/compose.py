@@ -479,6 +479,22 @@ def _window_text(w, lang, r, with_ages=True):
     return span, dasha
 
 
+def planet_role(r, p, lang):
+    """'Mercury rules your 8th and 11th houses' / 'Rahu sits in your 8th house', as (text) in ``lang``."""
+    ruled = [h for h in range(1, 13) if r.lord(h) == p]
+    if ruled:
+        if lang == "en":
+            return f"{_pl(p, 'en')} rules your {_join([_ord(h) for h in ruled], 'en')} house{'s' if len(ruled) > 1 else ''}"
+        return f"{_pl(p, 'hi')} आपके {_join([HI_ORD[h] for h in ruled], 'hi')} भाव के स्वामी हैं"
+    at = r.house_of(p)
+    return (f"{_pl(p, 'en')} sits in your {_ord(at)} house" if lang == "en" else
+            f"{_pl(p, 'hi')} आपके {HI_ORD[at]} भाव में हैं")
+
+
+def _years(w):
+    return f"{w['start'].year}-{w['end'].year}" if w["start"].year != w["end"].year else str(w["start"].year)
+
+
 def _current_dasha(r):
     for block in r.dashas:
         m = block.get("mahadasha") or {}
@@ -614,6 +630,31 @@ def _shape_sentence(r, topic, qid, lang, branch="default", cap_smooth=False):
     return _cap(text) + ("." if lang == "en" else "।"), s
 
 
+TIMED_TIP = re.compile(r"\b(then|those years|that window|that time|that stretch|before that|those months|in that)\b",
+                       re.I)
+# questions whose direct answer already names this chart's sign, planets or dates
+NO_DETAIL = {"marriage.mangal", "marriage.partner", "marriage.direction", "marriage.spouse_work", "career.fields",
+             "business.kinds", "children.parents", "health.constitution", "career.exams", "career.mode",
+             "business.suit", "marriage.love"}
+
+
+def question_house(qid, topic):
+    """The house a question's answer is read from: its first house in FOCUS, else the topic's house."""
+    for item in FOCUS.get(qid, []):
+        m = re.match(r"(?:house:|d1_)(\d+)", item)
+        if m:
+            return int(m.group(1))
+    return TOPIC_HOUSE.get(topic, 1)
+
+
+def _detail_ctx(r, h, lang):
+    i = 0 if lang == "en" else 1
+    lord = r.lord(h)
+    nth = (lambda n: _ord(n)) if lang == "en" else (lambda n: HI_ORD[n])
+    return {"nth": nth(h), "meaning": HOUSE_MEANING[h][i], "lord": _pl(lord, lang),
+            "lord_nth": nth(r.house_of(lord)), "sign": i18n.sign(r.sign_of_house(h), lang)}
+
+
 def _pace_reason(q, lang):
     """marriage.pace: the reason must be the indicator that decided the timing verdict (final review 4)."""
     f = q.get("facts") or {}
@@ -676,6 +717,15 @@ def paragraph(r, t, q, used=None):
     parts, is_when, win_keys = {}, False, []
     # one choice of frame per slot for both languages, avoiding variants this topic has already used
     when_f = pick_fresh(r, qid, "reason", frames["when_reason"], used) if core.get("when") else None
+    hq = question_house(qid, topic)
+    has_ctx_facts = "{" in core["a"][0]
+    detail_f = None if (qid in NO_DETAIL or core.get("when") or has_ctx_facts or topic in ("dashas", "yogas")) \
+        else pick_fresh(r, qid, "detail", frames["direct_detail"], used)
+    md_now, _ = _current_dasha(r)
+    living = r.age is not None and r.age < 110
+    tip_kind = ("tip_lord" if not living else "tip_fact" if (TIMED_TIP.search(core["do"][0]) or not md_now)
+                else "tip_time")
+    tip_f = pick_fresh(r, qid, "tip", frames[tip_kind], used)
     reason_f = pick_fresh(r, qid, "reason", frames["reason_pos" if pol == "+" else "reason_neg"], used) \
         if reason else None
     for lang in ("en", "hi"):
@@ -689,13 +739,17 @@ def paragraph(r, t, q, used=None):
         if fam == "yes" and pol == "-":         # "Yes, the chart supports it" must not open a difficulty
             options = [o for o in options if "supports it" not in o[0]]
         d = pick(r, qid, "direct", options)[i]
-        sents.append(_end(_cap(d.replace("{A}", _cap(a)).replace("{a}", a)), lang))
+        direct = d.replace("{A}", _cap(a)).replace("{a}", a)
+        dctx = _detail_ctx(r, hq, lang)
+        detail = fill(detail_f[i], dctx) if detail_f else ""
+        sents.append(_end(_cap(direct), lang))
         # S2: its own reason, as its own sentence (final review 4: no "; since ..." glue)
         wins = ctx.get("_windows") or []
         is_when = core.get("when", False) and bool(wins)
         win_keys = [wins[0].get("key")] if is_when else []
         if is_when:
-            sents.append(_end(_cap(fill(when_f[i], {"dasha": ctx["w1_dasha"]})), lang))
+            sents.append(_end(_cap(fill(when_f[i], {"dasha": ctx["w1_dasha"],
+                                                    "ad_role": planet_role(r, wins[0]["ads"][0], lang)})), lang))
         elif qid == "marriage.pace":
             pr = _pace_reason(q, lang)
             if pr:
@@ -720,13 +774,33 @@ def paragraph(r, t, q, used=None):
             tip = fill(pick(r, qid, "timing", frames["timing_years"])[i],
                        {"first": ctx["years"].split(",")[0].split(" ")[0], "do": do})
         else:
-            tip = do
-        parts[lang] = (sents, _end(_cap(tip), lang), ctx)
-    # over 90 words: drop the question's daily-life line, which mostly restates the reason
-    if core.get("life") and len(" ".join(parts["en"][0] + [parts["en"][1]]).split()) > MAX_WORDS:
+            tctx = dict(dctx, do=do, md=ctx.get("md", ""), md_end=ctx.get("md_end", ""),
+                        age=str(int(r.age)) if r.age is not None else "")
+            tip = fill(tip_f[i], tctx)
+        parts[lang] = (sents, _end(_cap(tip), lang), ctx, detail)
+    def with_detail(sents, detail, lang):
+        if not detail:
+            return sents
+        first = sents[0].rstrip(".।")
+        return [first + ", " + detail + ("." if lang == "en" else "।")] + sents[1:]
+
+    count = lambda: len(" ".join(with_detail(parts["en"][0], parts["en"][3], "en") + [parts["en"][1]]).split())
+    # over 90 words: drop the question's daily-life line, which mostly restates the reason, then the detail
+    if core.get("life") and count() > MAX_WORDS:
         for lang in ("en", "hi"):
+            sents, tip, ctx, detail = parts[lang]
+            parts[lang] = (sents[:-1], tip, ctx, detail)
+    if count() > MAX_WORDS:
+        for lang in ("en", "hi"):
+            sents, tip, ctx, detail = parts[lang]
+            parts[lang] = (sents, tip, ctx, "")
+    for lang in ("en", "hi"):
+        sents, tip, ctx, detail = parts[lang]
+        parts[lang] = (with_detail(sents, detail, lang), tip, ctx)
+    if len(" ".join(parts["en"][0] + [parts["en"][1]]).split()) > MAX_WORDS:
+        for lang, i in (("en", 0), ("hi", 1)):
             sents, tip, ctx = parts[lang]
-            parts[lang] = (sents[:-1], tip, ctx)
+            parts[lang] = (sents, _end(_cap(fill(core["do"][i], ctx)), lang), ctx)
     # "in your favour" only when the answer would otherwise be short, and never the same fact twice in a topic
     words = len(" ".join(parts["en"][0] + [parts["en"][1]]).split())
     short = words < MIN_WORDS
@@ -839,9 +913,11 @@ def opening(r, t, historical=False):
                 # the reconciling sentence follows the main window it is about, before any backup
                 if topic == "health" and windows[0].get("key") in others:
                     sents.append(_end(_cap(fill(pick(r, qid, "reconcile", frames["reconcile_from_health"])[i],
-                                                {"area": topic_area(r, others[windows[0]["key"]], lang)})), lang))
+                                                {"area": topic_area(r, others[windows[0]["key"]], lang),
+                                                 "years": _years(windows[0])})), lang))
                 elif windows[0].get("key") in health:
-                    sents.append(_end(_cap(pick(r, qid, "reconcile", frames["reconcile_with_health"])[i]), lang))
+                    sents.append(_end(_cap(fill(pick(r, qid, "reconcile", frames["reconcile_with_health"])[i],
+                                                {"years": _years(windows[0])})), lang))
                 if len(windows) > 1:
                     w2, d2 = _window_text(windows[1], lang, r)
                     sents.append(_end(_cap(fill(pick(r, qid, "backup", frames[f"open_{kind}_backup"])[i],
