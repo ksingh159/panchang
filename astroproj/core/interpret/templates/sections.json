@@ -80,15 +80,15 @@
               ["{planet} changes sign to {sign}, your {h} from the Moon, so adjust plans calmly", "{planet} राशि बदलकर {sign} में, चन्द्र से आपके {h} में आते हैं, अतः योजनाएँ शान्ति से बदलें"]]
   },
   "month_tip": {
-    "good": [["Push forward on the matters of your {house}", "अपने {house} के विषयों में आगे बढ़ें"],
-             ["Start or ask for what you want in your {house} matters", "{house} के विषयों में जो चाहते हैं उसे आरम्भ करें या माँगें"],
-             ["A good month to act on your {house} plans", "{house} की योजनाओं पर काम करने का अच्छा महीना"]],
-    "mixed": [["Keep a steady pace with the matters of your {house}", "{house} के विषयों में स्थिर गति रखें"],
-              ["Finish pending work in your {house} matters", "{house} के अधूरे काम पूरे करें"],
-              ["Plan more than you push in your {house} matters", "{house} के विषयों में ज़ोर लगाने से अधिक योजना बनाएँ"]],
-    "careful": [["Avoid big new commitments in your {house} matters", "{house} के विषयों में बड़ी नई प्रतिबद्धताओं से बचें"],
-                ["Double-check decisions about your {house} matters", "{house} के विषयों के निर्णय दोबारा जाँचें"],
-                ["Rest well and keep your {house} matters simple", "अच्छा विश्राम करें और {house} के विषय सरल रखें"]]
+    "good": [["Push forward on {area} matters", "{area} के विषयों में आगे बढ़ें"],
+             ["Start or ask for what you want in {area} matters", "{area} के विषयों में जो चाहते हैं उसे आरम्भ करें या माँगें"],
+             ["A good month to act on your plans for {area}", "{area} की योजनाओं पर काम करने का अच्छा महीना"]],
+    "mixed": [["Keep a steady pace with {area} matters", "{area} के विषयों में स्थिर गति रखें"],
+              ["Finish pending work in {area} matters", "{area} के अधूरे काम पूरे करें"],
+              ["Plan more than you push in {area} matters", "{area} के विषयों में ज़ोर लगाने से अधिक योजना बनाएँ"]],
+    "careful": [["Avoid big new commitments in {area} matters", "{area} के विषयों में बड़ी नई प्रतिबद्धताओं से बचें"],
+                ["Double-check decisions about {area}", "{area} के निर्णय दोबारा जाँचें"],
+                ["Rest well and keep {area} matters simple", "अच्छा विश्राम करें और {area} के विषय सरल रखें"]]
   },
   "rating_label": {"good": ["Favourable", "अनुकूल"], "mixed": ["Mixed", "मिश्रित"], "careful": ["Take care", "सावधानी"]},
   "gem_reason": {
@@ -104,15 +104,15 @@
                    ["{n} of your answers point to {planet}. On {day}, a small gift of {charity} and a little {colour} in your clothes are the traditional support", "आपके {n} उत्तर {planet} की ओर संकेत करते हैं। {day} को {charity} का छोटा दान और वस्त्रों में थोड़ा {colour} रंग पारम्परिक सहारा है"],
                    ["Support {planet}, which comes up in {n} answers: {day} is its day, {charity} its charity and {colour} its colour", "{planet} को सहारा दें, जो {n} उत्तरों में आते हैं: {day} इनका दिन है, {charity} इनका दान और {colour} इनका रंग"]],
   "past_line": {
-    "good": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: a supportive time for {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} के लिए सहायक समय"],
-             ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: {areas} were likely to move forward", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} के आगे बढ़ने की सम्भावना थी"],
-             ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: a likely high point for {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} का सम्भावित ऊँचा समय"]],
-    "mixed": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: {areas} were active, with mixed results", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} सक्रिय रहे, मिश्रित फल के साथ"],
-              ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: a busy time around {areas}", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} के आस-पास व्यस्त समय"],
-              ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: {areas} took effort", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} में परिश्रम लगा"]],
-    "hard": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: a testing time around {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} में परीक्षा का समय"],
-             ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: {areas} likely asked for patience", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} ने सम्भवतः धैर्य माँगा"],
-             ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: a likely low point for {areas}, later made up", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} का सम्भावित कठिन समय, जिसकी बाद में भरपाई हुई"]]
+    "good": [["{start} to {end} ({age}), {md} period, {ad} sub-period: a supportive time for {areas}", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} के लिए सहायक समय"],
+             ["{start} to {end} ({age}), {md} period, {ad} sub-period: {areas} were likely to move forward", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} के आगे बढ़ने की सम्भावना थी"],
+             ["{start} to {end} ({age}), {md} period, {ad} sub-period: a likely high point for {areas}", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} का सम्भावित ऊँचा समय"]],
+    "mixed": [["{start} to {end} ({age}), {md} period, {ad} sub-period: {areas} were active, with mixed results", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} सक्रिय रहे, मिश्रित फल के साथ"],
+              ["{start} to {end} ({age}), {md} period, {ad} sub-period: a busy time around {areas}", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} के आस-पास व्यस्त समय"],
+              ["{start} to {end} ({age}), {md} period, {ad} sub-period: {areas} took effort", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} में परिश्रम लगा"]],
+    "hard": [["{start} to {end} ({age}), {md} period, {ad} sub-period: a testing time around {areas}", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} में परीक्षा का समय"],
+             ["{start} to {end} ({age}), {md} period, {ad} sub-period: {areas} likely asked for patience", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} ने सम्भवतः धैर्य माँगा"],
+             ["{start} to {end} ({age}), {md} period, {ad} sub-period: a likely low point for {areas}, later made up", "{start} से {end} ({age}), {md} महादशा, {ad} उप-अवधि: {areas} का सम्भावित कठिन समय, जिसकी बाद में भरपाई हुई"]]
   },
   "teaser": [["The full report explains these {n} answers in plain words, with the periods to watch and a remedy for {planet}", "पूरी रिपोर्ट इन {n} उत्तरों को सरल शब्दों में, देखने योग्य अवधियों और {planet} के उपाय के साथ समझाती है"],
              ["In the full PDF: why the chart says this, when it is most likely, and what to do, including a remedy for {planet}", "पूरी पीडीएफ़ में: कुण्डली ऐसा क्यों कहती है, कब सबसे सम्भावित है, और क्या करें, {planet} के उपाय सहित"],

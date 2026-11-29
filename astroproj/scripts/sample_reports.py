@@ -31,7 +31,10 @@ def setup():
     connection.creation.create_test_db(verbosity=0, autoclobber=True)
 
 
-def make(native):
+def make(native, place=None):
+    """A saved Kundali for one native. ``place`` is the printed place of birth; by default it comes from
+    sample_natives.PLACES. The name is never used as the place."""
+    import sample_natives as sn
     from core.kundali_calculator import KundaliCalculator
     from core.models import Kundali
     from core.utils.geo import localize_birth, timezone_for
@@ -40,7 +43,10 @@ def make(native):
     tz = timezone_for(lat, lon)
     local = localize_birth(datetime.strptime(when, "%Y-%m-%d %H:%M"), tz, lon)
     d = KundaliCalculator(local, lat, lon, local.utcoffset().total_seconds() / 3600).calculate_all_data()
-    k = Kundali(name=name, birth_date=local.replace(tzinfo=None), birth_place=name, birth_lat=lat, birth_lon=lon,
+    place = place or sn.PLACES.get(key) or f"{lat:.4f}, {lon:.4f}"
+    if place == name:
+        raise ValueError(f"place of birth for {key} equals the name")
+    k = Kundali(name=name, birth_date=local.replace(tzinfo=None), birth_place=place, birth_lat=lat, birth_lon=lon,
                 birth_timezone=tz, kundali_type=kind, planetary_positions=d["d1_chart"],
                 divisional_charts=d["divisional_charts"], houses=d["houses"], ascendant=d["ascendant"],
                 dashas=d["structured_dashas"], gunmilan={})

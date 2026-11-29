@@ -29,6 +29,9 @@ from .kundali_yogas import (DEBIL, EXALT, HOUSE_TOPIC, HI_ORD, KENDRA, LORD, OWN
 
 NINE = SEVEN + ("Rahu", "Ketu")
 UPACHAYA = {3, 6, 10, 11}
+# the main house a topic's timing window should touch (rank tie-break in Reading.periods)
+TIMING_HOUSE = {"marriage": 7, "career": 10, "business": 7, "wealth": 11, "rivals": 6, "property": 4, "children": 5,
+                "education": 5, "foreign": 12, "health": 6}
 GENTLE = {"Jupiter", "Venus", "Mercury"}
 HARSH = {"Sun", "Mars", "Saturn", "Rahu", "Ketu"}
 
@@ -110,6 +113,8 @@ class Reading:
         self.gate = gate                   # False: every question and window shown (report_metrics' gate-off run)
         self.asc_shift = asc_shift         # Lagna movement (deg) for -5 / +5 minutes of birth time, for confidence
         self._judgements = {}
+        from collections import Counter
+        self._best_use = Counter()         # sub-period -> how many topics have it as their best window
 
     # --- basic facts
     def lord(self, h):
@@ -158,17 +163,26 @@ class Reading:
         return planet_strength(self.ch, p)[1][0 if lang == "en" else 1] if p in SEVEN else _pl(p, lang)
 
     # --- timing
-    def periods(self, primary, secondary=(), min_age=None, limit=3, horizon=25, topic=None):
-        """Coming Antardashas in which the Antardasha lord carries the topic (``primary`` house lords 2 points,
-        ``secondary`` occupants and karakas 1 point; a period needs 2 points with the Antardasha lord taking part,
-        and periods where both lords take part are preferred). Consecutive periods of one Mahadasha are merged.
+    def periods(self, primary, secondary=(), min_age=None, limit=2, horizon=25, topic=None, house=None):
+        """The coming Antardashas that carry the topic, best first: at most ``limit`` (never more than 2: the best
+        sub-period and one backup). Eligibility is unchanged from phase 2 (``primary`` house lords 2 points,
+        ``secondary`` occupants and karakas 1 point; a period needs 2 points with the Antardasha lord taking part).
+        Sub-periods are NOT merged into multi-year spans any more (final review 2): each window is one Antardasha,
+        ranked by how much its own lord carries the topic, then the two lords together, then a start within the
+        next 12 years, then the Antardasha lord touching the topic's main ``house``, then (a tie-break only) how
+        many other topics already have that sub-period as their best window, then the lord's strength (weakest
+        first for health, whose windows are "extra care"), then the earlier start.
 
         With ``topic`` the life-stage gate (core/interpret/stages.py) keeps only windows that fit the native's age
         and profile branch; the ungated choice is kept in ``self.windows[topic]["raw"]`` so report_metrics can
         check that no relevant window was dropped."""
+        from ..interpret.judge import strength_value
+        limit = min(limit, 2)
         prim, sec = set(primary), set(secondary) - set(primary)
         pts = lambda p: 2 if p in prim else 1 if p in sec else 0
         end_horizon = self.now + timedelta(days=365.25 * horizon)
+        soon = self.now + timedelta(days=365.25 * 12)
+        house = house or TIMING_HOUSE.get(topic)
         cands = []
         for block in self.dashas:
             md = block.get("mahadasha") or {}
@@ -181,20 +195,23 @@ class Reading:
                 # Mahadasha (up to 20 years) one 'period', which says nothing
                 if score < 2 or not pts(ad.get("planet")):
                     continue
-                s = max(s, self.now)
-                if cands and cands[-1]["md"] == md.get("planet") and abs((cands[-1]["end"] - s).days) <= 2:
-                    cands[-1]["end"] = e
-                    cands[-1]["ads"].append(ad.get("planet"))
-                    cands[-1]["score"] = max(cands[-1]["score"], score)
-                else:
-                    cands.append({"md": md.get("planet"), "ads": [ad.get("planet")], "start": s, "end": e,
-                                  "score": score})
+                p = ad.get("planet")
+                link = 1 if house and p in SEVEN + ("Rahu", "Ketu") and (self.house_of(p) == house or
+                                                                         p in self.aspecting(house)) else 0
+                st = strength_value(self, p) if p in SEVEN else 0.0
+                cands.append({"md": md.get("planet"), "ads": [p], "start": max(s, self.now), "end": e,
+                              "score": score, "pts_ad": pts(p), "link": link, "strength": st,
+                              "key": (md.get("planet"), p, s.date().isoformat())})
+
+        use = self._best_use
+
+        def rank(w):
+            st = -w["strength"] if topic == "health" else w["strength"]
+            shared = use[w["key"]] if topic != "health" else 0
+            return (-w["pts_ad"], -w["score"], 0 if w["start"] <= soon else 1, -w["link"], shared, -st, w["start"])
 
         def select(found):
-            strong = [w for w in found if w["score"] >= 3]
-            pool = strong if len(strong) >= 2 else found
-            return sorted(pool[:limit] if pool is strong else (strong + [w for w in found if w["score"] < 3])[:limit],
-                          key=lambda w: w["start"])
+            return sorted(found, key=rank)[:limit]
 
         floor = self.birth + timedelta(days=365.25 * min_age) if (min_age and self.birth) else None
         raw = select([dict(w, start=max(w["start"], floor)) if floor else w for w in cands
@@ -205,6 +222,8 @@ class Reading:
         br = self.branch(topic)
         kept = select(stages.gate(topic, br, cands, self.birth)) if self.gate else raw
         self.windows[topic] = {"branch": br, "raw": raw, "kept": kept}
+        if kept and topic != "health":
+            use[kept[0]["key"]] += 1
         return kept
 
     def branch(self, topic):
@@ -452,6 +471,24 @@ def exam_years(r, years=9, max_age=35, min_age=18):
     return out[:4]
 
 
+MANGAL_REF = {"Lagna": ("your rising sign", "आपके लग्न"), "Moon": ("your Moon sign", "आपकी चन्द्र राशि"),
+              "Venus": ("Venus", "शुक्र")}
+
+
+def _mangal_from(r, m):
+    """(en, hi) 'counted from your Moon sign, Mars falls in the 2nd house ...': where the dosha comes from, so a
+    reader sees why it is mentioned when Mars itself sits elsewhere from the rising sign (final review 7)."""
+    if not m or not m.get("positions"):
+        return None
+    en = "; ".join(f"counted from {MANGAL_REF[ref][0]}, Mars is in the {_hen(h)}" for ref, h in m["positions"])
+    hi = "; ".join(f"{MANGAL_REF[ref][1]} से गिनने पर मंगल {_hhi(h)} में हैं" for ref, h in m["positions"])
+    lagna = r.house_of("Mars")
+    if all(ref != "Lagna" for ref, _ in m["positions"]):
+        en += f", while from your rising sign it is in your {_hen(lagna)}, which this rule does not count"
+        hi += f", जबकि लग्न से वे आपके {_hhi(lagna)} में हैं, जिसे यह नियम नहीं गिनता"
+    return pair(en, hi)
+
+
 def marriage(r):
     lord7 = r.lord(7)
     karakas = ["Venus"] + (["Jupiter"] if r.kind == "bride" else [])
@@ -542,15 +579,15 @@ def marriage(r):
     # conditional, so no status is assumed from age.
     when = {
         "first_marriage": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
-                           (f"The first period that supports marriage is {pt_en}.",
-                            f"विवाह का समर्थन करने वाली पहली अवधि {pt_hi} है।")),
+                           (f"The period that best supports marriage is {pt_en}.",
+                            f"विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है।")),
         "first_marriage_single": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
-                                  (f"The next period that supports marriage is {pt_en}.",
-                                   f"विवाह का समर्थन करने वाली अगली अवधि {pt_hi} है।")),
+                                  (f"The period that best supports marriage is {pt_en}.",
+                                   f"विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है।")),
         "first_marriage_if": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
-                              (f"If you are not yet married, the first period that supports marriage is {pt_en}. If "
+                              (f"If you are not yet married, the period that best supports marriage is {pt_en}. If "
                                f"you are married, read it as a time that strengthens the marriage.",
-                               f"यदि अभी विवाह नहीं हुआ है, तो विवाह का समर्थन करने वाली पहली अवधि {pt_hi} है। यदि विवाह हो "
+                               f"यदि अभी विवाह नहीं हुआ है, तो विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है। यदि विवाह हो "
                                f"चुका है, तो इसे दाम्पत्य को सुदृढ़ करने वाला समय समझें।")),
         "harmony": (("When is married life most supported?", "दाम्पत्य जीवन को सबसे अधिक सहारा कब मिलता है?"),
                     (f"Periods that strengthen married life and understanding with your partner: {pt_en}.",
@@ -560,6 +597,10 @@ def marriage(r):
                         f"supports a partnership.",
                         f"यदि आप विवाहित हैं, तो {pt_hi} दाम्पत्य जीवन को सुदृढ़ करती है; यदि नहीं, तो यही अवधि साझेदारी "
                         f"का समर्थन करती है।")),
+        "family_harmony": (("When are family harmony and companionship best supported?",
+                            "पारिवारिक सामंजस्य और साथ को सबसे अधिक सहारा कब मिलता है?"),
+                           (f"The period that most favours family harmony and companionship is {pt_en}.",
+                            f"पारिवारिक सामंजस्य और साथ के लिए सबसे अनुकूल अवधि {pt_hi} है।")),
         "companionship": (("Is there support for companionship or a new marriage?",
                            "क्या साथी या नए विवाह का समर्थन है?"),
                           (f"The chart supports a caring companionship, or a new marriage if you wish it, especially "
@@ -581,6 +622,8 @@ def marriage(r):
                       (f" विलम्ब के कारण: {_and([d[1] for d in delay], 'hi')}।" if delay else "")))
     life_q = (("What does the chart say about a future partnership?", "भावी साझेदारी के बारे में क्या संकेत हैं?")
               if br == "companionship" else
+              ("What does the chart say about companionship and family harmony?",
+               "साथ और पारिवारिक सामंजस्य के बारे में क्या संकेत हैं?") if br == "family_harmony" else
               ("What does the chart say about married life?", "दाम्पत्य जीवन के बारे में क्या संकेत हैं?"))
     qa += [
         _qa(life_q[0], life_q[1],
@@ -589,8 +632,8 @@ def marriage(r):
             f"सप्तम भाव में {words[1]} है।" + (f" सामंजस्य में सहायक: {_and([h[1] for h in harmony], 'hi')}।"
                                               if harmony else "")),
         _qa("What is the partner's nature, traditionally?", "परम्परा के अनुसार जीवनसाथी का स्वभाव?",
-            f"Traditionally the 7th house in {_sg(s7, 'en')} describes a partner who is {_and(nat_en, 'en')}.",
-            f"परम्परा में {_sg(s7, 'hi')} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {_and(nat_hi, 'hi')} हों।"),
+            f"Traditionally the 7th house in {_sg(s7, 'en')} describes a partner who is {'; '.join(nat_en)}.",
+            f"परम्परा में {_sg(s7, 'hi')} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {'; '.join(nat_hi)} हों।"),
         _qa("Are there obstacles or strain?", "क्या बाधा या तनाव के संकेत हैं?",
             (f"{_pls(strain, 'en')} in the 7th house can bring friction at times; patience, clear talk and shared "
              f"goals help." if strain else "No harsh planet sits in the 7th house.")
@@ -600,45 +643,52 @@ def marriage(r):
              f"सहायक हैं।" if strain else "सप्तम भाव में कोई क्रूर ग्रह नहीं है।")
             + (f" उपपद से दूसरे स्थान में क्रूर ग्रह ({_pls(ul_harsh, 'hi')}) विवाह में अधिक धैर्य और सावधानी माँगते हैं; "
                f"यह अलगाव का फलकथन नहीं है।" if ul_harsh else "")),
-        _qa("Mangal Dosha and matching", "मंगल दोष और मिलान", mangal_line[0] + " For a partner's chart, use Kundali "
-            "Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"),
     ]
+    if br != "family_harmony":         # chart matching is for a coming marriage, not asked of 60+ unless they say so
+        qa.append(_qa("Mangal Dosha and matching", "मंगल दोष और मिलान", mangal_line[0] + " For a partner's chart, use "
+                      "Kundali Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"))
     best_dt = next((w["dt"] for w in windows if w.get("dt")), None)
     if first_like or br == "companionship":                 # phase 5: three questions people ask before marrying
         qa += _marriage_extra(r)
     _tag(qa, {
         when[0][0]: ("marriage.when", "window" if first else "none", {"dt": best_dt}),
         "Early, timely": ("marriage.pace", pace, {"delay": pair(_and([d[0] for d in delay], "en"),
-                                                                _and([d[1] for d in delay], "hi")) if delay else None}),
+                                                                _and([d[1] for d in delay], "hi")) if delay else None,
+                                                      "early": pair(_and([d[0] for d in early], "en"),
+                                                                    _and([d[1] for d in early], "hi")) if early else None}),
         life_q[0]: ("marriage.life", lvl, {"harmony": pair(_and([h[0] for h in harmony], "en"),
                                                           _and([h[1] for h in harmony], "hi")) if harmony else None}),
         "What is the partner": ("marriage.partner", "any", {"sign": pair(_sg(s7, "en"), _sg(s7, "hi")),
-                                                             "nature": pair(_and(nat_en, "en"), _and(nat_hi, "hi"))}),
+                                                             "nature": pair("; ".join(nat_en), "; ".join(nat_hi))}),
         "Are there obstacles": ("marriage.strain", "both" if strain and ul_harsh else "strain" if strain else
                                 "upapada" if ul_harsh else "none",
                                 {"strain": pair(_pls(strain, "en"), _pls(strain, "hi")) if strain else None,
                                  "ul": pair(_pls(ul_harsh, "en"), _pls(ul_harsh, "hi")) if ul_harsh else None}),
         "Mangal Dosha": ("marriage.mangal", "none" if not m or not m.get("present") else "cancelled"
-                         if m.get("cancelled") else "low" if m.get("severity") == "low" else "present", {}),
+                         if m.get("cancelled") else "low" if m.get("severity") == "low" else "present",
+                         {"mangal_from": _mangal_from(r, m)}),
     })
     span_en = f"{_when(first['start'], 'en')} - {_when(first['end'], 'en')}" if first else ""
     span_hi = f"{_when(first['start'], 'hi')} - {_when(first['end'], 'hi')}" if first else ""
     summary = {
         "first_marriage": pair(f"Marriage: {words[0]}; the chart leans to marriage {pace_t[0]}." +
-                               (f" First supportive period: {span_en}." if first else ""),
+                               (f" Best supportive period: {span_en}." if first else ""),
                                f"विवाह: {words[1]}; विवाह {pace_t[1]} होने का झुकाव।" +
-                               (f" पहली सहायक अवधि: {span_hi}।" if first else "")),
-        "first_marriage_single": pair(f"Marriage: {words[0]}." + (f" Next supportive period: {span_en}." if first else ""),
-                                      f"विवाह: {words[1]}।" + (f" अगली सहायक अवधि: {span_hi}।" if first else "")),
-        "first_marriage_if": pair(f"Marriage: {words[0]}." + (f" If not yet married, the first supportive period is "
+                               (f" सबसे सहायक अवधि: {span_hi}।" if first else "")),
+        "first_marriage_single": pair(f"Marriage: {words[0]}." + (f" Best supportive period: {span_en}." if first else ""),
+                                      f"विवाह: {words[1]}।" + (f" सबसे सहायक अवधि: {span_hi}।" if first else "")),
+        "first_marriage_if": pair(f"Marriage: {words[0]}." + (f" If not yet married, the best supportive period is "
                                                               f"{span_en}." if first else ""),
-                                  f"विवाह: {words[1]}।" + (f" यदि अभी विवाह नहीं हुआ है, तो पहली सहायक अवधि {span_hi} है।"
+                                  f"विवाह: {words[1]}।" + (f" यदि अभी विवाह नहीं हुआ है, तो सबसे सहायक अवधि {span_hi} है।"
                                                          if first else "")),
         "harmony": pair(f"Married life: {words[0]}." + (f" A supportive period: {span_en}." if first else ""),
                         f"दाम्पत्य जीवन: {words[1]}।" + (f" सहायक अवधि: {span_hi}।" if first else "")),
         "harmony_if": pair(f"Marriage and partnership: {words[0]}." + (f" A supportive period: {span_en}." if first
                                                                         else ""),
                            f"विवाह और साझेदारी: {words[1]}।" + (f" सहायक अवधि: {span_hi}।" if first else "")),
+        "family_harmony": pair(f"Family harmony and companionship: {words[0]}." + (f" A supportive period: {span_en}."
+                                                                                   if first else ""),
+                               f"पारिवारिक सामंजस्य और साथ: {words[1]}।" + (f" सहायक अवधि: {span_hi}।" if first else "")),
         "companionship": pair(f"Companionship and partnership: {words[0]}." + (f" A supportive period: {span_en}."
                                                                                 if first else ""),
                               f"साथ और साझेदारी: {words[1]}।" + (f" सहायक अवधि: {span_hi}।" if first else "")),
@@ -683,9 +733,8 @@ CAREER = {
 
 def _career_extra(r, br, l10, occ10):
     from ..interpret import stages
-    raw = r.periods([l10, r.lord(6)], occ10 + ["Saturn", "Mercury"], limit=3)
-    jobs = stages.gate("career", br, raw, r.birth) if r.gate else raw
-    jobs = sorted(jobs, key=lambda w: w["start"])[:3]
+    raw = r.periods([l10, r.lord(6)], occ10 + ["Saturn", "Mercury"], house=10)
+    jobs = stages.gate("career", br, raw, r.birth) if r.gate else raw        # best first, at most two
     out = []
     span = lambda w, lang: f"{_when(w['start'], lang)} - {_when(w['end'], lang)}"
     out.append(_qa("When might a job change or a new job come?", "नौकरी में बदलाव या नई नौकरी कब?",
@@ -804,13 +853,13 @@ def career(r):
                          *(pair(f"{pt_en}.", f"{pt_hi}।") if first else none)))
     else:
         when = {"first_job": (("When might the first job come?", "पहली नौकरी कब मिल सकती है?"),
-                              pair(f"The first period that supports starting work is {pt_en}.",
-                                   f"काम शुरू करने के लिए पहली सहायक अवधि {pt_hi} है।")),
+                              pair(f"The period that best supports starting work is {pt_en}.",
+                                   f"काम शुरू करने के लिए सबसे सहायक अवधि {pt_hi} है।")),
                 "job_search": (("When is finding work most supported?", "काम मिलने के लिए सबसे अनुकूल समय कब?"),
                                pair(f"The period that most supports finding work is {pt_en}; apply widely then.",
                                     f"काम मिलने के लिए सबसे सहायक अवधि {pt_hi} है; उस समय व्यापक रूप से आवेदन करें।")),
                 "job": (("When is the next career step supported?", "करियर का अगला कदम कब अनुकूल है?"),
-                        pair(f"The next period that supports a career step is {pt_en}.",
+                        pair(f"The period that best supports a career step is {pt_en}.",
                              f"करियर के अगले कदम के लिए सहायक अवधि {pt_hi} है।"))}[br]
         qa.insert(1, _qa(when[0][0], when[0][1], *(when[1] if first else none)))
     if br != "legacy":                                        # phase 5: job timing and exam years
@@ -887,7 +936,18 @@ def business(r):
             ("सहायक अवधियाँ: " + "; ".join(r.period_text(w, "hi") for w in windows) + "।") if windows else
             "कोई आने वाली अवधि व्यापार के ग्रहों को प्रबलता से नहीं जोड़ती; तैयारी और योजना पक्की होने पर आरम्भ करें।"),
     ]
+    if r.branch("business") == "manage":
+        qa = [q for q in qa if not q["q"][0].startswith(("Is business suitable", "When is it good to start"))]
+        qa.append(_qa("When is it best to consolidate or hand over what you have built?",
+                      "जो बनाया है उसे सँभालने या सौंपने का अच्छा समय कब है?",
+                      ("Periods that support managing, consolidating or handing over your work: " +
+                       "; ".join(r.period_text(w, "en") for w in windows) + ".") if windows else
+                      "No coming period stands out; review what you own with family and advisers when it suits you.",
+                      ("अपने कार्य को सँभालने, समेटने या सौंपने के लिए सहायक अवधियाँ: " +
+                       "; ".join(r.period_text(w, "hi") for w in windows) + "।") if windows else
+                      "कोई आने वाली अवधि विशेष नहीं; सुविधा अनुसार परिवार और सलाहकारों के साथ अपनी सम्पत्ति की समीक्षा करें।"))
     _tag(qa, {
+        "When is it best to consolidate": ("business.when", "window" if windows else "none", {}),
         "Is business suitable": ("business.suit", r.job_vs_business()["verdict"], {}),
         "Which kinds of business": ("business.kinds", "any", {"fields": pair(CAREER[fields[0]][0], CAREER[fields[0]][1])
                                                               if fields else pair("trade", "व्यापार")}),
@@ -997,6 +1057,8 @@ def rivals(r):
             "षष्ठेश का दशम से सम्बन्ध: सहकर्मियों से कभी-कभी टकराव; स्पष्ट भूमिकाएँ सहायक।" if work else
             "कार्यस्थल पर टकराव का विशेष संकेत नहीं।"),
     ]
+    if r.branch("rivals") == "no_exams":
+        qa = [q for q in qa if not q["q"][0].startswith("Competitive examinations")]
     _tag(qa, {
         "Can I overcome": ("rivals.overcome", "yes" if win >= 2 else "no", {}),
         "Strong opposition": ("rivals.opposition", "yes" if strong_opp else "no", {}),
@@ -1092,12 +1154,20 @@ def children(r):
         "welfare_if": (("If you have children, which periods favour them?", "यदि सन्तान है, तो कौन-सी अवधि उनके लिए अनुकूल है?"),
                        pair(f"If you have children, these periods favour their progress: {pt_en}.",
                             f"यदि आपकी सन्तान है, तो ये अवधि उनकी उन्नति के लिए अनुकूल हैं: {pt_hi}।")),
+        "grandchildren": (("Which periods favour your children's and grandchildren's progress?",
+                           "कौन-सी अवधि आपकी सन्तान और नाती-पोतों की उन्नति के लिए अनुकूल है?"),
+                          pair(f"Periods good for the progress of your children and grandchildren, and for your bond "
+                               f"with the younger family: {pt_en}.",
+                               f"आपकी सन्तान और नाती-पोतों की उन्नति, और परिवार की नई पीढ़ी से आपके सम्बन्ध के लिए अच्छी "
+                               f"अवधि: {pt_hi}।")),
         "family": (("Which periods favour family life?", "कौन-सी अवधि पारिवारिक जीवन के लिए अनुकूल है?"),
                    pair(f"Periods that favour family life and close relationships: {pt_en}.",
                         f"पारिवारिक जीवन और निकट सम्बन्धों के लिए अनुकूल अवधि: {pt_hi}।")),
     }[br]
     head_q = (("What does the chart say about your children?", "आपकी सन्तान के बारे में क्या संकेत हैं?")
-              if br == "welfare" else ("What does the chart say about children?", "सन्तान के बारे में क्या संकेत हैं?"))
+              if br == "welfare" else
+              ("What does the chart say about your children and grandchildren?",
+               "आपकी सन्तान और नाती-पोतों के बारे में क्या संकेत हैं?") if br == "grandchildren" else ("What does the chart say about children?", "सन्तान के बारे में क्या संकेत हैं?"))
     qa = [
         _qa(head_q[0], head_q[1], f"The 5th house and Jupiter show {words[0]}.", f"पंचम भाव और गुरु में {words[1]} है।"),
         _qa(when[0][0], when[0][1], *(when[1] if first else none)),
@@ -1346,19 +1416,41 @@ def personality(r):
     in1 = [p for p in r.occupants(1)]
     most = max(range(1, 13), key=lambda h: (len(r.occupants(h)), -h))
     rep = level(r.hscore(10) + r.strength("Sun")[0])[1]
-    spirit = r.touches("Jupiter", 9) or r.house_of("Ketu") in (9, 12) or r.hscore(12) >= 2 or r.house_of(r.lord(9)) == 12
+    # final review 6: name the factor that fired, not the list of possible ones
+    spirit_why = []
+    if r.touches("Jupiter", 9):
+        spirit_why.append(pair("Jupiter, the planet of wisdom, touches your 9th house of faith",
+                               "ज्ञान के ग्रह गुरु आपके धर्म के नवम भाव को स्पर्श करते हैं"))
+    if r.house_of("Ketu") in (9, 12):
+        spirit_why.append(pair(f"Ketu, the planet of detachment, sits in your {_hen(r.house_of('Ketu'))}",
+                               f"वैराग्य के ग्रह केतु आपके {_hhi(r.house_of('Ketu'))} में हैं"))
+    if r.hscore(12) >= 2:
+        spirit_why.append(pair("your 12th house of letting go is strong", "त्याग का आपका द्वादश भाव बली है"))
+    if r.house_of(r.lord(9)) == 12:
+        spirit_why.append(pair(f"{_pl(r.lord(9), 'en')}, the ruler of your 9th house of faith, sits in the 12th",
+                               f"आपके धर्म के नवम भाव के स्वामी {_pl(r.lord(9), 'hi')} द्वादश में हैं"))
+    spirit = bool(spirit_why)
     talent = max(SEVEN, key=lambda p: (r.strength(p)[0], r.touches(p, 5)))
-    resp = r.strength("Saturn")[0] >= 1 or r.house_of("Saturn") in KENDRA
+    sat_strong, sat_kendra = r.strength("Saturn")[0] >= 1, r.house_of("Saturn") in KENDRA
+    resp = sat_strong or sat_kendra
+    resp_why = (pair("Saturn, the planet of duty, is strong by sign", "कर्तव्य के ग्रह शनि राशि से बली हैं") if sat_strong
+                else pair(f"Saturn, the planet of duty, sits in a pillar house, your {_hen(r.house_of('Saturn'))}",
+                          f"कर्तव्य के ग्रह शनि केन्द्र भाव, आपके {_hhi(r.house_of('Saturn'))} में हैं"))
+    from ..interpret.compose import _state_plain
+    from ..interpret.judge import strength_state
+    merc = (_state_plain(strength_state(r, "Mercury"), "en"), _state_plain(strength_state(r, "Mercury"), "hi"))
     items = [
         ("appearance", pair("Appearance and build", "रूप और शारीरिक बनावट"),
-         pair(f"{_sg(r.asc, 'en')} Lagna: {LAGNA_TRAITS[r.asc][0]}." + (f" {_pls(in1, 'en')} in the Lagna also colour "
-              f"the looks." if in1 else ""), f"{_sg(r.asc, 'hi')} लग्न: {LAGNA_TRAITS[r.asc][1]}।" +
+         pair(f"{_sg(r.asc, 'en')} Lagna: {LAGNA_TRAITS[r.asc][0]}." + (f" {_pls(in1, 'en')} in the Lagna also "
+              f"{'colours' if len(in1) == 1 else 'colour'} the looks." if in1 else ""),
+              f"{_sg(r.asc, 'hi')} लग्न: {LAGNA_TRAITS[r.asc][1]}।" +
               (f" लग्न में {_pls(in1, 'hi')} भी रूप पर प्रभाव डालते हैं।" if in1 else ""))),
         ("temperament", pair("Temperament and emotions", "स्वभाव और भावनाएँ"),
          pair(f"Moon in {_sg(moon, 'en')}: {MOON_TRAITS[moon][0]}.", f"चन्द्र {_sg(moon, 'hi')} में: {MOON_TRAITS[moon][1]}।")),
         ("intellect", pair("Intelligence and memory", "बुद्धि और स्मरण शक्ति"),
-         pair(f"Mercury ({r.strength('Mercury')[1]}) and the 5th house ({level(r.hscore(5))[1][0]}) shape the intellect.",
-              f"बुध और पंचम भाव ({level(r.hscore(5))[1][1]}) बुद्धि को आकार देते हैं।")),
+         pair(f"Mercury, the planet of the intellect, is {merc[0]}, and your 5th house of intelligence shows "
+              f"{level(r.hscore(5))[1][0]}.",
+              f"बुद्धि के ग्रह बुध {merc[1]} हैं, और बुद्धि का आपका पंचम भाव {level(r.hscore(5))[1][1]} दिखाता है।")),
         ("communication", pair("Communication and decisions", "संवाद और निर्णय"),
          pair(f"The 2nd house (speech) shows {level(r.hscore(2))[1][0]}; the 3rd (initiative) {level(r.hscore(3))[1][0]}.",
               f"द्वितीय भाव (वाणी) में {level(r.hscore(2))[1][1]}; तृतीय (पहल) में {level(r.hscore(3))[1][1]}।")),
@@ -1369,16 +1461,16 @@ def personality(r):
         ("reputation", pair("Social standing and reputation", "सामाजिक प्रतिष्ठा"),
          pair(f"The 10th house and the Sun show {rep[0]}.", f"दशम भाव और सूर्य में {rep[1]}।")),
         ("spiritual", pair("Spiritual inclination", "आध्यात्मिक रुचि"),
-         pair("A clear spiritual leaning (Jupiter, the 9th or 12th house, or Ketu)." if spirit else
+         pair(f"A clear spiritual leaning: {_and([w[0] for w in spirit_why[:2]], 'en')}." if spirit else
               "Spiritual interest of the usual kind; it can grow with age.",
-              "स्पष्ट आध्यात्मिक झुकाव (गुरु, नवम या द्वादश भाव, या केतु)।" if spirit else
+              f"स्पष्ट आध्यात्मिक झुकाव: {_and([w[1] for w in spirit_why[:2]], 'hi')}।" if spirit else
               "सामान्य आध्यात्मिक रुचि; आयु के साथ बढ़ सकती है।")),
         ("talents", pair("Talents and interests", "प्रतिभा और रुचियाँ"),
          pair(f"The strongest planet, {_pl(talent, 'en')}, points to {CAREER[talent][0]}.",
               f"सबसे बली ग्रह {_pl(talent, 'hi')}, {CAREER[talent][1]} की ओर संकेत करते हैं।")),
         ("character", pair("Character and responsibility", "चरित्र और उत्तरदायित्व"),
-         pair("A strong sense of duty (Saturn well placed)." if resp else "Responsibility grows with experience.",
-              "कर्तव्य की प्रबल भावना (शनि शुभ स्थिति में)।" if resp else "अनुभव के साथ उत्तरदायित्व बढ़ता है।")),
+         pair(f"A strong sense of duty: {resp_why[0]}." if resp else "Responsibility grows with experience.",
+              f"कर्तव्य की प्रबल भावना: {resp_why[1]}।" if resp else "अनुभव के साथ उत्तरदायित्व बढ़ता है।")),
         ("tendencies", pair("General life tendencies", "जीवन की सामान्य प्रवृत्तियाँ"),
          pair(f"Most planets gather in the {_hen(most)} ({HOUSE_TOPIC[most][0]}), a main stage of life.",
               f"सबसे अधिक ग्रह {_hhi(most)} ({HOUSE_TOPIC[most][1]}) में हैं, जो जीवन का मुख्य क्षेत्र है।")),
@@ -1405,6 +1497,11 @@ RANK = {"full": 0, "mixed": 1, "weak": 2}
 KIND_ORDER = {"raj": 0, "mahapurusha": 1, "dhana": 2, "chandra": 3, "surya": 3, "other": 4, "challenge": 5}
 
 
+def _count_words(n, lang):
+    from ..interpret.compose import number
+    return number(n, lang)
+
+
 def yogas_summary(r, doshas):
     live = [y for y in r.yogas if y.get("strength") != "cancelled"]
     ranked = sorted(live, key=lambda y: (RANK.get(y.get("strength"), 1), KIND_ORDER.get(y.get("kind"), 4)))
@@ -1413,7 +1510,9 @@ def yogas_summary(r, doshas):
     hard = [y for y in ranked if y.get("kind") == "challenge"]
     qa = [
         _qa("Which yogas matter most?", "कौन-से योग सबसे महत्वपूर्ण हैं?",
-            (f"The most significant: {_and([y['name'][0] for y in main], 'en')}. Others ({len(minor)}) are milder."
+            (f"The most significant: {_and([y['name'][0] for y in main], 'en')}." +
+             (f" {_cap(_count_words(len(minor), 'en'))} other{'s are' if len(minor) != 1 else ' is'} milder."
+              if minor else "")
              if main else "No major Raj, Mahapurusha or Dhana yoga is fully formed; the chart works through steady "
              "effort."),
             (f"सबसे महत्वपूर्ण: {_and([y['name'][1] for y in main], 'hi')}। अन्य ({len(minor)}) हल्के हैं।" if main else
@@ -1583,7 +1682,7 @@ def build(**ctx):
             t["timing"] = []
             t["qa"] = [q for q in t["qa"] if not q["q"][0].startswith(("When", "Any delay", "When to"))]
     from ..interpret import compose          # phase 4: the long paragraph of every answer, for the PDF
-    compose.compose_all(r, topics)
+    compose.compose_all(r, topics, historical=bool(historical))
     out = {"topics": topics, "personality": personality(r), "_reading": r}
     from ..interpret import sections         # phase 5: the free page's one-line teaser under each topic
     sections.teasers(r, out)

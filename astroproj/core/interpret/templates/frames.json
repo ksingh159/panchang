@@ -58,38 +58,38 @@
   },
   "reason_pos": [
     [
-      "mainly because {c}",
-      "मुख्यतः इसलिए कि {c}"
+      "The main reason: {c}",
+      "मुख्य कारण: {c}"
     ],
     [
-      "chiefly because {c}",
-      "मुख्य रूप से क्योंकि {c}"
+      "This is mainly because {c}",
+      "ऐसा मुख्यतः इसलिए है क्योंकि {c}"
     ],
     [
-      "and the main reason is that {c}",
-      "और इसका मुख्य कारण यह है कि {c}"
+      "The chief reason is that {c}",
+      "इसका मुख्य कारण यह है कि {c}"
     ],
     [
-      "which rests mostly on one fact: {c}",
-      "जिसका मुख्य आधार यह है कि {c}"
+      "It rests mostly on one fact: {c}",
+      "इसका मुख्य आधार यह है कि {c}"
     ]
   ],
   "reason_neg": [
     [
-      "mainly because {c}",
-      "मुख्यतः इसलिए कि {c}"
+      "The main reason: {c}",
+      "मुख्य कारण: {c}"
     ],
     [
-      "and the main reason is that {c}",
-      "और इसका मुख्य कारण यह है कि {c}"
+      "This is mainly because {c}",
+      "ऐसा मुख्यतः इसलिए है क्योंकि {c}"
     ],
     [
-      "because {c}",
-      "क्योंकि {c}"
+      "This is because {c}",
+      "ऐसा इसलिए है क्योंकि {c}"
     ],
     [
-      "since {c}",
-      "चूँकि {c}"
+      "The reason is that {c}",
+      "कारण यह है कि {c}"
     ]
   ],
   "favour": [
@@ -134,8 +134,8 @@
       "समय {win} अनुकूल है, जब {dasha} चलती है; {do}"
     ],
     [
-      "Watch the stretch from {win}, which is {dasha}; {do}",
-      "{win} के समय पर ध्यान दें, जो {dasha} है; {do}"
+      "Make the most of the stretch from {win}, which is {dasha}; {do}",
+      "{win} के समय का पूरा लाभ लें, जो {dasha} है; {do}"
     ],
     [
       "The best window ahead is {win}, in {dasha}; {do}",
@@ -190,15 +190,15 @@
   ],
   "when_reason": [
     [
-      "these dates come from {dasha}, whose planets carry this area in your chart",
+      "These dates come from {dasha}, whose planets carry this area in your chart",
       "ये तिथियाँ {dasha} से आती हैं, जिसके ग्रह आपकी कुण्डली में यह क्षेत्र सँभालते हैं"
     ],
     [
-      "that stretch is {dasha}, when the planets of this area are in charge",
+      "That stretch is {dasha}, when the planets of this area are in charge",
       "वह समय {dasha} है, जब इस क्षेत्र के ग्रह सक्रिय रहते हैं"
     ],
     [
-      "the window is {dasha}, which links the planets of this area",
+      "The window is {dasha}, which links the planets of this area",
       "यह समय {dasha} है, जो इस क्षेत्र के ग्रहों को जोड़ती है"
     ]
   ],
@@ -270,6 +270,132 @@
     [
       "Start with {first}, the closest of these years; {do}",
       "इन वर्षों में सबसे निकट {first} से शुरुआत करें; {do}"
+    ]
+  ],
+  "open_main": [
+    [
+      "The main window for {area} is {win}, during {dasha}",
+      "{area} के लिए मुख्य समय {win} है, {dasha} के दौरान"
+    ],
+    [
+      "The strongest period ahead for {area} runs from {win}, in {dasha}",
+      "{area} के लिए आगे की सबसे प्रबल अवधि {win} है, {dasha} में"
+    ],
+    [
+      "Make the most of {win} for {area}: that stretch is {dasha}",
+      "{area} के लिए {win} का पूरा लाभ लें: वह समय {dasha} है"
+    ]
+  ],
+  "open_main_backup": [
+    [
+      "A second supportive window is {win}, during {dasha}",
+      "दूसरी सहायक अवधि {win} है, {dasha} के दौरान"
+    ],
+    [
+      "The next best is {win}, in {dasha}",
+      "इसके बाद सबसे अच्छी अवधि {win} है, {dasha} में"
+    ],
+    [
+      "As a backup, {win} also helps, during {dasha}",
+      "विकल्प के रूप में {win} भी सहायक है, {dasha} के दौरान"
+    ]
+  ],
+  "open_main_none": [
+    [
+      "No single coming period stands out for {area}, so steady effort counts more than timing here",
+      "{area} के लिए कोई एक आने वाली अवधि विशेष नहीं, इसलिए यहाँ समय से अधिक निरन्तर प्रयास मायने रखता है"
+    ],
+    [
+      "The coming years show no one marked window for {area}; results follow steady effort",
+      "आने वाले वर्षों में {area} के लिए कोई एक विशेष समय नहीं; फल निरन्तर प्रयास से आते हैं"
+    ],
+    [
+      "Timing matters less than effort for {area}: no coming period stands out",
+      "{area} के लिए समय से अधिक प्रयास महत्वपूर्ण है: कोई आने वाली अवधि विशेष नहीं"
+    ]
+  ],
+  "open_health": [
+    [
+      "The stretch that most calls for extra care is {win}, during {dasha}; it is not a medical prediction",
+      "सबसे अधिक ध्यान माँगने वाला समय {win} है, {dasha} के दौरान; यह चिकित्सकीय फलकथन नहीं है"
+    ],
+    [
+      "Give rest and routine more attention from {win}, the time of {dasha}; this is not a medical prediction",
+      "{win} में, जब {dasha} चलती है, विश्राम और दिनचर्या पर अधिक ध्यान दें; यह चिकित्सकीय फलकथन नहीं है"
+    ],
+    [
+      "Pace yourself with more care from {win}, during {dasha}; read it as a reminder, not a medical prediction",
+      "{win} में, {dasha} के दौरान, अधिक सावधानी से चलें; इसे स्मरण मानें, चिकित्सकीय फलकथन नहीं"
+    ]
+  ],
+  "open_health_backup": [
+    [
+      "Another such stretch is {win}, during {dasha}",
+      "ऐसा एक और समय {win} है, {dasha} के दौरान"
+    ],
+    [
+      "{win}, in {dasha}, asks for the same care",
+      "{win}, {dasha} में, भी वैसी ही देखभाल माँगता है"
+    ],
+    [
+      "The same care helps again from {win}, during {dasha}",
+      "{win} में, {dasha} के दौरान, वही देखभाल फिर सहायक है"
+    ]
+  ],
+  "open_health_none": [
+    [
+      "No coming period stands out for extra care; a steady routine is enough",
+      "कोई आने वाली अवधि अधिक देखभाल के लिए विशेष नहीं; नियमित दिनचर्या पर्याप्त है"
+    ],
+    [
+      "The coming years show no marked stretch for extra care, so keep your usual routine",
+      "आने वाले वर्षों में अधिक देखभाल का कोई विशेष समय नहीं, इसलिए अपनी सामान्य दिनचर्या रखें"
+    ],
+    [
+      "No single period asks for special care ahead; regular habits matter most",
+      "आगे कोई एक अवधि विशेष देखभाल नहीं माँगती; नियमित आदतें सबसे महत्वपूर्ण हैं"
+    ]
+  ],
+  "reconcile_with_health": [
+    [
+      "The same stretch is also marked for extra care with health in this report: read it as a busy, rewarding period that also needs rest",
+      "यही समय इस रिपोर्ट में स्वास्थ्य के लिए अधिक ध्यान का भी है: इसे व्यस्त, फलदायी पर विश्राम माँगने वाला समय समझें"
+    ],
+    [
+      "This report also asks for extra care with health in that stretch, so treat it as a rewarding, busy time that needs good rest",
+      "इसी समय में रिपोर्ट स्वास्थ्य पर अधिक ध्यान भी कहती है, अतः इसे फलदायी, व्यस्त और अच्छे विश्राम वाला समय मानें"
+    ],
+    [
+      "Health asks for extra care in the same years, so a busy, rewarding period should still leave room for rest",
+      "उन्हीं वर्षों में स्वास्थ्य अधिक ध्यान माँगता है, अतः व्यस्त, फलदायी समय में भी विश्राम के लिए जगह रखें"
+    ]
+  ],
+  "reconcile_from_health": [
+    [
+      "The same stretch is a supportive one for {area} elsewhere in this report: a busy, rewarding period that also needs rest",
+      "यही समय इस रिपोर्ट में {area} के लिए सहायक भी है: व्यस्त, फलदायी पर विश्राम माँगने वाला समय"
+    ],
+    [
+      "It is also the best stretch for {area} in this report, so read it as busy and rewarding, with rest built in",
+      "यही समय इस रिपोर्ट में {area} के लिए सबसे अच्छा भी है, अतः इसे व्यस्त और फलदायी, विश्राम सहित, समझें"
+    ],
+    [
+      "That same stretch favours {area}, which is why rest matters: it is a full, rewarding time",
+      "वही समय {area} के लिए अनुकूल है, इसीलिए विश्राम महत्वपूर्ण है: यह भरा-पूरा, फलदायी समय है"
+    ]
+  ],
+  "open_main_shared": [
+    [
+      "As for several other areas in this report, the key stretch for {area} is {win}, during {dasha}: few coming sub-periods carry these planets, and this one carries them best",
+      "इस रिपोर्ट के कई अन्य क्षेत्रों की तरह {area} के लिए भी मुख्य समय {win} है, {dasha} के दौरान: आने वाली कम ही उप-अवधियाँ इन ग्रहों को जोड़ती हैं, और यह उन्हें सबसे अच्छी तरह जोड़ती है"
+    ],
+    [
+      "The same stretch that leads several other answers, {win} ({dasha}), is also the best one for {area}, because its planets carry this area too",
+      "जो समय कई अन्य उत्तरों में मुख्य है, {win} ({dasha}), वही {area} के लिए भी सबसे अच्छा है, क्योंकि उसके ग्रह यह क्षेत्र भी सँभालते हैं"
+    ],
+    [
+      "{win}, during {dasha}, comes up again here: it is the coming sub-period whose planets carry {area} most strongly, as they carry several other areas of your life",
+      "{win}, {dasha} के दौरान, यहाँ फिर आता है: यह वह आने वाली उप-अवधि है जिसके ग्रह {area} को सबसे प्रबलता से सँभालते हैं, जैसे वे आपके जीवन के कई अन्य क्षेत्रों को सँभालते हैं"
     ]
   ]
 }

@@ -70,6 +70,15 @@ CHARITY = {"Sun": ("wheat and jaggery", "गेहूँ और गुड़"), 
            "Ketu": ("blankets or food for stray animals", "आवारा पशुओं के लिए कम्बल या भोजन")}
 
 
+# the plain area of a house for the month tips (final review 6: no "your 4th house matters")
+MONTH_AREA = {1: ("your health and routine", "स्वास्थ्य और दिनचर्या"), 2: ("money and family", "धन और कुटुम्ब"),
+              3: ("efforts and short trips", "प्रयास और छोटी यात्राओं"), 4: ("home and family", "घर और परिवार"),
+              5: ("children and studies", "सन्तान और पढ़ाई"), 6: ("work and daily routine", "काम और दैनिक दिनचर्या"),
+              7: ("partnership", "साझेदारी"), 8: ("joint money and paperwork", "साझा धन और कागज़ात"),
+              9: ("travel, learning and elders", "यात्रा, विद्या और बड़ों"), 10: ("career", "करियर"),
+              11: ("income and friends", "आय और मित्रों"), 12: ("expenses and travel", "व्यय और यात्रा")}
+
+
 def L(key):
     return library("sections")[key]
 
@@ -177,7 +186,7 @@ def forecast(r, now, months=12):
         texts = {}
         for lang in ("en", "hi"):
             i = 0 if lang == "en" else 1
-            ctx = {"month": _month(d, lang), "focus": HOUSE_MEANING[sun_h][i], "house": _house(sun_h, lang),
+            ctx = {"month": _month(d, lang), "focus": HOUSE_MEANING[sun_h][i], "area": MONTH_AREA[sun_h][i],
                    "lord": _pl(lord, lang) if lord else ""}
             parts = [fill(pick(r, f"fc{y}{m}", "head", L("month")[rating])[i], ctx)]
             for p in changes:
@@ -267,7 +276,9 @@ def past(r, from_age=15):
             texts = {}
             for lang in ("en", "hi"):
                 i = 0 if lang == "en" else 1
-                ctx = {"start": _month(s2, lang), "end": _month(e2, lang), "a1": str(a1), "a2": str(a2),
+                age = (f"age {a1}" if lang == "en" else f"आयु {a1}") if a1 == a2 else \
+                    (f"age {a1}-{a2}" if lang == "en" else f"आयु {a1}-{a2}")
+                ctx = {"start": _month(s2, lang), "end": _month(e2, lang), "age": age,
                        "md": _pl(md["planet"], lang), "ad": _pl(ad["planet"], lang),
                        "areas": _areas(r, ad["planet"], lang)}
                 texts[lang] = _end(fill(pick(r, f"past{s.year}{ad['planet']}", "line", L("past_line")[tone])[i],
@@ -284,6 +295,15 @@ TOP_YOUNG = ["marriage.when", "marriage.love", "career.when", "career.mode", "ca
 TOP_OLDER = ["dashas.md", "career.legacy", "career.legacy_when", "career.when", "wealth.accum", "health.vitality",
              "health.care", "marriage.life", "marriage.when", "children.head", "children.when", "property.own",
              "foreign.settle", "yogas.main", "dashas.ad"]
+# 65+ (final review 5): the current period, health and care, family harmony, legacy, wealth stability and property
+TOP_SENIOR = ["dashas.md", "dashas.ad", "health.vitality", "health.care", "marriage.when", "marriage.life",
+              "career.legacy", "career.legacy_when", "wealth.accum", "wealth.spend", "property.own", "children.when",
+              "property.inherit", "children.head", "yogas.main"]
+SENIOR_FROM = 65
+NOT_FROM_60 = {"rivals.exams", "career.exams", "education.when", "education.higher"}
+MAX_WINDOW_USES = 2          # final review 2: no window in more than two of the ten answers
+HEALTH_NOTE = ("The same stretch also asks for extra rest, as the health answer explains",
+               "स्वास्थ्य के उत्तर के अनुसार यही समय अधिक विश्राम भी माँगता है")
 
 
 def _unframe(sentence):
@@ -297,15 +317,46 @@ def _unframe(sentence):
     return sentence
 
 
+def _next_window(r, t, q, uses):
+    """The question re-answered with its next-best window not yet used twice, as (para, key); None if none."""
+    facts = q.get("facts") or {}
+    windows = facts["windows"] if "windows" in facts else (r.windows.get(t["key"]) or {}).get("kept") or []
+    current = ((q.get("para_meta") or {}).get("window_keys") or [None])[0]
+    for w in windows:
+        if w.get("key") != current and uses[w.get("key")] < MAX_WINDOW_USES:
+            res = compose.paragraph(r, t, dict(q, facts=dict(facts, windows=[w])), set())
+            if res:
+                return res[0], w.get("key")
+    return None
+
+
 def top10(r, life):
+    from collections import Counter
     by = {q.get("qid"): (t, q) for t in life["topics"] for q in t["qa"] if q.get("qid") and q.get("para")}
-    order = TOP_YOUNG if (r.age or 30) < 40 else TOP_OLDER
-    out = []
+    age = r.age if r.age is not None else 30
+    order = TOP_YOUNG if age < 40 else TOP_OLDER if age < SENIOR_FROM else TOP_SENIOR
+    banned = NOT_FROM_60 if age >= 60 else set()
+    health = compose.health_keys(r)
+    uses, out = Counter(), []
     for qid in order + [k for k in by if k not in order]:
-        if qid in by and len(out) < 10:
-            t, q = by[qid]
-            first = (_unframe(compose.sentences(q["para"][0])[0]), _unframe(compose.sentences(q["para"][1])[0]))
-            out.append({"qid": qid, "topic": t["title"], "q": q["q"], "a": first})
+        if len(out) >= 10:
+            break
+        if qid not in by or qid in banned:
+            continue
+        t, q = by[qid]
+        para = q["para"]
+        key = ((q.get("para_meta") or {}).get("window_keys") or [None])[0]
+        if key and uses[key] >= MAX_WINDOW_USES:
+            alt = _next_window(r, t, q, uses)
+            if not alt:
+                continue                   # rather than print the same dates a third time, leave this one out
+            para, key = alt
+        first = [_unframe(compose.sentences(para[0])[0]), _unframe(compose.sentences(para[1])[0])]
+        if key and key in health and t["key"] != "health":
+            first = [f"{first[0]} {_end(HEALTH_NOTE[0], 'en')}", f"{first[1]} {_end(HEALTH_NOTE[1], 'hi')}"]
+        if key:
+            uses[key] += 1
+        out.append({"qid": qid, "topic": t["title"], "q": q["q"], "a": tuple(first), "window": key})
     return out
 
 

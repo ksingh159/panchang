@@ -30,3 +30,8 @@ YOUNG = [   # made-up people
 ]
 
 ALL = FAMOUS + YOUNG
+
+# Place of birth as printed in the report (the tuples above carry only coordinates).
+PLACES = {"diana": "Sandringham, United Kingdom", "obama": "Honolulu, United States",
+          "jobs": "San Francisco, United States", "amitabh": "Prayagraj (Allahabad), India",
+          "young17": "Varanasi, India", "young25": "Lucknow, India", "young33": "Jaipur, India", "young45": "Pune, India"}

@@ -1,17 +1,22 @@
 """
-Narrative layer (docs/engine-upgrade-plan.md, phase 4): one 80-150 word paragraph per customer question, in English
+Narrative layer (docs/engine-upgrade-plan.md, phase 4; restructured after the final PDF review, Nov 2026), in English
 and Hindi, written from the judgement layer's decision for that chart. No LLM at report time; every sentence comes
 from the reviewed fragment library in ``templates/*.json``.
 
-Slots, in order (the brief's "direct answer -> main reason -> daily life -> in your favour -> timing -> what to do"):
-    S1  direct answer + main reason       "{frame(core)}; {reason frame}{factor clause}."
-    S2  daily life                        promise + stability of the topic ("high promise, uneven path"), with a
-                                          topic-specific consequence; or the question's own "life" line
-    S3  in your favour                    the strongest positive factor not already cited
-    S4  timing + practical step           the topic's windows (dasha), then the question's "do" line
-    S5  traditional remedy                for the planet behind the weakest cited factor, always "no guarantee"
+Each topic has ONE opening paragraph (``opening()``), said once for the whole topic:
+    shape     promise + path of the topic ("a moderate promise, though the path is uneven"), with a topic-specific
+              consequence. A "smooth" path is capped at "steady" when any answer of the topic reports friction or
+              strain, or (marriage) a harsh planet touches the 7th, the Upapada is strained or the Navamsha is weak
+    timing    the topic's best sub-period and at most one backup; a health "extra care" window that is also the best
+              window of another topic gets a sentence reconciling the two
+    remedy    one traditional remedy for the topic, always "no guarantee"
+Each question then has a short answer (``paragraph()``, 40-90 words):
+    S1  direct answer                     the question's own decision
+    S2  its own reason                    a separate sentence; a factor cited once in a topic is not cited again
+    S3  the question's "life" line when it has one; "in your favour" only when the answer is still short
+    S4  one practical tip                 the question's "do" line
 Every sentence carries something of this chart (a planet, a house, a date), which keeps sentences from repeating
-word for word across charts.
+word for word across charts, and no sentence repeats inside a topic.
 
 Variants: each frame has 3-4 variants; the choice is ``sha1(chart fingerprint, question id, slot) % n`` so the same
 chart always reads the same, and different charts (and different questions in one chart) read differently.
@@ -138,7 +143,20 @@ JUDGED_AS = {"marriage": "marriage", "career": "career", "business": "business",
              "rivals": "rivals", "property": "property", "children": "children", "education": "education",
              "foreign": "foreign", "health": "health"}
 LABEL_GROUP = {"strong": "good+", "good": "good+", "mixed": "mixed", "care": "care"}
-MIN_WORDS, MAX_WORDS = 80, 150
+MIN_WORDS, MAX_WORDS = 40, 90          # one answer; the topic's shape, timing and remedy are in its opening
+# the area noun of a topic when its life-stage branch changes the question (final review 5)
+AREA_BY_BRANCH = {("marriage", "family_harmony"): ("family harmony and companionship", "पारिवारिक सामंजस्य और साथ"),
+                  ("children", "grandchildren"): ("your children's and grandchildren's progress",
+                                                  "आपकी सन्तान और नाती-पोतों की उन्नति"),
+                  ("business", "manage"): ("managing what you have built", "अपने बनाए कार्य को सँभालना")}
+FRICTION = re.compile(r"\b(friction|strain|strained|testing|tense|tension|demanding|uneven|obstacles?|harsh)\b", re.I)
+SMALL = {1: ("one", "एक"), 2: ("two", "दो"), 3: ("three", "तीन"), 4: ("four", "चार"), 5: ("five", "पाँच"),
+         6: ("six", "छह"), 7: ("seven", "सात"), 8: ("eight", "आठ"), 9: ("nine", "नौ")}
+
+
+def number(n, lang):
+    """Small counts in words ("one other helpful combination"), larger ones as digits."""
+    return SMALL[n][0 if lang == "en" else 1] if n in SMALL else str(n)
 
 
 @lru_cache(maxsize=None)
@@ -185,6 +203,21 @@ def pick(r, qid, slot, options):
         return None
     h = int(hashlib.sha1(f"{fingerprint(r)}|{qid}|{slot}".encode()).hexdigest(), 16)
     return options[h % len(options)]
+
+
+def pick_fresh(r, qid, slot, options, used):
+    """pick(), but skipping variants already used in this topic (``used`` holds their English text), so two
+    answers of one topic never open their reason the same way."""
+    if not options:
+        return None
+    first = pick(r, qid, slot, options)
+    start = options.index(first)
+    for k in range(len(options)):
+        cand = options[(start + k) % len(options)]
+        if ("frame:" + cand[0]) not in used:
+            used.add("frame:" + cand[0])
+            return cand
+    return first
 
 
 def fill(text, ctx):
@@ -461,7 +494,7 @@ def context(r, topic, q, lang):
     h = TOPIC_HOUSE.get(topic, 1)
     lord = r.lord(h)
     md, ad = _current_dasha(r)
-    ctx = {"area": lib["area"].get(topic, lib["area"]["yogas"])[i], "house": _house(h, lang),
+    ctx = {"area": topic_area(r, topic, lang), "house": _house(h, lang),
            "lord": _pl(lord, lang), "lord_house": _house(r.house_of(lord), lang),
            "md": _pl(md["planet"], lang) if md else _pl(lord, lang),
            "md_end": str(md["end_date"].year) if md else str(r.now.year + 5),
@@ -497,6 +530,10 @@ def context(r, topic, q, lang):
     if windows:
         ctx["w1_start"], ctx["w1_end"] = _month(windows[0]["start"], lang), _month(windows[0]["end"], lang)
     ctx["mars_house"] = _house(r.house_of("Mars"), lang)
+    ctx["saturn_house"] = _house(r.house_of("Saturn"), lang)
+    for n in range(1, 13):                     # any house's ruler and where it sits, for the questions' "why" lines
+        ctx[f"lord{n}"] = _pl(r.lord(n), lang)
+        ctx[f"lord{n}_house"] = _house(r.house_of(r.lord(n)), lang)
     ctx["rahu_house"], ctx["venus_house"] = _house(r.house_of("Rahu"), lang), _house(r.house_of("Venus"), lang)
     ctx["lagna_sign"] = i18n.sign(r.asc, lang)
     facts = q.get("facts") or {}
@@ -505,12 +542,13 @@ def context(r, topic, q, lang):
     if facts.get("yoga1"):
         ctx["yoga1"] = facts["yoga1"][i]
         n = facts.get("n_more") or 0
-        ctx["more"] = ("" if not n else f", along with {n} other helpful combination{'s' if n > 1 else ''}"
-                       if lang == "en" else f", और साथ में {n} अन्य सहायक योग")
+        ctx["more"] = ("" if not n else f", along with {number(n, 'en')} other helpful combination{'s' if n > 1 else ''}"
+                       if lang == "en" else f", और साथ में {number(n, 'hi')} अन्य सहायक योग")
     if facts.get("dosha1"):
         ctx["dosha1"] = facts["dosha1"][i]
         n = facts.get("n_dmore") or 0
-        ctx["dmore"] = ("" if not n else f", with {n} more to watch" if lang == "en" else f", और {n} अन्य पर भी ध्यान दें")
+        ctx["dmore"] = ("" if not n else f", with {number(n, 'en')} more to watch" if lang == "en" else
+                        f", और {number(n, 'hi')} अन्य पर भी ध्यान दें")
     from .judge import LABEL_WORDS
     if q.get("state") in LABEL_WORDS:
         ctx["label"] = LABEL_WORDS[q["state"]][i]
@@ -527,7 +565,8 @@ def i18n_planets():
 # ------------------------------------------------------------------ one paragraph
 def _core(qid, state, branch):
     lib = library("questions").get(qid) or {}
-    for key in (f"{state}@{branch}", state, LABEL_GROUP.get(state, "")):
+    group = LABEL_GROUP.get(state, "")
+    for key in (f"{state}@{branch}", f"{group}@{branch}" if group else "", state, group):
         if key and key in lib:
             return lib[key]
     return lib.get("any")
@@ -541,31 +580,74 @@ def _polarity(core, r, topic):
     return "+" if label in ("strong", "good") else "-"
 
 
-def _shape_sentence(r, topic, qid, lang):
-    """S2 from the judgement's promise and stability, with the topic's own consequence."""
+def topic_area(r, topic, lang, branch=None):
+    i = 0 if lang == "en" else 1
+    lib = library("topics")
+    branch = branch or (r.windows.get(topic) or {}).get("branch") or (r.branch(topic) if topic in JUDGED_AS else "")
+    if (topic, branch) in AREA_BY_BRANCH:
+        return AREA_BY_BRANCH[(topic, branch)][i]
+    return lib["area"].get(topic, lib["area"]["yogas"])[i]
+
+
+def _shape_sentence(r, topic, qid, lang, branch="default", cap_smooth=False):
+    """The topic's promise and path, with the topic's own consequence, and the path label used. A "smooth" path
+    reads "steady" when the topic's answers report friction (``cap_smooth``)."""
     lib = library("topics")
     j = r.judge(JUDGED_AS[topic])
     i = 0 if lang == "en" else 1
     p, s = j["promise"]["label"], j["stability"]["label"]
+    if cap_smooth and s == "smooth" and topic != "health":
+        s = "steady"
     frames = lib["health_promise" if topic == "health" else "promise"][p]
     head = pick(r, qid, "promise", frames)[i]
     path = pick(r, qid, "path", lib["health_path" if topic == "health" else "path"][s])[i] if s != "steady" else ""
-    cons = pick(r, qid, "cons", lib["consequence"][topic][s])[i]
+    cons_lib = lib["consequence"].get(f"{topic}@{branch}") or lib["consequence"][topic]
+    cons = pick(r, qid, "cons", cons_lib[s])[i]
     h = TOPIC_HOUSE.get(topic, 1)
     lord = r.lord(h)
-    ctx = {"area": lib["area"][topic][i], "Area": _cap(lib["area"][topic][i]), "lord": _pl(lord, lang),
+    area = topic_area(r, topic, lang, branch)
+    ctx = {"area": area, "Area": _cap(area), "lord": _pl(lord, lang),
            "house": _house(h, lang), "lord_house": _house(r.house_of(lord), lang)}
     head = fill(head, ctx)
     joiner = ": " if lang == "en" else "; "
     text = f"{head}{path}{joiner}{cons}"
-    return _cap(text) + ("." if lang == "en" else "।")
+    return _cap(text) + ("." if lang == "en" else "।"), s
 
 
-def paragraph(r, t, q):
-    """(en, hi) paragraph and meta for one question; None when the question has no library entry."""
+def _pace_reason(q, lang):
+    """marriage.pace: the reason must be the indicator that decided the timing verdict (final review 4)."""
+    f = q.get("facts") or {}
+    delay, early, state = f.get("delay"), f.get("early"), q.get("state")
+    en = lang == "en"
+    if state == "delayed" and delay:
+        return f"The signs pointing to a later marriage: {delay[0]}" if en else \
+            f"देर से विवाह की ओर संकेत करने वाले योग: {delay[1]}"
+    if state == "early" and early:
+        return f"The signs pointing to an early marriage: {early[0]}" if en else \
+            f"जल्दी विवाह की ओर संकेत करने वाले योग: {early[1]}"
+    if state == "timely" and delay and early:
+        return (f"The signs for delay ({delay[0]}) and for an early marriage ({early[0]}) balance each other" if en
+                else f"विलम्ब के संकेत ({delay[1]}) और जल्दी विवाह के संकेत ({early[1]}) एक-दूसरे को सन्तुलित करते हैं")
+    if state == "timely" and delay:
+        return (f"Only one sign points to delay ({delay[0]}), which is not enough to push marriage late" if en
+                else f"विलम्ब का केवल एक संकेत है ({delay[1]}), जो विवाह को देर तक टालने के लिए पर्याप्त नहीं")
+    if state == "timely" and early:
+        return (f"Only one sign points to an early marriage ({early[0]}), so the usual age is the likelier" if en
+                else f"जल्दी विवाह का केवल एक संकेत है ({early[1]}), इसलिए सामान्य आयु अधिक सम्भावित है")
+    if state == "timely":
+        return ("Neither the usual signs of delay nor those of an early marriage are strong in your chart" if en
+                else "आपकी कुण्डली में न विलम्ब के सामान्य संकेत प्रबल हैं, न जल्दी विवाह के")
+    return None
+
+
+def paragraph(r, t, q, used=None):
+    """(en, hi) short answer and meta for one question; None when the question has no library entry.
+    ``used`` collects the factor keys already cited in this topic, so a reason or an "in your favour" fact is
+    said once per topic."""
     qid = q.get("qid")
     if not qid:
         return None
+    used = used if used is not None else set()
     topic = qid.split(".")[0]
     branch = t.get("branch") or r.windows.get(topic, {}).get("branch") or "default"
     core = _core(qid, q.get("state"), branch)
@@ -574,7 +656,6 @@ def paragraph(r, t, q):
     frames = library("frames")
     meta = {"qid": qid, "state": q.get("state"), "cited": [], "slots": []}
     pol = _polarity(core, r, topic)
-    # reason and favour candidates
     if qid in ("career.mode", "business.suit"):
         items = _jb_items(r)
     elif topic in ("yogas", "dashas"):
@@ -582,87 +663,194 @@ def paragraph(r, t, q):
     else:
         items = _focus_items(r, qid, topic)
     reason = None
-    if pol in ("+", "-"):
+    if pol in ("+", "-") and qid != "marriage.pace":
         sign = 1 if pol == "+" else -1
-        cand = [x for x in items if x["contribution"] * sign > 0]
+        cand = [x for x in items if x["contribution"] * sign > 0 and x["key"] not in used and
+                ("clause:" + x["clause"][0]) not in used]
         reason = cand[0] if cand else None
     favour = next((x for x in sorted(items, key=lambda x: -x["contribution"])
-                   if x["contribution"] > 0 and x is not reason), None)
+                   if x["contribution"] > 0 and x is not reason and x["key"] not in used and
+                   ("clause:" + x["clause"][0]) not in used), None)
     weak = next((x for x in sorted(items, key=lambda x: x["contribution"]) if x["contribution"] < 0), None)
-    out = {}
     meta_planet = (weak or reason or favour or {}).get("planet") or TOPIC_KARAKA.get(topic, "Jupiter")
+    parts, is_when, win_keys = {}, False, []
+    # one choice of frame per slot for both languages, avoiding variants this topic has already used
+    when_f = pick_fresh(r, qid, "reason", frames["when_reason"], used) if core.get("when") else None
+    reason_f = pick_fresh(r, qid, "reason", frames["reason_pos" if pol == "+" else "reason_neg"], used) \
+        if reason else None
     for lang in ("en", "hi"):
         i = 0 if lang == "en" else 1
         ctx = context(r, topic, q, lang)
         sents = []
-        # S1: direct + reason
+        # S1: the direct answer
         a = fill(core["a"][i], ctx)
         fam = core.get("f", "plain")
-        d = pick(r, qid, "direct", frames["direct"][fam])[i]
-        direct = d.replace("{A}", _cap(a)).replace("{a}", a)
+        options = frames["direct"][fam]
+        if fam == "yes" and pol == "-":         # "Yes, the chart supports it" must not open a difficulty
+            options = [o for o in options if "supports it" not in o[0]]
+        d = pick(r, qid, "direct", options)[i]
+        sents.append(_end(_cap(d.replace("{A}", _cap(a)).replace("{a}", a)), lang))
+        # S2: its own reason, as its own sentence (final review 4: no "; since ..." glue)
         wins = ctx.get("_windows") or []
         is_when = core.get("when", False) and bool(wins)
+        win_keys = [wins[0].get("key")] if is_when else []
         if is_when:
-            direct += "; " + fill(pick(r, qid, "reason", frames["when_reason"])[i], {"dasha": ctx["w1_dasha"]})
+            sents.append(_end(_cap(fill(when_f[i], {"dasha": ctx["w1_dasha"]})), lang))
+        elif qid == "marriage.pace":
+            pr = _pace_reason(q, lang)
+            if pr:
+                sents.append(_end(pr, lang))
         elif reason:
-            rf = pick(r, qid, "reason", frames["reason_pos" if pol == "+" else "reason_neg"])[i]
-            direct += "; " + rf.replace("{c}", reason["clause"][i])
-        elif pol == "0" and core.get("why"):
-            direct += "; " + fill(core["why"][i], ctx)
-        sents.append(_end(_cap(direct), lang))
-        # S2: daily life
+            sents.append(_end(_cap(reason_f[i].replace("{c}", reason["clause"][i])), lang))
+        elif core.get("why"):                  # the rule that decided this answer, when no factor is left to cite
+            sents.append(_end(_cap(fill(core["why"][i], ctx)), lang))
+        # S3: the question's own daily-life line
         if core.get("life"):
             sents.append(_end(_cap(fill(core["life"][i], ctx)), lang))
-        elif topic in JUDGED_AS:
-            sents.append(_shape_sentence(r, topic, qid, lang))
-        # S3: in your favour
-        if favour:
-            fv = pick(r, qid, "favour", frames["favour"])[i]
-            sents.append(_end(_cap(fv.replace("{c}", favour["clause"][i])), lang))
-        else:
-            sents.append(_end(_cap(fill(pick(r, qid, "favour", frames["favour_none"])[i], ctx)), lang))
-        # S4: timing + practical
+        # S4: one practical tip (with the question's own dated fact where it has one)
         do = fill(core["do"][i], ctx)
         ctx.pop("_windows", None)
         if topic == "dashas" and qid == "dashas.md" and ctx.get("ad_end"):
-            tf = pick(r, qid, "timing", frames["timing_dasha_md"])[i]
-            tctx = {"ad": ctx["ad"], "ad_end": ctx["ad_end"], "do": do}
+            tip = fill(pick(r, qid, "timing", frames["timing_dasha_md"])[i],
+                       {"ad": ctx["ad"], "ad_end": ctx["ad_end"], "do": do})
         elif topic == "dashas" and ctx.get("next_ad"):
-            tf = pick(r, qid, "timing", frames["timing_dasha_ad"])[i]
-            tctx = {"next_ad": ctx["next_ad"], "next_start": ctx["next_start"], "do": do}
+            tip = fill(pick(r, qid, "timing", frames["timing_dasha_ad"])[i],
+                       {"next_ad": ctx["next_ad"], "next_start": ctx["next_start"], "do": do})
         elif qid == "career.exams" and q.get("state") == "yes":
-            tf = pick(r, qid, "timing", frames["timing_years"])[i]
-            tctx = {"first": ctx["years"].split(",")[0].split(" ")[0], "do": do}
-        elif is_when and len(wins) > 1:
-            tf = pick(r, qid, "timing", frames["timing_after"])[i]
-            tctx = {"win": ctx["w2"], "dasha": ctx["w2_dasha"], "do": do}
-        elif is_when:
-            tf = pick(r, qid, "timing", frames["timing_last"])[i]
-            tctx = {"start1": ctx["w1_start"], "end1": ctx["w1_end"], "do": do}
-        elif wins:
-            tf = pick(r, qid, "timing", frames["timing_window"])[i]
-            tctx = {"win": ctx["w1"], "dasha": ctx["w1_dasha"], "do": do}
+            tip = fill(pick(r, qid, "timing", frames["timing_years"])[i],
+                       {"first": ctx["years"].split(",")[0].split(" ")[0], "do": do})
         else:
-            tf = pick(r, qid, "timing", frames["timing_none"])[i]
-            tctx = {"md": ctx["md"], "md_end": ctx["md_end"], "do": do}
-        sents.append(_end(_cap(fill(tf, tctx)), lang))
-        # S5: traditional remedy
-        rp = meta_planet
-        sents.append(_end(_cap(remedy_sentence(r, qid, rp, lang)), lang))
-        out[lang] = sents
-    if len(" ".join(out["en"]).split()) > MAX_WORDS and len(out["en"]) >= 5:      # drop the same slot in both
-        out = {k: v[:2] + v[3:] for k, v in out.items()}
-    if len(" ".join(out["en"]).split()) > MAX_WORDS:                               # then a compact remedy
-        out = {k: v[:-1] + [_end(_cap(remedy_sentence(r, qid, meta_planet, k, compact=True)), k)]
-               for k, v in out.items()}
-    out = {k: " ".join(v) for k, v in out.items()}
-    has_w = (q.get("facts") or {}).get("windows") if "windows" in (q.get("facts") or {}) else \
-        (r.windows.get(topic) or {}).get("kept")
-    cited_reason = None if (core.get("when") and has_w) else reason
+            tip = do
+        parts[lang] = (sents, _end(_cap(tip), lang), ctx)
+    # over 90 words: drop the question's daily-life line, which mostly restates the reason
+    if core.get("life") and len(" ".join(parts["en"][0] + [parts["en"][1]]).split()) > MAX_WORDS:
+        for lang in ("en", "hi"):
+            sents, tip, ctx = parts[lang]
+            parts[lang] = (sents[:-1], tip, ctx)
+    # "in your favour" only when the answer would otherwise be short, and never the same fact twice in a topic
+    words = len(" ".join(parts["en"][0] + [parts["en"][1]]).split())
+    short = words < MIN_WORDS
+    use_favour = favour if short else None
+    use_none = short and not favour and "favour_none" not in used and topic != "dashas"
+    favour_f = pick_fresh(r, qid, "favour", frames["favour"], used) if use_favour else None
+    final = {}
+    for lang in ("en", "hi"):
+        i = 0 if lang == "en" else 1
+        sents, tip, ctx = parts[lang]
+        if use_favour:
+            sents = sents + [_end(_cap(favour_f[i].replace("{c}", use_favour["clause"][i])), lang)]
+        elif use_none:
+            sents = sents + [_end(_cap(fill(pick(r, qid, "favour", frames["favour_none"])[i], ctx)), lang)]
+        final[lang] = " ".join(sents + [tip])
+    if use_none:
+        used.add("favour_none")
+    cited_reason = None if is_when or qid == "marriage.pace" else reason
+    for x in (cited_reason, use_favour):
+        if x:
+            used.add(x["key"])
+            used.add("clause:" + x["clause"][0])
     meta["cited"] = [dict(key=x["key"], contribution=x["contribution"], role=role)
-                     for x, role in ((cited_reason, "strength" if pol == "+" else "weakness"), (favour, "strength"))
+                     for x, role in ((cited_reason, "strength" if pol == "+" else "weakness"), (use_favour, "strength"))
                      if x]
-    meta["remedy_planet"] = (weak or reason or favour or {}).get("planet") or TOPIC_KARAKA.get(topic, "Jupiter")
+    meta["remedy_planet"] = meta_planet
+    meta["window_keys"] = win_keys
+    return (final["en"], final["hi"]), meta
+
+
+# ------------------------------------------------------------------ the topic's opening paragraph
+def _afflicted(r, topic, t):
+    """True when a "smooth" path would contradict the topic's own answers (final review 4)."""
+    text = " ".join(q["para"][0] for q in t["qa"] if q.get("para"))
+    if FRICTION.search(text):
+        return True
+    if topic == "marriage":
+        if any(p in ("Mars", "Saturn", "Rahu", "Ketu", "Sun") for p in r.occupants(7)) or \
+                any(p in ("Mars", "Saturn") for p in r.aspecting(7)):
+            return True
+        f = {x["key"]: x for x in r.judge("marriage")["factors"]}
+        if (f.get("varga_d9") or {}).get("value", 0) < 0 or (f.get("upapada_2nd") or {}).get("value", 0) < 0:
+            return True
+    return False
+
+
+def health_keys(r):
+    """Keys of the health "extra care" windows."""
+    return {w.get("key") for w in (r.windows.get("health") or {}).get("kept") or []}
+
+
+def _main_keys(r):
+    """{window key: topic} of every other topic's best window."""
+    out = {}
+    for topic, w in r.windows.items():
+        if topic != "health" and w.get("kept"):
+            out.setdefault(w["kept"][0].get("key"), topic)
+    return out
+
+
+def _shared_before(r, topic, key):
+    """How many topics earlier in the report have the same best window (health excluded)."""
+    n = 0
+    for other, w in r.windows.items():
+        if other == topic:
+            break
+        if other != "health" and w.get("kept") and w["kept"][0].get("key") == key:
+            n += 1
+    return n
+
+
+def opening(r, t, historical=False):
+    """(en, hi): the topic's shape, best window (+ one backup) and its one remedy, said once (final review 3)."""
+    from collections import Counter
+    topic = t["key"]
+    paras = [q for q in t["qa"] if q.get("para")]
+    if not paras:
+        return None
+    planets = Counter((q.get("para_meta") or {}).get("remedy_planet") for q in paras)
+    planets.pop(None, None)
+    fallback = [(TOPIC_KARAKA.get(topic, "Jupiter"), 0)]
+    planet = (planets.most_common(1) or fallback)[0][0]
+    if topic == "dashas":
+        md, _ = _current_dasha(r)
+        planet = md["planet"] if md else planet
+    frames = library("frames")
+    qid = f"{topic}.open"
+    branch = t.get("branch") or (r.windows.get(topic) or {}).get("branch") or "default"
+    windows = [] if historical else ((r.windows.get(topic) or {}).get("kept") or [])
+    meta = {"path": None, "windows": [w.get("key") for w in windows], "remedy_planet": planet}
+    capped = topic in JUDGED_AS and _afflicted(r, topic, t)
+    health = health_keys(r) if topic != "health" else set()
+    others = _main_keys(r) if topic == "health" else {}
+    out = {}
+    for lang in ("en", "hi"):
+        i = 0 if lang == "en" else 1
+        sents = []
+        if topic in JUDGED_AS:
+            shape, path = _shape_sentence(r, topic, qid, lang, branch=branch, cap_smooth=capped)
+            meta["path"] = path
+            sents.append(shape)
+            area = topic_area(r, topic, lang, branch)
+            kind = "health" if topic == "health" else "main"
+            if windows:
+                w1, d1 = _window_text(windows[0], lang, r)
+                shared = kind == "main" and _shared_before(r, topic, windows[0].get("key")) >= 2
+                sents.append(_end(_cap(fill(pick(r, qid, "open", frames["open_main_shared" if shared else
+                                                                         f"open_{kind}"])[i],
+                                            {"win": w1, "dasha": d1, "area": area})), lang))
+                # the reconciling sentence follows the main window it is about, before any backup
+                if topic == "health" and windows[0].get("key") in others:
+                    sents.append(_end(_cap(fill(pick(r, qid, "reconcile", frames["reconcile_from_health"])[i],
+                                                {"area": topic_area(r, others[windows[0]["key"]], lang)})), lang))
+                elif windows[0].get("key") in health:
+                    sents.append(_end(_cap(pick(r, qid, "reconcile", frames["reconcile_with_health"])[i]), lang))
+                if len(windows) > 1:
+                    w2, d2 = _window_text(windows[1], lang, r)
+                    sents.append(_end(_cap(fill(pick(r, qid, "backup", frames[f"open_{kind}_backup"])[i],
+                                                {"win": w2, "dasha": d2, "area": area})), lang))
+            elif not historical:
+                sents.append(_end(_cap(fill(pick(r, qid, "none", frames[f"open_{kind}_none"])[i], {"area": area})),
+                                  lang))
+        sents.append(_end(_cap(remedy_sentence(r, qid, planet, lang)), lang))
+        out[lang] = " ".join(sents)
     return (out["en"], out["hi"]), meta
 
 
@@ -762,13 +950,18 @@ def _special_items(r, qid, q):
 
 
 # ------------------------------------------------------------------ all answers
-def compose_all(r, topics):
-    """Adds ``para`` (en, hi) and ``para_meta`` to every answer that has a library entry."""
+def compose_all(r, topics, historical=False):
+    """Adds ``para`` (en, hi) and ``para_meta`` to every answer that has a library entry, and each topic's
+    ``opening`` (en, hi) with ``opening_meta``."""
     for t in topics:
+        used = set()
         for q in t["qa"]:
-            res = paragraph(r, t, q)
+            res = paragraph(r, t, q, used)
             if res:
                 q["para"], q["para_meta"] = res
+        res = opening(r, t, historical=historical)
+        if res:
+            t["opening"], t["opening_meta"] = res
     return topics
 
 
@@ -778,6 +971,26 @@ SENT = re.compile(r"(?<=[.!?।])\s+")
 
 def sentences(text):
     return [s for s in SENT.split(text) if s.strip()]
+
+
+_MONTH = r"(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)"
+_PLANETS = r"\b(?:the )?(?:Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu)\b"
+
+
+def sentence_key(sentence):
+    """A sentence with its dates, ages, numbers and planet names taken out: two sentences with the same key say
+    the same thing (final review 3: no sentence may appear twice within one topic)."""
+    t = re.sub(_MONTH + r" \d{4}", "<date>", sentence)
+    t = re.sub(r"\d+(?:st|nd|rd|th)?", "<n>", t)
+    t = re.sub(_PLANETS, "<planet>", t)
+    return re.sub(r"\s+", " ", t).strip().lower()
+
+
+REMEDY = re.compile(r"\bremed(?:y|ies)\b|^Tradition suggests|^Traditionally, ", re.I)
+
+
+def remedy_sentences(text):
+    return [s for s in sentences(text) if REMEDY.search(s) and "guarantee" in s]
 
 
 def terms_in(sentence):

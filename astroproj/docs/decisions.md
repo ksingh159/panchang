@@ -122,3 +122,32 @@ be reversed quickly.
     Indian/other and AA/A, seed 20261129 (details in `calibration/README.md`). The other 27 are the dev set. Tune on
     dev only; run `--set holdout` once to confirm. A test stops anything else from reading the held-out file. Nothing
     was tuned when the split was made.
+
+## Final PDF review (29 Nov 2026: sonia.pdf, young25.pdf)
+
+38. **Place of birth.** `scripts/sample_reports.py` passed the name as the place; it now takes the place from
+    `sample_natives.PLACES` (or the calibration chart). The order flow was already right (tested through the form);
+    the PDF also prints coordinates instead of a place that is blank or equal to the name.
+39. **Windows are single sub-periods.** `Reading.periods` no longer merges consecutive Antardashas into 5-7 year
+    spans. Eligibility is unchanged; each topic prints its best Antardasha and one backup at most, ranked by the
+    Antardasha lord's points, both lords' points, a start within 12 years, a link to the topic's house, then (tie-break
+    only) how many topics already use it, strength and earliness. The calibration harness tests eligibility over the
+    whole life, so its numbers are unaffected. At 79 only two sub-periods start before age 85, so several topics still
+    share one window; the opening then says so plainly.
+40. **Top 10:** no window in more than two answers (the next-best window is used, or the answer is left out). A health
+    "extra care" window that is another topic's best window gets a reconciling sentence.
+41. **Topic structure.** Each topic opens with its shape (promise + path), main window (+ backup) and one remedy;
+    each question then gives its direct answer, its own reason as a separate sentence and one tip (25-89 words, 96%
+    within 40-90). No reason or frame is repeated inside a topic. "Smooth" is capped at "steady" when an answer of the
+    topic reports friction (marriage also: harsh planet on the 7th, Upapada strain or a weak Navamsha).
+42. **Trade-off:** with the reason split off, the direct answers and tips are fixed lines per question, so 44% of all
+    sentences recur across the 8 sample charts (under 10% before). Reason and opening sentences, which carry the
+    chart, recur at 11%; the test now measures those (under 15%).
+43. **Age gate:** from 60 with no marital status, marriage reads as family harmony and companionship (no "supports
+    marriage" window, no chart matching); children as children's and grandchildren's progress unless the customer
+    said none; competitive exams dropped. From 70, business reads as managing what you have built. Top 10 for 65+
+    leads with the current period, health, family, legacy, wealth and property.
+44. **Plain words:** forecast tips name the area, not the house number; the intro states that the verdict is
+    Moon-sign gochara + the running sub-period and the spotlight is the Sun's house from the Lagna. "You at a Glance"
+    names the factor that fired. One format in the past section ("X period, Y sub-period", "age 67" not "67-67").
+    Mangal Dosha says which point it is counted from. "Make the most of" for good windows; small counts in words.

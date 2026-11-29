@@ -768,6 +768,180 @@
           "रोज़मर्रा की भाषा में, विश्राम काम का हिस्सा है, उससे छुट्टी नहीं"
         ]
       ]
+    },
+    "marriage@family_harmony": {
+      "smooth": [
+        [
+          "in daily life that means warmth at home comes easily and stays",
+          "रोज़मर्रा में इसका अर्थ है कि घर में स्नेह सहज रूप से आता और बना रहता है"
+        ],
+        [
+          "day to day, the people closest to you are easy company",
+          "रोज़मर्रा में आपके सबसे निकट लोग सहज साथी रहते हैं"
+        ],
+        [
+          "in everyday terms, family life finds a calm rhythm",
+          "रोज़मर्रा की भाषा में, पारिवारिक जीवन शान्त लय में चलता है"
+        ]
+      ],
+      "steady": [
+        [
+          "in daily life that means harmony grows through ordinary give and take",
+          "रोज़मर्रा में इसका अर्थ है कि सामंजस्य सामान्य लेन-देन से बढ़ता है"
+        ],
+        [
+          "day to day, closeness rewards plain, regular attention",
+          "रोज़मर्रा में निकटता साधारण, नियमित ध्यान से बढ़ती है"
+        ],
+        [
+          "in everyday terms, family ties grow as much as you put into them",
+          "रोज़मर्रा की भाषा में, पारिवारिक सम्बन्ध उतने ही बढ़ते हैं जितना आप उनमें लगाते हैं"
+        ]
+      ],
+      "uneven": [
+        [
+          "in daily life that means warm spells and tense spells, with the bond lasting through both",
+          "रोज़मर्रा में इसका अर्थ है कि स्नेह और तनाव दोनों के दौर आते हैं, और सम्बन्ध दोनों में टिका रहता है"
+        ],
+        [
+          "day to day, some years ask more patience of the family than others",
+          "रोज़मर्रा में कुछ वर्ष परिवार से दूसरों की अपेक्षा अधिक धैर्य माँगते हैं"
+        ],
+        [
+          "in everyday terms, the harder phases at home pass, and closeness returns",
+          "रोज़मर्रा की भाषा में, घर के कठिन दौर बीत जाते हैं और निकटता लौट आती है"
+        ]
+      ],
+      "rough": [
+        [
+          "in daily life that means harmony is built with patience and clear talk",
+          "रोज़मर्रा में इसका अर्थ है कि सामंजस्य धैर्य और स्पष्ट बातचीत से बनता है"
+        ],
+        [
+          "day to day, gentle words and steady care keep the family close",
+          "रोज़मर्रा में कोमल शब्द और निरन्तर देखभाल परिवार को निकट रखते हैं"
+        ],
+        [
+          "in everyday terms, closeness is worth building one calm talk at a time",
+          "रोज़मर्रा की भाषा में, निकटता एक-एक शान्त बातचीत से बनाने योग्य है"
+        ]
+      ]
+    },
+    "children@grandchildren": {
+      "smooth": [
+        [
+          "in family life that means joy through the younger family comes naturally",
+          "पारिवारिक जीवन में इसका अर्थ है कि नई पीढ़ी से आनन्द सहज रूप से आता है"
+        ],
+        [
+          "day to day, the bond with children and grandchildren tends to be close",
+          "रोज़मर्रा में सन्तान और नाती-पोतों से सम्बन्ध प्रायः निकट रहता है"
+        ],
+        [
+          "in everyday terms, family gatherings tend to feel warm and easy",
+          "रोज़मर्रा की भाषा में, पारिवारिक मिलन प्रायः स्नेहपूर्ण और सहज लगते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "in family life that means the bond with the younger family follows an ordinary, steady course",
+          "पारिवारिक जीवन में इसका अर्थ है कि नई पीढ़ी से सम्बन्ध सामान्य, स्थिर मार्ग से चलता है"
+        ],
+        [
+          "day to day, time and attention shape the bond",
+          "रोज़मर्रा में समय और ध्यान से सम्बन्ध बनता है"
+        ],
+        [
+          "in everyday terms, the time you give shows in the closeness you get",
+          "रोज़मर्रा की भाषा में, जितना समय आप देते हैं, वह निकटता में दिखता है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in family life that means some phases ask more patience of you, with closeness following",
+          "पारिवारिक जीवन में इसका अर्थ है कि कुछ दौर आपसे अधिक धैर्य माँगते हैं, और फिर निकटता आती है"
+        ],
+        [
+          "day to day, the younger family needs you more in some years than in others",
+          "रोज़मर्रा में नई पीढ़ी को कुछ वर्षों में आपकी अधिक आवश्यकता होती है"
+        ],
+        [
+          "in everyday terms, calm patience in the harder phases pays back later",
+          "रोज़मर्रा की भाषा में, कठिन दौर में शान्त धैर्य बाद में फल देता है"
+        ]
+      ],
+      "rough": [
+        [
+          "in family life that means patience and gentle support matter most",
+          "पारिवारिक जीवन में इसका अर्थ है कि धैर्य और कोमल सहारा सबसे महत्वपूर्ण हैं"
+        ],
+        [
+          "day to day, steady care and calm words help most",
+          "रोज़मर्रा में निरन्तर देखभाल और शान्त शब्द सबसे अधिक सहायक हैं"
+        ],
+        [
+          "in everyday terms, support them without pressure and the bond holds",
+          "रोज़मर्रा की भाषा में, बिना दबाव के सहारा दें और सम्बन्ध बना रहता है"
+        ]
+      ]
+    },
+    "business@manage": {
+      "smooth": [
+        [
+          "in practice that means what you have built tends to run well with light oversight",
+          "व्यवहार में इसका अर्थ है कि आपका बनाया कार्य हल्की देख-रेख से अच्छा चलता है"
+        ],
+        [
+          "day to day, holdings and dealings tend to stay in order",
+          "रोज़मर्रा में सम्पत्ति और लेन-देन प्रायः व्यवस्थित रहते हैं"
+        ],
+        [
+          "in everyday terms, handing over or simplifying tends to go without friction",
+          "रोज़मर्रा की भाषा में, सौंपना या सरल करना प्रायः बिना अड़चन के होता है"
+        ]
+      ],
+      "steady": [
+        [
+          "in practice that means what you have built holds with regular review",
+          "व्यवहार में इसका अर्थ है कि नियमित समीक्षा से आपका बनाया कार्य टिका रहता है"
+        ],
+        [
+          "day to day, plain attention keeps the accounts sound",
+          "रोज़मर्रा में साधारण ध्यान से हिसाब ठीक रहता है"
+        ],
+        [
+          "in everyday terms, steady oversight is enough",
+          "रोज़मर्रा की भाषा में, निरन्तर देख-रेख पर्याप्त है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in practice that means some years need closer oversight than others",
+          "व्यवहार में इसका अर्थ है कि कुछ वर्षों में अधिक निकट देख-रेख चाहिए"
+        ],
+        [
+          "day to day, review the books more often in the busier phases",
+          "रोज़मर्रा में व्यस्त दौर में हिसाब अधिक बार देखें"
+        ],
+        [
+          "in everyday terms, keep decisions shared so the uneven phases pass calmly",
+          "रोज़मर्रा की भाषा में, निर्णय साझा रखें ताकि उतार-चढ़ाव शान्ति से बीतें"
+        ]
+      ],
+      "rough": [
+        [
+          "in practice that means keeping risk low and paperwork clear matters most",
+          "व्यवहार में इसका अर्थ है कि जोखिम कम और कागज़ स्पष्ट रखना सबसे महत्वपूर्ण है"
+        ],
+        [
+          "day to day, trusted advisers and family help carry the load",
+          "रोज़मर्रा में भरोसेमंद सलाहकार और परिवार भार उठाने में सहायक हैं"
+        ],
+        [
+          "in everyday terms, simplify what you can and protect what you have",
+          "रोज़मर्रा की भाषा में, जो हो सके सरल करें और जो है उसकी रक्षा करें"
+        ]
+      ]
     }
   },
   "health_path": {

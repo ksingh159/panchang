@@ -2560,10 +2560,12 @@ class LifeStageGateTests(TestCase):
 
     def test_over_60_gets_no_first_marriage_children_or_studies_windows(self):
         topics, _ = self._topics("amitabh", birth=("1942-10-11", "16:00", 25.4358, 81.8463, "groom", {}))
-        self.assertEqual(topics["marriage"]["branch"], "harmony_if")
+        self.assertEqual(topics["marriage"]["branch"], "family_harmony")      # final review 5
         self.assertEqual(topics["career"]["branch"], "legacy")
         self.assertEqual(topics["education"]["branch"], "learning")
-        self.assertEqual(topics["children"]["branch"], "welfare_if")
+        self.assertEqual(topics["children"]["branch"], "grandchildren")
+        self.assertEqual(topics["business"]["branch"], "manage")
+        self.assertNotIn("rivals.exams", {q.get("qid") for q in topics["rivals"]["qa"]})
         self.assertNotIn("first period that supports marriage", topics["marriage"]["qa"][0]["a"][0])
         for t in topics.values():
             self.assertTrue(all(w["age_start"] <= 85 for w in t.get("windows", [])), t["key"])
@@ -2910,8 +2912,9 @@ class EngineFixTests(TestCase):
 
 
 class CompositionTests(TestCase):
-    """Phase 4 (docs/engine-upgrade-plan.md): 80-150 word paragraphs in English and Hindi for every question, from
-    the judgement layer, with variants by chart hash and the plain-language and safety rules checked here."""
+    """Phase 4 (docs/engine-upgrade-plan.md), restructured after the final PDF review: one opening paragraph per
+    topic (shape, best window, one remedy) and a short answer per question (direct answer, its own reason, one tip),
+    in English and Hindi, with variants by chart hash and the plain-language and safety rules checked here."""
 
     CHARTS = dict(JudgementLayerTests.FAMOUS,
                   t17=("2009-04-14 07:20", 25.3176, 82.9739, "groom"),       # made-up test natives
@@ -2937,29 +2940,43 @@ class CompositionTests(TestCase):
                 for q in t["qa"]:
                     yield key, t, q
 
-    def test_every_answer_has_a_paragraph_of_80_to_150_words_in_both_languages(self):
-        n = 0
+    def test_every_answer_is_short_and_every_topic_has_an_opening_in_both_languages(self):
+        n, long_enough = 0, 0
         for key, t, q in self.answers():
             self.assertIn("para", q, (key, q["q"][0]))
             en, hi = q["para"]
-            self.assertTrue(80 <= len(en.split()) <= 150, (key, q["qid"], len(en.split())))
+            words = len(en.split())
+            self.assertTrue(20 <= words <= 90, (key, q["qid"], words))      # final review 3: 40-90 is the target
+            long_enough += words >= 40
             self.assertRegex(hi, r"[ऀ-ॿ]", (key, q["qid"]))
             self.assertNotRegex(hi, r"[A-Za-z]{3,}", (key, q["qid"]))
             self.assertNotIn("{", en + hi, (key, q["qid"]))
             n += 1
         self.assertGreater(n, 350)
+        self.assertGreaterEqual(long_enough / n, 0.9)
+        for key, topics in self.lives().items():
+            for t in topics.values():
+                en, hi = t["opening"]
+                self.assertRegex(hi, r"[ऀ-ॿ]", (key, t["key"]))
+                self.assertNotRegex(hi, r"[A-Za-z]{3,}", (key, t["key"]))
+                self.assertNotIn("{", en + hi, (key, t["key"]))
 
-    def test_under_ten_percent_repeated_sentences_across_the_eight_charts(self):
+    def test_reason_and_opening_sentences_are_mostly_chart_specific(self):
+        """The reason sentences and the topic openings carry the chart; the direct answer and the practical tip
+        are fixed per question by design since the final review, so they are not counted here."""
         from core.interpret.compose import sentences
-        seen, total = {}, 0
-        for key, t, q in self.answers():
-            for s in sentences(q["para"][0]):
-                if len(s.split()) >= 4:
-                    seen.setdefault(s, set()).add(key)
-                    total += 1
-        repeated = sum(1 for key, t, q in self.answers() for s in sentences(q["para"][0])
-                       if len(s.split()) >= 4 and len(seen[s]) >= 2)
-        self.assertLess(repeated / total, 0.10)
+        rows = []
+        for key, topics in self.lives().items():
+            for t in topics.values():
+                rows += [(key, s) for s in sentences(t["opening"][0]) if len(s.split()) >= 4]
+                for q in t["qa"]:
+                    ss = [s for s in sentences(q["para"][0]) if len(s.split()) >= 4]
+                    rows += [(key, s) for s in ss[1:-1]]
+        seen = {}
+        for key, s in rows:
+            seen.setdefault(s, set()).add(key)
+        repeated = sum(1 for key, s in rows if len(seen[s]) >= 2)
+        self.assertLess(repeated / len(rows), 0.15)
 
     def test_no_reason_cites_a_factor_pointing_the_wrong_way(self):
         checked = 0
@@ -3001,12 +3018,16 @@ class CompositionTests(TestCase):
             if q["qid"] in ("marriage.strain", "marriage.life"):
                 self.assertNotRegex(en.lower(), r"\bseparation will|will separate|will break")
 
-    def test_every_remedy_sentence_disclaims_a_guarantee(self):
-        from core.interpret.compose import sentences
-        for key, t, q in self.answers():
-            last = sentences(q["para"][0])[-1]
-            self.assertIn("tradition", last.lower(), (key, q["qid"]))
-            self.assertRegex(last, r"guarantee", (key, q["qid"]))
+    def test_each_topic_names_one_remedy_in_its_opening_and_it_disclaims_a_guarantee(self):
+        from core.interpret.compose import remedy_sentences, sentences
+        for key, topics in self.lives().items():
+            for t in topics.values():
+                last = sentences(t["opening"][0])[-1]
+                self.assertIn("tradition", last.lower(), (key, t["key"]))
+                self.assertRegex(last, r"guarantee", (key, t["key"]))
+                self.assertEqual(len(remedy_sentences(t["opening"][0])), 1, (key, t["key"]))
+                for q in t["qa"]:
+                    self.assertEqual(remedy_sentences(q["para"][0]), [], (key, q["qid"]))
 
     def test_library_fragments_have_hindi_and_3_to_4_variants(self):
         import json
@@ -3055,17 +3076,21 @@ class CompositionTests(TestCase):
                   for t in self.lives().values()}
         self.assertGreater(len(firsts), 2)
 
-    def test_promise_and_stability_are_in_the_wording(self):
+    def test_promise_and_stability_are_in_the_opening(self):
         diana = self.lives()["diana"]
         j = diana["marriage"]["judgement"]
-        q = next(q for q in diana["marriage"]["qa"] if q["qid"] == "marriage.life")
         words = {"high": ("high",), "moderate": ("moderate", "fair"), "low": ("modest",)}[j["promise"]["label"]]
-        self.assertTrue(any(w in q["para"][0] for w in words))
+        self.assertTrue(any(w in diana["marriage"]["opening"][0] for w in words))
+        for key, topics in self.lives().items():          # said once: never again inside an answer
+            for t in topics.values():
+                for q in t["qa"]:
+                    self.assertNotRegex(q["para"][0], r"(holds|carries) (a|an|only a) \w+ promise", (key, q["qid"]))
 
     def test_pdf_prints_the_paragraph_and_the_page_keeps_the_short_answer(self):
         import inspect
         from core.pdf import kundali_report
         self.assertIn('q.get("para")', inspect.getsource(kundali_report._chapter_answers))
+        self.assertIn('t.get("opening")', inspect.getsource(kundali_report._chapter_answers))
 
 
 class ReportSectionsTests(TestCase):
@@ -3322,3 +3347,181 @@ class CalibrationTests(TestCase):
         self.assertNotIn("charts.json", held)
         with self.assertRaises(ValueError):
             self._run().load_charts("all")
+
+
+class PlaceOfBirthTests(TestCase):
+    """Final review 1: the place of birth must print as entered and never be the person's name."""
+
+    def test_order_flow_prints_the_entered_place(self):
+        import pytz
+        from unittest import mock
+        from core.models import Kundali
+        from core.pdf import kundali_report as kr
+        u = User.objects.create_user("pl", "pl@example.com", "x-pass-12345")
+        self.client.force_login(u)
+        res = self.client.post("/kundali/generate", dict(name="Asha Verma", birth_date="1990-05-17", birth_time="10:30",
+                                                          birth_place="Lusiana, Italy", lat=45.7833, lon=11.5833,
+                                                          timezone="Europe/Rome"))
+        self.assertEqual(res.status_code, 302)
+        k = Kundali.objects.get(user=u, name="Asha Verma")
+        self.assertEqual(k.birth_place, "Lusiana, Italy")
+        pdf = mock.MagicMock()
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
+        kr._chapter_birth(pdf, k, kr.collect(k, now), "en")
+        rows = dict(pdf.kv_table.call_args_list[0].args[0])
+        self.assertEqual(rows["Place of birth"], "Lusiana, Italy")
+        self.assertNotEqual(rows["Place of birth"], k.name)
+
+    def test_place_never_equals_the_name(self):
+        import sys
+        from pathlib import Path
+        from types import SimpleNamespace
+        from core.pdf import kundali_report as kr
+        k = SimpleNamespace(name="Test Native 25", birth_place="Test Native 25", birth_lat=26.8467, birth_lon=80.9462)
+        self.assertEqual(kr.birth_place_text(k), "26.8467°, 80.9462°")
+        k.birth_place = ""
+        self.assertEqual(kr.birth_place_text(k), "26.8467°, 80.9462°")
+        k.birth_place = "Lucknow, India"
+        self.assertEqual(kr.birth_place_text(k), "Lucknow, India")
+        sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+        import sample_natives as sn
+        for key, name, *_ in sn.ALL:
+            self.assertTrue(sn.PLACES.get(key), key)
+            self.assertNotEqual(sn.PLACES[key], name, key)
+        src = (Path(__file__).resolve().parent.parent / "scripts" / "sample_reports.py").read_text(encoding="utf-8")
+        self.assertNotIn("birth_place=name", src)
+
+
+class FinalReviewTests(TestCase):
+    """The final PDF review (Nov 2026) of sonia.pdf and young25.pdf: windows, repetition, reasons, the age gate at
+    60+ and 70+, plain words in the forecast and "You at a Glance". Sonia Gandhi's birth data is from the dev
+    calibration set (calibration/charts.json); the test natives are made up."""
+
+    CHARTS = {"sonia": ("1946-12-09 21:30", 45.7833, 11.5833, "bride"),
+              "amitabh": JudgementLayerTests.FAMOUS["amitabh"], "jobs": JudgementLayerTests.FAMOUS["jobs"],
+              "t17": CompositionTests.CHARTS["t17"], "t25": CompositionTests.CHARTS["t25"]}
+    FAMOUS = CHARTS
+    PROFILES = CompositionTests.PROFILES
+    _life = JudgementLayerTests._life
+    _cache = {}
+
+    def lives(self):
+        if not FinalReviewTests._cache:
+            for key in self.CHARTS:
+                FinalReviewTests._cache[key] = self._life(key, profile=self.PROFILES.get(key))[1]
+        return FinalReviewTests._cache
+
+    def metrics(self, key):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            "report_metrics", Path(__file__).resolve().parent.parent / "scripts" / "report_metrics.py")
+        rm = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rm)
+        when = datetime.strptime(self.CHARTS[key][0], "%Y-%m-%d %H:%M")
+        return rm.review_metrics(self.lives()[key], when, datetime(2026, 11, 28, 12))
+
+    def test_acceptance_metrics_are_zero(self):
+        for key in self.CHARTS:
+            m = self.metrics(key)
+            self.assertLessEqual(m["top10_window_max"], 2, key)
+            self.assertEqual(m["repeated_in_topic"], [], key)
+            self.assertEqual(m["remedy_count_off"], [], key)
+            self.assertEqual(m["smooth_conflicts"], [], key)
+            self.assertEqual(m["senior_questions"], [], key)
+
+    def test_windows_are_single_sub_periods_best_first_and_at_most_two(self):
+        for key, life in self.lives().items():
+            for t in life["topics"]:
+                for w in t.get("windows", []):
+                    self.assertEqual(len(w["ads"]), 1, (key, t["key"], w))     # never several merged
+                    years = (datetime.fromisoformat(w["end"]) - datetime.fromisoformat(w["start"])).days / 365.25
+                    self.assertLessEqual(years, 3.5, (key, t["key"], w))      # the longest Antardasha is 3y 4m
+                self.assertLessEqual(len(t.get("windows", [])), 2, (key, t["key"]))
+
+    def test_top10_reuses_no_window_more_than_twice(self):
+        from collections import Counter
+        for key, life in self.lives().items():
+            top = life["sections"]["top10"]
+            self.assertEqual(len(top), 10, key)
+            uses = Counter(item["window"] for item in top if item.get("window"))
+            self.assertLessEqual(max(uses.values(), default=0), 2, key)
+
+    def test_a_health_care_window_used_elsewhere_is_reconciled(self):
+        from core.interpret import compose
+        checked = 0
+        for key, life in self.lives().items():
+            for t in life["topics"]:
+                meta = t.get("opening_meta") or {}
+                if t["key"] == "health" or not meta.get("windows"):
+                    continue
+                health = {w for x in life["topics"] if x["key"] == "health" for w in
+                          (x.get("opening_meta") or {}).get("windows", [])}
+                if meta["windows"][0] in health:
+                    checked += 1
+                    self.assertRegex(t["opening"][0], r"extra care with health|Health asks for extra care",
+                                     (key, t["key"]))
+            self.assertTrue(compose.health_keys)
+        self.assertGreater(checked, 0)
+
+    def test_reasons_are_their_own_sentences(self):
+        glue = re.compile(r"; (since|mainly because|chiefly because|because|and the main reason|which rests mostly)")
+        for key, life in self.lives().items():
+            for t in life["topics"]:
+                for q in t["qa"]:
+                    if q.get("para"):
+                        self.assertNotRegex(q["para"][0], glue, (key, q["qid"]))
+            for item in life["sections"]["top10"]:
+                self.assertNotRegex(item["a"][0], glue, (key, item["qid"]))
+
+    def test_pace_reason_is_the_timing_indicator(self):
+        life = self.lives()["t25"]
+        q = next(q for t in life["topics"] for q in t["qa"] if q.get("qid") == "marriage.pace")
+        second = q["para"][0].split(". ")[1]
+        self.assertRegex(second, r"signs? (pointing to|for|points to)|Neither the usual signs", q["para"][0])
+        self.assertNotIn("unfriendly", second)
+
+    def test_60_plus_and_70_plus_questions(self):
+        sonia = {t["key"]: t for t in self.lives()["sonia"]["topics"]}          # 79, no profile given
+        self.assertEqual(sonia["marriage"]["branch"], "family_harmony")
+        text = " ".join(q["q"][0] + " " + q["para"][0] for t in sonia.values() for q in t["qa"] if q.get("para"))
+        for phrase in ("Competitive examinations", "supports marriage or", "If you have children",
+                       "start or expand", "Kundali Milan"):
+            self.assertNotIn(phrase, text)
+        self.assertIn("grandchildren", text)
+        self.assertIn("what you have built", text)
+        top = self.lives()["sonia"]["sections"]["top10"]
+        self.assertEqual(top[0]["qid"], "dashas.md")
+        self.assertFalse({"marriage.love", "rivals.exams", "career.exams"} & {i["qid"] for i in top})
+        young = {q.get("qid") for t in self.lives()["t25"]["topics"] for q in t["qa"]}
+        self.assertIn("rivals.exams", young)                                    # under 60: still asked
+
+    def test_plain_words_in_the_forecast_past_and_glance(self):
+        from core.pdf import kundali_report
+        for key, life in self.lives().items():
+            sec = life["sections"]
+            for row in sec["forecast"]:
+                self.assertNotRegex(row["text"][0], r"\d+(st|nd|rd|th) house matters", (key, row["text"][0]))
+            for row in sec["past"]:
+                self.assertNotRegex(row["text"][0], r"age (\d+)-\1\b", (key, row["text"][0]))
+                self.assertIn(" period, ", row["text"][0])
+                self.assertNotRegex(row["text"][0], r"\w+/\w+:|under \w+ and \w+:")
+            glance = {i["key"]: i["text"][0] for i in life["personality"]}
+            self.assertNotIn("(Jupiter, the 9th or 12th house, or Ketu)", glance["spiritual"])
+            self.assertNotRegex(glance["appearance"], r"\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu) in "
+                                                     r"the Lagna also colour the")
+        self.assertIn("counted from your rising sign", kundali_report.SECTION_WORDS["en"]["now_intro"])
+
+    def test_wording_fixes(self):
+        for key, life in self.lives().items():
+            for t in life["topics"]:
+                texts = [t.get("opening", ("", ""))[0]] + [q["para"][0] for q in t["qa"] if q.get("para")]
+                for x in texts:
+                    self.assertNotIn("Watch the stretch", x, key)
+                    self.assertNotRegex(x, r"\b1 other\b|\b1 more\b", key)
+                    self.assertNotIn(",,", x, key)
+                for q in t["qa"]:
+                    if q.get("qid") == "marriage.partner":
+                        self.assertNotRegex(q["para"][0], r"dependable and \w+ and", key)
+                    if q.get("qid") == "marriage.mangal" and q.get("state") in ("cancelled", "low", "present"):
+                        self.assertIn("counted from", q["para"][0], key)

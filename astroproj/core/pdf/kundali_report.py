@@ -578,6 +578,9 @@ def _chapter_answers(pdf, data, lang, number):
         pdf.need(45)
         pdf.h2(pk(t["title"]))
         pdf.callout("", pk(t["summary"]), color=MAROON)
+        if t.get("opening"):                 # the topic's shape, best window and remedy, said once
+            _para(pdf, lang, pk(t["opening"]), size=9.8, align="L")
+            pdf.ln(1)
         for q in t["qa"]:
             pdf.need(14)
             _para(pdf, lang, pk(q["q"]), size=10, style="B", color=MAROON, align="L")
@@ -604,8 +607,10 @@ SECTION_WORDS = {
            "top10_intro": "The ten answers that matter most at your stage of life, each in one sentence. The full "
                           "answer, with its reasons, timing and remedy, is in chapter 4.",
            "now_intro": "Where you stand in the planetary periods today, and what each of the coming twelve months "
-                        "looks like. Months are read from the transits counted from your Moon sign (the commonly "
-                        "taught Gochara rule) together with the sub-period running in that month.",
+                        "looks like. Each month's verdict (favourable, mixed or a month for care) comes from the "
+                        "transits counted from your Moon sign (the commonly taught Gochara rule) together with the "
+                        "sub-period running in that month. The area in the spotlight is the house the Sun passes "
+                        "through that month, counted from your rising sign.",
            "months": "The next 12 months", "past_intro": "Each sub-period since you were 15, with the areas of life "
                      "its planet rules and occupies. Use it to check the chart against your own life: where the "
                      "themes match, the timing ahead is more likely to fit too. Past periods are read from the same "
@@ -618,8 +623,9 @@ SECTION_WORDS = {
            "past": "आपका अतीत, कुण्डली से", "remedies": "आपके व्यक्तिगत उपाय",
            "top10_intro": "आपके जीवन के इस चरण में सबसे महत्वपूर्ण दस उत्तर, हर एक एक वाक्य में। कारण, समय और उपाय सहित "
                           "पूरा उत्तर अध्याय 4 में है।",
-           "now_intro": "आज आप ग्रह-दशाओं में कहाँ हैं, और आने वाला हर महीना कैसा दिखता है। महीने आपकी चन्द्र राशि से गिने "
-                        "गए गोचर (प्रचलित गोचर नियम) और उस महीने की उप-अवधि से पढ़े गए हैं।",
+           "now_intro": "आज आप ग्रह-दशाओं में कहाँ हैं, और आने वाला हर महीना कैसा दिखता है। हर महीने का फल (अनुकूल, मिश्रित "
+                        "या सावधानी का) आपकी चन्द्र राशि से गिने गए गोचर (प्रचलित गोचर नियम) और उस महीने की उप-अवधि से "
+                        "आता है। जिस क्षेत्र पर ध्यान है, वह उस महीने सूर्य का भाव है, लग्न से गिना गया।",
            "months": "आने वाले 12 महीने", "past_intro": "15 वर्ष की आयु से हर उप-अवधि, उसके ग्रह के स्वामित्व और स्थिति "
                      "वाले जीवन-क्षेत्रों के साथ। इससे कुण्डली को अपने जीवन से मिलाकर देखें: जहाँ विषय मेल खाते हैं, वहाँ आगे का "
                      "समय भी अधिक सटीक बैठने की सम्भावना है। अतीत की अवधियाँ उन्हीं नियमों से पढ़ी गई हैं; यहाँ किसी घटना का "
@@ -703,6 +709,15 @@ def _month_key(k):
     return "amanta_month" if getattr(profile, "month_system", "") == "amanta" else "purnimanta_month"
 
 
+def birth_place_text(k):
+    """The place of birth as printed. A blank place, or one that is only the person's name (a data-entry slip),
+    prints the coordinates instead, so the name never appears as the place."""
+    place = (k.birth_place or "").strip()
+    if not place or place.casefold() == (k.name or "").strip().casefold():
+        return f"{k.birth_lat:.4f}°, {k.birth_lon:.4f}°"
+    return place
+
+
 def _chapter_birth(pdf, k, data, lang, number=1):
     L = lambda key: i18n.w(key, lang)
     pdf.chapter(number, L("ch_birth"))
@@ -713,7 +728,7 @@ def _chapter_birth(pdf, k, data, lang, number=1):
         (L("birth_time"), b.strftime("%H:%M") + f"  ({_utc_label(b)})" +
          (("  · local mean time of the birthplace (before standard time)" if lang == "en" else
            "  · जन्म स्थान का स्थानीय माध्य समय (मानक समय से पहले)") if b.tzname() == "LMT" else "")),
-        (L("birth_place"), k.birth_place),
+        (L("birth_place"), birth_place_text(k)),
         (L("coords"), f"{k.birth_lat:.4f}°, {k.birth_lon:.4f}°"),
         (L("timezone"), k.birth_timezone),
     ])
@@ -1304,7 +1319,7 @@ def build(k, *, lang, licensee, email, order_ref, now=None):
     b = data["birth"]
     pdf.cover(title, i18n.w("kundali_sub", lang), k.name, [
         f"{_fmt_date(b, lang)}  ·  {b.strftime('%H:%M')}",
-        k.birth_place,
+        birth_place_text(k),
         f"{i18n.w('lagna', lang)}: {i18n.sign(data['asc_sign'], lang)}  ·  {i18n.w('rashi', lang)}: "
         f"{i18n.sign(data['planets']['Moon']['sign'], lang)}  ·  {i18n.w('nakshatra', lang)}: "
         f"{i18n.nakshatra(data['avakhada']['nak'], lang)}",

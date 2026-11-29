@@ -20,6 +20,14 @@ Metrics:
                        which the life-stage gate dropped (should be 0)
     contradictions     verdict pairs shown side by side without a reconciling sentence: job-vs-business, and a
                        good/strong headline whose own varga check "weakens the promise"
+    top10_window_max   the most Top 10 answers that print the same dated window (final review: at most 2)
+    repeated_in_topic  sentences said twice inside one topic, ignoring dates, ages and planet names (should be 0)
+    remedy_count_off   topics that name a remedy other than exactly once (should be 0)
+    smooth_conflicts   topics whose opening calls the path smooth while one of its answers reports friction,
+                       strain or a testing phase (should be 0)
+    senior_questions   at 60+ with no profile: competitive-exam questions, a marriage window phrased for marriage
+                       or partnership, or an "if you have children" window; at 70+ also "start or expand" business
+                       (should be 0)
     pdf_seconds        wall time of one English PDF build (with --pdf-time)
 The age ranges here are written out independently of core/interpret/config/life_stages.json on purpose, so this
 script checks the gate rather than repeating it.
@@ -47,8 +55,11 @@ SENSIBLE = {
     ("children", "having"): (22, 42), ("children", "having_if"): (22, 42),
     ("education", "studies"): (0, 30),
     ("career", "job"): (18, 65), ("career", "first_job"): (18, 65), ("career", "job_search"): (18, 65),
+    ("marriage", "family_harmony"): (18, 85), ("children", "grandchildren"): (18, 85), ("business", "manage"): (18, 85),
 }
 ANY_MAX = 85
+FRICTION = re.compile(r"\b(friction|strain|strained|testing|tense|tension|demanding|uneven|obstacles?|harsh)\b", re.I)
+SPAN = re.compile(r"[A-Z][a-z]{2} \d{4} to [A-Z][a-z]{2} \d{4}")
 # before phase 2 the topics had no branch: these are the questions they asked then
 LEGACY_LIMITS = {"marriage": 45, "children": 42, "education": 30, "career": 65}
 MONTHS = {m: i for i, m in enumerate(["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov",
@@ -135,8 +146,61 @@ def chart_metrics(name, life, birth, now):
         if t and "judgement" not in t and any(varga in w[0] and "weakens the promise" in w[0] for w in t["why"]) and \
                 any(g in t["summary"][0] for g in GOOD):
             contra.append(f"{key}: headline good/strong while the {varga} check weakens the promise")
-    return {"name": name, "answers": len(answers), "answer_texts": answers, "words": [len(a.split()) for a in answers],
-            "age_inappropriate": late, "wrongly_removed": removed, "contradictions": contra}
+    out = {"name": name, "answers": len(answers), "answer_texts": answers, "words": [len(a.split()) for a in answers],
+           "age_inappropriate": late, "wrongly_removed": removed, "contradictions": contra}
+    out.update(review_metrics(life, birth, now))
+    return out
+
+
+def review_metrics(life, birth, now):
+    """The final PDF review's acceptance checks (Nov 2026)."""
+    from core.interpret.compose import remedy_sentences, sentence_key, sentences as split
+    age = (now - birth).days / 365.25 if birth else None
+    top = (life.get("sections") or {}).get("top10") or []
+    spans = {}
+    for item in top:
+        if item["qid"].startswith("dashas."):          # a dasha's own span is not a timing window
+            continue
+        for sp in set(SPAN.findall(item["a"][0])):
+            spans[sp] = spans.get(sp, 0) + 1
+    repeated, remedy_off, smooth, senior = [], [], [], []
+    for t in life["topics"]:
+        texts = ([t["opening"][0]] if t.get("opening") else []) + [q["para"][0] for q in t["qa"] if q.get("para")]
+        seen = set()
+        for text in texts:
+            for sen in split(text):
+                if len(sen.split()) >= 4:
+                    key = sentence_key(sen)
+                    if key in seen:
+                        repeated.append(f"{t['key']}: {sen[:80]}")
+                    seen.add(key)
+        if texts:
+            n = sum(len(remedy_sentences(x)) for x in texts)
+            if n != 1:
+                remedy_off.append(f"{t['key']}: {n} remedies")
+        path = (t.get("opening_meta") or {}).get("path")
+        answers = " ".join(q["para"][0] for q in t["qa"] if q.get("para"))
+        hit = FRICTION.search(answers)
+        if path == "smooth" and hit:
+            smooth.append(f"{t['key']}: smooth path, but '{hit.group(0)}' in an answer")
+        if age is not None and age >= 60:
+            qtext = " ".join(q["q"][0] + " " + (q.get("para") or q["a"])[0] for q in t["qa"])
+            if any(q.get("qid") in ("rivals.exams", "career.exams") for q in t["qa"]):
+                senior.append(f"{t['key']}: competitive-exam question at {age:.0f}")
+            if t["key"] == "marriage" and t.get("branch") in ("first_marriage_if", "harmony_if"):
+                senior.append(f"marriage: {t['branch']} window at {age:.0f} with no profile")
+            if t["key"] == "marriage" and re.search(r"supports? marriage or (a close )?partnership", qtext):
+                senior.append(f"marriage: a 'supports marriage' window at {age:.0f}")
+            if t["key"] == "children" and (t.get("branch") in ("having_if", "welfare_if") or
+                                           "If you have children" in qtext):
+                senior.append(f"children: an 'if you have children' window at {age:.0f}")
+            if age >= 70 and t["key"] == "business" and "start or expand" in qtext:
+                senior.append(f"business: 'start or expand' at {age:.0f}")
+    for item in top:
+        if age is not None and age >= 60 and item["qid"] in ("rivals.exams", "career.exams"):
+            senior.append(f"top10: {item['qid']} at {age:.0f}")
+    return {"top10_window_max": max(spans.values()) if spans else 0, "repeated_in_topic": repeated,
+            "remedy_count_off": remedy_off, "smooth_conflicts": smooth, "senior_questions": senior}
 
 
 def summarise(charts):
@@ -159,6 +223,11 @@ def summarise(charts):
         "wrongly_removed_windows": sum(len(c.get("wrongly_removed", [])) for c in charts),
         "contradictions": sum(len(c["contradictions"]) for c in charts),
         "pdf_seconds": [c.get("pdf_seconds") for c in charts if "pdf_seconds" in c],
+        "top10_window_max": max((c.get("top10_window_max", 0) for c in charts), default=0),
+        "repeated_in_topic": sum(len(c.get("repeated_in_topic", [])) for c in charts),
+        "remedy_count_off": sum(len(c.get("remedy_count_off", [])) for c in charts),
+        "smooth_conflicts": sum(len(c.get("smooth_conflicts", [])) for c in charts),
+        "senior_questions": sum(len(c.get("senior_questions", [])) for c in charts),
     }
 
 
@@ -166,7 +235,7 @@ def main():
     import sample_natives as sn
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--set", choices=("all", "famous", "young"), default="all")
-    ap.add_argument("--birth", action="append", help='"Name|YYYY-MM-DD HH:MM|lat|lon|groom-or-bride"')
+    ap.add_argument("--birth", action="append", help='"Name|YYYY-MM-DD HH:MM|lat|lon|groom-or-bride[|place]"')
     ap.add_argument("--date", default=sn.REPORT_DATE)
     ap.add_argument("--from-json", help="directory of saved <key>-answers.json files (scripts/sample_reports.py)")
     ap.add_argument("--pdf-time", action="store_true")
@@ -178,6 +247,9 @@ def main():
     if args.birth:
         natives = [(f"custom{i}", b.split("|")[0], b.split("|")[1], float(b.split("|")[2]), float(b.split("|")[3]),
                     b.split("|")[4], {}) for i, b in enumerate(args.birth)]
+        places = {f"custom{i}": (b.split("|") + [""])[5] or None for i, b in enumerate(args.birth)}
+    else:
+        places = {}
     charts = []
     if args.from_json:
         for key, name, when, *_ in natives:
@@ -192,7 +264,7 @@ def main():
         from core.pdf import kundali_report as kr
         aware = pytz.timezone("Asia/Kolkata").localize(now)
         for native in natives:
-            k = sample_reports.make(native)
+            k = sample_reports.make(native, place=places.get(native[0]))
             data = kr.collect(k, aware)
             c = chart_metrics(native[1], kr.life_answers(k, data, aware, gate=not args.no_gate),
                               data["birth"].replace(tzinfo=None), now)
@@ -213,10 +285,17 @@ def main():
     print(f"  age-inappropriate        {summary['age_inappropriate_windows']} future windows")
     print(f"  wrongly removed          {summary['wrongly_removed_windows']} relevant windows")
     print(f"  contradictions           {summary['contradictions']} unreconciled pairs")
+    print(f"  Top 10 window reuse      at most {summary['top10_window_max']} answers share one window")
+    print(f"  repeated in a topic      {summary['repeated_in_topic']} sentences")
+    print(f"  remedy count off         {summary['remedy_count_off']} topics")
+    print(f"  smooth-path conflicts    {summary['smooth_conflicts']} topics")
+    print(f"  60+/70+ questions        {summary['senior_questions']} unsuitable questions")
     if summary["pdf_seconds"]:
         print(f"  PDF build (en)           {summary['pdf_seconds']} s")
     for c in charts:
-        for line in c["age_inappropriate"] + c.get("wrongly_removed", []) + c["contradictions"]:
+        for line in (c["age_inappropriate"] + c.get("wrongly_removed", []) + c["contradictions"] +
+                     c.get("repeated_in_topic", []) + c.get("remedy_count_off", []) + c.get("smooth_conflicts", []) +
+                     c.get("senior_questions", [])):
             print(f"    {c['name']}: {line}")
 
 

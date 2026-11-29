@@ -41,9 +41,13 @@ def branch(topic, age, profile=None):
             return "companionship"
         if m == "single":
             return "first_marriage_single" if age >= t["blank_first_marriage_below_age"] else "first_marriage"
+        if age >= t["blank_family_harmony_from_age"]:      # final review 5: no marriage window at 60+ unasked
+            return "family_harmony"
         return "first_marriage_if" if age < t["blank_first_marriage_below_age"] else "harmony_if"
     if topic == "children":
         c = p.get("has_children")
+        if c != "no" and age >= t["grandchildren_from_age"]:      # final review 5: children and grandchildren
+            return "grandchildren"
         if c == "yes":
             return "welfare"
         if c == "no":
@@ -53,6 +57,10 @@ def branch(topic, age, profile=None):
         if p.get("occupation") == "student" or age < t["studies_below_age"]:
             return "studies"
         return "learning"
+    if topic == "business":
+        return "manage" if age >= t["manage_from_age"] else "default"
+    if topic == "rivals":
+        return "default" if age < t["exams_below_age"] else "no_exams"
     if topic == "career":
         occ = p.get("occupation")
         if occ == "retired" or age >= t["legacy_from_age"]:

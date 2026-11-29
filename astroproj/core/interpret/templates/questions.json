@@ -6,8 +6,8 @@
       "pol": "L",
       "when": true,
       "a": [
-        "the first period that supports marriage runs from {w1}",
-        "विवाह का समर्थन करने वाली पहली अवधि {w1} है"
+        "the period that best supports marriage runs from {w1}",
+        "विवाह का सबसे अधिक समर्थन करने वाली अवधि {w1} है"
       ],
       "do": [
         "meet families and decide in that window rather than rushing earlier",
@@ -19,8 +19,8 @@
       "pol": "L",
       "when": true,
       "a": [
-        "the next period that supports marriage runs from {w1}",
-        "विवाह का समर्थन करने वाली अगली अवधि {w1} है"
+        "the period that best supports marriage runs from {w1}",
+        "विवाह का सबसे अधिक समर्थन करने वाली अवधि {w1} है"
       ],
       "do": [
         "stay open to proposals and let family and friends know you are looking",
@@ -32,8 +32,8 @@
       "pol": "L",
       "when": true,
       "a": [
-        "if you are not yet married, the first period that supports marriage runs from {w1}, and if you are, it is a time that strengthens the marriage",
-        "यदि अभी विवाह नहीं हुआ है, तो विवाह की पहली सहायक अवधि {w1} है, और यदि हो चुका है, तो यह दाम्पत्य को दृढ़ करने वाला समय है"
+        "if you are not yet married, the period that best supports marriage runs from {w1}, and if you are, it is a time that strengthens the marriage",
+        "यदि अभी विवाह नहीं हुआ है, तो विवाह की सबसे सहायक अवधि {w1} है, और यदि हो चुका है, तो यह दाम्पत्य को दृढ़ करने वाला समय है"
       ],
       "do": [
         "use that window for the big family decisions",
@@ -89,6 +89,31 @@
       "do": [
         "decide when you feel ready rather than waiting for a sign",
         "किसी संकेत की प्रतीक्षा के बजाय तैयार महसूस होने पर निर्णय लें"
+      ]
+    },
+    "window@family_harmony": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that most favours family harmony and companionship runs from {w1}",
+        "पारिवारिक सामंजस्य और साथ के लिए सबसे अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan family gatherings, a pilgrimage or time with the people closest to you in those years",
+        "उन वर्षों में पारिवारिक मिलन, तीर्थ-यात्रा या अपने सबसे निकट लोगों के साथ समय की योजना रखें"
+      ]
+    },
+    "none@family_harmony": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for family harmony, so it rests on the time and care you give",
+        "पारिवारिक सामंजस्य के लिए कोई आने वाली अवधि विशेष नहीं, अतः यह आपके दिए समय और स्नेह पर निर्भर है"
+      ],
+      "do": [
+        "keep regular calls and visits with the family going",
+        "परिवार से नियमित बातचीत और मिलना-जुलना बनाए रखें"
       ]
     }
   },
@@ -166,6 +191,42 @@
         "choose a calm, mature partner and match charts carefully in Kundali Milan",
         "शान्त, परिपक्व जीवनसाथी चुनें और कुण्डली मिलान ध्यान से करें"
       ]
+    },
+    "good+@family_harmony": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 7th house shows {label} for companionship and harmony at home",
+        "आपका सप्तम भाव साथ और घर के सामंजस्य के लिए {label} दिखाता है"
+      ],
+      "do": [
+        "share the small daily routines that keep a home close",
+        "वे छोटी दैनिक बातें साथ निभाएँ जो घर को जोड़े रखती हैं"
+      ]
+    },
+    "mixed@family_harmony": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "companionship and family harmony show mixed indications, warm in some phases and testing in others",
+        "साथ और पारिवारिक सामंजस्य में मिश्रित संकेत हैं, कुछ दौर स्नेहपूर्ण और कुछ परीक्षा लेने वाले"
+      ],
+      "do": [
+        "talk through family duties and money matters calmly and early",
+        "पारिवारिक दायित्वों और धन के विषयों पर शान्ति से और पहले ही बात कर लें"
+      ]
+    },
+    "care@family_harmony": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "harmony at home asks for patience and effort in your chart",
+        "आपकी कुण्डली में घर का सामंजस्य धैर्य और परिश्रम माँगता है"
+      ],
+      "do": [
+        "give the closest relationships time and gentle attention",
+        "सबसे निकट सम्बन्धों को समय और कोमल ध्यान दें"
+      ]
     }
   },
   "marriage.partner": {
@@ -177,8 +238,8 @@
         "परम्परा में {sign} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {nature} हों"
       ],
       "why": [
-        "the sign on the 7th house and any planet in it colour the partner's nature",
-        "सप्तम भाव की राशि और उसमें बैठे ग्रह जीवनसाथी के स्वभाव को रंग देते हैं"
+        "it is the sign on your 7th house, {sign}, and any planet in it that colour the partner's nature",
+        "आपके सप्तम भाव की राशि, {sign}, और उसमें बैठे ग्रह ही जीवनसाथी के स्वभाव को रंग देते हैं"
       ],
       "life": [
         "day to day, such a partner responds best to respect for their own way of doing things, and {lord}, ruling your 7th house from your {lord_house}, adds its own colour",
@@ -269,8 +330,8 @@
         "कुण्डली मिलान के समय इस परिहार का उल्लेख करें"
       ],
       "why": [
-        "so, with Mars in your {mars_house}, it needs no special worry",
-        "अतः {mars_house} में बैठे मंगल के साथ इसकी विशेष चिन्ता की आवश्यकता नहीं"
+        "The dosha comes from where Mars falls ({mangal_from}), and it is cancelled, so it needs no special worry",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और यह भंग है, अतः इसकी विशेष चिन्ता की आवश्यकता नहीं"
       ]
     },
     "low": {
@@ -285,8 +346,8 @@
         "कुण्डली मिलान में जीवनसाथी की कुण्डली से इसका मिलान करें"
       ],
       "why": [
-        "so, with Mars in your {mars_house}, it matters less than a full dosha",
-        "अतः {mars_house} में बैठे मंगल के साथ यह पूर्ण दोष से कम महत्वपूर्ण है"
+        "The dosha comes from where Mars falls ({mangal_from}), and only in a reduced form, so it matters less than a full one",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और केवल न्यून रूप में, अतः यह पूर्ण दोष से कम महत्वपूर्ण है"
       ]
     },
     "present": {
@@ -301,8 +362,8 @@
         "ऐसे जीवनसाथी को प्राथमिकता दें जिनकी कुण्डली में मंगल की स्थिति समान हो, और ध्यान से मिलान करें"
       ],
       "why": [
-        "so, with Mars in your {mars_house}, matching with the partner's chart matters",
-        "अतः {mars_house} में बैठे मंगल के साथ जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
+        "The dosha comes from where Mars falls ({mangal_from}), so matching with the partner's chart matters",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), अतः जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
       ]
     }
   },
@@ -315,8 +376,8 @@
         "{planets} के क्षेत्र आपके लिए सबसे अनुकूल हैं, जैसे {fields}"
       ],
       "why": [
-        "the ruler of your 10th house and the sign it holds in the Navamsha, the chart read for marriage and inner strength, point there",
-        "आपके दशम भाव के स्वामी और नवमांश में उनकी राशि इसी ओर संकेत करते हैं"
+        "{lord10}, the ruler of your 10th house, and the sign it holds in the Navamsha, the chart read for marriage and inner strength, point there",
+        "आपके दशम भाव के स्वामी {lord10} और नवमांश में उनकी राशि इसी ओर संकेत करते हैं"
       ],
       "life": [
         "day to day, work in these fields tends to feel natural to you, and {lord}, ruling your 10th house from your {lord_house}, shapes the style of your work",
@@ -334,8 +395,8 @@
       "pol": "L",
       "when": true,
       "a": [
-        "the first period that supports starting work runs from {w1}",
-        "काम शुरू करने के लिए पहली सहायक अवधि {w1} है"
+        "the period that best supports starting work runs from {w1}",
+        "काम शुरू करने के लिए सबसे सहायक अवधि {w1} है"
       ],
       "do": [
         "build skills and a portfolio before then, and apply widely when it opens",
@@ -360,7 +421,7 @@
       "pol": "L",
       "when": true,
       "a": [
-        "the next period that supports a career step runs from {w1}",
+        "the period that best supports a career step runs from {w1}",
         "करियर के अगले कदम के लिए सहायक अवधि {w1} है"
       ],
       "do": [
@@ -663,8 +724,8 @@
         "आपके अनुकूल व्यापार में {fields} आते हैं"
       ],
       "why": [
-        "the rulers of your 7th and 10th houses, and the planets in them, point there",
-        "आपके सप्तम और दशम भाव के स्वामी, और उनमें बैठे ग्रह, इसी ओर संकेत करते हैं"
+        "the rulers of your 7th and 10th houses, {lord7} and {lord10}, and the planets in those houses point there",
+        "आपके सप्तम और दशम भाव के स्वामी, {lord7} और {lord10}, और उन भावों में बैठे ग्रह इसी ओर संकेत करते हैं"
       ],
       "life": [
         "in practice, a trade close to these fields will feel familiar, and {lord}, ruling your 7th house of trade from your {lord_house}, colours how you deal",
@@ -764,6 +825,31 @@
       "do": [
         "let the numbers, not the calendar, decide",
         "कैलेण्डर नहीं, आँकड़ों को निर्णय करने दें"
+      ]
+    },
+    "window@manage": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports consolidating, simplifying or handing over what you have built runs from {w1}",
+        "जो आपने बनाया है उसे समेटने, सरल करने या सौंपने के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "review holdings and succession with family and advisers in those years",
+        "उन वर्षों में परिवार और सलाहकारों के साथ सम्पत्ति और उत्तराधिकार की समीक्षा करें"
+      ]
+    },
+    "none@manage": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for business, so manage what you have built at your own pace",
+        "व्यापार के लिए कोई आने वाली अवधि विशेष नहीं, अतः अपने बनाए कार्य को अपनी गति से सँभालें"
+      ],
+      "do": [
+        "keep risk low and decisions shared with family",
+        "जोखिम कम रखें और निर्णय परिवार के साथ मिलकर लें"
       ]
     }
   },
@@ -978,6 +1064,10 @@
       "do": [
         "deal with ordinary competition calmly",
         "सामान्य प्रतिस्पर्धा से शान्ति से निपटें"
+      ],
+      "why": [
+        "The ruler of your 6th house, {lord6}, placed in your {lord6_house}, does not lend opponents unusual strength",
+        "आपके षष्ठ भाव के स्वामी {lord6}, आपके {lord6_house} में, विरोधियों को असामान्य बल नहीं देते"
       ]
     }
   },
@@ -1004,6 +1094,10 @@
       "do": [
         "start early and revise weak subjects first",
         "जल्दी शुरू करें और पहले कमज़ोर विषय दोहराएँ"
+      ],
+      "why": [
+        "The chart's support for exams, from your 6th house, Mars and Mercury, is ordinary rather than strong",
+        "परीक्षाओं के लिए कुण्डली का सहारा, षष्ठ भाव, मंगल और बुध से, साधारण है, प्रबल नहीं"
       ]
     }
   },
@@ -1030,6 +1124,10 @@
       "do": [
         "keep papers in order all the same",
         "फिर भी कागज़ात व्यवस्थित रखें"
+      ],
+      "why": [
+        "The ruler of your 6th house, {lord6}, sits in your {lord6_house}, not in the 7th or 12th houses that point to disputes",
+        "आपके षष्ठ भाव के स्वामी {lord6} आपके {lord6_house} में हैं, विवाद दिखाने वाले सप्तम या द्वादश भाव में नहीं"
       ]
     }
   },
@@ -1056,6 +1154,10 @@
       "do": [
         "keep good relations with the people you report to",
         "जिनके अधीन काम करते हैं, उनसे अच्छे सम्बन्ध रखें"
+      ],
+      "why": [
+        "The ruler of your 6th house of rivals, {lord6}, neither sits in nor rules your 10th house of work",
+        "शत्रुओं के आपके षष्ठ भाव के स्वामी {lord6} न आपके कार्य के दशम भाव में बैठे हैं, न उसके स्वामी हैं"
       ]
     }
   },
@@ -1150,6 +1252,10 @@
       "do": [
         "still have a lawyer read the papers",
         "फिर भी किसी वकील से कागज़ात पढ़वाएँ"
+      ],
+      "why": [
+        "Neither Mars, Saturn nor Rahu sits in your 4th house, and its ruler {lord4} is in your {lord4_house}, not the 6th house of disputes",
+        "आपके चतुर्थ भाव में न मंगल, न शनि, न राहु हैं, और उसके स्वामी {lord4} आपके {lord4_house} में हैं, विवाद के षष्ठ भाव में नहीं"
       ]
     }
   },
@@ -1218,6 +1324,150 @@
       "do": [
         "plan calmly and take good medical guidance when needed",
         "शान्ति से योजना बनाएँ और आवश्यकता होने पर अच्छा चिकित्सकीय मार्गदर्शन लें"
+      ]
+    },
+    "good+@grandchildren": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for your children and the younger family",
+        "आपका पंचम भाव और गुरु आपकी सन्तान और परिवार की नई पीढ़ी के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "share your experience with them when they ask for it",
+        "जब वे पूछें, तब अपना अनुभव उनके साथ बाँटें"
+      ]
+    },
+    "mixed@grandchildren": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around your children and the younger family show mixed indications",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से जुड़े विषयों में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "stay close and patient, and let them come to you with their plans",
+        "निकट और धैर्यवान रहें, और उन्हें अपनी योजनाएँ लेकर स्वयं आने दें"
+      ]
+    },
+    "care@grandchildren": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "ties with your children and the younger family ask for patience and gentle effort",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से सम्बन्ध धैर्य और कोमल प्रयास माँगते हैं"
+      ],
+      "do": [
+        "keep in touch regularly and give support without pressure",
+        "नियमित सम्पर्क रखें और बिना दबाव के सहारा दें"
+      ]
+    },
+    "good+@welfare": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for your children and the younger family",
+        "आपका पंचम भाव और गुरु आपकी सन्तान और परिवार की नई पीढ़ी के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "share your experience with them when they ask for it",
+        "जब वे पूछें, तब अपना अनुभव उनके साथ बाँटें"
+      ]
+    },
+    "mixed@welfare": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around your children and the younger family show mixed indications",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से जुड़े विषयों में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "stay close and patient, and let them come to you with their plans",
+        "निकट और धैर्यवान रहें, और उन्हें अपनी योजनाएँ लेकर स्वयं आने दें"
+      ]
+    },
+    "care@welfare": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "ties with your children and the younger family ask for patience and gentle effort",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से सम्बन्ध धैर्य और कोमल प्रयास माँगते हैं"
+      ],
+      "do": [
+        "keep in touch regularly and give support without pressure",
+        "नियमित सम्पर्क रखें और बिना दबाव के सहारा दें"
+      ]
+    },
+    "good+@welfare_if": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for your children and the younger family",
+        "आपका पंचम भाव और गुरु आपकी सन्तान और परिवार की नई पीढ़ी के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "share your experience with them when they ask for it",
+        "जब वे पूछें, तब अपना अनुभव उनके साथ बाँटें"
+      ]
+    },
+    "mixed@welfare_if": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around your children and the younger family show mixed indications",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से जुड़े विषयों में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "stay close and patient, and let them come to you with their plans",
+        "निकट और धैर्यवान रहें, और उन्हें अपनी योजनाएँ लेकर स्वयं आने दें"
+      ]
+    },
+    "care@welfare_if": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "ties with your children and the younger family ask for patience and gentle effort",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से सम्बन्ध धैर्य और कोमल प्रयास माँगते हैं"
+      ],
+      "do": [
+        "keep in touch regularly and give support without pressure",
+        "नियमित सम्पर्क रखें और बिना दबाव के सहारा दें"
+      ]
+    },
+    "good+@family": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for your children and the younger family",
+        "आपका पंचम भाव और गुरु आपकी सन्तान और परिवार की नई पीढ़ी के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "share your experience with them when they ask for it",
+        "जब वे पूछें, तब अपना अनुभव उनके साथ बाँटें"
+      ]
+    },
+    "mixed@family": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around your children and the younger family show mixed indications",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से जुड़े विषयों में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "stay close and patient, and let them come to you with their plans",
+        "निकट और धैर्यवान रहें, और उन्हें अपनी योजनाएँ लेकर स्वयं आने दें"
+      ]
+    },
+    "care@family": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "ties with your children and the younger family ask for patience and gentle effort",
+        "आपकी सन्तान और परिवार की नई पीढ़ी से सम्बन्ध धैर्य और कोमल प्रयास माँगते हैं"
+      ],
+      "do": [
+        "keep in touch regularly and give support without pressure",
+        "नियमित सम्पर्क रखें और बिना दबाव के सहारा दें"
       ]
     }
   },
@@ -1298,6 +1548,67 @@
         "follow medical advice rather than waiting for a period",
         "किसी अवधि की प्रतीक्षा के बजाय चिकित्सकीय सलाह का पालन करें"
       ]
+    },
+    "window@grandchildren": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that favours the progress of your children and grandchildren, and your bond with them, runs from {w1}",
+        "आपकी सन्तान और नाती-पोतों की उन्नति, और उनसे आपके सम्बन्ध के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "back their big decisions and family milestones in those years",
+        "उन वर्षों में उनके बड़े निर्णयों और पारिवारिक अवसरों में साथ दें"
+      ]
+    },
+    "none@grandchildren": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so time together matters more than timing",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय से अधिक साथ बिताया समय मायने रखता है"
+      ],
+      "do": [
+        "keep family visits and calls regular",
+        "परिवार से मिलना और बातचीत नियमित रखें"
+      ]
+    },
+    "none@welfare": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so time together matters more than timing",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय से अधिक साथ बिताया समय मायने रखता है"
+      ],
+      "do": [
+        "keep family visits and calls regular",
+        "परिवार से मिलना और बातचीत नियमित रखें"
+      ]
+    },
+    "none@welfare_if": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so time together matters more than timing",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय से अधिक साथ बिताया समय मायने रखता है"
+      ],
+      "do": [
+        "keep family visits and calls regular",
+        "परिवार से मिलना और बातचीत नियमित रखें"
+      ]
+    },
+    "none@family": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so time together matters more than timing",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय से अधिक साथ बिताया समय मायने रखता है"
+      ],
+      "do": [
+        "keep family visits and calls regular",
+        "परिवार से मिलना और बातचीत नियमित रखें"
+      ]
     }
   },
   "children.delay": {
@@ -1323,6 +1634,10 @@
       "do": [
         "keep both partners' health in good order",
         "दोनों जीवनसाथियों का स्वास्थ्य अच्छा बनाए रखें"
+      ],
+      "why": [
+        "Neither Saturn, Rahu nor Ketu sits in your 5th house, and its ruler {lord5} is in your {lord5_house}, not a hidden house",
+        "आपके पंचम भाव में न शनि, न राहु, न केतु हैं, और उसके स्वामी {lord5} आपके {lord5_house} में हैं, किसी दुःस्थान में नहीं"
       ]
     }
   },
@@ -1337,6 +1652,10 @@
       "do": [
         "keep regular family meals and festivals together",
         "परिवार के साथ नियमित भोजन और त्योहार मनाएँ"
+      ],
+      "why": [
+        "This rests on your 2nd house of family, whose ruler {lord2} sits in your {lord2_house}",
+        "यह आपके कुटुम्ब के द्वितीय भाव पर आधारित है, जिसके स्वामी {lord2} आपके {lord2_house} में हैं"
       ]
     },
     "mixed": {
@@ -1349,6 +1668,10 @@
       "do": [
         "speak gently at home, especially about money",
         "घर में, विशेषकर धन के विषय में, नम्रता से बोलें"
+      ],
+      "why": [
+        "This rests on your 2nd house of family, whose ruler {lord2} sits in your {lord2_house}",
+        "यह आपके कुटुम्ब के द्वितीय भाव पर आधारित है, जिसके स्वामी {lord2} आपके {lord2_house} में हैं"
       ]
     },
     "care": {
@@ -1361,6 +1684,10 @@
       "do": [
         "choose your words carefully in family talks",
         "पारिवारिक बातचीत में शब्द सोच-समझकर चुनें"
+      ],
+      "why": [
+        "This rests on your 2nd house of family, whose ruler {lord2} sits in your {lord2_house}",
+        "यह आपके कुटुम्ब के द्वितीय भाव पर आधारित है, जिसके स्वामी {lord2} आपके {lord2_house} में हैं"
       ]
     }
   },
@@ -1373,8 +1700,8 @@
         "माता से कुण्डली {mother} दिखाती है, और पिता से {father}"
       ],
       "why": [
-        "the 4th house and the Moon describe the mother, the 9th house and the Sun the father",
-        "चतुर्थ भाव और चन्द्र माता को, नवम भाव और सूर्य पिता को दर्शाते हैं"
+        "your 4th house, ruled by {lord4}, and the Moon describe the mother; your 9th house, ruled by {lord9}, and the Sun the father",
+        "{lord4} के स्वामित्व वाला आपका चतुर्थ भाव और चन्द्र माता को, {lord9} के स्वामित्व वाला नवम भाव और सूर्य पिता को दर्शाते हैं"
       ],
       "life": [
         "day to day, the stronger of these bonds is the one to lean on, and {lord}, ruling your 5th house from your {lord_house}, links them with your own children",
@@ -1409,6 +1736,10 @@
       "do": [
         "stay in touch with older relatives all the same",
         "फिर भी बड़े सम्बन्धियों से सम्पर्क बनाए रखें"
+      ],
+      "why": [
+        "Saturn, the planet of duty, sits in your {saturn_house}, away from the 2nd and 4th houses of family",
+        "कर्तव्य के ग्रह शनि आपके {saturn_house} में हैं, परिवार के द्वितीय और चतुर्थ भाव से दूर"
       ]
     }
   },
@@ -1518,6 +1849,10 @@
       "do": [
         "apply for the degree you want, including competitive places",
         "मनचाही डिग्री के लिए, प्रतिस्पर्धी संस्थानों सहित, आवेदन करें"
+      ],
+      "why": [
+        "This rests on your 9th house of higher learning, whose ruler {lord9} sits in your {lord9_house}",
+        "यह उच्च विद्या के आपके नवम भाव पर आधारित है, जिसके स्वामी {lord9} आपके {lord9_house} में हैं"
       ]
     },
     "no": {
@@ -1530,6 +1865,10 @@
       "do": [
         "choose a course you can finish while working if needed",
         "आवश्यक हो तो ऐसा पाठ्यक्रम चुनें जो काम के साथ पूरा हो सके"
+      ],
+      "why": [
+        "This rests on your 9th house of higher learning, whose ruler {lord9} sits in your {lord9_house}",
+        "यह उच्च विद्या के आपके नवम भाव पर आधारित है, जिसके स्वामी {lord9} आपके {lord9_house} में हैं"
       ]
     }
   },
@@ -1583,6 +1922,10 @@
       "do": [
         "keep the momentum through exam years",
         "परीक्षा के वर्षों में गति बनाए रखें"
+      ],
+      "why": [
+        "Neither Rahu, Ketu nor Saturn, the planets that usually bring a break, sits in your 4th or 5th house",
+        "राहु, केतु या शनि, जो प्रायः पढ़ाई में विराम लाते हैं, आपके चतुर्थ या पंचम भाव में नहीं हैं"
       ]
     }
   },
@@ -1699,6 +2042,10 @@
       "do": [
         "keep a base at home while you work abroad",
         "विदेश में काम करते हुए अपने देश में आधार बनाए रखें"
+      ],
+      "why": [
+        "Neither the ruler of your rising sign, {lord1}, nor the ruler of your 4th house of home, {lord4}, sits in the 12th house of foreign lands, which is what points to settling",
+        "न आपके लग्न के स्वामी {lord1}, न घर के चतुर्थ भाव के स्वामी {lord4} विदेश के द्वादश भाव में बैठे हैं, जो विदेश में बसने का संकेत होता"
       ]
     },
     "travel": {
@@ -1711,6 +2058,10 @@
       "do": [
         "enjoy trips, and keep roots at home",
         "यात्राओं का आनन्द लें, और अपने देश में जड़ें बनाए रखें"
+      ],
+      "why": [
+        "Neither the ruler of your rising sign, {lord1}, nor the ruler of your 4th house of home, {lord4}, sits in the 12th house of foreign lands, which is what points to settling",
+        "न आपके लग्न के स्वामी {lord1}, न घर के चतुर्थ भाव के स्वामी {lord4} विदेश के द्वादश भाव में बैठे हैं, जो विदेश में बसने का संकेत होता"
       ]
     },
     "none": {
@@ -1882,8 +2233,8 @@
       "f": "plain",
       "pol": "+",
       "a": [
-        "the combination that matters most in your chart is {yoga1}{more}",
-        "आपकी कुण्डली में सबसे महत्वपूर्ण योग {yoga1}{more} है"
+        "the combination that matters most in your chart is {yoga1}, a classical combination for success{more}",
+        "आपकी कुण्डली में सबसे महत्वपूर्ण योग {yoga1}, यानी सफलता का शास्त्रीय योग{more}, है"
       ],
       "life": [
         "in daily life, a yoga works mainly when the dasha of its planets runs, so its effect comes in phases, and {lord}, ruling your rising sign from your {lord_house}, carries them all",
@@ -1984,7 +2335,7 @@
         "आपकी वर्तमान {planet} महादशा, यानी मुख्य ग्रह-काल, {start} से {end} तक है और सहायक है"
       ],
       "life": [
-        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies,, so those areas move faster now",
+        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies, so those areas move faster now",
         "दैनिक जीवन में यह {areas_txt} को आगे लाती है, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं, अतः वे क्षेत्र अभी तेज़ चलते हैं"
       ],
       "do": [
@@ -2000,7 +2351,7 @@
         "आपकी वर्तमान {planet} महादशा, यानी मुख्य ग्रह-काल, {start} से {end} तक है और मिश्रित है, परिश्रम माँगती है"
       ],
       "life": [
-        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies,, with gains that come through work",
+        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies, with gains that come through work",
         "दैनिक जीवन में यह {areas_txt} को आगे लाती है, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं, और लाभ परिश्रम से आता है"
       ],
       "do": [
@@ -2052,8 +2403,8 @@
         "आपकी कुण्डली में प्रेम विवाह, या स्वयं चुना गया सम्बन्ध, अनुकूल है"
       ],
       "why": [
-        "mainly because {why}",
-        "मुख्यतः इसलिए कि {why}"
+        "the signs behind this: {why}",
+        "इसके पीछे के संकेत: {why}"
       ],
       "life": [
         "day to day, that means trusting your own judgement, while {lord}, ruling your 7th house from your {lord_house}, shapes the kind of person you are drawn to",
@@ -2072,8 +2423,8 @@
         "आपकी कुण्डली में परिवार द्वारा तय, या परिवार की सहायता से हुआ विवाह अनुकूल है"
       ],
       "why": [
-        "mainly because {why}",
-        "मुख्यतः इसलिए कि {why}"
+        "the signs behind this: {why}",
+        "इसके पीछे के संकेत: {why}"
       ],
       "life": [
         "day to day, that means family introductions and elders' advice work well for you, while {lord}, ruling your 7th house from your {lord_house}, shapes the kind of person who suits you",
@@ -2114,8 +2465,8 @@
         "परम्परा में आपके जीवनसाथी का कार्य {planets} के क्षेत्रों की ओर झुकता है, जैसे {fields}"
       ],
       "why": [
-        "the 4th house is the 10th counted from the 7th, so it is read for the partner's career",
-        "चतुर्थ भाव सप्तम से गिनने पर दशम है, अतः इसे जीवनसाथी के करियर के लिए देखा जाता है"
+        "the 4th house is the 10th counted from the 7th, so it is read for the partner's career, and yours is ruled by {lord4}",
+        "चतुर्थ भाव सप्तम से गिनने पर दशम है, अतः इसे जीवनसाथी के करियर के लिए देखा जाता है, और आपके चतुर्थ के स्वामी {lord4} हैं"
       ],
       "life": [
         "day to day, read this as a leaning rather than a job title, with {lord}, ruling your 7th house from your {lord_house}, adding the partner's style",
@@ -2136,8 +2487,8 @@
         "परम्परा में {sign7} राशि का सप्तम भाव {dir_sign} और उसके स्वामी {dir_lord} दिशा की ओर संकेत करते हैं, आपके जन्मस्थान से"
       ],
       "why": [
-        "each sign and planet has a traditional direction",
-        "हर राशि और ग्रह की एक पारम्परिक दिशा होती है"
+        "each sign and planet has a traditional direction, and here they are your 7th house sign, {sign7}, and its ruler {lord7}",
+        "हर राशि और ग्रह की एक पारम्परिक दिशा होती है, और यहाँ ये आपके सप्तम भाव की राशि {sign7} और उसके स्वामी {lord7} हैं"
       ],
       "life": [
         "day to day, read it lightly: today a partner can come from anywhere, and {lord}, ruling your 7th house from your {lord_house}, matters more than the map",
@@ -2155,8 +2506,8 @@
       "pol": "L",
       "when": true,
       "a": [
-        "the next period that supports a new job or a change runs from {w1}",
-        "नई नौकरी या बदलाव के लिए अगली सहायक अवधि {w1} है"
+        "the period that best supports a new job or a change runs from {w1}",
+        "नई नौकरी या बदलाव के लिए सबसे सहायक अवधि {w1} है"
       ],
       "do": [
         "update your CV and contacts a few months before it opens",

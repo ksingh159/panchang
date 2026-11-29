@@ -144,7 +144,7 @@ def build_reading(chart, now):
     from core.utils import life_questions
     b = chart["birth"]
     native = (chart["key"], chart["name"], b["local"], b["lat"], b["lon"], chart.get("kundali_type", "groom"), {})
-    k = sample_reports.make(native)
+    k = sample_reports.make(native, place=b.get("place"))
     data = kr.collect(k, now)
     planets = data["planets"]
     signs = {n: planets[n]["sign"] for n in kr.ORDER}
