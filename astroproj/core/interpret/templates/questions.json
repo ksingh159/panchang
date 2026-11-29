@@ -7,7 +7,7 @@
       "when": true,
       "a": [
         "the period that best supports marriage runs from {w1}",
-        "विवाह का सबसे अधिक समर्थन करने वाली अवधि {w1} है"
+        "विवाह के लिए सबसे अनुकूल अवधि {w1} है"
       ],
       "do": [
         "meet families and decide in that window rather than rushing earlier",
@@ -20,7 +20,7 @@
       "when": true,
       "a": [
         "the period that best supports marriage runs from {w1}",
-        "विवाह का सबसे अधिक समर्थन करने वाली अवधि {w1} है"
+        "विवाह के लिए सबसे अनुकूल अवधि {w1} है"
       ],
       "do": [
         "stay open to proposals and let family and friends know you are looking",
@@ -59,7 +59,7 @@
       "when": true,
       "a": [
         "the period from {w1} supports marriage or a close partnership, whichever applies to you",
-        "{w1} की अवधि विवाह या निकट साझेदारी का समर्थन करती है, जो भी आप पर लागू हो"
+        "{w1} की अवधि विवाह या निकट साझेदारी के लिए अनुकूल है, जो भी आप पर लागू हो"
       ],
       "do": [
         "give that partnership more time and attention in those years",
@@ -72,7 +72,7 @@
       "when": true,
       "a": [
         "the chart supports a caring companionship, or a new marriage if you wish it, especially from {w1}",
-        "कुण्डली स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह का समर्थन करती है, विशेषकर {w1}"
+        "कुण्डली स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह के अनुकूल है, विशेषकर {w1}"
       ],
       "do": [
         "take your time, and choose only what brings you peace",
@@ -248,6 +248,10 @@
       "do": [
         "read this as a tendency, and let the person you meet speak for themselves",
         "इसे प्रवृत्ति मानें, और जिनसे मिलें उन्हें स्वयं अपनी पहचान बताने दें"
+      ],
+      "do_60": [
+        "read this as a description of the people you are closest to, never as a rule",
+        "इसे अपने सबसे निकट लोगों के स्वभाव का संकेत मानें, कभी नियम नहीं"
       ]
     }
   },
@@ -386,6 +390,10 @@
       "do": [
         "pick training that leads into one of these fields",
         "ऐसा प्रशिक्षण चुनें जो इनमें से किसी क्षेत्र में ले जाए"
+      ],
+      "do_60": [
+        "share what you know of these fields with younger people who ask",
+        "इन क्षेत्रों का अपना अनुभव उन युवाओं से बाँटें जो पूछें"
       ]
     }
   },
@@ -734,6 +742,10 @@
       "do": [
         "start with a field where you already have contacts",
         "ऐसे क्षेत्र से शुरू करें जहाँ आपके पहले से सम्पर्क हों"
+      ],
+      "do_60": [
+        "keep any business ties small, familiar and in writing",
+        "कोई भी व्यापारिक सम्बन्ध छोटा, परिचित और लिखित रखें"
       ]
     }
   },
@@ -864,6 +876,10 @@
       "do": [
         "automate a fixed share of every income into savings",
         "हर आय का निश्चित भाग अपने-आप बचत में जाने की व्यवस्था करें"
+      ],
+      "do_60": [
+        "keep savings simple and safe, and review them once a year with someone you trust",
+        "बचत सरल और सुरक्षित रखें, और वर्ष में एक बार किसी भरोसेमंद के साथ उसकी समीक्षा करें"
       ]
     },
     "mixed": {
@@ -876,6 +892,10 @@
       "do": [
         "save first and spend what is left, not the other way round",
         "पहले बचाएँ और बचा हुआ खर्च करें, उल्टा नहीं"
+      ],
+      "do_60": [
+        "keep savings simple and safe, and review them once a year with someone you trust",
+        "बचत सरल और सुरक्षित रखें, और वर्ष में एक बार किसी भरोसेमंद के साथ उसकी समीक्षा करें"
       ]
     },
     "care": {
@@ -888,6 +908,10 @@
       "do": [
         "keep debts small and build an emergency fund first",
         "ऋण कम रखें और पहले आपात निधि बनाएँ"
+      ],
+      "do_60": [
+        "keep savings simple and safe, and review them once a year with someone you trust",
+        "बचत सरल और सुरक्षित रखें, और वर्ष में एक बार किसी भरोसेमंद के साथ उसकी समीक्षा करें"
       ]
     }
   },
@@ -902,6 +926,10 @@
       "do": [
         "ask for the raise your work deserves",
         "अपने काम के अनुसार वेतन-वृद्धि माँगें"
+      ],
+      "do_60": [
+        "keep pension, rent or interest income in one account you can track easily",
+        "पेंशन, किराया या ब्याज की आय एक ही खाते में रखें जिसे आप आसानी से देख सकें"
       ]
     },
     "mixed": {
@@ -914,6 +942,10 @@
       "do": [
         "keep a second, small source of income ready",
         "आय का एक दूसरा, छोटा स्रोत तैयार रखें"
+      ],
+      "do_60": [
+        "keep pension, rent or interest income in one account you can track easily",
+        "पेंशन, किराया या ब्याज की आय एक ही खाते में रखें जिसे आप आसानी से देख सकें"
       ]
     },
     "care": {
@@ -926,6 +958,10 @@
       "do": [
         "choose stable employers over high but unsure pay",
         "ऊँचे पर अनिश्चित वेतन से अधिक स्थिर संस्था चुनें"
+      ],
+      "do_60": [
+        "keep pension, rent or interest income in one account you can track easily",
+        "पेंशन, किराया या ब्याज की आय एक ही खाते में रखें जिसे आप आसानी से देख सकें"
       ]
     }
   },
@@ -940,6 +976,10 @@
       "do": [
         "add a second stream only once the first is secure",
         "पहला स्रोत सुरक्षित होने पर ही दूसरा जोड़ें"
+      ],
+      "do_60": [
+        "protect the main source you have rather than adding risky new ones",
+        "नए जोखिम भरे स्रोत जोड़ने के बजाय जो मुख्य स्रोत है उसकी रक्षा करें"
       ]
     },
     "no": {
@@ -956,6 +996,10 @@
       "do": [
         "grow your main income rather than spreading thin",
         "बिखरने के बजाय अपनी मुख्य आय बढ़ाएँ"
+      ],
+      "do_60": [
+        "protect the main source you have rather than adding risky new ones",
+        "नए जोखिम भरे स्रोत जोड़ने के बजाय जो मुख्य स्रोत है उसकी रक्षा करें"
       ]
     }
   },
@@ -970,6 +1014,10 @@
       "do": [
         "treat such gains as a bonus, never as a plan, and save them",
         "ऐसे लाभ को योजना नहीं, अतिरिक्त मानें और उसे बचाएँ"
+      ],
+      "do_60": [
+        "put any windfall into safe savings or into the family's needs",
+        "कोई भी अचानक लाभ सुरक्षित बचत या परिवार की आवश्यकताओं में लगाएँ"
       ]
     },
     "no": {
@@ -986,6 +1034,10 @@
       "do": [
         "avoid lotteries and speculative tips",
         "लॉटरी और सट्टे की सलाह से बचें"
+      ],
+      "do_60": [
+        "put any windfall into safe savings or into the family's needs",
+        "कोई भी अचानक लाभ सुरक्षित बचत या परिवार की आवश्यकताओं में लगाएँ"
       ]
     }
   },
@@ -1077,7 +1129,7 @@
       "pol": "+",
       "a": [
         "support for success in competitive exams is good",
-        "प्रतियोगी परीक्षाओं में सफलता का अच्छा समर्थन है"
+        "प्रतियोगी परीक्षाओं में सफलता का अच्छी अनुकूलता है"
       ],
       "do": [
         "follow a fixed timetable with regular mock tests",
@@ -1142,6 +1194,10 @@
       "do": [
         "keep roles clear and put decisions in email",
         "भूमिकाएँ स्पष्ट रखें और निर्णय ईमेल में लिखें"
+      ],
+      "do_60": [
+        "keep relations with former colleagues and partners friendly and simple",
+        "पुराने सहकर्मियों और साझेदारों से सम्बन्ध मित्रवत और सरल रखें"
       ]
     },
     "no": {
@@ -1158,6 +1214,10 @@
       "why": [
         "The ruler of your 6th house of rivals, {lord6}, neither sits in nor rules your 10th house of work",
         "शत्रुओं के आपके षष्ठ भाव के स्वामी {lord6} न आपके कार्य के दशम भाव में बैठे हैं, न उसके स्वामी हैं"
+      ],
+      "do_60": [
+        "keep relations with former colleagues and partners friendly and simple",
+        "पुराने सहकर्मियों और साझेदारों से सम्बन्ध मित्रवत और सरल रखें"
       ]
     }
   },
@@ -1172,6 +1232,10 @@
       "do": [
         "start a dedicated savings fund for the down payment",
         "पहली किस्त के लिए अलग बचत खाता शुरू करें"
+      ],
+      "do_60": [
+        "keep the house in good repair and its papers in order for the family",
+        "घर की मरम्मत ठीक रखें और परिवार के लिए उसके कागज़ व्यवस्थित रखें"
       ]
     },
     "mixed": {
@@ -1184,6 +1248,10 @@
       "do": [
         "buy only with clear papers and a loan you can easily repay",
         "केवल साफ़ कागज़ात और आसानी से चुकने वाले ऋण के साथ खरीदें"
+      ],
+      "do_60": [
+        "keep the house in good repair and its papers in order for the family",
+        "घर की मरम्मत ठीक रखें और परिवार के लिए उसके कागज़ व्यवस्थित रखें"
       ]
     },
     "care": {
@@ -1196,6 +1264,10 @@
       "do": [
         "save steadily and rent until a sound deal comes",
         "निरन्तर बचत करें और ठोस सौदा मिलने तक किराये पर रहें"
+      ],
+      "do_60": [
+        "keep the house in good repair and its papers in order for the family",
+        "घर की मरम्मत ठीक रखें और परिवार के लिए उसके कागज़ व्यवस्थित रखें"
       ]
     }
   },
@@ -1210,6 +1282,10 @@
       "do": [
         "keep family papers and records in order",
         "परिवार के कागज़ात और रिकॉर्ड व्यवस्थित रखें"
+      ],
+      "do_60": [
+        "put a clear will and the property papers in one safe place",
+        "स्पष्ट वसीयत और सम्पत्ति के कागज़ एक सुरक्षित जगह रखें"
       ]
     },
     "no": {
@@ -1226,6 +1302,10 @@
       "do": [
         "plan to buy from your own savings",
         "अपनी बचत से खरीदने की योजना बनाएँ"
+      ],
+      "do_60": [
+        "put a clear will and the property papers in one safe place",
+        "स्पष्ट वसीयत और सम्पत्ति के कागज़ एक सुरक्षित जगह रखें"
       ]
     }
   },
@@ -1240,6 +1320,10 @@
       "do": [
         "check every paper before buying and register everything",
         "खरीदने से पहले हर कागज़ जाँचें और सब कुछ पंजीकृत कराएँ"
+      ],
+      "do_60": [
+        "keep titles and nominations up to date so the family inherits cleanly",
+        "स्वामित्व के कागज़ और नामांकन अद्यतन रखें ताकि परिवार को उत्तराधिकार सरलता से मिले"
       ]
     },
     "no": {
@@ -1256,6 +1340,10 @@
       "why": [
         "Neither Mars, Saturn nor Rahu sits in your 4th house, and its ruler {lord4} is in your {lord4_house}, not the 6th house of disputes",
         "आपके चतुर्थ भाव में न मंगल, न शनि, न राहु हैं, और उसके स्वामी {lord4} आपके {lord4_house} में हैं, विवाद के षष्ठ भाव में नहीं"
+      ],
+      "do_60": [
+        "keep titles and nominations up to date so the family inherits cleanly",
+        "स्वामित्व के कागज़ और नामांकन अद्यतन रखें ताकि परिवार को उत्तराधिकार सरलता से मिले"
       ]
     }
   },
@@ -1265,11 +1353,15 @@
       "pol": "+",
       "a": [
         "your chart supports vehicles and comforts",
-        "आपकी कुण्डली वाहन और सुख-सुविधा का समर्थन करती है"
+        "आपकी कुण्डली वाहन और सुख-सुविधा के लिए अनुकूल है"
       ],
       "do": [
         "buy within your means and keep the vehicle well serviced",
         "अपनी क्षमता के भीतर खरीदें और वाहन की नियमित सर्विस कराएँ"
+      ],
+      "do_60": [
+        "keep the vehicle serviced, and let family drive on long trips",
+        "वाहन की सर्विस समय पर कराएँ, और लम्बी यात्रा में परिवार को गाड़ी चलाने दें"
       ]
     },
     "no": {
@@ -1286,6 +1378,10 @@
       "do": [
         "add comforts one at a time as savings allow",
         "बचत के अनुसार एक-एक करके सुविधाएँ जोड़ें"
+      ],
+      "do_60": [
+        "keep the vehicle serviced, and let family drive on long trips",
+        "वाहन की सर्विस समय पर कराएँ, और लम्बी यात्रा में परिवार को गाड़ी चलाने दें"
       ]
     }
   },
@@ -1754,6 +1850,10 @@
       "do": [
         "aim high in the subjects you love",
         "जिन विषयों से प्रेम है, उनमें ऊँचा लक्ष्य रखें"
+      ],
+      "do_60": [
+        "keep a regular reading or learning habit, a little every day",
+        "पढ़ने या सीखने की नियमित आदत रखें, रोज़ थोड़ा-थोड़ा"
       ]
     },
     "mixed": {
@@ -1766,6 +1866,10 @@
       "do": [
         "study at the same time every day",
         "हर दिन एक ही समय पर पढ़ें"
+      ],
+      "do_60": [
+        "keep a regular reading or learning habit, a little every day",
+        "पढ़ने या सीखने की नियमित आदत रखें, रोज़ थोड़ा-थोड़ा"
       ]
     },
     "care": {
@@ -1778,6 +1882,10 @@
       "do": [
         "find a teacher or study partner who keeps you on track",
         "ऐसा शिक्षक या साथी खोजें जो आपको नियमित रखे"
+      ],
+      "do_60": [
+        "keep a regular reading or learning habit, a little every day",
+        "पढ़ने या सीखने की नियमित आदत रखें, रोज़ थोड़ा-थोड़ा"
       ]
     }
   },
@@ -1787,11 +1895,15 @@
       "pol": "+",
       "a": [
         "{kinds} studies are supported",
-        "{kinds} शिक्षा का समर्थन है"
+        "{kinds} शिक्षा अनुकूल है"
       ],
       "do": [
         "choose the field among these that you enjoy most",
         "इनमें से वह क्षेत्र चुनें जिसमें सबसे अधिक आनन्द आए"
+      ],
+      "do_60": [
+        "pick a subject you enjoy for reading, a short course or teaching others",
+        "पढ़ने, किसी छोटे पाठ्यक्रम या दूसरों को सिखाने के लिए अपनी रुचि का विषय चुनें"
       ]
     },
     "open": {
@@ -1808,6 +1920,10 @@
       "do": [
         "follow your interest and the job market together",
         "रुचि और रोज़गार के अवसर, दोनों देखकर चुनें"
+      ],
+      "do_60": [
+        "pick a subject you enjoy for reading, a short course or teaching others",
+        "पढ़ने, किसी छोटे पाठ्यक्रम या दूसरों को सिखाने के लिए अपनी रुचि का विषय चुनें"
       ]
     }
   },
@@ -1844,7 +1960,7 @@
       "pol": "+",
       "a": [
         "higher studies are supported",
-        "उच्च शिक्षा का समर्थन है"
+        "उच्च शिक्षा अनुकूल है"
       ],
       "do": [
         "apply for the degree you want, including competitive places",
@@ -1970,6 +2086,10 @@
       "do": [
         "keep your passport and papers ready",
         "पासपोर्ट और कागज़ात तैयार रखें"
+      ],
+      "do_60": [
+        "plan trips at an easy pace, with your papers and medicines ready",
+        "यात्राएँ आराम की गति से रखें, कागज़ और दवाइयाँ तैयार रखें"
       ]
     },
     "no": {
@@ -1986,6 +2106,10 @@
       "do": [
         "travel for pleasure when you can",
         "जब हो सके, आनन्द के लिए यात्रा करें"
+      ],
+      "do_60": [
+        "plan trips at an easy pace, with your papers and medicines ready",
+        "यात्राएँ आराम की गति से रखें, कागज़ और दवाइयाँ तैयार रखें"
       ]
     }
   },
@@ -2000,6 +2124,10 @@
       "do": [
         "look for employers with offices abroad",
         "ऐसे नियोक्ता देखें जिनके कार्यालय विदेश में हों"
+      ],
+      "do_60": [
+        "if work abroad interests you, advisory or family links are the easiest route",
+        "यदि विदेश में काम में रुचि हो, तो सलाहकार भूमिका या पारिवारिक सम्बन्ध सबसे सरल मार्ग हैं"
       ]
     },
     "no": {
@@ -2016,6 +2144,10 @@
       "do": [
         "build your career at home first",
         "पहले अपने देश में करियर बनाएँ"
+      ],
+      "do_60": [
+        "if work abroad interests you, advisory or family links are the easiest route",
+        "यदि विदेश में काम में रुचि हो, तो सलाहकार भूमिका या पारिवारिक सम्बन्ध सबसे सरल मार्ग हैं"
       ]
     }
   },
@@ -2030,6 +2162,14 @@
       "do": [
         "plan residency paperwork early",
         "निवास के कागज़ात की योजना जल्दी बनाएँ"
+      ],
+      "do_60": [
+        "for long stays abroad, keep visas, medical cover and family contacts in order",
+        "विदेश में लम्बे प्रवास के लिए वीज़ा, स्वास्थ्य बीमा और पारिवारिक सम्पर्क व्यवस्थित रखें"
+      ],
+      "why": [
+        "This rests on your 12th house of foreign lands, whose ruler {lord12} sits in your {lord12_house}",
+        "यह आपके विदेश के द्वादश भाव पर आधारित है, जिसके स्वामी {lord12} आपके {lord12_house} में हैं"
       ]
     },
     "work": {
@@ -2046,6 +2186,10 @@
       "why": [
         "Neither the ruler of your rising sign, {lord1}, nor the ruler of your 4th house of home, {lord4}, sits in the 12th house of foreign lands, which is what points to settling",
         "न आपके लग्न के स्वामी {lord1}, न घर के चतुर्थ भाव के स्वामी {lord4} विदेश के द्वादश भाव में बैठे हैं, जो विदेश में बसने का संकेत होता"
+      ],
+      "do_60": [
+        "for long stays abroad, keep visas, medical cover and family contacts in order",
+        "विदेश में लम्बे प्रवास के लिए वीज़ा, स्वास्थ्य बीमा और पारिवारिक सम्पर्क व्यवस्थित रखें"
       ]
     },
     "travel": {
@@ -2062,6 +2206,10 @@
       "why": [
         "Neither the ruler of your rising sign, {lord1}, nor the ruler of your 4th house of home, {lord4}, sits in the 12th house of foreign lands, which is what points to settling",
         "न आपके लग्न के स्वामी {lord1}, न घर के चतुर्थ भाव के स्वामी {lord4} विदेश के द्वादश भाव में बैठे हैं, जो विदेश में बसने का संकेत होता"
+      ],
+      "do_60": [
+        "for long stays abroad, keep visas, medical cover and family contacts in order",
+        "विदेश में लम्बे प्रवास के लिए वीज़ा, स्वास्थ्य बीमा और पारिवारिक सम्पर्क व्यवस्थित रखें"
       ]
     },
     "none": {
@@ -2078,6 +2226,10 @@
       "do": [
         "build where you are",
         "जहाँ हैं वहीं निर्माण करें"
+      ],
+      "do_60": [
+        "for long stays abroad, keep visas, medical cover and family contacts in order",
+        "विदेश में लम्बे प्रवास के लिए वीज़ा, स्वास्थ्य बीमा और पारिवारिक सम्पर्क व्यवस्थित रखें"
       ]
     }
   },

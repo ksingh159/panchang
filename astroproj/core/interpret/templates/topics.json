@@ -68,29 +68,29 @@
     "moderate": [
       [
         "With {lord} ruling your {house}, the promise for {area} in your chart is moderate",
-        "आपके {house} के स्वामी {lord} के कारण आपकी कुण्डली में {area} की सम्भावना मध्यम है"
+        "आपके {house} के स्वामी {lord} हैं, और आपकी कुण्डली में {area} की सम्भावना मध्यम है"
       ],
       [
-        "Your chart, with {lord} placed in your {lord_house}, holds a fair promise for {area}",
-        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली {area} के लिए ठीक-ठाक सम्भावना रखती है"
+        "Your chart, with {lord_place}, holds a fair promise for {area}",
+        "{lord_place} के साथ आपकी कुण्डली {area} के लिए ठीक-ठाक सम्भावना रखती है"
       ],
       [
-        "{Area} carries a moderate promise in your chart, set by {lord} in your {lord_house}",
-        "आपकी कुण्डली में {area} की सम्भावना मध्यम है, जिसे {lord_house} में बैठे {lord} तय करते हैं"
+        "{Area} carries a moderate promise in your chart, set by {lord_place}",
+        "आपकी कुण्डली में {area} की सम्भावना मध्यम है, जिसे {lord_place} तय करते हैं"
       ]
     ],
     "low": [
       [
         "With {lord} ruling your {house}, the promise for {area} in your chart is modest",
-        "आपके {house} के स्वामी {lord} के कारण आपकी कुण्डली में {area} की सम्भावना सीमित है"
+        "आपके {house} के स्वामी {lord} हैं, और आपकी कुण्डली में {area} की सम्भावना सीमित है"
       ],
       [
-        "Your chart, with {lord} placed in your {lord_house}, holds a modest promise for {area}",
-        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली {area} के लिए सीमित सम्भावना रखती है"
+        "Your chart, with {lord_place}, holds a modest promise for {area}",
+        "{lord_place} के साथ आपकी कुण्डली {area} के लिए सीमित सम्भावना रखती है"
       ],
       [
-        "{Area} carries only a modest promise in your chart, held down by {lord} in your {lord_house}",
-        "आपकी कुण्डली में {area} की सम्भावना केवल सीमित है, जिसे {lord_house} में बैठे {lord} रोकते हैं"
+        "{Area} carries only a modest promise in your chart, held back by {lord_place}",
+        "आपकी कुण्डली में {area} की सम्भावना केवल सीमित है, जिसे {lord_place} रोकते हैं"
       ]
     ]
   },
@@ -112,29 +112,29 @@
     "moderate": [
       [
         "With {lord} ruling your rising sign, your basic vitality reads as fair",
-        "लग्न के स्वामी {lord} के कारण आपका मूल ओज ठीक-ठाक दिखता है"
+        "लग्न के स्वामी {lord} हैं, और आपका मूल ओज ठीक-ठाक दिखता है"
       ],
       [
-        "Your chart, with {lord} placed in your {lord_house}, shows an average reserve of strength",
-        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली में बल का सामान्य भण्डार दिखता है"
+        "Your chart, with {lord_place}, shows an average reserve of strength",
+        "{lord_place} के साथ आपकी कुण्डली में बल का सामान्य भण्डार दिखता है"
       ],
       [
-        "Your body's resilience reads as average, set by {lord} in your {lord_house}",
-        "आपके शरीर की सहनशक्ति सामान्य दिखती है, जिसे {lord_house} में बैठे {lord} तय करते हैं"
+        "Your body's resilience reads as average, set by {lord_place}",
+        "आपके शरीर की सहनशक्ति सामान्य दिखती है, जिसे {lord_place} तय करते हैं"
       ]
     ],
     "low": [
       [
         "With {lord} ruling your rising sign, your basic vitality needs looking after",
-        "लग्न के स्वामी {lord} के कारण आपके मूल ओज को देखभाल चाहिए"
+        "लग्न के स्वामी {lord} हैं, और आपके मूल ओज को देखभाल चाहिए"
       ],
       [
-        "Your chart, with {lord} placed in your {lord_house}, asks you to guard your reserve of strength",
-        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली कहती है कि अपने बल के भण्डार की रक्षा करें"
+        "Your chart, with {lord_place}, asks you to guard your reserve of strength",
+        "{lord_place} के साथ आपकी कुण्डली कहती है कि अपने बल के भण्डार की रक्षा करें"
       ],
       [
-        "Your body's resilience is something to build up, with {lord} in your {lord_house}",
-        "आपके शरीर की सहनशक्ति बढ़ाने योग्य है, {lord_house} में बैठे {lord} के साथ"
+        "Your body's resilience is something to build up, with {lord_place}",
+        "आपके शरीर की सहनशक्ति बढ़ाने योग्य है, {lord_place} के साथ"
       ]
     ]
   },

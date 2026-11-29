@@ -3058,13 +3058,16 @@ class CompositionTests(TestCase):
         frames = json.loads((folder / "frames.json").read_text(encoding="utf-8"))
         for fam, lst in frames["direct"].items():                 # owner's decision: 5-6 direct-answer variants
             self.assertGreaterEqual(len(lst), 5, fam)
+            for en, hi in lst:                                     # final v2 review 1: the answer simply starts
+                self.assertNotIn(en, ("Here is the answer: {a}", "The direct answer: {a}"))
+                self.assertFalse(hi.startswith(("उत्तर यह है", "सीधा उत्तर:")), hi)
         self.assertGreaterEqual(len(frames["tip_time"]), 5)
         for key, node in frames.items():
             if key.startswith("_"):
                 continue
             lists = node.values() if isinstance(node, dict) else [node]
             for lst in lists:
-                self.assertTrue(3 <= len(lst) <= 6, key)
+                self.assertTrue(3 <= len(lst) <= 24, key)
         topics = json.loads((folder / "topics.json").read_text(encoding="utf-8"))
         for topic, by in topics["consequence"].items():
             for st, lst in by.items():
@@ -3568,3 +3571,121 @@ class AppearanceWordingTests(TestCase):
             self.assertTrue(appearance_ok(item["text"][0], "en"), (key, item["text"][0]))
             self.assertTrue(appearance_ok(item["text"][1], "hi"), (key, item["text"][1]))
             self.assertIn("face", item["text"][0], key)
+
+
+class ReportRepetitionTests(TestCase):
+    """Final v2 review (29 Nov 2026): inside one report no opener or frame more than 3 times and the age at most
+    twice; 60+ tips fit the age; the promise names the real weakness; long house names once per topic; the Hindi PDF
+    has no English outside intentional bilingual headings and few uses of "समर्थन"."""
+
+    lives = FinalReviewTests.lives
+    CHARTS = FinalReviewTests.CHARTS
+    FAMOUS = FinalReviewTests.CHARTS
+    PROFILES = FinalReviewTests.PROFILES
+    _life = JudgementLayerTests._life
+    _cache = FinalReviewTests._cache
+
+    @staticmethod
+    def _template_re(en):
+        parts = re.split(r"\{[A-Za-z_0-9]+\}", en)
+        return re.compile("".join(re.escape(x) + ("(.+?)" if i < len(parts) - 1 else "") for i, x in enumerate(parts)),
+                          re.I)
+
+    def test_no_opener_or_frame_more_than_three_times_and_age_at_most_twice(self):
+        import json
+        from collections import Counter
+        from core.interpret import compose
+        frames = json.loads((compose.TEMPLATES / "frames.json").read_text(encoding="utf-8"))
+        templates = [en for fam in frames["direct"].values() for en, _ in fam]
+        for key in ("reason_pos", "reason_neg", "when_reason", "favour", "tip_time", "tip_fact", "tip_lord",
+                    "tip_stage", "tip_short", "direct_detail", "house_fact"):
+            templates += [en for en, _ in frames[key]]
+        middle = {en for en, _ in frames["direct_detail"]}           # clauses inside a sentence; the rest open it
+        # only templates with enough fixed text to be recognised in a sentence
+        templates = sorted({t for t in templates if len(re.sub(r"\{[^}]+\}", "", t).strip(" ,.:;")) >= 6})
+        openers = {compose._opener(t) for t in (en for fam in frames["direct"].values() for en, _ in fam)} - {""}
+        for chart, life in self.lives().items():
+            sents = [x.rstrip(".") for t in life["topics"] for q in t["qa"] if q.get("para")
+                     for x in compose.sentences(q["para"][0])]
+            fixed = lambda t: len(re.sub(r"\{[^}]+\}", "", t))
+            regex = {t: self._template_re(t) for t in templates}
+            uses = Counter()
+            for x in sents:                               # each sentence counts for its most specific template
+                hits = [t for t in templates if (regex[t].search(x) if t in middle or t.startswith("{")
+                                                 else regex[t].match(x))]
+                if hits:
+                    uses[max(hits, key=fixed)] += 1
+            for tpl, n in uses.items():
+                self.assertLessEqual(n, 3, (chart, tpl))
+            for op in openers:                            # "In short", "Going by the chart", every "Yes ..."
+                n = sum(1 for x in sents if re.match(re.escape(op) + r"[ ,:]", x.lower()))
+                self.assertLessEqual(n, 3, (chart, op))
+            text = " ".join(sents)
+            ages = Counter(re.findall(r"\b[Aa]t (\d+)\b", text))
+            self.assertLessEqual(max(ages.values(), default=0), 2, (chart, ages))
+
+    def test_sixty_plus_tips_fit_the_age(self):
+        sonia = self.lives()["sonia"]
+        text = " ".join(q["para"][0] for t in sonia["topics"] for q in t["qa"] if q.get("para"))
+        for phrase in ("down payment", "ask for the raise", "people you report to", "employers with offices",
+                       "Pick training", "plan to buy"):
+            self.assertNotIn(phrase, text)
+        young = " ".join(q["para"][0] for t in self.lives()["t25"]["topics"] for q in t["qa"] if q.get("para"))
+        self.assertNotIn("stage of life", young)                 # only on a 60+ age-band tip
+
+    def test_promise_names_the_sign_when_dignity_is_the_weakness(self):
+        from core.interpret.compose import lord_place
+        for chart, life in self.lives().items():
+            for t in life["topics"]:
+                op = (t.get("opening") or ("",))[0]
+                m = re.search(r"(held back by|set by|with) (the )?(\w+) in your (\d+)(st|nd|rd|th) house", op)
+                if m:
+                    self.assertIn(int(m.group(4)), (6, 8, 12), (chart, t["key"], op[:160]))
+                self.assertNotRegex(op, r"held down by", (chart, t["key"]))
+        t25 = {t["key"]: t for t in self.lives()["t25"]["topics"]}
+        self.assertIn("Venus in Cancer, an unfriendly sign", t25["marriage"]["opening"][0])
+        self.assertTrue(callable(lord_place))
+
+    def test_long_house_name_once_per_topic(self):
+        from core.interpret.compose import HOUSE_MEANING, _ord, HI_ORD
+        for chart, life in self.lives().items():
+            for t in life["topics"]:
+                for i in (0, 1):
+                    text = " ".join(([t["opening"][i]] if t.get("opening") else []) +
+                                    [q["para"][i] for q in t["qa"] if q.get("para")])
+                    for n in range(1, 13):
+                        full = (f"{_ord(n)} house of {HOUSE_MEANING[n][0]}" if i == 0 else
+                                f"{HOUSE_MEANING[n][1]} के {HI_ORD[n]} भाव")
+                        self.assertLessEqual(text.count(full), 1, (chart, t["key"], full))
+
+    def test_hindi_pdf_has_no_english_outside_bilingual_headings(self):
+        import pytz
+        from unittest import mock
+        from fpdf import FPDF
+        from core.pdf import kundali_report as kr
+        _, _, k = ReportSectionsTests._full(ReportSectionsTests(), "t25")
+        drawn, real = [], {n: getattr(FPDF, n) for n in ("cell", "multi_cell", "text", "write")}
+
+        def spy(name):
+            def f(self, *a, **kw):
+                txt = kw.get("text", kw.get("txt"))
+                if txt is None:
+                    txt = next((x for x in a if isinstance(x, str)), "")
+                if not kw.get("dry_run"):
+                    drawn.append(str(txt))
+                return real[name](self, *a, **kw)
+            return f
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
+        with mock.patch.multiple(FPDF, **{n: spy(n) for n in real}):
+            kr.build(k, lang="hi", licensee="Buyer", email="buyer@example.com", order_ref="ORD", now=now)
+        # the customer's own details, the time zone, the bilingual planet headings ("चन्द्र · Moon") and the
+        # Jagannatha Hora option name quoted so a reader can find it there
+        allowed = {"Buyer", "buyer", "example", "com", "ORD", "UTC", "Asia", "Kolkata", "t25", "Traditional",
+                   "Parasara", "Lagna", "Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu",
+                   "Ketu"}
+        bad = [t for t in drawn for w in re.findall(r"[A-Za-z]{3,}", t) if w not in allowed]
+        self.assertEqual(bad, [])
+        for t in drawn:                     # planet names only in the "हिन्दी · English" headings
+            if re.search(r"\b(Sun|Moon|Mars|Mercury|Jupiter|Venus|Saturn|Rahu|Ketu|Lagna)\b", t):
+                self.assertIn(" · ", t, t)
+        self.assertLessEqual(sum(t.count("समर्थन") for t in drawn), 8)

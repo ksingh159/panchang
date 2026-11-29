@@ -205,19 +205,45 @@ def pick(r, qid, slot, options):
     return options[h % len(options)]
 
 
-def pick_fresh(r, qid, slot, options, used):
-    """pick(), but skipping variants already used in this topic (``used`` holds their English text), so two
-    answers of one topic never open their reason the same way."""
+FRAME_CAP, AGE_CAP = 3, 2          # final v2 review 1: per report, any frame or opener 3 times, the age twice
+
+
+def _opener(frame_en):
+    """'In short' for 'In short, yes: {a}', 'Yes' for 'Yes, {a}': the words a reader sees open the sentence."""
+    head = re.split(r"[,:]", frame_en.split("{")[0])[0].strip().lower()
+    first = head.split()[0] if head else ""
+    if first in ("yes", "not"):                         # every "Yes, ..." / "Not ..." opener shares one quota
+        return first
+    return head if len(head.split()) >= 2 else ""      # "With", "Your" are grammar, not a formula
+
+
+def pick_fresh(r, qid, slot, options, used, capped=True):
+    """pick() by hash of (chart, question, slot), skipping variants already used in this topic and, with
+    ``capped``, any variant (or opener, or the age fact) already used FRAME_CAP times in this report. Returns None
+    when every variant is used up: the caller then writes the sentence without a frame."""
     if not options:
         return None
+    report = r.__dict__.setdefault("_frame_use", {})
     first = pick(r, qid, slot, options)
     start = options.index(first)
     for k in range(len(options)):
         cand = options[(start + k) % len(options)]
-        if ("frame:" + cand[0]) not in used:
-            used.add("frame:" + cand[0])
-            return cand
-    return first
+        en = cand[0]
+        if ("frame:" + en) in used:
+            continue
+        op = _opener(en)
+        if capped and (report.get("frame:" + en, 0) >= FRAME_CAP or (op and report.get("op:" + op, 0) >= FRAME_CAP)
+                       or ("{age}" in en and report.get("fact:age", 0) >= AGE_CAP)):
+            continue
+        used.add("frame:" + en)
+        if capped:
+            report["frame:" + en] = report.get("frame:" + en, 0) + 1
+            if op:
+                report["op:" + op] = report.get("op:" + op, 0) + 1
+            if "{age}" in en:
+                report["fact:age"] = report.get("fact:age", 0) + 1
+        return cand
+    return None
 
 
 def fill(text, ctx):
@@ -605,6 +631,26 @@ def topic_area(r, topic, lang, branch=None):
     return lib["area"].get(topic, lib["area"]["yogas"])[i]
 
 
+def lord_place(r, lord, lang):
+    """What actually holds the house ruler back (final v2 review 3): a weak sign by dignity is named with its sign
+    and state; otherwise a 6th, 8th or 12th house placement; otherwise None (no lord-based weakness to name)."""
+    from .judge import strength_state
+    st = strength_state(r, lord) if lord in ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn") else ""
+    sign = i18n.sign(r.signs[lord], lang)
+    L = _pl(lord, lang)
+    base = st[:-len("_combust")] if st.endswith("_combust") else st
+    if base == "enemy":
+        return f"{L} in {sign}, an unfriendly sign for it" if lang == "en" else f"शत्रु राशि {sign} में बैठे {L}"
+    if base == "debilitated":
+        return f"{L} in {sign}, its weakest sign" if lang == "en" else f"अपनी नीच राशि {sign} में बैठे {L}"
+    if st.endswith("_combust") and base not in STRONG_BASE:
+        return f"{L} in {sign}, too close to the Sun" if lang == "en" else f"सूर्य के बहुत निकट, {sign} में बैठे {L}"
+    h = r.house_of(lord)
+    if h in (6, 8, 12):
+        return f"{L} in your {_house(h, 'en')}" if lang == "en" else f"{_house(h, 'hi')} में बैठे {L}"
+    return None
+
+
 def _shape_sentence(r, topic, qid, lang, branch="default", cap_smooth=False):
     """The topic's promise and path, with the topic's own consequence, and the path label used. A "smooth" path
     reads "steady" when the topic's answers report friction (``cap_smooth``)."""
@@ -616,13 +662,17 @@ def _shape_sentence(r, topic, qid, lang, branch="default", cap_smooth=False):
         s = "steady"
     frames = lib["health_promise" if topic == "health" else "promise"][p]
     head = pick(r, qid, "promise", frames)[i]
+    h0 = TOPIC_HOUSE.get(topic, 1)
+    place = lord_place(r, r.lord(h0), lang)
+    if "{lord_place}" in head and not place:      # no weakness of the ruler to name: the neutral wording
+        head = frames[0][i]
     path = pick(r, qid, "path", lib["health_path" if topic == "health" else "path"][s])[i] if s != "steady" else ""
     cons_lib = lib["consequence"].get(f"{topic}@{branch}") or lib["consequence"][topic]
     cons = pick(r, qid, "cons", cons_lib[s])[i]
     h = TOPIC_HOUSE.get(topic, 1)
     lord = r.lord(h)
     area = topic_area(r, topic, lang, branch)
-    ctx = {"area": area, "Area": _cap(area), "lord": _pl(lord, lang),
+    ctx = {"area": area, "Area": _cap(area), "lord": _pl(lord, lang), "lord_place": place or "",
            "house": _house(h, lang), "lord_house": _house(r.house_of(lord), lang)}
     head = fill(head, ctx)
     joiner = ": " if lang == "en" else "; "
@@ -714,8 +764,12 @@ def paragraph(r, t, q, used=None):
                    ("clause:" + x["clause"][0]) not in used), None)
     weak = next((x for x in sorted(items, key=lambda x: x["contribution"]) if x["contribution"] < 0), None)
     meta_planet = (weak or reason or favour or {}).get("planet") or TOPIC_KARAKA.get(topic, "Jupiter")
-    parts, is_when, win_keys = {}, False, []
+    parts, is_when, win_keys, tctxs = {}, False, [], {}
     # one choice of frame per slot for both languages, avoiding variants this topic has already used
+    options = [o for o in frames["direct"][core.get("f", "plain")] if o[0] not in ("{A}",)]
+    if core.get("f") == "yes" and pol == "-":          # "Yes, the chart supports it" must not open a difficulty
+        options = [o for o in options if "supports it" not in o[0]]
+    direct_f = pick_fresh(r, qid, "direct", options, used)
     when_f = pick_fresh(r, qid, "reason", frames["when_reason"], used) if core.get("when") else None
     hq = question_house(qid, topic)
     has_ctx_facts = "{" in core["a"][0]
@@ -723,9 +777,13 @@ def paragraph(r, t, q, used=None):
         else pick_fresh(r, qid, "detail", frames["direct_detail"], used)
     md_now, _ = _current_dasha(r)
     living = r.age is not None and r.age < 110
-    tip_kind = ("tip_lord" if not living else "tip_fact" if (TIMED_TIP.search(core["do"][0]) or not md_now)
-                else "tip_time")
+    age_band = living and r.age >= 60 and core.get("do_60")
+    do_line = core["do_60"] if age_band else core["do"]
+    tip_kind = ("tip_stage" if age_band else "tip_lord" if not living else
+                "tip_fact" if (TIMED_TIP.search(do_line[0]) or not md_now) else "tip_time")
     tip_f = pick_fresh(r, qid, "tip", frames[tip_kind], used)
+    if tip_f is None and tip_kind == "tip_stage":
+        tip_f = pick_fresh(r, qid, "tip", frames["tip_fact"], used)
     reason_f = pick_fresh(r, qid, "reason", frames["reason_pos" if pol == "+" else "reason_neg"], used) \
         if reason else None
     for lang in ("en", "hi"):
@@ -735,10 +793,7 @@ def paragraph(r, t, q, used=None):
         # S1: the direct answer
         a = fill(core["a"][i], ctx)
         fam = core.get("f", "plain")
-        options = frames["direct"][fam]
-        if fam == "yes" and pol == "-":         # "Yes, the chart supports it" must not open a difficulty
-            options = [o for o in options if "supports it" not in o[0]]
-        d = pick(r, qid, "direct", options)[i]
+        d = direct_f[i] if direct_f else "{A}"
         direct = d.replace("{A}", _cap(a)).replace("{a}", a)
         dctx = _detail_ctx(r, hq, lang)
         detail = fill(detail_f[i], dctx) if detail_f else ""
@@ -748,21 +803,24 @@ def paragraph(r, t, q, used=None):
         is_when = core.get("when", False) and bool(wins)
         win_keys = [wins[0].get("key")] if is_when else []
         if is_when:
-            sents.append(_end(_cap(fill(when_f[i], {"dasha": ctx["w1_dasha"],
-                                                    "ad_role": planet_role(r, wins[0]["ads"][0], lang)})), lang))
+            wf = when_f[i] if when_f else ("{dasha} carries this area: {ad_role}" if lang == "en" else
+                                           "{dasha} इस क्षेत्र को सँभालती है: {ad_role}")
+            sents.append(_end(_cap(fill(wf, {"dasha": ctx["w1_dasha"],
+                                             "ad_role": planet_role(r, wins[0]["ads"][0], lang)})), lang))
         elif qid == "marriage.pace":
             pr = _pace_reason(q, lang)
             if pr:
                 sents.append(_end(pr, lang))
         elif reason:
-            sents.append(_end(_cap(reason_f[i].replace("{c}", reason["clause"][i])), lang))
+            rf = reason_f[i] if reason_f else "{c}"          # quota used up: the reason simply stands
+            sents.append(_end(_cap(rf.replace("{c}", reason["clause"][i])), lang))
         elif core.get("why"):                  # the rule that decided this answer, when no factor is left to cite
             sents.append(_end(_cap(fill(core["why"][i], ctx)), lang))
         # S3: the question's own daily-life line
         if core.get("life"):
             sents.append(_end(_cap(fill(core["life"][i], ctx)), lang))
         # S4: one practical tip (with the question's own dated fact where it has one)
-        do = fill(core["do"][i], ctx)
+        do = fill(do_line[i], ctx)
         ctx.pop("_windows", None)
         if topic == "dashas" and qid == "dashas.md" and ctx.get("ad_end"):
             tip = fill(pick(r, qid, "timing", frames["timing_dasha_md"])[i],
@@ -776,7 +834,8 @@ def paragraph(r, t, q, used=None):
         else:
             tctx = dict(dctx, do=do, md=ctx.get("md", ""), md_end=ctx.get("md_end", ""),
                         age=str(int(r.age)) if r.age is not None else "")
-            tip = fill(tip_f[i], tctx)
+            tctxs[lang] = tctx
+            tip = fill(tip_f[i], tctx) if tip_f else do
         parts[lang] = (sents, _end(_cap(tip), lang), ctx, detail)
     def with_detail(sents, detail, lang):
         if not detail:
@@ -797,10 +856,15 @@ def paragraph(r, t, q, used=None):
     for lang in ("en", "hi"):
         sents, tip, ctx, detail = parts[lang]
         parts[lang] = (with_detail(sents, detail, lang), tip, ctx)
+    if len(" ".join(parts["en"][0] + [parts["en"][1]]).split()) > MAX_WORDS and tctxs:
+        short = pick_fresh(r, qid, "tip_short", frames["tip_short"], used)   # a compact frame first
+        for lang, i in (("en", 0), ("hi", 1)):
+            sents, tip, ctx = parts[lang]
+            parts[lang] = (sents, _end(_cap(fill(short[i], tctxs[lang]) if short else tctxs[lang]["do"]), lang), ctx)
     if len(" ".join(parts["en"][0] + [parts["en"][1]]).split()) > MAX_WORDS:
         for lang, i in (("en", 0), ("hi", 1)):
             sents, tip, ctx = parts[lang]
-            parts[lang] = (sents, _end(_cap(fill(core["do"][i], ctx)), lang), ctx)
+            parts[lang] = (sents, _end(_cap(fill(do_line[i], ctx)), lang), ctx)
     # "in your favour" only when the answer would otherwise be short, and never the same fact twice in a topic
     words = len(" ".join(parts["en"][0] + [parts["en"][1]]).split())
     short = words < MIN_WORDS
@@ -812,12 +876,27 @@ def paragraph(r, t, q, used=None):
         i = 0 if lang == "en" else 1
         sents, tip, ctx = parts[lang]
         if use_favour:
-            sents = sents + [_end(_cap(favour_f[i].replace("{c}", use_favour["clause"][i])), lang)]
+            ff = favour_f[i] if favour_f else ("It also helps that {c}" if lang == "en" else "यह भी सहायक है कि {c}")
+            sents = sents + [_end(_cap(ff.replace("{c}", use_favour["clause"][i])), lang)]
         elif use_none:
             sents = sents + [_end(_cap(fill(pick(r, qid, "favour", frames["favour_none"])[i], ctx)), lang)]
         final[lang] = " ".join(sents + [tip])
     if use_none:
         used.add("favour_none")
+    # still under 40 words: one plain fact about the question's house, before the tip
+    if len(final["en"].split()) < MIN_WORDS and topic not in ("dashas",):
+        hf = pick_fresh(r, qid, "house_fact", frames["house_fact"], used)
+        if hf:
+            for lang, i in (("en", 0), ("hi", 1)):
+                sents, tip, ctx = parts[lang]
+                extra = []
+                if use_favour:
+                    extra = [_end(_cap(favour_f[i].replace("{c}", use_favour["clause"][i]) if favour_f else
+                                       use_favour["clause"][i]), lang)]
+                elif use_none:
+                    extra = [_end(_cap(fill(pick(r, qid, "favour", frames["favour_none"])[i], ctx)), lang)]
+                fact = _end(_cap(fill(hf[i], _detail_ctx(r, hq, lang))), lang)
+                final[lang] = " ".join(sents + extra + [fact, tip])
     cited_reason = None if is_when or qid == "marriage.pace" else reason
     for x in (cited_reason, use_favour):
         if x:
@@ -1026,6 +1105,26 @@ def _special_items(r, qid, q):
 
 
 # ------------------------------------------------------------------ all answers
+def shorten_houses(text, lang, seen):
+    """'your 7th house of marriage and partnership' -> 'your 7th house' once the topic has named it in full."""
+    for n in range(1, 13):
+        if lang == "en":
+            fulls, short = [f"{_ord(n)} house of {HOUSE_MEANING[n][0]}"], f"{_ord(n)} house"
+        else:
+            fulls = [f"{HOUSE_MEANING[n][1]} के {HI_ORD[n]} भाव", f"{HOUSE_MEANING[n][1]} का {HI_ORD[n]} भाव"]
+            short = f"{HI_ORD[n]} भाव"
+        for full in fulls:
+            k = text.find(full)
+            if k < 0:
+                continue
+            if n in seen:
+                text = text.replace(full, short)
+            else:
+                seen.add(n)
+                text = text[:k + len(full)] + text[k + len(full):].replace(full, short)
+    return text
+
+
 def compose_all(r, topics, historical=False):
     """Adds ``para`` (en, hi) and ``para_meta`` to every answer that has a library entry, and each topic's
     ``opening`` (en, hi) with ``opening_meta``."""
@@ -1038,7 +1137,36 @@ def compose_all(r, topics, historical=False):
         res = opening(r, t, historical=historical)
         if res:
             t["opening"], t["opening_meta"] = res
+        for i, lang in ((0, "en"), (1, "hi")):        # in reading order: the opening, then the answers
+            seen = set()
+            if t.get("opening"):
+                o = list(t["opening"]); o[i] = shorten_houses(o[i], lang, seen); t["opening"] = tuple(o)
+            for q in t["qa"]:
+                if q.get("para"):
+                    pa = list(q["para"]); pa[i] = shorten_houses(pa[i], lang, seen); q["para"] = tuple(pa)
+        _lengthen_short(r, t, used)
     return topics
+
+
+def _lengthen_short(r, t, used):
+    """After the house names are shortened an answer can fall under 40 words: add one plain fact about the
+    question's house before its tip (short house form, since the topic has already named it)."""
+    frames = library("frames")
+    for q in t["qa"]:
+        if not q.get("para") or len(q["para"][0].split()) >= MIN_WORDS or t["key"] == "dashas":
+            continue
+        qid = q["qid"]
+        hf = pick_fresh(r, qid, "house_fact", frames["house_fact"], used)
+        if not hf:
+            continue
+        hq = question_house(qid, t["key"])
+        new = []
+        for i, lang in ((0, "en"), (1, "hi")):
+            ss = sentences(q["para"][i])
+            fact = _end(_cap(fill(hf[i], _detail_ctx(r, hq, lang))), lang)
+            fact = shorten_houses(fact, lang, {hq})
+            new.append(" ".join(ss[:-1] + [fact, ss[-1]]))
+        q["para"] = tuple(new)
 
 
 # ------------------------------------------------------------------ checks used by the tests

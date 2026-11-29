@@ -84,9 +84,9 @@ def _when(d, lang):
 # Support levels (editorial): the sum of the indications for a topic, read as words
 def level(score):
     if score >= 4:
-        return "strong", pair("strong support", "प्रबल समर्थन")
+        return "strong", pair("strong support", "प्रबल अनुकूलता")
     if score >= 1:
-        return "good", pair("good support", "अच्छा समर्थन")
+        return "good", pair("good support", "अच्छी अनुकूलता")
     if score >= -1:
         return "mixed", pair("mixed indications", "मिश्रित संकेत")
     return "care", pair("a need for patience and effort", "धैर्य और परिश्रम की आवश्यकता")
@@ -327,7 +327,7 @@ def _timing_lines(r, windows, lang_pair=True, note=None):
 TRAD = pair("Commonly taught Parashari rules (house, lord, occupants, aspects, karaka, varga); no single verse.",
             "प्रचलित पाराशरी नियम (भाव, भावेश, स्थित ग्रह, दृष्टि, कारक, वर्ग); कोई एक श्लोक नहीं।")
 LEVELS_NOTE = pair("The support level is this report's own summary of several indications, not a classical term.",
-                   "समर्थन का स्तर कई संकेतों का इस रिपोर्ट का अपना सार है, शास्त्रीय शब्द नहीं।")
+                   "अनुकूलता का स्तर कई संकेतों का इस रिपोर्ट का अपना सार है, शास्त्रीय शब्द नहीं।")
 
 
 # ================================================================= A. Marriage
@@ -580,14 +580,14 @@ def marriage(r):
     when = {
         "first_marriage": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
                            (f"The period that best supports marriage is {pt_en}.",
-                            f"विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है।")),
+                            f"विवाह के लिए सबसे अनुकूल अवधि {pt_hi} है।")),
         "first_marriage_single": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
                                   (f"The period that best supports marriage is {pt_en}.",
-                                   f"विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है।")),
+                                   f"विवाह के लिए सबसे अनुकूल अवधि {pt_hi} है।")),
         "first_marriage_if": (("When is marriage likely?", "विवाह कब सम्भावित है?"),
                               (f"If you are not yet married, the period that best supports marriage is {pt_en}. If "
                                f"you are married, read it as a time that strengthens the marriage.",
-                               f"यदि अभी विवाह नहीं हुआ है, तो विवाह का सबसे अधिक समर्थन करने वाली अवधि {pt_hi} है। यदि विवाह हो "
+                               f"यदि अभी विवाह नहीं हुआ है, तो विवाह के लिए सबसे अनुकूल अवधि {pt_hi} है। यदि विवाह हो "
                                f"चुका है, तो इसे दाम्पत्य को सुदृढ़ करने वाला समय समझें।")),
         "harmony": (("When is married life most supported?", "दाम्पत्य जीवन को सबसे अधिक सहारा कब मिलता है?"),
                     (f"Periods that strengthen married life and understanding with your partner: {pt_en}.",
@@ -596,16 +596,16 @@ def marriage(r):
                        (f"If you are married, {pt_en} strengthens married life; if you are not, the same period "
                         f"supports a partnership.",
                         f"यदि आप विवाहित हैं, तो {pt_hi} दाम्पत्य जीवन को सुदृढ़ करती है; यदि नहीं, तो यही अवधि साझेदारी "
-                        f"का समर्थन करती है।")),
+                        f"के लिए अनुकूल है।")),
         "family_harmony": (("When are family harmony and companionship best supported?",
                             "पारिवारिक सामंजस्य और साथ को सबसे अधिक सहारा कब मिलता है?"),
                            (f"The period that most favours family harmony and companionship is {pt_en}.",
                             f"पारिवारिक सामंजस्य और साथ के लिए सबसे अनुकूल अवधि {pt_hi} है।")),
         "companionship": (("Is there support for companionship or a new marriage?",
-                           "क्या साथी या नए विवाह का समर्थन है?"),
+                           "क्या साथी या नए विवाह के योग हैं?"),
                           (f"The chart supports a caring companionship, or a new marriage if you wish it, especially "
                            f"in {pt_en}. Take your time; the right decision is the one you feel at peace with.",
-                           f"कुण्डली एक स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह का समर्थन करती है, विशेषकर {pt_hi} में। "
+                           f"कुण्डली एक स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह के अनुकूल है, विशेषकर {pt_hi} में। "
                            f"समय लें; सही निर्णय वही है जिससे आपको शान्ति मिले।")),
     }[br]
     when_a = when[1] if first else (none_en, none_hi)
@@ -695,7 +695,7 @@ def marriage(r):
     }[br]
     caveats = [pair("A probable period is when the planets support it; the actual date depends on your own "
                     "decisions and circumstances.",
-                    "सम्भावित अवधि वह समय है जब ग्रह समर्थन करते हैं; वास्तविक तिथि आपके निर्णय और परिस्थितियों पर "
+                    "सम्भावित अवधि वह समय है जब ग्रह अनुकूल होते हैं; वास्तविक तिथि आपके निर्णय और परिस्थितियों पर "
                     "निर्भर है।")]
     if br == "companionship":
         caveats.append(pair("This reading looks ahead only; it does not judge the past or anyone in it.",
@@ -1044,7 +1044,7 @@ def rivals(r):
         _qa("Competitive examinations?", "प्रतियोगी परीक्षाएँ?",
             "Support for success in competitive exams is good." if exams >= 3 else
             "Success comes with steady, well-planned preparation.",
-            "प्रतियोगी परीक्षाओं में सफलता का अच्छा समर्थन है।" if exams >= 3 else
+            "प्रतियोगी परीक्षाओं में सफलता का अच्छी अनुकूलता है।" if exams >= 3 else
             "सफलता निरन्तर और योजनाबद्ध तैयारी से आती है।"),
         _qa("Disputes or litigation?", "विवाद या मुकदमे?",
             "There is some tendency to disputes; settling matters by agreement usually works better than a long "
@@ -1103,7 +1103,7 @@ def property_(r):
             "सम्भावना।" if dispute else "सम्पत्ति विवाद का विशेष संकेत नहीं।"),
         _qa("Vehicles and comforts?", "वाहन और सुख-सुविधा?",
             "Venus supports vehicles and comforts." if vehicles else "Comforts come steadily with income.",
-            "शुक्र वाहन और सुख-सुविधा का समर्थन करते हैं।" if vehicles else "सुख-सुविधा आय के साथ धीरे-धीरे आती है।"),
+            "शुक्र वाहन और सुख-सुविधा के लिए अनुकूल हैं।" if vehicles else "सुख-सुविधा आय के साथ धीरे-धीरे आती है।"),
     ]
     _tag(qa, {
         "Is owning a house": ("property.own", lvl, {}),
@@ -1235,7 +1235,7 @@ def education(r):
             f"Jupiter: {r.strength('Jupiter')[1]}).", f"विद्या में {words[1]} है।"),
         _qa("Which fields of study?", "किन विषयों में पढ़ाई?",
             (_cap(_and(kinds_en, "en")) + " studies are supported.") if kinds_en else "Any field you are drawn to; "
-            "no single kind stands out.", (_and(kinds_hi, "hi") + " शिक्षा का समर्थन है।") if kinds_hi else
+            "no single kind stands out.", (_and(kinds_hi, "hi") + " शिक्षा अनुकूल है।") if kinds_hi else
             "जिस विषय में रुचि हो; कोई एक प्रकार विशेष नहीं।"),
     ]
     if br == "learning":       # past the age of formal studies: courses, self-study, teaching
@@ -1247,7 +1247,7 @@ def education(r):
     else:
         qa += [
         _qa("Higher studies?", "उच्च शिक्षा?", "Higher studies are supported." if higher else
-            "Higher studies are possible with steady effort.", "उच्च शिक्षा का समर्थन है।" if higher else
+            "Higher studies are possible with steady effort.", "उच्च शिक्षा अनुकूल है।" if higher else
             "निरन्तर प्रयास से उच्च शिक्षा सम्भव।"),
         _qa("When are studies best supported?", "पढ़ाई के लिए सबसे अनुकूल समय कब?",
             (f"{r.period_text(first, 'en')} (about age {int((first['start'] - r.birth).days / 365.25)}-"
@@ -1281,7 +1281,7 @@ def education(r):
         why.append(pair("In the Siddhamsha (D24)" + r.houses[4]["varga"][0].split("In the Siddhamsha (D24)")[1],
                         "विद्या की सिद्धांश (D24)" + r.houses[4]["varga"][1].split("विद्या की सिद्धांश (D24)")[1]))
     summary = pair(f"Education: {words[0]}" + (f"; {kinds_en[0]} studies supported" if kinds_en else "") + ".",
-                   f"शिक्षा: {words[1]}" + (f"; {kinds_hi[0]} शिक्षा का समर्थन" if kinds_hi else "") + "।")
+                   f"शिक्षा: {words[1]}" + (f"; {kinds_hi[0]} शिक्षा अनुकूल" if kinds_hi else "") + "।")
     return topic("education", pair("Education and higher studies", "शिक्षा एवं विद्या"), summary, qa, why,
                  [pair("Interest and hard work count for more than any placement.", "किसी भी ग्रह स्थिति से अधिक रुचि और "
                        "परिश्रम मायने रखते हैं।")], "tradition", _timing_lines(r, windows), [TRAD, LEVELS_NOTE])
@@ -1388,7 +1388,7 @@ LAGNA_TRAITS = [
          "diplomatic, sociable",
          "सन्तुलित मध्यम देह, सुखद, सौम्य चेहरा और साफ़ रंगत; न्यायप्रिय, कूटनीतिक, मिलनसार"),
     pair("a medium, solid build, a strong face and intense eyes; deep, private, determined",
-         "मध्यम, ठोस देह, दृढ़ चेहरा और गहरी आँखें; गम्भीर, निजी, दृढ़ निश्चयी"),
+         "मध्यम, ठोस देह, दृढ़ चेहरा और गहरी आँखें; गम्भीर, अंतर्मुखी, दृढ़ निश्चयी"),
     pair("a tall, well-built frame, an open face and a broad forehead; optimistic, principled, fond of learning and "
          "travel",
          "लम्बा, सुगठित ढाँचा, खुला चेहरा और चौड़ा माथा; आशावादी, सिद्धान्तवादी, ज्ञान और यात्रा प्रिय"),
@@ -1407,7 +1407,7 @@ MOON_TRAITS = [
     pair("warm-hearted, proud, likes appreciation", "उदार हृदय, स्वाभिमानी, प्रशंसा प्रिय"),
     pair("thoughtful, a worrier at times, practical in feeling", "विचारशील, कभी चिन्तित, भावना में व्यावहारिक"),
     pair("seeks harmony, dislikes conflict, gracious", "सामंजस्य चाहने वाले, टकराव से दूर, शालीन"),
-    pair("intense, private feelings, strong intuition", "गहरी, निजी भावनाएँ, प्रबल अन्तर्ज्ञान"),
+    pair("intense, private feelings, strong intuition", "गहरी, गोपनीय भावनाएँ, प्रबल अन्तर्ज्ञान"),
     pair("cheerful, frank, values freedom", "प्रसन्नचित्त, स्पष्टवादी, स्वतन्त्रता प्रिय"),
     pair("reserved, responsible, controls feelings", "संयमी, उत्तरदायी, भावनाओं पर नियन्त्रण"),
     pair("detached, friendly, thinks of the wider good", "तटस्थ, मित्रवत, व्यापक हित सोचने वाले"),
@@ -1559,7 +1559,10 @@ def yogas_summary(r, doshas):
                    + f"; doshas needing attention: {len(doshas)}.",
                    f"योग: {len(main)} प्रमुख" + (f" ({_and([y['name'][1] for y in main[:2]], 'hi')})" if main else "")
                    + f"; ध्यान योग्य दोष: {len(doshas)}।")
-    why = [pair(f"{y['name'][0]}: {y.get('strength')}", f"{y['name'][1]}: {y.get('strength')}") for y in ranked[:8]]
+    status = {"full": ("fully formed", "पूर्ण"), "partial": ("partly formed", "आंशिक"), "mixed": ("mixed", "मिश्रित"),
+              "weak": ("weak", "दुर्बल"), "cancelled": ("cancelled", "भंग")}
+    why = [pair(f"{y['name'][0]}: {status.get(y.get('strength'), (y.get('strength'), ''))[0]}",
+                f"{y['name'][1]}: {status.get(y.get('strength'), ('', 'मिश्रित'))[1]}") for y in ranked[:8]]
     return topic("yogas", pair("Yogas, doshas and remedies", "योग, दोष एवं उपाय"), summary, qa, why,
                  [pair("A yoga's name is not a promise; it acts mainly in its planets' dashas. Remedies are traditional "
                        "upayas and do not guarantee an outcome.", "योग का नाम कोई गारंटी नहीं; यह मुख्यतः अपने ग्रहों की "

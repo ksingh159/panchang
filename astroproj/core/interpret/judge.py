@@ -21,7 +21,7 @@ from pathlib import Path
 
 CONFIG = Path(__file__).resolve().parent / "config" / "weights.json"
 
-LABEL_WORDS = {"strong": ("strong support", "प्रबल समर्थन"), "good": ("good support", "अच्छा समर्थन"),
+LABEL_WORDS = {"strong": ("strong support", "प्रबल अनुकूलता"), "good": ("good support", "अच्छी अनुकूलता"),
                "mixed": ("mixed indications", "मिश्रित संकेत"), "care": ("a need for patience and effort",
                                                                      "धैर्य और परिश्रम की आवश्यकता")}
 SHORT = {"strong": ("strong", "प्रबल"), "good": ("good", "अच्छा"), "mixed": ("mixed", "मिश्रित"),
@@ -420,7 +420,7 @@ def factor_phrase(key, value, r, topic=None):
     if key.startswith("varga_"):
         n = int(key.split("_d")[1])
         name = VARGA_NAME[n]
-        return ((f"{name[0]} supports it", f"{name[1]} समर्थन करती है") if value > 0 else
+        return ((f"{name[0]} supports it", f"{name[1]} इसकी पुष्टि करती है") if value > 0 else
                 (f"{name[0]} shows it needs more effort", f"{name[1]} अधिक प्रयास की आवश्यकता दिखाती है") if value < 0
                 else (f"{name[0]} is neutral", f"{name[1]} तटस्थ है"))
     if key in PLANET_FACTOR:

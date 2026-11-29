@@ -54,7 +54,7 @@ WORDS = {
     "kundali_sub": ("A complete Vedic birth chart report", "सम्पूर्ण वैदिक जन्म पत्रिका"),
     "aahaar_title": ("Aahaar and Ritucharya", "आहार और ऋतुचर्या"),
     "aahaar_sub": ("Eating with the seasons, the day and your age", "ऋतु, दिनचर्या और आयु के अनुसार आहार"),
-    "prepared_for": ("Prepared for", "के लिए तैयार"),
+    "prepared_for": ("Prepared for", "प्रस्तुत:"),        # printed on the line above the name
     "printed_on": ("Printed on", "मुद्रण तिथि"),
     "order": ("Order", "ऑर्डर"),
     "licensed_to": ("Licensed to", "अधिकृत"),

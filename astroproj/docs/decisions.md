@@ -159,3 +159,22 @@ be reversed quickly.
     descriptions now name the face explicitly ("a round face with soft features", Hindi "गोल चेहरा, कोमल नैन-नक्श").
     `compose.appearance_ok()` holds the banned words (English and Hindi); the planned "Physical Build and
     Appearance" section must pass it too.
+46. **Repetition inside one report** (v2 PDF review, 29 Nov 2026): frames are chosen by hash of (chart, question,
+    slot) and counted per report: any one frame, and any two-word-plus opener ("In short", "Going by the chart") or
+    every "Yes ..."/"Not ..." opener together, at most 3 times; the age fact at most twice. When a slot's variants
+    are used up the sentence simply starts with the answer, the reason or the tip. "Here is the answer" / "The direct
+    answer" / "उत्तर यह है" are gone. Variant pools grew (10 direct per family, 18 detail clauses, ~20 tip frames on
+    the question's own house and ruler) so the caps do not push sentences back to bare, repeated lines. Figures then:
+    10.0% of answer sentences recur across the 8 sample charts, 8.5% of reason/opening sentences; answers 40-90.
+47. **Tips by age:** questions carry a `do_60` tip (upkeep, paperwork and passing on property; safe savings; no
+    training, raise, employer or down payment). The "fits this stage of life" frame is used only on those.
+48. **The promise names the real weakness:** when the house ruler is weak by sign (enemy, debilitated, combust) the
+    opening names the sign ("held back by Venus in Cancer, an unfriendly sign for it"); a 6th/8th/12th placement is
+    named as the house; otherwise the neutral "With Venus ruling your 7th house" wording.
+49. **House names:** "your 7th house of marriage and partnership" / "विवाह और साझेदारी के सप्तम भाव" once per topic,
+    then "your 7th house" / "सप्तम भाव". An answer that falls under 40 words after shortening gets one plain fact
+    about its house.
+50. **Hindi:** "समर्थन" replaced by natural forms (अनुकूल, अनुकूलता, के योग; 0 left in the report); yoga status
+    translated (पूर्ण, आंशिक ...); Scorpio "निजी" -> "अंतर्मुखी"; cover label "प्रस्तुत:" above the name. A test builds
+    the Hindi PDF and checks every drawn string: English is allowed only for the customer's own details, the time
+    zone, the bilingual planet headings ("चन्द्र · Moon") and the quoted Jagannatha Hora option 'Traditional Parasara'.
