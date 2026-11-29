@@ -1,0 +1,5742 @@
+{
+ "rows": [
+  {
+   "chart": "nehru",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1929-12-29",
+   "what": "elected Congress president",
+   "hit": true,
+   "coverage": 0.51,
+   "hit_strong": true,
+   "coverage_strong": 0.273,
+   "in_favourable": true,
+   "coverage_favourable": 0.51,
+   "dt_hit": true,
+   "dt_coverage": 0.405
+  },
+  {
+   "chart": "nehru",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1930-04-14",
+   "what": "arrested and sentenced under the salt law",
+   "hit": true,
+   "coverage": 0.486,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.51
+  },
+  {
+   "chart": "nehru",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1942-08-08",
+   "what": "arrested after the Quit India resolution",
+   "hit": true,
+   "coverage": 0.486,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.51
+  },
+  {
+   "chart": "nehru",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1946-09-02",
+   "what": "head of the interim government",
+   "hit": true,
+   "coverage": 0.51,
+   "hit_strong": false,
+   "coverage_strong": 0.273,
+   "in_favourable": true,
+   "coverage_favourable": 0.51,
+   "dt_hit": true,
+   "dt_coverage": 0.405
+  },
+  {
+   "chart": "nehru",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1947-08-15",
+   "what": "first prime minister of India",
+   "hit": false,
+   "coverage": 0.51,
+   "hit_strong": false,
+   "coverage_strong": 0.273,
+   "in_favourable": false,
+   "coverage_favourable": 0.51,
+   "dt_hit": true,
+   "dt_coverage": 0.405
+  },
+  {
+   "chart": "rajiv",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1981-08-17",
+   "what": "sworn in as MP for Amethi",
+   "hit": true,
+   "coverage": 0.361,
+   "hit_strong": true,
+   "coverage_strong": 0.199,
+   "in_favourable": true,
+   "coverage_favourable": 0.361,
+   "dt_hit": true,
+   "dt_coverage": 0.427
+  },
+  {
+   "chart": "rajiv",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1984-10-31",
+   "what": "became prime minister",
+   "hit": false,
+   "coverage": 0.361,
+   "hit_strong": false,
+   "coverage_strong": 0.199,
+   "in_favourable": false,
+   "coverage_favourable": 0.361,
+   "dt_hit": true,
+   "dt_coverage": 0.427
+  },
+  {
+   "chart": "rajiv",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1985-11-29",
+   "what": "addressed Japan's National Diet",
+   "hit": true,
+   "coverage": 0.37,
+   "hit_strong": true,
+   "coverage_strong": 0.086,
+   "in_favourable": true,
+   "coverage_favourable": 0.37
+  },
+  {
+   "chart": "rajiv",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1989-12-02",
+   "what": "left office after losing the general election",
+   "hit": true,
+   "coverage": 0.49,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.361
+  },
+  {
+   "chart": "indira",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1942-03-15",
+   "what": "married Feroze Gandhi",
+   "hit": true,
+   "coverage": 0.384,
+   "hit_strong": false,
+   "coverage_strong": 0.194,
+   "in_favourable": true,
+   "coverage_favourable": 0.384,
+   "dt_hit": true,
+   "dt_coverage": 0.264
+  },
+  {
+   "chart": "indira",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1966-01-24",
+   "what": "became prime minister",
+   "hit": true,
+   "coverage": 0.593,
+   "hit_strong": false,
+   "coverage_strong": 0.196,
+   "in_favourable": true,
+   "coverage_favourable": 0.593,
+   "dt_hit": false,
+   "dt_coverage": 0.259
+  },
+  {
+   "chart": "indira",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1971-12-16",
+   "what": "Pakistani surrender in Dhaka",
+   "hit": false,
+   "coverage": 0.372,
+   "hit_strong": false,
+   "coverage_strong": 0.253,
+   "in_favourable": false,
+   "coverage_favourable": 0.372
+  },
+  {
+   "chart": "indira",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1975-06-25",
+   "what": "declared the Emergency",
+   "hit": true,
+   "coverage": 0.424,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.593
+  },
+  {
+   "chart": "indira",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "setback",
+   "date": "1980-06-23",
+   "what": "son Sanjay killed in a plane crash",
+   "hit": false,
+   "coverage": 0.346,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.215
+  },
+  {
+   "chart": "sanjay_gandhi",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "1971-06-15",
+   "what": "managing director of Maruti Motors",
+   "hit": true,
+   "coverage": 0.755,
+   "hit_strong": false,
+   "coverage_strong": 0.623,
+   "in_favourable": true,
+   "coverage_favourable": 0.755
+  },
+  {
+   "chart": "sanjay_gandhi",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1974-09-24",
+   "what": "married Maneka Anand",
+   "hit": false,
+   "coverage": 0.286,
+   "hit_strong": false,
+   "coverage_strong": 0.208,
+   "in_favourable": false,
+   "coverage_favourable": 0.286,
+   "dt_hit": true,
+   "dt_coverage": 0.552
+  },
+  {
+   "chart": "sanjay_gandhi",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1977-03-15",
+   "what": "lost his first election",
+   "hit": true,
+   "coverage": 0.398,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.491
+  },
+  {
+   "chart": "sanjay_gandhi",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "1979-02-27",
+   "what": "sentenced in the Kissa Kursi Ka case (later overturned)",
+   "hit": false,
+   "coverage": 0.266,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.266
+  },
+  {
+   "chart": "sanjay_gandhi",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1980-01-18",
+   "what": "won the Amethi seat",
+   "hit": false,
+   "coverage": 0.491,
+   "hit_strong": false,
+   "coverage_strong": 0.303,
+   "in_favourable": false,
+   "coverage_favourable": 0.491,
+   "dt_hit": false,
+   "dt_coverage": 0.161
+  },
+  {
+   "chart": "vivekananda",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1893-07-30",
+   "what": "reached Chicago",
+   "hit": false,
+   "coverage": 0.08,
+   "hit_strong": false,
+   "coverage_strong": 0.08,
+   "in_favourable": false,
+   "coverage_favourable": 0.08
+  },
+  {
+   "chart": "vivekananda",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1893-09-11",
+   "what": "speech at the Parliament of the World's Religions",
+   "hit": true,
+   "coverage": 0.6,
+   "hit_strong": false,
+   "coverage_strong": 0.182,
+   "in_favourable": true,
+   "coverage_favourable": 0.6,
+   "dt_hit": true,
+   "dt_coverage": 0.235
+  },
+  {
+   "chart": "vivekananda",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1897-05-01",
+   "what": "founded the Ramakrishna Mission",
+   "hit": true,
+   "coverage": 0.6,
+   "hit_strong": true,
+   "coverage_strong": 0.182,
+   "in_favourable": true,
+   "coverage_favourable": 0.6,
+   "dt_hit": false,
+   "dt_coverage": 0.235
+  },
+  {
+   "chart": "tendulkar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1989-11-15",
+   "what": "Test debut",
+   "hit": false,
+   "coverage": 0.498,
+   "hit_strong": false,
+   "coverage_strong": 0.171,
+   "in_favourable": false,
+   "coverage_favourable": 0.498,
+   "dt_hit": false,
+   "dt_coverage": 0.377
+  },
+  {
+   "chart": "tendulkar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1989-12-18",
+   "what": "ODI debut",
+   "hit": false,
+   "coverage": 0.498,
+   "hit_strong": false,
+   "coverage_strong": 0.171,
+   "in_favourable": false,
+   "coverage_favourable": 0.498,
+   "dt_hit": false,
+   "dt_coverage": 0.377
+  },
+  {
+   "chart": "tendulkar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2006-03-19",
+   "what": "booed off at the Wankhede",
+   "hit": true,
+   "coverage": 0.495,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.498
+  },
+  {
+   "chart": "tendulkar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2012-04-27",
+   "what": "Rajya Sabha term began",
+   "hit": true,
+   "coverage": 0.498,
+   "hit_strong": false,
+   "coverage_strong": 0.171,
+   "in_favourable": true,
+   "coverage_favourable": 0.498,
+   "dt_hit": true,
+   "dt_coverage": 0.377
+  },
+  {
+   "chart": "srk",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1991-10-25",
+   "what": "married Gauri Chibber",
+   "hit": false,
+   "coverage": 0.067,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": false,
+   "coverage_favourable": 0.067,
+   "dt_hit": false,
+   "dt_coverage": 0.403
+  },
+  {
+   "chart": "srk",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1992-06-15",
+   "what": "Hindi film debut",
+   "hit": true,
+   "coverage": 0.508,
+   "hit_strong": false,
+   "coverage_strong": 0.101,
+   "in_favourable": true,
+   "coverage_favourable": 0.508,
+   "dt_hit": false,
+   "dt_coverage": 0.244
+  },
+  {
+   "chart": "srk",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2001-12-15",
+   "what": "spinal injury during a stunt",
+   "hit": false,
+   "coverage": 0.345,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.345
+  },
+  {
+   "chart": "srk",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2012-05-15",
+   "what": "banned from the Wankhede stadium",
+   "hit": true,
+   "coverage": 0.413,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.508
+  },
+  {
+   "chart": "sonia",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1998-03-14",
+   "what": "became Congress president",
+   "hit": false,
+   "coverage": 0.656,
+   "hit_strong": false,
+   "coverage_strong": 0.265,
+   "in_favourable": false,
+   "coverage_favourable": 0.656,
+   "dt_hit": false,
+   "dt_coverage": 0.265
+  },
+  {
+   "chart": "sonia",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2004-05-06",
+   "what": "became UPA chairperson",
+   "hit": true,
+   "coverage": 0.656,
+   "hit_strong": true,
+   "coverage_strong": 0.265,
+   "in_favourable": true,
+   "coverage_favourable": 0.656,
+   "dt_hit": true,
+   "dt_coverage": 0.265
+  },
+  {
+   "chart": "sonia",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2011-08-15",
+   "what": "surgery abroad, publicly reported",
+   "hit": true,
+   "coverage": 0.276,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.276
+  },
+  {
+   "chart": "sonia",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2019-08-10",
+   "what": "returned as interim Congress president",
+   "hit": false,
+   "coverage": 0.656,
+   "hit_strong": false,
+   "coverage_strong": 0.265,
+   "in_favourable": false,
+   "coverage_favourable": 0.656,
+   "dt_hit": false,
+   "dt_coverage": 0.265
+  },
+  {
+   "chart": "sonia",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2025-04-15",
+   "what": "chargesheet in the National Herald case",
+   "hit": false,
+   "coverage": 0.175,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.115
+  },
+  {
+   "chart": "bose",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1938-01-18",
+   "what": "Congress president",
+   "hit": true,
+   "coverage": 0.57,
+   "hit_strong": false,
+   "coverage_strong": 0.16,
+   "in_favourable": true,
+   "coverage_favourable": 0.57,
+   "dt_hit": false,
+   "dt_coverage": 0.304
+  },
+  {
+   "chart": "bose",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1939-04-29",
+   "what": "presidency ended after a clash with the leadership",
+   "hit": true,
+   "coverage": 0.492,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.57
+  },
+  {
+   "chart": "bose",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1941-04-15",
+   "what": "arrived in Germany",
+   "hit": false,
+   "coverage": 0.216,
+   "hit_strong": false,
+   "coverage_strong": 0.135,
+   "in_favourable": false,
+   "coverage_favourable": 0.216
+  },
+  {
+   "chart": "bose",
+   "group": "indian",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1943-07-04",
+   "what": "led the Indian National Army",
+   "hit": false,
+   "coverage": 0.57,
+   "hit_strong": false,
+   "coverage_strong": 0.16,
+   "in_favourable": false,
+   "coverage_favourable": 0.57,
+   "dt_hit": true,
+   "dt_coverage": 0.304
+  },
+  {
+   "chart": "meher_baba",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1952-04-15",
+   "what": "opened a centre in the United States",
+   "hit": false,
+   "coverage": 0.28,
+   "hit_strong": false,
+   "coverage_strong": 0.161,
+   "in_favourable": false,
+   "coverage_favourable": 0.28
+  },
+  {
+   "chart": "meher_baba",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1952-05-24",
+   "what": "car crash, leg injury",
+   "hit": false,
+   "coverage": 0.168,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.168
+  },
+  {
+   "chart": "meher_baba",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1953-08-15",
+   "what": "began dictating his major book",
+   "hit": false,
+   "coverage": 0.695,
+   "hit_strong": false,
+   "coverage_strong": 0.292,
+   "in_favourable": false,
+   "coverage_favourable": 0.695,
+   "dt_hit": false,
+   "dt_coverage": 0.219
+  },
+  {
+   "chart": "meher_baba",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1956-12-02",
+   "what": "second car crash",
+   "hit": false,
+   "coverage": 0.168,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.168
+  },
+  {
+   "chart": "priyanka_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2000-11-30",
+   "what": "won Miss World",
+   "hit": false,
+   "coverage": 0.376,
+   "hit_strong": false,
+   "coverage_strong": 0.287,
+   "in_favourable": false,
+   "coverage_favourable": 0.376,
+   "dt_hit": true,
+   "dt_coverage": 0.377
+  },
+  {
+   "chart": "priyanka_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2010-08-10",
+   "what": "UNICEF goodwill ambassador",
+   "hit": true,
+   "coverage": 0.376,
+   "hit_strong": true,
+   "coverage_strong": 0.287,
+   "in_favourable": true,
+   "coverage_favourable": 0.376,
+   "dt_hit": true,
+   "dt_coverage": 0.377
+  },
+  {
+   "chart": "priyanka_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2018-12-15",
+   "what": "married Nick Jonas",
+   "hit": true,
+   "coverage": 0.395,
+   "hit_strong": false,
+   "coverage_strong": 0.109,
+   "in_favourable": true,
+   "coverage_favourable": 0.395,
+   "dt_hit": true,
+   "dt_coverage": 0.314
+  },
+  {
+   "chart": "priyanka_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "2021-02-01",
+   "what": "own haircare line launched",
+   "hit": false,
+   "coverage": 0.417,
+   "hit_strong": false,
+   "coverage_strong": 0.292,
+   "in_favourable": false,
+   "coverage_favourable": 0.417
+  },
+  {
+   "chart": "priyanka_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "2022-01-15",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.378,
+   "hit_strong": false,
+   "coverage_strong": 0.077,
+   "in_favourable": false,
+   "coverage_favourable": 0.378
+  },
+  {
+   "chart": "salman",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2002-09-28",
+   "what": "arrested after a road accident",
+   "hit": false,
+   "coverage": 0.096,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.096
+  },
+  {
+   "chart": "salman",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2016-04-24",
+   "what": "Olympic goodwill ambassador",
+   "hit": true,
+   "coverage": 0.554,
+   "hit_strong": true,
+   "coverage_strong": 0.288,
+   "in_favourable": true,
+   "coverage_favourable": 0.554,
+   "dt_hit": false,
+   "dt_coverage": 0.301
+  },
+  {
+   "chart": "salman",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "positive",
+   "date": "2016-07-24",
+   "what": "acquitted in two cases",
+   "hit": false,
+   "coverage": 0.096,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": false,
+   "coverage_favourable": 0.096
+  },
+  {
+   "chart": "salman",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2018-04-05",
+   "what": "convicted in the blackbuck case",
+   "hit": false,
+   "coverage": 0.096,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.096
+  },
+  {
+   "chart": "gavaskar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1971-03-06",
+   "what": "Test debut",
+   "hit": false,
+   "coverage": 0.579,
+   "hit_strong": false,
+   "coverage_strong": 0.206,
+   "in_favourable": false,
+   "coverage_favourable": 0.579,
+   "dt_hit": true,
+   "dt_coverage": 0.303
+  },
+  {
+   "chart": "gavaskar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1994-12-22",
+   "what": "Sheriff of Bombay",
+   "hit": true,
+   "coverage": 0.579,
+   "hit_strong": false,
+   "coverage_strong": 0.206,
+   "in_favourable": true,
+   "coverage_favourable": 0.579,
+   "dt_hit": false,
+   "dt_coverage": 0.303
+  },
+  {
+   "chart": "gavaskar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2008-03-25",
+   "what": "told to choose between ICC post and media work",
+   "hit": true,
+   "coverage": 0.503,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.579
+  },
+  {
+   "chart": "gavaskar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2012-11-21",
+   "what": "lifetime achievement award",
+   "hit": true,
+   "coverage": 0.579,
+   "hit_strong": true,
+   "coverage_strong": 0.206,
+   "in_favourable": true,
+   "coverage_favourable": 0.579,
+   "dt_hit": false,
+   "dt_coverage": 0.303
+  },
+  {
+   "chart": "gavaskar",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "2017-10-15",
+   "what": "ground named after him in the US",
+   "hit": false,
+   "coverage": 0.383,
+   "hit_strong": false,
+   "coverage_strong": 0.225,
+   "in_favourable": false,
+   "coverage_favourable": 0.383
+  },
+  {
+   "chart": "sanjay_dutt",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "1993-04-15",
+   "what": "arrested in the Bombay blasts case",
+   "hit": false,
+   "coverage": 0.099,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.04
+  },
+  {
+   "chart": "sanjay_dutt",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2006-09-01",
+   "what": "Lage Raho Munna Bhai released",
+   "hit": true,
+   "coverage": 0.559,
+   "hit_strong": false,
+   "coverage_strong": 0.154,
+   "in_favourable": true,
+   "coverage_favourable": 0.559,
+   "dt_hit": false,
+   "dt_coverage": 0.455
+  },
+  {
+   "chart": "sanjay_dutt",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2007-07-31",
+   "what": "sentenced for arms possession",
+   "hit": false,
+   "coverage": 0.099,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.04
+  },
+  {
+   "chart": "sanjay_dutt",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "2010-10-21",
+   "what": "twins born",
+   "hit": false,
+   "coverage": 0.122,
+   "hit_strong": false,
+   "coverage_strong": 0.059,
+   "in_favourable": false,
+   "coverage_favourable": 0.122
+  },
+  {
+   "chart": "sanjay_dutt",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2018-06-29",
+   "what": "biopic Sanju released",
+   "hit": true,
+   "coverage": 0.559,
+   "hit_strong": true,
+   "coverage_strong": 0.154,
+   "in_favourable": true,
+   "coverage_favourable": 0.559,
+   "dt_hit": false,
+   "dt_coverage": 0.455
+  },
+  {
+   "chart": "madhuri",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1999-10-17",
+   "what": "married Shriram Nene",
+   "hit": false,
+   "coverage": 0.268,
+   "hit_strong": false,
+   "coverage_strong": 0.026,
+   "in_favourable": false,
+   "coverage_favourable": 0.268,
+   "dt_hit": true,
+   "dt_coverage": 0.404
+  },
+  {
+   "chart": "madhuri",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "2003-03-17",
+   "what": "first son born",
+   "hit": false,
+   "coverage": 0.178,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": false,
+   "coverage_favourable": 0.178
+  },
+  {
+   "chart": "madhuri",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "2005-03-08",
+   "what": "second son born",
+   "hit": false,
+   "coverage": 0.178,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": false,
+   "coverage_favourable": 0.178
+  },
+  {
+   "chart": "madhuri",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2015-05-15",
+   "what": "consumer forum notice over an endorsement",
+   "hit": false,
+   "coverage": 0.215,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.15
+  },
+  {
+   "chart": "hrithik",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2000-12-20",
+   "what": "married Sussanne Khan",
+   "hit": true,
+   "coverage": 0.287,
+   "hit_strong": true,
+   "coverage_strong": 0.158,
+   "in_favourable": true,
+   "coverage_favourable": 0.287,
+   "dt_hit": true,
+   "dt_coverage": 0.231
+  },
+  {
+   "chart": "hrithik",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2011-06-15",
+   "what": "top-paid TV judge",
+   "hit": false,
+   "coverage": 0.31,
+   "hit_strong": false,
+   "coverage_strong": 0.173,
+   "in_favourable": false,
+   "coverage_favourable": 0.31,
+   "dt_hit": false,
+   "dt_coverage": 0.257
+  },
+  {
+   "chart": "hrithik",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2013-07-07",
+   "what": "surgery after a stunt injury",
+   "hit": false,
+   "coverage": 0.295,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.295
+  },
+  {
+   "chart": "hrithik",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "2013-11-15",
+   "what": "launched clothing brand",
+   "hit": false,
+   "coverage": 0.312,
+   "hit_strong": false,
+   "coverage_strong": 0.246,
+   "in_favourable": false,
+   "coverage_favourable": 0.312
+  },
+  {
+   "chart": "hrithik",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2013-12-15",
+   "what": "separation announced",
+   "hit": false,
+   "coverage": 0.251,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.287
+  },
+  {
+   "chart": "kareena",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2006-04-15",
+   "what": "world tour postponed",
+   "hit": false,
+   "coverage": 0.432,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.873
+  },
+  {
+   "chart": "kareena",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2010-06-15",
+   "what": "magazine title",
+   "hit": true,
+   "coverage": 0.873,
+   "hit_strong": false,
+   "coverage_strong": 0.145,
+   "in_favourable": true,
+   "coverage_favourable": 0.873,
+   "dt_hit": false,
+   "dt_coverage": 0.235
+  },
+  {
+   "chart": "kareena",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2012-10-16",
+   "what": "married Saif Ali Khan",
+   "hit": false,
+   "coverage": 0.218,
+   "hit_strong": false,
+   "coverage_strong": 0.03,
+   "in_favourable": false,
+   "coverage_favourable": 0.218,
+   "dt_hit": false,
+   "dt_coverage": 0.256
+  },
+  {
+   "chart": "kareena",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "2018-08-15",
+   "what": "own cosmetics line",
+   "hit": false,
+   "coverage": 0.35,
+   "hit_strong": false,
+   "coverage_strong": 0.098,
+   "in_favourable": false,
+   "coverage_favourable": 0.35
+  },
+  {
+   "chart": "kareena",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2024-05-15",
+   "what": "national UNICEF ambassador",
+   "hit": true,
+   "coverage": 0.873,
+   "hit_strong": false,
+   "coverage_strong": 0.145,
+   "in_favourable": true,
+   "coverage_favourable": 0.873,
+   "dt_hit": false,
+   "dt_coverage": 0.235
+  },
+  {
+   "chart": "deepak_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1991-05-15",
+   "what": "journal article criticised",
+   "hit": false,
+   "coverage": 0.374,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.626
+  },
+  {
+   "chart": "deepak_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "1993-03-15",
+   "what": "defamation suit dismissed",
+   "hit": false,
+   "coverage": 0.286,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.163
+  },
+  {
+   "chart": "deepak_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1993-06-15",
+   "what": "moved to California for a new post",
+   "hit": true,
+   "coverage": 0.418,
+   "hit_strong": false,
+   "coverage_strong": 0.228,
+   "in_favourable": true,
+   "coverage_favourable": 0.418
+  },
+  {
+   "chart": "deepak_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1993-07-12",
+   "what": "television interview boosted his books",
+   "hit": true,
+   "coverage": 0.626,
+   "hit_strong": true,
+   "coverage_strong": 0.296,
+   "in_favourable": true,
+   "coverage_favourable": 0.626,
+   "dt_hit": false,
+   "dt_coverage": 0.462
+  },
+  {
+   "chart": "deepak_chopra",
+   "group": "indian",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2006-07-15",
+   "what": "Great Immigrants award",
+   "hit": true,
+   "coverage": 0.626,
+   "hit_strong": false,
+   "coverage_strong": 0.296,
+   "in_favourable": true,
+   "coverage_favourable": 0.626,
+   "dt_hit": false,
+   "dt_coverage": 0.462
+  },
+  {
+   "chart": "diana",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1981-07-29",
+   "what": "married Prince Charles",
+   "hit": false,
+   "coverage": 0.328,
+   "hit_strong": false,
+   "coverage_strong": 0.227,
+   "in_favourable": false,
+   "coverage_favourable": 0.328,
+   "dt_hit": false,
+   "dt_coverage": 0.075
+  },
+  {
+   "chart": "diana",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1981-11-18",
+   "what": "first solo engagement",
+   "hit": true,
+   "coverage": 0.595,
+   "hit_strong": false,
+   "coverage_strong": 0.187,
+   "in_favourable": true,
+   "coverage_favourable": 0.595,
+   "dt_hit": true,
+   "dt_coverage": 0.319
+  },
+  {
+   "chart": "diana",
+   "group": "other",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1982-06-21",
+   "what": "son William born",
+   "hit": true,
+   "coverage": 0.101,
+   "hit_strong": true,
+   "coverage_strong": 0.101,
+   "in_favourable": true,
+   "coverage_favourable": 0.101
+  },
+  {
+   "chart": "diana",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1996-08-28",
+   "what": "divorce finalised",
+   "hit": false,
+   "coverage": 0.379,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.328
+  },
+  {
+   "chart": "obama",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1992-10-03",
+   "what": "married Michelle Robinson",
+   "hit": false,
+   "coverage": 0.401,
+   "hit_strong": false,
+   "coverage_strong": 0.227,
+   "in_favourable": false,
+   "coverage_favourable": 0.401,
+   "dt_hit": true,
+   "dt_coverage": 0.301
+  },
+  {
+   "chart": "obama",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2005-01-03",
+   "what": "sworn in as senator",
+   "hit": true,
+   "coverage": 0.55,
+   "hit_strong": true,
+   "coverage_strong": 0.184,
+   "in_favourable": true,
+   "coverage_favourable": 0.55,
+   "dt_hit": false,
+   "dt_coverage": 0.247
+  },
+  {
+   "chart": "obama",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2009-01-20",
+   "what": "inaugurated as president",
+   "hit": false,
+   "coverage": 0.55,
+   "hit_strong": false,
+   "coverage_strong": 0.184,
+   "in_favourable": false,
+   "coverage_favourable": 0.55,
+   "dt_hit": false,
+   "dt_coverage": 0.247
+  },
+  {
+   "chart": "jobs",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "1976-04-01",
+   "what": "co-founded Apple",
+   "hit": true,
+   "coverage": 0.681,
+   "hit_strong": true,
+   "coverage_strong": 0.605,
+   "in_favourable": true,
+   "coverage_favourable": 0.681
+  },
+  {
+   "chart": "jobs",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1978-05-17",
+   "what": "daughter Lisa born",
+   "hit": false,
+   "coverage": 0.327,
+   "hit_strong": false,
+   "coverage_strong": 0.064,
+   "in_favourable": false,
+   "coverage_favourable": 0.327
+  },
+  {
+   "chart": "jobs",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1985-09-17",
+   "what": "left Apple after a board fight",
+   "hit": false,
+   "coverage": 0.417,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.577
+  },
+  {
+   "chart": "jobs",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1997-02-15",
+   "what": "returned to Apple",
+   "hit": true,
+   "coverage": 0.577,
+   "hit_strong": true,
+   "coverage_strong": 0.476,
+   "in_favourable": true,
+   "coverage_favourable": 0.577,
+   "dt_hit": true,
+   "dt_coverage": 0.422
+  },
+  {
+   "chart": "jobs",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2009-01-14",
+   "what": "six-month medical leave",
+   "hit": true,
+   "coverage": 0.385,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.385
+  },
+  {
+   "chart": "gates",
+   "group": "other",
+   "rodden": "A",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "1980-07-15",
+   "what": "IBM deal for PC software",
+   "hit": true,
+   "coverage": 0.511,
+   "hit_strong": true,
+   "coverage_strong": 0.377,
+   "in_favourable": true,
+   "coverage_favourable": 0.511
+  },
+  {
+   "chart": "gates",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1994-01-01",
+   "what": "married Melinda French",
+   "hit": false,
+   "coverage": 0.311,
+   "hit_strong": false,
+   "coverage_strong": 0.114,
+   "in_favourable": false,
+   "coverage_favourable": 0.311,
+   "dt_hit": false,
+   "dt_coverage": 0.315
+  },
+  {
+   "chart": "gates",
+   "group": "other",
+   "rodden": "A",
+   "topic": "wealth",
+   "event_type": "positive",
+   "date": "2010-12-09",
+   "what": "signed the Giving Pledge",
+   "hit": false,
+   "coverage": 0.306,
+   "hit_strong": false,
+   "coverage_strong": 0.216,
+   "in_favourable": false,
+   "coverage_favourable": 0.306
+  },
+  {
+   "chart": "gates",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2021-05-03",
+   "what": "divorce announced",
+   "hit": true,
+   "coverage": 0.317,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.311
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1946-08-15",
+   "what": "film studio contract",
+   "hit": false,
+   "coverage": 0.639,
+   "hit_strong": false,
+   "coverage_strong": 0.229,
+   "in_favourable": false,
+   "coverage_favourable": 0.639,
+   "dt_hit": false,
+   "dt_coverage": 0.296
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1954-01-14",
+   "what": "married Joe DiMaggio",
+   "hit": true,
+   "coverage": 0.435,
+   "hit_strong": true,
+   "coverage_strong": 0.208,
+   "in_favourable": true,
+   "coverage_favourable": 0.435,
+   "dt_hit": true,
+   "dt_coverage": 0.351
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1955-10-15",
+   "what": "divorce finalised",
+   "hit": true,
+   "coverage": 0.296,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.435
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1956-06-29",
+   "what": "married Arthur Miller",
+   "hit": false,
+   "coverage": 0.435,
+   "hit_strong": false,
+   "coverage_strong": 0.208,
+   "in_favourable": false,
+   "coverage_favourable": 0.435,
+   "dt_hit": false,
+   "dt_coverage": 0.351
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1961-01-15",
+   "what": "divorce",
+   "hit": false,
+   "coverage": 0.296,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.435
+  },
+  {
+   "chart": "monroe",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1962-06-07",
+   "what": "fired by the studio",
+   "hit": false,
+   "coverage": 0.354,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.639
+  },
+  {
+   "chart": "elvis",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1956-01-15",
+   "what": "first number-one hit",
+   "hit": true,
+   "coverage": 0.366,
+   "hit_strong": true,
+   "coverage_strong": 0.199,
+   "in_favourable": true,
+   "coverage_favourable": 0.366,
+   "dt_hit": true,
+   "dt_coverage": 0.27
+  },
+  {
+   "chart": "elvis",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1956-06-05",
+   "what": "televised controversy",
+   "hit": true,
+   "coverage": 0.408,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.366
+  },
+  {
+   "chart": "elvis",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "property",
+   "event_type": "positive",
+   "date": "1957-03-19",
+   "what": "bought Graceland",
+   "hit": false,
+   "coverage": 0.327,
+   "hit_strong": false,
+   "coverage_strong": 0.16,
+   "in_favourable": false,
+   "coverage_favourable": 0.327
+  },
+  {
+   "chart": "elvis",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1967-05-01",
+   "what": "married Priscilla Beaulieu",
+   "hit": false,
+   "coverage": 0.313,
+   "hit_strong": false,
+   "coverage_strong": 0.141,
+   "in_favourable": false,
+   "coverage_favourable": 0.313,
+   "dt_hit": true,
+   "dt_coverage": 0.223
+  },
+  {
+   "chart": "elvis",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1968-02-01",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.137,
+   "hit_strong": false,
+   "coverage_strong": 0.025,
+   "in_favourable": false,
+   "coverage_favourable": 0.137
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1943-08-15",
+   "what": "his patrol boat was sunk",
+   "hit": false,
+   "coverage": 0.226,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.477
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1945-03-01",
+   "what": "retired from the navy on disability",
+   "hit": false,
+   "coverage": 0.269,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.269
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1953-09-12",
+   "what": "married Jacqueline Bouvier",
+   "hit": false,
+   "coverage": 0.3,
+   "hit_strong": false,
+   "coverage_strong": 0.064,
+   "in_favourable": false,
+   "coverage_favourable": 0.3,
+   "dt_hit": false,
+   "dt_coverage": 0.287
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1956-08-15",
+   "what": "lost the vice-presidential ballot",
+   "hit": false,
+   "coverage": 0.226,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.477
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1961-01-20",
+   "what": "sworn in as president",
+   "hit": false,
+   "coverage": 0.477,
+   "hit_strong": false,
+   "coverage_strong": 0.215,
+   "in_favourable": false,
+   "coverage_favourable": 0.477,
+   "dt_hit": true,
+   "dt_coverage": 0.292
+  },
+  {
+   "chart": "jfk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "foreign",
+   "event_type": "setback",
+   "date": "1961-04-17",
+   "what": "Bay of Pigs invasion",
+   "hit": true,
+   "coverage": 0.11,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.287
+  },
+  {
+   "chart": "nixon",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1940-06-21",
+   "what": "married Pat Ryan",
+   "hit": true,
+   "coverage": 0.365,
+   "hit_strong": false,
+   "coverage_strong": 0.224,
+   "in_favourable": true,
+   "coverage_favourable": 0.365,
+   "dt_hit": false,
+   "dt_coverage": 0.373
+  },
+  {
+   "chart": "nixon",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1950-12-01",
+   "what": "appointed to the Senate",
+   "hit": false,
+   "coverage": 0.582,
+   "hit_strong": false,
+   "coverage_strong": 0.349,
+   "in_favourable": false,
+   "coverage_favourable": 0.582,
+   "dt_hit": false,
+   "dt_coverage": 0.373
+  },
+  {
+   "chart": "nixon",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1969-01-20",
+   "what": "inaugurated as president",
+   "hit": true,
+   "coverage": 0.582,
+   "hit_strong": false,
+   "coverage_strong": 0.349,
+   "in_favourable": true,
+   "coverage_favourable": 0.582,
+   "dt_hit": true,
+   "dt_coverage": 0.373
+  },
+  {
+   "chart": "nixon",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1972-02-15",
+   "what": "visit to China",
+   "hit": false,
+   "coverage": 0.183,
+   "hit_strong": false,
+   "coverage_strong": 0.034,
+   "in_favourable": false,
+   "coverage_favourable": 0.183
+  },
+  {
+   "chart": "nixon",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1974-08-09",
+   "what": "resigned the presidency",
+   "hit": false,
+   "coverage": 0.309,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.582
+  },
+  {
+   "chart": "thatcher",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1951-12-15",
+   "what": "married Denis Thatcher",
+   "hit": false,
+   "coverage": 0.16,
+   "hit_strong": false,
+   "coverage_strong": 0.046,
+   "in_favourable": false,
+   "coverage_favourable": 0.16,
+   "dt_hit": true,
+   "dt_coverage": 0.403
+  },
+  {
+   "chart": "thatcher",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1959-10-08",
+   "what": "elected MP",
+   "hit": true,
+   "coverage": 0.566,
+   "hit_strong": true,
+   "coverage_strong": 0.213,
+   "in_favourable": true,
+   "coverage_favourable": 0.566,
+   "dt_hit": false,
+   "dt_coverage": 0.451
+  },
+  {
+   "chart": "thatcher",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1975-02-11",
+   "what": "party leader",
+   "hit": true,
+   "coverage": 0.566,
+   "hit_strong": false,
+   "coverage_strong": 0.213,
+   "in_favourable": true,
+   "coverage_favourable": 0.566,
+   "dt_hit": true,
+   "dt_coverage": 0.451
+  },
+  {
+   "chart": "thatcher",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1979-05-04",
+   "what": "prime minister",
+   "hit": true,
+   "coverage": 0.566,
+   "hit_strong": false,
+   "coverage_strong": 0.213,
+   "in_favourable": true,
+   "coverage_favourable": 0.566,
+   "dt_hit": true,
+   "dt_coverage": 0.451
+  },
+  {
+   "chart": "thatcher",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1990-11-28",
+   "what": "left office",
+   "hit": true,
+   "coverage": 0.486,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.566
+  },
+  {
+   "chart": "elizabeth2",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1947-11-20",
+   "what": "married Philip",
+   "hit": true,
+   "coverage": 0.599,
+   "hit_strong": false,
+   "coverage_strong": 0.216,
+   "in_favourable": true,
+   "coverage_favourable": 0.599,
+   "dt_hit": false,
+   "dt_coverage": 0.296
+  },
+  {
+   "chart": "elizabeth2",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1948-11-14",
+   "what": "son Charles born",
+   "hit": false,
+   "coverage": 0.113,
+   "hit_strong": false,
+   "coverage_strong": 0.027,
+   "in_favourable": false,
+   "coverage_favourable": 0.113
+  },
+  {
+   "chart": "elizabeth2",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1952-02-06",
+   "what": "acceded to the throne",
+   "hit": false,
+   "coverage": 0.484,
+   "hit_strong": false,
+   "coverage_strong": 0.235,
+   "in_favourable": false,
+   "coverage_favourable": 0.484,
+   "dt_hit": true,
+   "dt_coverage": 0.25
+  },
+  {
+   "chart": "elizabeth2",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1994-01-15",
+   "what": "broke a wrist in a riding fall",
+   "hit": false,
+   "coverage": 0.221,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.221
+  },
+  {
+   "chart": "elizabeth2",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "2011-05-15",
+   "what": "first state visit to Ireland",
+   "hit": false,
+   "coverage": 0.16,
+   "hit_strong": false,
+   "coverage_strong": 0.071,
+   "in_favourable": false,
+   "coverage_favourable": 0.16
+  },
+  {
+   "chart": "charles3",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1981-07-29",
+   "what": "married Diana",
+   "hit": false,
+   "coverage": 0.254,
+   "hit_strong": false,
+   "coverage_strong": 0.086,
+   "in_favourable": false,
+   "coverage_favourable": 0.254,
+   "dt_hit": false,
+   "dt_coverage": 0.403
+  },
+  {
+   "chart": "charles3",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1996-08-28",
+   "what": "divorce finalised",
+   "hit": false,
+   "coverage": 0.28,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.254
+  },
+  {
+   "chart": "charles3",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2005-02-10",
+   "what": "engagement to Camilla",
+   "hit": false,
+   "coverage": 0.254,
+   "hit_strong": false,
+   "coverage_strong": 0.086,
+   "in_favourable": false,
+   "coverage_favourable": 0.254,
+   "dt_hit": true,
+   "dt_coverage": 0.403
+  },
+  {
+   "chart": "charles3",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2022-09-08",
+   "what": "acceded to the throne",
+   "hit": true,
+   "coverage": 0.929,
+   "hit_strong": true,
+   "coverage_strong": 0.394,
+   "in_favourable": true,
+   "coverage_favourable": 0.929,
+   "dt_hit": false,
+   "dt_coverage": 0.42
+  },
+  {
+   "chart": "charles3",
+   "group": "other",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2024-01-15",
+   "what": "hospital procedure, publicly reported",
+   "hit": false,
+   "coverage": 0.33,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.33
+  },
+  {
+   "chart": "clinton",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1977-01-03",
+   "what": "state attorney general",
+   "hit": true,
+   "coverage": 0.741,
+   "hit_strong": false,
+   "coverage_strong": 0.299,
+   "in_favourable": true,
+   "coverage_favourable": 0.741,
+   "dt_hit": false,
+   "dt_coverage": 0.219
+  },
+  {
+   "chart": "clinton",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1979-01-09",
+   "what": "governor",
+   "hit": true,
+   "coverage": 0.741,
+   "hit_strong": true,
+   "coverage_strong": 0.299,
+   "in_favourable": true,
+   "coverage_favourable": 0.741,
+   "dt_hit": false,
+   "dt_coverage": 0.219
+  },
+  {
+   "chart": "clinton",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1993-01-20",
+   "what": "inaugurated as president",
+   "hit": true,
+   "coverage": 0.741,
+   "hit_strong": true,
+   "coverage_strong": 0.299,
+   "in_favourable": true,
+   "coverage_favourable": 0.741,
+   "dt_hit": false,
+   "dt_coverage": 0.219
+  },
+  {
+   "chart": "clinton",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1994-08-15",
+   "what": "health reform collapsed",
+   "hit": true,
+   "coverage": 0.503,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.741
+  },
+  {
+   "chart": "clinton",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1998-12-15",
+   "what": "impeached by the House",
+   "hit": false,
+   "coverage": 0.503,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.741
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "education",
+   "event_type": "positive",
+   "date": "1968-05-15",
+   "what": "graduated",
+   "hit": true,
+   "coverage": 0.261,
+   "hit_strong": false,
+   "coverage_strong": 0.103,
+   "in_favourable": true,
+   "coverage_favourable": 0.261
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "business",
+   "event_type": "positive",
+   "date": "1990-04-15",
+   "what": "casino opened",
+   "hit": true,
+   "coverage": 0.49,
+   "hit_strong": false,
+   "coverage_strong": 0.092,
+   "in_favourable": true,
+   "coverage_favourable": 0.49
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2017-01-20",
+   "what": "inaugurated as president",
+   "hit": true,
+   "coverage": 0.691,
+   "hit_strong": false,
+   "coverage_strong": 0.359,
+   "in_favourable": true,
+   "coverage_favourable": 0.691,
+   "dt_hit": true,
+   "dt_coverage": 0.3
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2021-01-20",
+   "what": "left office after losing the election",
+   "hit": true,
+   "coverage": 0.518,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.691
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2024-05-15",
+   "what": "convicted in a New York case",
+   "hit": false,
+   "coverage": 0.227,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.192
+  },
+  {
+   "chart": "trump",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2025-01-20",
+   "what": "second term began",
+   "hit": true,
+   "coverage": 0.691,
+   "hit_strong": true,
+   "coverage_strong": 0.359,
+   "in_favourable": true,
+   "coverage_favourable": 0.691,
+   "dt_hit": false,
+   "dt_coverage": 0.3
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2000-05-05",
+   "what": "married Billy Bob Thornton",
+   "hit": false,
+   "coverage": 0.424,
+   "hit_strong": false,
+   "coverage_strong": 0.198,
+   "in_favourable": false,
+   "coverage_favourable": 0.424,
+   "dt_hit": false,
+   "dt_coverage": 0.311
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2001-08-27",
+   "what": "UNHCR goodwill ambassador",
+   "hit": false,
+   "coverage": 0.532,
+   "hit_strong": false,
+   "coverage_strong": 0.425,
+   "in_favourable": false,
+   "coverage_favourable": 0.532,
+   "dt_hit": false,
+   "dt_coverage": 0.491
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "2002-03-10",
+   "what": "adopted a son",
+   "hit": true,
+   "coverage": 0.069,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": true,
+   "coverage_favourable": 0.069
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2003-05-27",
+   "what": "divorce finalised",
+   "hit": false,
+   "coverage": 0.427,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.424
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2014-08-14",
+   "what": "married Brad Pitt",
+   "hit": false,
+   "coverage": 0.424,
+   "hit_strong": false,
+   "coverage_strong": 0.198,
+   "in_favourable": false,
+   "coverage_favourable": 0.424,
+   "dt_hit": false,
+   "dt_coverage": 0.311
+  },
+  {
+   "chart": "jolie",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2016-09-19",
+   "what": "filed for divorce",
+   "hit": false,
+   "coverage": 0.427,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.424
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1983-07-27",
+   "what": "debut album",
+   "hit": true,
+   "coverage": 0.459,
+   "hit_strong": false,
+   "coverage_strong": 0.127,
+   "in_favourable": true,
+   "coverage_favourable": 0.459,
+   "dt_hit": true,
+   "dt_coverage": 0.295
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1996-10-14",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.136,
+   "hit_strong": false,
+   "coverage_strong": 0.04,
+   "in_favourable": false,
+   "coverage_favourable": 0.136
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "2000-12-15",
+   "what": "married Guy Ritchie",
+   "hit": true,
+   "coverage": 0.411,
+   "hit_strong": false,
+   "coverage_strong": 0.09,
+   "in_favourable": true,
+   "coverage_favourable": 0.411,
+   "dt_hit": true,
+   "dt_coverage": 0.367
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2008-03-10",
+   "what": "Hall of Fame induction",
+   "hit": true,
+   "coverage": 0.459,
+   "hit_strong": false,
+   "coverage_strong": 0.127,
+   "in_favourable": true,
+   "coverage_favourable": 0.459,
+   "dt_hit": false,
+   "dt_coverage": 0.295
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2008-10-15",
+   "what": "filed for divorce",
+   "hit": false,
+   "coverage": 0.509,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.411
+  },
+  {
+   "chart": "madonna",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2020-03-08",
+   "what": "tour ended early",
+   "hit": true,
+   "coverage": 0.509,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.459
+  },
+  {
+   "chart": "einstein",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1903-01-15",
+   "what": "married Mileva Maric",
+   "hit": false,
+   "coverage": 0.319,
+   "hit_strong": false,
+   "coverage_strong": 0.185,
+   "in_favourable": false,
+   "coverage_favourable": 0.319,
+   "dt_hit": false,
+   "dt_coverage": 0.288
+  },
+  {
+   "chart": "einstein",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1904-05-15",
+   "what": "son born",
+   "hit": false,
+   "coverage": 0.235,
+   "hit_strong": false,
+   "coverage_strong": 0.116,
+   "in_favourable": false,
+   "coverage_favourable": 0.235
+  },
+  {
+   "chart": "einstein",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1913-07-24",
+   "what": "Prussian Academy",
+   "hit": true,
+   "coverage": 0.522,
+   "hit_strong": false,
+   "coverage_strong": 0.271,
+   "in_favourable": true,
+   "coverage_favourable": 0.522,
+   "dt_hit": false,
+   "dt_coverage": 0.444
+  },
+  {
+   "chart": "einstein",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1919-02-14",
+   "what": "divorce granted",
+   "hit": false,
+   "coverage": 0.292,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.319
+  },
+  {
+   "chart": "einstein",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "foreign",
+   "event_type": "positive",
+   "date": "1921-04-02",
+   "what": "arrived in the United States",
+   "hit": true,
+   "coverage": 0.42,
+   "hit_strong": false,
+   "coverage_strong": 0.205,
+   "in_favourable": true,
+   "coverage_favourable": 0.42
+  },
+  {
+   "chart": "mlk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1953-06-18",
+   "what": "married Coretta Scott",
+   "hit": false,
+   "coverage": 0.176,
+   "hit_strong": false,
+   "coverage_strong": 0.044,
+   "in_favourable": false,
+   "coverage_favourable": 0.176,
+   "dt_hit": false,
+   "dt_coverage": 0.223
+  },
+  {
+   "chart": "mlk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "education",
+   "event_type": "positive",
+   "date": "1955-06-05",
+   "what": "doctorate",
+   "hit": false,
+   "coverage": 0.261,
+   "hit_strong": false,
+   "coverage_strong": 0.117,
+   "in_favourable": false,
+   "coverage_favourable": 0.261
+  },
+  {
+   "chart": "mlk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1957-01-10",
+   "what": "first SCLC president",
+   "hit": true,
+   "coverage": 0.273,
+   "hit_strong": false,
+   "coverage_strong": 0.095,
+   "in_favourable": true,
+   "coverage_favourable": 0.273,
+   "dt_hit": true,
+   "dt_coverage": 0.453
+  },
+  {
+   "chart": "mlk",
+   "group": "other",
+   "rodden": "A",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1958-09-20",
+   "what": "stabbed at a book signing",
+   "hit": true,
+   "coverage": 0.199,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.199
+  },
+  {
+   "chart": "churchill",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1900-10-15",
+   "what": "won his first seat",
+   "hit": true,
+   "coverage": 0.431,
+   "hit_strong": false,
+   "coverage_strong": 0.177,
+   "in_favourable": true,
+   "coverage_favourable": 0.431,
+   "dt_hit": false,
+   "dt_coverage": 0.256
+  },
+  {
+   "chart": "churchill",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1908-04-24",
+   "what": "lost a by-election",
+   "hit": true,
+   "coverage": 0.266,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.431
+  },
+  {
+   "chart": "churchill",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1908-09-12",
+   "what": "married Clementine Hozier",
+   "hit": false,
+   "coverage": 0.282,
+   "hit_strong": false,
+   "coverage_strong": 0.076,
+   "in_favourable": false,
+   "coverage_favourable": 0.282,
+   "dt_hit": false,
+   "dt_coverage": 0.396
+  },
+  {
+   "chart": "churchill",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1910-02-15",
+   "what": "Home Secretary",
+   "hit": true,
+   "coverage": 0.431,
+   "hit_strong": true,
+   "coverage_strong": 0.177,
+   "in_favourable": true,
+   "coverage_favourable": 0.431,
+   "dt_hit": false,
+   "dt_coverage": 0.256
+  },
+  {
+   "chart": "ali",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1964-08-14",
+   "what": "married Sonji Roi",
+   "hit": false,
+   "coverage": 0.416,
+   "hit_strong": false,
+   "coverage_strong": 0.214,
+   "in_favourable": false,
+   "coverage_favourable": 0.416,
+   "dt_hit": true,
+   "dt_coverage": 0.359
+  },
+  {
+   "chart": "ali",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1967-06-20",
+   "what": "convicted and stripped of titles",
+   "hit": false,
+   "coverage": 0.414,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.608
+  },
+  {
+   "chart": "ali",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "rivals",
+   "event_type": "positive",
+   "date": "1971-06-28",
+   "what": "conviction overturned",
+   "hit": true,
+   "coverage": 0.127,
+   "hit_strong": true,
+   "coverage_strong": 0.044,
+   "in_favourable": true,
+   "coverage_favourable": 0.127
+  },
+  {
+   "chart": "ali",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1974-10-30",
+   "what": "regained the title",
+   "hit": true,
+   "coverage": 0.608,
+   "hit_strong": false,
+   "coverage_strong": 0.167,
+   "in_favourable": true,
+   "coverage_favourable": 0.608,
+   "dt_hit": false,
+   "dt_coverage": 0.128
+  },
+  {
+   "chart": "ali",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "1980-10-02",
+   "what": "lost to Larry Holmes",
+   "hit": false,
+   "coverage": 0.414,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.608
+  },
+  {
+   "chart": "grace_kelly",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1956-04-18",
+   "what": "married Prince Rainier",
+   "hit": false,
+   "coverage": 0.154,
+   "hit_strong": false,
+   "coverage_strong": 0.0,
+   "in_favourable": false,
+   "coverage_favourable": 0.154,
+   "dt_hit": true,
+   "dt_coverage": 0.423
+  },
+  {
+   "chart": "grace_kelly",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1957-01-23",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.209,
+   "hit_strong": false,
+   "coverage_strong": 0.109,
+   "in_favourable": false,
+   "coverage_favourable": 0.209
+  },
+  {
+   "chart": "grace_kelly",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1965-02-01",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.209,
+   "hit_strong": false,
+   "coverage_strong": 0.109,
+   "in_favourable": false,
+   "coverage_favourable": 0.209
+  },
+  {
+   "chart": "tiger_woods",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1997-04-15",
+   "what": "won his first major",
+   "hit": false,
+   "coverage": 0.36,
+   "hit_strong": false,
+   "coverage_strong": 0.195,
+   "in_favourable": false,
+   "coverage_favourable": 0.36,
+   "dt_hit": false,
+   "dt_coverage": 0.301
+  },
+  {
+   "chart": "tiger_woods",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "2009-12-15",
+   "what": "public scandal and break from golf",
+   "hit": false,
+   "coverage": 0.105,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.266
+  },
+  {
+   "chart": "tiger_woods",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2019-05-15",
+   "what": "Presidential Medal of Freedom",
+   "hit": false,
+   "coverage": 0.36,
+   "hit_strong": false,
+   "coverage_strong": 0.195,
+   "in_favourable": false,
+   "coverage_favourable": 0.36,
+   "dt_hit": false,
+   "dt_coverage": 0.301
+  },
+  {
+   "chart": "tiger_woods",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "2021-02-23",
+   "what": "car crash and surgery",
+   "hit": false,
+   "coverage": 0.256,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.256
+  },
+  {
+   "chart": "hemingway",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1921-09-03",
+   "what": "married Hadley Richardson",
+   "hit": false,
+   "coverage": 0.347,
+   "hit_strong": false,
+   "coverage_strong": 0.119,
+   "in_favourable": false,
+   "coverage_favourable": 0.347,
+   "dt_hit": false,
+   "dt_coverage": 0.349
+  },
+  {
+   "chart": "hemingway",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1927-01-15",
+   "what": "divorce",
+   "hit": false,
+   "coverage": 0.215,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.347
+  },
+  {
+   "chart": "hemingway",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "health",
+   "event_type": "setback",
+   "date": "1954-01-15",
+   "what": "injured in two plane crashes",
+   "hit": false,
+   "coverage": 0.296,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.296
+  },
+  {
+   "chart": "hemingway",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1954-10-15",
+   "what": "Nobel Prize",
+   "hit": true,
+   "coverage": 0.496,
+   "hit_strong": false,
+   "coverage_strong": 0.169,
+   "in_favourable": true,
+   "coverage_favourable": 0.496,
+   "dt_hit": false,
+   "dt_coverage": 0.413
+  },
+  {
+   "chart": "jackie",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1953-09-12",
+   "what": "married John F. Kennedy",
+   "hit": false,
+   "coverage": 0.452,
+   "hit_strong": false,
+   "coverage_strong": 0.089,
+   "in_favourable": false,
+   "coverage_favourable": 0.452,
+   "dt_hit": false,
+   "dt_coverage": 0.267
+  },
+  {
+   "chart": "jackie",
+   "group": "other",
+   "rodden": "A",
+   "topic": "children",
+   "event_type": "positive",
+   "date": "1957-11-27",
+   "what": "daughter born",
+   "hit": false,
+   "coverage": 0.231,
+   "hit_strong": false,
+   "coverage_strong": 0.074,
+   "in_favourable": false,
+   "coverage_favourable": 0.231
+  },
+  {
+   "chart": "jackie",
+   "group": "other",
+   "rodden": "A",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "1961-01-20",
+   "what": "became First Lady",
+   "hit": false,
+   "coverage": 0.362,
+   "hit_strong": false,
+   "coverage_strong": 0.149,
+   "in_favourable": false,
+   "coverage_favourable": 0.362,
+   "dt_hit": false,
+   "dt_coverage": 0.299
+  },
+  {
+   "chart": "jackie",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "setback",
+   "date": "1963-11-22",
+   "what": "husband assassinated",
+   "hit": false,
+   "coverage": 0.406,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": true,
+   "coverage_favourable": 0.452
+  },
+  {
+   "chart": "jackie",
+   "group": "other",
+   "rodden": "A",
+   "topic": "marriage",
+   "event_type": "positive",
+   "date": "1968-10-20",
+   "what": "married Aristotle Onassis",
+   "hit": false,
+   "coverage": 0.452,
+   "hit_strong": false,
+   "coverage_strong": 0.089,
+   "in_favourable": false,
+   "coverage_favourable": 0.452,
+   "dt_hit": false,
+   "dt_coverage": 0.267
+  },
+  {
+   "chart": "kamala_harris",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2004-01-08",
+   "what": "district attorney",
+   "hit": false,
+   "coverage": 0.296,
+   "hit_strong": false,
+   "coverage_strong": 0.105,
+   "in_favourable": false,
+   "coverage_favourable": 0.296,
+   "dt_hit": false,
+   "dt_coverage": 0.279
+  },
+  {
+   "chart": "kamala_harris",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2011-01-03",
+   "what": "state attorney general",
+   "hit": false,
+   "coverage": 0.296,
+   "hit_strong": false,
+   "coverage_strong": 0.105,
+   "in_favourable": false,
+   "coverage_favourable": 0.296,
+   "dt_hit": true,
+   "dt_coverage": 0.279
+  },
+  {
+   "chart": "kamala_harris",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "setback",
+   "date": "2019-12-03",
+   "what": "withdrew from the presidential race",
+   "hit": true,
+   "coverage": 0.45,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.296
+  },
+  {
+   "chart": "kamala_harris",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "career",
+   "event_type": "positive",
+   "date": "2021-01-20",
+   "what": "vice president",
+   "hit": false,
+   "coverage": 0.296,
+   "hit_strong": false,
+   "coverage_strong": 0.105,
+   "in_favourable": false,
+   "coverage_favourable": 0.296,
+   "dt_hit": true,
+   "dt_coverage": 0.279
+  },
+  {
+   "chart": "kamala_harris",
+   "group": "other",
+   "rodden": "AA",
+   "topic": "rivals",
+   "event_type": "setback",
+   "date": "2024-11-05",
+   "what": "lost the presidential election",
+   "hit": false,
+   "coverage": 0.097,
+   "hit_strong": null,
+   "coverage_strong": null,
+   "in_favourable": false,
+   "coverage_favourable": 0.028
+  }
+ ],
+ "verdicts": {
+  "nehru": {
+   "marriage": {
+    "score": 1.4,
+    "label": "good",
+    "stability": 0.98,
+    "promise": 1.07
+   },
+   "career": {
+    "score": 2.12,
+    "label": "strong",
+    "stability": 3.0,
+    "promise": 0.9
+   },
+   "business": {
+    "score": 1.62,
+    "label": "good",
+    "stability": 0.89,
+    "promise": 1.18
+   },
+   "wealth": {
+    "score": 1.96,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 1.97
+   },
+   "children": {
+    "score": 0.38,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.73
+   },
+   "property": {
+    "score": 2.41,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.41
+   },
+   "education": {
+    "score": 1.16,
+    "label": "good",
+    "stability": -0.42,
+    "promise": 1.39
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.17
+   },
+   "health": {
+    "score": 2.36,
+    "label": "strong",
+    "stability": 0.3,
+    "promise": 2.8
+   },
+   "rivals": {
+    "score": 1.19,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.19
+   }
+  },
+  "rajiv": {
+   "marriage": {
+    "score": -0.65,
+    "label": "mixed",
+    "stability": -0.98,
+    "promise": -0.03
+   },
+   "career": {
+    "score": 0.57,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.33
+   },
+   "business": {
+    "score": 0.22,
+    "label": "mixed",
+    "stability": -0.48,
+    "promise": 0.46
+   },
+   "wealth": {
+    "score": 0.68,
+    "label": "mixed",
+    "stability": -0.12,
+    "promise": 0.46
+   },
+   "children": {
+    "score": 0.23,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.23
+   },
+   "property": {
+    "score": -0.51,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.51
+   },
+   "education": {
+    "score": -0.49,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.49
+   },
+   "foreign": {
+    "score": 0.33,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.67
+   },
+   "health": {
+    "score": 1.18,
+    "label": "good",
+    "stability": -1.25,
+    "promise": 2.01
+   },
+   "rivals": {
+    "score": -0.05,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.05
+   }
+  },
+  "indira": {
+   "marriage": {
+    "score": 0.1,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.11
+   },
+   "career": {
+    "score": 1.39,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.39
+   },
+   "business": {
+    "score": 0.77,
+    "label": "good",
+    "stability": 0.41,
+    "promise": 0.56
+   },
+   "wealth": {
+    "score": 1.71,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.71
+   },
+   "children": {
+    "score": 1.56,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.23
+   },
+   "property": {
+    "score": 0.69,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.99
+   },
+   "education": {
+    "score": -0.22,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": -0.27
+   },
+   "foreign": {
+    "score": 0.33,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.33
+   },
+   "health": {
+    "score": -0.08,
+    "label": "mixed",
+    "stability": -0.9,
+    "promise": 0.51
+   },
+   "rivals": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.47
+   }
+  },
+  "sanjay_gandhi": {
+   "marriage": {
+    "score": 0.62,
+    "label": "mixed",
+    "stability": -2.72,
+    "promise": 2.32
+   },
+   "career": {
+    "score": 2.9,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.9
+   },
+   "business": {
+    "score": 0.1,
+    "label": "mixed",
+    "stability": -1.45,
+    "promise": 0.58
+   },
+   "wealth": {
+    "score": 1.04,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 0.18
+   },
+   "children": {
+    "score": 1.56,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.57
+   },
+   "property": {
+    "score": 0.33,
+    "label": "mixed",
+    "stability": 1.75,
+    "promise": -0.55
+   },
+   "education": {
+    "score": 0.94,
+    "label": "good",
+    "stability": 1.0,
+    "promise": 0.4
+   },
+   "foreign": {
+    "score": 1.33,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.67
+   },
+   "health": {
+    "score": 0.31,
+    "label": "mixed",
+    "stability": 0.45,
+    "promise": 0.08
+   },
+   "rivals": {
+    "score": -0.21,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.21
+   }
+  },
+  "vivekananda": {
+   "marriage": {
+    "score": -0.32,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.4
+   },
+   "career": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 1.01
+   },
+   "business": {
+    "score": 1.03,
+    "label": "good",
+    "stability": 0.41,
+    "promise": 0.82
+   },
+   "wealth": {
+    "score": 1.96,
+    "label": "good",
+    "stability": 1.12,
+    "promise": 1.32
+   },
+   "children": {
+    "score": 0.64,
+    "label": "mixed",
+    "stability": 0.25,
+    "promise": 0.64
+   },
+   "property": {
+    "score": -0.59,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": -0.59
+   },
+   "education": {
+    "score": 0.81,
+    "label": "good",
+    "stability": 0.42,
+    "promise": 0.81
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": -1.5,
+    "promise": 2.17
+   },
+   "health": {
+    "score": -0.5,
+    "label": "mixed",
+    "stability": -1.05,
+    "promise": 0.08
+   },
+   "rivals": {
+    "score": 1.14,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.14
+   }
+  },
+  "tendulkar": {
+   "marriage": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.51
+   },
+   "career": {
+    "score": 3.0,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 3.0
+   },
+   "business": {
+    "score": 0.83,
+    "label": "good",
+    "stability": 0.2,
+    "promise": 0.73
+   },
+   "wealth": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   },
+   "children": {
+    "score": 1.59,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.93
+   },
+   "property": {
+    "score": 1.17,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.87
+   },
+   "education": {
+    "score": 0.63,
+    "label": "mixed",
+    "stability": -0.08,
+    "promise": 0.67
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   },
+   "health": {
+    "score": -0.16,
+    "label": "mixed",
+    "stability": -1.85,
+    "promise": 0.71
+   },
+   "rivals": {
+    "score": 1.14,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.14
+   }
+  },
+  "srk": {
+   "marriage": {
+    "score": 0.29,
+    "label": "mixed",
+    "stability": -1.01,
+    "promise": 1.21
+   },
+   "career": {
+    "score": 1.53,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.29
+   },
+   "business": {
+    "score": 1.3,
+    "label": "good",
+    "stability": 0.07,
+    "promise": 1.31
+   },
+   "wealth": {
+    "score": 1.43,
+    "label": "good",
+    "stability": -0.88,
+    "promise": 1.64
+   },
+   "children": {
+    "score": 0.64,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.64
+   },
+   "property": {
+    "score": 1.18,
+    "label": "good",
+    "stability": 0.25,
+    "promise": 1.18
+   },
+   "education": {
+    "score": 1.66,
+    "label": "good",
+    "stability": 0.33,
+    "promise": 1.66
+   },
+   "foreign": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.67
+   },
+   "health": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.0
+   },
+   "rivals": {
+    "score": 0.93,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 0.93
+   }
+  },
+  "sonia": {
+   "marriage": {
+    "score": 0.59,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 1.03
+   },
+   "career": {
+    "score": 1.89,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 1.4
+   },
+   "business": {
+    "score": 0.93,
+    "label": "good",
+    "stability": 0.41,
+    "promise": 0.84
+   },
+   "wealth": {
+    "score": 2.39,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.18
+   },
+   "children": {
+    "score": -1.95,
+    "label": "care",
+    "stability": -1.5,
+    "promise": -1.27
+   },
+   "property": {
+    "score": 1.03,
+    "label": "good",
+    "stability": 0.25,
+    "promise": 1.03
+   },
+   "education": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": -1.0,
+    "promise": 0.45
+   },
+   "foreign": {
+    "score": 1.83,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.5
+   },
+   "health": {
+    "score": -0.26,
+    "label": "mixed",
+    "stability": -2.75,
+    "promise": 1.2
+   },
+   "rivals": {
+    "score": 0.21,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.21
+   }
+  },
+  "bose": {
+   "marriage": {
+    "score": 1.04,
+    "label": "good",
+    "stability": -0.52,
+    "promise": 1.77
+   },
+   "career": {
+    "score": 0.04,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": -0.24
+   },
+   "business": {
+    "score": 0.55,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.55
+   },
+   "wealth": {
+    "score": 1.0,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.43
+   },
+   "children": {
+    "score": 1.95,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 1.27
+   },
+   "property": {
+    "score": -0.47,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": -0.18
+   },
+   "education": {
+    "score": 0.27,
+    "label": "mixed",
+    "stability": 0.5,
+    "promise": 0.0
+   },
+   "foreign": {
+    "score": 2.17,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.83
+   },
+   "health": {
+    "score": 0.54,
+    "label": "mixed",
+    "stability": 0.45,
+    "promise": 0.39
+   },
+   "rivals": {
+    "score": -0.21,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.21
+   }
+  },
+  "meher_baba": {
+   "marriage": {
+    "score": 0.55,
+    "label": "mixed",
+    "stability": -0.03,
+    "promise": 0.7
+   },
+   "career": {
+    "score": 1.65,
+    "label": "good",
+    "stability": 1.0,
+    "promise": 1.1
+   },
+   "business": {
+    "score": 0.82,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.44
+   },
+   "wealth": {
+    "score": 1.04,
+    "label": "good",
+    "stability": -0.5,
+    "promise": 1.03
+   },
+   "children": {
+    "score": 1.56,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.23
+   },
+   "property": {
+    "score": 0.61,
+    "label": "mixed",
+    "stability": 1.0,
+    "promise": 0.02
+   },
+   "education": {
+    "score": 0.09,
+    "label": "mixed",
+    "stability": 0.58,
+    "promise": -0.49
+   },
+   "foreign": {
+    "score": 1.83,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 1.44,
+    "label": "good",
+    "stability": 0.45,
+    "promise": 1.52
+   },
+   "rivals": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.67
+   }
+  },
+  "priyanka_chopra": {
+   "marriage": {
+    "score": 0.18,
+    "label": "mixed",
+    "stability": -1.01,
+    "promise": 0.93
+   },
+   "career": {
+    "score": 2.38,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.14
+   },
+   "business": {
+    "score": 0.48,
+    "label": "mixed",
+    "stability": -0.34,
+    "promise": 0.75
+   },
+   "wealth": {
+    "score": 1.32,
+    "label": "good",
+    "stability": -0.88,
+    "promise": 1.54
+   },
+   "children": {
+    "score": -1.27,
+    "label": "care",
+    "stability": -1.5,
+    "promise": -0.59
+   },
+   "property": {
+    "score": -0.08,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": -0.08
+   },
+   "education": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": -0.83,
+    "promise": 1.12
+   },
+   "foreign": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 1.33,
+    "label": "good",
+    "stability": -0.15,
+    "promise": 1.78
+   },
+   "rivals": {
+    "score": -0.05,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.05
+   }
+  },
+  "salman": {
+   "marriage": {
+    "score": 1.68,
+    "label": "good",
+    "stability": 0.49,
+    "promise": 1.77
+   },
+   "career": {
+    "score": 1.94,
+    "label": "good",
+    "stability": 1.75,
+    "promise": 1.39
+   },
+   "business": {
+    "score": 1.3,
+    "label": "good",
+    "stability": 0.95,
+    "promise": 0.82
+   },
+   "wealth": {
+    "score": 1.39,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.97
+   },
+   "children": {
+    "score": -0.59,
+    "label": "mixed",
+    "stability": 0.25,
+    "promise": -0.93
+   },
+   "property": {
+    "score": -0.08,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": 0.22
+   },
+   "education": {
+    "score": -0.13,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": -0.18
+   },
+   "foreign": {
+    "score": 2.67,
+    "label": "strong",
+    "stability": -0.75,
+    "promise": 3.0
+   },
+   "health": {
+    "score": 1.91,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 2.23
+   },
+   "rivals": {
+    "score": 2.17,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.17
+   }
+  },
+  "gavaskar": {
+   "marriage": {
+    "score": -0.25,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 0.11
+   },
+   "career": {
+    "score": 0.79,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.51
+   },
+   "business": {
+    "score": 1.12,
+    "label": "good",
+    "stability": 0.2,
+    "promise": 1.02
+   },
+   "wealth": {
+    "score": 0.29,
+    "label": "mixed",
+    "stability": -0.88,
+    "promise": 0.5
+   },
+   "children": {
+    "score": 0.91,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 0.91
+   },
+   "property": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.47
+   },
+   "education": {
+    "score": 1.21,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.21
+   },
+   "foreign": {
+    "score": 2.17,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 1.5
+   },
+   "health": {
+    "score": -0.24,
+    "label": "mixed",
+    "stability": 0.1,
+    "promise": -0.71
+   },
+   "rivals": {
+    "score": 1.45,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.45
+   }
+  },
+  "sanjay_dutt": {
+   "marriage": {
+    "score": -0.13,
+    "label": "mixed",
+    "stability": -1.01,
+    "promise": 0.55
+   },
+   "career": {
+    "score": 2.3,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 2.03
+   },
+   "business": {
+    "score": 0.14,
+    "label": "mixed",
+    "stability": -0.43,
+    "promise": 0.11
+   },
+   "wealth": {
+    "score": 0.18,
+    "label": "mixed",
+    "stability": -0.88,
+    "promise": 0.39
+   },
+   "children": {
+    "score": -0.14,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": 0.2
+   },
+   "property": {
+    "score": 2.05,
+    "label": "strong",
+    "stability": 2.25,
+    "promise": 1.46
+   },
+   "education": {
+    "score": 0.26,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": 0.14
+   },
+   "foreign": {
+    "score": 1.17,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.83
+   },
+   "health": {
+    "score": 1.64,
+    "label": "good",
+    "stability": 0.45,
+    "promise": 1.78
+   },
+   "rivals": {
+    "score": 0.26,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.26
+   }
+  },
+  "madhuri": {
+   "marriage": {
+    "score": -0.09,
+    "label": "mixed",
+    "stability": -2.0,
+    "promise": 0.93
+   },
+   "career": {
+    "score": 2.09,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.09
+   },
+   "business": {
+    "score": -0.27,
+    "label": "mixed",
+    "stability": -0.89,
+    "promise": 0.17
+   },
+   "wealth": {
+    "score": 0.57,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.57
+   },
+   "children": {
+    "score": 0.73,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 1.07
+   },
+   "property": {
+    "score": 0.51,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.22
+   },
+   "education": {
+    "score": 0.72,
+    "label": "mixed",
+    "stability": -0.08,
+    "promise": 0.76
+   },
+   "foreign": {
+    "score": -0.33,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 0.77,
+    "label": "good",
+    "stability": -1.55,
+    "promise": 1.68
+   },
+   "rivals": {
+    "score": 0.16,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.16
+   }
+  },
+  "hrithik": {
+   "marriage": {
+    "score": 0.23,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.29
+   },
+   "career": {
+    "score": 1.89,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.89
+   },
+   "business": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": 0.41,
+    "promise": 0.19
+   },
+   "wealth": {
+    "score": 0.25,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": 0.68
+   },
+   "children": {
+    "score": 0.56,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.91
+   },
+   "property": {
+    "score": -0.08,
+    "label": "mixed",
+    "stability": -2.0,
+    "promise": 0.51
+   },
+   "education": {
+    "score": -0.04,
+    "label": "mixed",
+    "stability": -1.08,
+    "promise": 0.54
+   },
+   "foreign": {
+    "score": 1.0,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 2.12,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.19
+   },
+   "rivals": {
+    "score": 2.38,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.38
+   }
+  },
+  "kareena": {
+   "marriage": {
+    "score": -0.05,
+    "label": "mixed",
+    "stability": -0.55,
+    "promise": 0.28
+   },
+   "career": {
+    "score": 1.54,
+    "label": "good",
+    "stability": 2.25,
+    "promise": 0.71
+   },
+   "business": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.55,
+    "promise": 1.23
+   },
+   "wealth": {
+    "score": 0.71,
+    "label": "mixed",
+    "stability": -0.38,
+    "promise": 0.93
+   },
+   "children": {
+    "score": -0.94,
+    "label": "care",
+    "stability": 0.0,
+    "promise": -0.94
+   },
+   "property": {
+    "score": -1.21,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.91
+   },
+   "education": {
+    "score": 0.45,
+    "label": "mixed",
+    "stability": -0.33,
+    "promise": 0.63
+   },
+   "foreign": {
+    "score": 2.0,
+    "label": "good",
+    "stability": -1.5,
+    "promise": 2.67
+   },
+   "health": {
+    "score": -0.88,
+    "label": "care",
+    "stability": -1.05,
+    "promise": -0.41
+   },
+   "rivals": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.0
+   }
+  },
+  "deepak_chopra": {
+   "marriage": {
+    "score": 0.71,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 1.34
+   },
+   "career": {
+    "score": 1.9,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 1.35
+   },
+   "business": {
+    "score": 1.02,
+    "label": "good",
+    "stability": 0.61,
+    "promise": 0.82
+   },
+   "wealth": {
+    "score": 0.68,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.68
+   },
+   "children": {
+    "score": 1.38,
+    "label": "good",
+    "stability": 0.25,
+    "promise": 1.05
+   },
+   "property": {
+    "score": 0.79,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.09
+   },
+   "education": {
+    "score": 0.54,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": 0.49
+   },
+   "foreign": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.0
+   },
+   "health": {
+    "score": -0.18,
+    "label": "mixed",
+    "stability": 0.3,
+    "promise": -0.43
+   },
+   "rivals": {
+    "score": 1.45,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.45
+   }
+  },
+  "diana": {
+   "marriage": {
+    "score": 0.59,
+    "label": "mixed",
+    "stability": -1.02,
+    "promise": 1.03
+   },
+   "career": {
+    "score": 1.55,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.3
+   },
+   "business": {
+    "score": 1.6,
+    "label": "good",
+    "stability": -0.2,
+    "promise": 1.7
+   },
+   "wealth": {
+    "score": 0.5,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.5
+   },
+   "children": {
+    "score": -0.91,
+    "label": "care",
+    "stability": 0.0,
+    "promise": -0.91
+   },
+   "property": {
+    "score": 2.5,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.21
+   },
+   "education": {
+    "score": 1.12,
+    "label": "good",
+    "stability": 0.33,
+    "promise": 0.94
+   },
+   "foreign": {
+    "score": 1.83,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 2.17
+   },
+   "health": {
+    "score": 1.44,
+    "label": "good",
+    "stability": 1.65,
+    "promise": 1.01
+   },
+   "rivals": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.67
+   }
+  },
+  "obama": {
+   "marriage": {
+    "score": 2.12,
+    "label": "strong",
+    "stability": 0.98,
+    "promise": 2.64
+   },
+   "career": {
+    "score": 1.83,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.55
+   },
+   "business": {
+    "score": 0.82,
+    "label": "good",
+    "stability": 0.68,
+    "promise": 0.82
+   },
+   "wealth": {
+    "score": 0.71,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 1.57
+   },
+   "children": {
+    "score": -0.94,
+    "label": "care",
+    "stability": -1.5,
+    "promise": -0.13
+   },
+   "property": {
+    "score": 0.51,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 1.11
+   },
+   "education": {
+    "score": -0.25,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 0.56
+   },
+   "foreign": {
+    "score": 2.17,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.83
+   },
+   "health": {
+    "score": 2.2,
+    "label": "strong",
+    "stability": 0.9,
+    "promise": 2.8
+   },
+   "rivals": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.67
+   }
+  },
+  "jobs": {
+   "marriage": {
+    "score": 0.22,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 0.55
+   },
+   "career": {
+    "score": 0.04,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.03
+   },
+   "business": {
+    "score": 0.95,
+    "label": "good",
+    "stability": 0.82,
+    "promise": 0.69
+   },
+   "wealth": {
+    "score": 1.33,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 1.11
+   },
+   "children": {
+    "score": 0.15,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.15
+   },
+   "property": {
+    "score": 1.96,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.96
+   },
+   "education": {
+    "score": -0.31,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.31
+   },
+   "foreign": {
+    "score": 0.33,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.67
+   },
+   "health": {
+    "score": -0.32,
+    "label": "mixed",
+    "stability": 0.45,
+    "promise": -0.61
+   },
+   "rivals": {
+    "score": 1.42,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.42
+   }
+  },
+  "gates": {
+   "marriage": {
+    "score": 1.58,
+    "label": "good",
+    "stability": -0.52,
+    "promise": 2.46
+   },
+   "career": {
+    "score": 1.35,
+    "label": "good",
+    "stability": 2.25,
+    "promise": 0.53
+   },
+   "business": {
+    "score": 1.88,
+    "label": "good",
+    "stability": 0.61,
+    "promise": 1.77
+   },
+   "wealth": {
+    "score": 2.07,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.64
+   },
+   "children": {
+    "score": -0.91,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.51
+   },
+   "property": {
+    "score": 1.03,
+    "label": "good",
+    "stability": -1.5,
+    "promise": 1.62
+   },
+   "education": {
+    "score": 0.72,
+    "label": "mixed",
+    "stability": -1.58,
+    "promise": 1.3
+   },
+   "foreign": {
+    "score": 1.0,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.0
+   },
+   "health": {
+    "score": 0.24,
+    "label": "mixed",
+    "stability": -0.45,
+    "promise": 0.61
+   },
+   "rivals": {
+    "score": 0.16,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.16
+   }
+  },
+  "monroe": {
+   "marriage": {
+    "score": 0.44,
+    "label": "mixed",
+    "stability": -0.53,
+    "promise": 0.57
+   },
+   "career": {
+    "score": 0.76,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.01
+   },
+   "business": {
+    "score": 1.4,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.02
+   },
+   "wealth": {
+    "score": 0.96,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.53
+   },
+   "children": {
+    "score": 0.56,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.91
+   },
+   "property": {
+    "score": 1.38,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.09
+   },
+   "education": {
+    "score": -0.04,
+    "label": "mixed",
+    "stability": -0.08,
+    "promise": 0.0
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 0.24,
+    "label": "mixed",
+    "stability": 0.3,
+    "promise": 0.1
+   },
+   "rivals": {
+    "score": 2.07,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.07
+   }
+  },
+  "elvis": {
+   "marriage": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": -1.04,
+    "promise": 1.37
+   },
+   "career": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   },
+   "business": {
+    "score": 0.89,
+    "label": "good",
+    "stability": 0.61,
+    "promise": 0.58
+   },
+   "wealth": {
+    "score": -0.43,
+    "label": "mixed",
+    "stability": 0.38,
+    "promise": -0.64
+   },
+   "children": {
+    "score": 0.2,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.2
+   },
+   "property": {
+    "score": 2.29,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.29
+   },
+   "education": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.4
+   },
+   "foreign": {
+    "score": 1.0,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.67
+   },
+   "health": {
+    "score": -0.4,
+    "label": "mixed",
+    "stability": -0.45,
+    "promise": -0.2
+   },
+   "rivals": {
+    "score": 0.16,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.16
+   }
+  },
+  "jfk": {
+   "marriage": {
+    "score": 0.29,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 0.8
+   },
+   "career": {
+    "score": -0.31,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": -0.04
+   },
+   "business": {
+    "score": 1.02,
+    "label": "good",
+    "stability": 0.2,
+    "promise": 0.92
+   },
+   "wealth": {
+    "score": 2.0,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 2.0
+   },
+   "children": {
+    "score": -0.02,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": -0.36
+   },
+   "property": {
+    "score": -0.59,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": -0.3
+   },
+   "education": {
+    "score": 0.53,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": 0.49
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.17
+   },
+   "health": {
+    "score": -0.26,
+    "label": "mixed",
+    "stability": -0.6,
+    "promise": 0.08
+   },
+   "rivals": {
+    "score": 0.31,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.31
+   }
+  },
+  "nixon": {
+   "marriage": {
+    "score": 1.55,
+    "label": "good",
+    "stability": -0.03,
+    "promise": 1.95
+   },
+   "career": {
+    "score": 2.13,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.89
+   },
+   "business": {
+    "score": 1.32,
+    "label": "good",
+    "stability": 1.16,
+    "promise": 1.06
+   },
+   "wealth": {
+    "score": 0.74,
+    "label": "mixed",
+    "stability": 0.62,
+    "promise": 1.68
+   },
+   "children": {
+    "score": 2.59,
+    "label": "strong",
+    "stability": -0.75,
+    "promise": 3.0
+   },
+   "property": {
+    "score": 1.11,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.4
+   },
+   "education": {
+    "score": 1.88,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 2.28
+   },
+   "foreign": {
+    "score": -0.33,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 1.44,
+    "label": "good",
+    "stability": 1.35,
+    "promise": 1.52
+   },
+   "rivals": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.47
+   }
+  },
+  "thatcher": {
+   "marriage": {
+    "score": -0.7,
+    "label": "mixed",
+    "stability": -0.27,
+    "promise": -0.99
+   },
+   "career": {
+    "score": 1.64,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.4
+   },
+   "business": {
+    "score": 0.48,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.1
+   },
+   "wealth": {
+    "score": 1.0,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.57
+   },
+   "children": {
+    "score": 3.0,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 3.0
+   },
+   "property": {
+    "score": 1.58,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.93
+   },
+   "education": {
+    "score": 1.79,
+    "label": "good",
+    "stability": -0.33,
+    "promise": 1.97
+   },
+   "foreign": {
+    "score": 2.0,
+    "label": "good",
+    "stability": -1.5,
+    "promise": 2.67
+   },
+   "health": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.59
+   },
+   "rivals": {
+    "score": 0.02,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.03
+   }
+  },
+  "elizabeth2": {
+   "marriage": {
+    "score": 0.2,
+    "label": "mixed",
+    "stability": -1.01,
+    "promise": 0.69
+   },
+   "career": {
+    "score": 0.59,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.58
+   },
+   "business": {
+    "score": 0.32,
+    "label": "mixed",
+    "stability": -0.34,
+    "promise": 0.46
+   },
+   "wealth": {
+    "score": 0.96,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 0.75
+   },
+   "children": {
+    "score": 1.29,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.55
+   },
+   "property": {
+    "score": 0.93,
+    "label": "good",
+    "stability": 0.25,
+    "promise": 0.68
+   },
+   "education": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": -0.08,
+    "promise": 0.7
+   },
+   "foreign": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 1.0
+   },
+   "health": {
+    "score": 1.28,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.93
+   },
+   "rivals": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.47
+   }
+  },
+  "charles3": {
+   "marriage": {
+    "score": -0.73,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.91
+   },
+   "career": {
+    "score": 2.54,
+    "label": "strong",
+    "stability": 3.0,
+    "promise": 2.54
+   },
+   "business": {
+    "score": 1.48,
+    "label": "good",
+    "stability": 0.2,
+    "promise": 1.38
+   },
+   "wealth": {
+    "score": 1.75,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 1.53
+   },
+   "children": {
+    "score": 3.0,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 3.0
+   },
+   "property": {
+    "score": 0.09,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.39
+   },
+   "education": {
+    "score": 1.84,
+    "label": "good",
+    "stability": -0.33,
+    "promise": 2.01
+   },
+   "foreign": {
+    "score": 1.83,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": 0.3,
+    "promise": 0.3
+   },
+   "rivals": {
+    "score": 1.55,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.55
+   }
+  },
+  "clinton": {
+   "marriage": {
+    "score": -0.01,
+    "label": "mixed",
+    "stability": 0.46,
+    "promise": -0.27
+   },
+   "career": {
+    "score": 1.42,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.19
+   },
+   "business": {
+    "score": -0.07,
+    "label": "mixed",
+    "stability": 1.09,
+    "promise": -0.53
+   },
+   "wealth": {
+    "score": -1.33,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.89
+   },
+   "children": {
+    "score": -1.14,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.86
+   },
+   "property": {
+    "score": -0.73,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": -0.49
+   },
+   "education": {
+    "score": -1.16,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.89
+   },
+   "foreign": {
+    "score": 2.33,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.33
+   },
+   "health": {
+    "score": 1.65,
+    "label": "good",
+    "stability": -0.3,
+    "promise": 2.14
+   },
+   "rivals": {
+    "score": 0.24,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.24
+   }
+  },
+  "trump": {
+   "marriage": {
+    "score": -1.27,
+    "label": "care",
+    "stability": -0.98,
+    "promise": -0.83
+   },
+   "career": {
+    "score": 0.93,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 0.44
+   },
+   "business": {
+    "score": 0.72,
+    "label": "mixed",
+    "stability": -1.39,
+    "promise": 1.16
+   },
+   "wealth": {
+    "score": 2.36,
+    "label": "strong",
+    "stability": 0.0,
+    "promise": 2.36
+   },
+   "children": {
+    "score": 0.32,
+    "label": "mixed",
+    "stability": 1.5,
+    "promise": -0.36
+   },
+   "property": {
+    "score": 2.25,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.95
+   },
+   "education": {
+    "score": 1.43,
+    "label": "good",
+    "stability": 1.17,
+    "promise": 0.81
+   },
+   "foreign": {
+    "score": 2.0,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 2.0
+   },
+   "health": {
+    "score": -0.88,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -0.61
+   },
+   "rivals": {
+    "score": 1.29,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.29
+   }
+  },
+  "jolie": {
+   "marriage": {
+    "score": 0.7,
+    "label": "mixed",
+    "stability": -0.52,
+    "promise": 1.16
+   },
+   "career": {
+    "score": 1.94,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.94
+   },
+   "business": {
+    "score": 1.04,
+    "label": "good",
+    "stability": 1.23,
+    "promise": 0.53
+   },
+   "wealth": {
+    "score": 1.61,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.39
+   },
+   "children": {
+    "score": 3.0,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 3.0
+   },
+   "property": {
+    "score": -0.12,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.18
+   },
+   "education": {
+    "score": 1.88,
+    "label": "good",
+    "stability": 0.5,
+    "promise": 2.06
+   },
+   "foreign": {
+    "score": -0.33,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 0.96,
+    "label": "good",
+    "stability": 1.65,
+    "promise": 0.41
+   },
+   "rivals": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.47
+   }
+  },
+  "madonna": {
+   "marriage": {
+    "score": 0.46,
+    "label": "mixed",
+    "stability": 0.46,
+    "promise": 0.28
+   },
+   "career": {
+    "score": 0.39,
+    "label": "mixed",
+    "stability": -1.25,
+    "promise": 0.64
+   },
+   "business": {
+    "score": 1.02,
+    "label": "good",
+    "stability": 1.09,
+    "promise": 0.48
+   },
+   "wealth": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 1.27
+   },
+   "children": {
+    "score": -1.62,
+    "label": "care",
+    "stability": 0.0,
+    "promise": -1.61
+   },
+   "property": {
+    "score": 1.34,
+    "label": "good",
+    "stability": -1.25,
+    "promise": 1.68
+   },
+   "education": {
+    "score": 0.49,
+    "label": "mixed",
+    "stability": -0.33,
+    "promise": 0.67
+   },
+   "foreign": {
+    "score": 2.33,
+    "label": "strong",
+    "stability": -0.75,
+    "promise": 2.67
+   },
+   "health": {
+    "score": 0.46,
+    "label": "mixed",
+    "stability": -0.9,
+    "promise": 1.2
+   },
+   "rivals": {
+    "score": 0.31,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.31
+   }
+  },
+  "einstein": {
+   "marriage": {
+    "score": 1.29,
+    "label": "good",
+    "stability": -0.49,
+    "promise": 2.06
+   },
+   "career": {
+    "score": 2.18,
+    "label": "strong",
+    "stability": 3.0,
+    "promise": 1.7
+   },
+   "business": {
+    "score": 1.13,
+    "label": "good",
+    "stability": -0.55,
+    "promise": 1.4
+   },
+   "wealth": {
+    "score": -0.18,
+    "label": "mixed",
+    "stability": -1.88,
+    "promise": 0.89
+   },
+   "children": {
+    "score": 1.36,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.02
+   },
+   "property": {
+    "score": 1.63,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.32
+   },
+   "education": {
+    "score": 1.25,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.85
+   },
+   "foreign": {
+    "score": 1.17,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 0.4,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.0
+   },
+   "rivals": {
+    "score": 1.55,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.55
+   }
+  },
+  "mlk": {
+   "marriage": {
+    "score": 1.18,
+    "label": "good",
+    "stability": 0.49,
+    "promise": 1.13
+   },
+   "career": {
+    "score": 1.35,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 0.89
+   },
+   "business": {
+    "score": 1.1,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.78
+   },
+   "wealth": {
+    "score": 1.54,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.54
+   },
+   "children": {
+    "score": 2.14,
+    "label": "strong",
+    "stability": 2.25,
+    "promise": 1.32
+   },
+   "property": {
+    "score": 0.04,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": -0.21
+   },
+   "education": {
+    "score": 1.51,
+    "label": "good",
+    "stability": 1.58,
+    "promise": 0.92
+   },
+   "foreign": {
+    "score": 1.83,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.83
+   },
+   "health": {
+    "score": 0.13,
+    "label": "mixed",
+    "stability": 0.45,
+    "promise": -0.08
+   },
+   "rivals": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.0
+   }
+  },
+  "churchill": {
+   "marriage": {
+    "score": -1.57,
+    "label": "care",
+    "stability": -1.5,
+    "promise": -0.91
+   },
+   "career": {
+    "score": 2.13,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 1.89
+   },
+   "business": {
+    "score": 0.38,
+    "label": "mixed",
+    "stability": -0.48,
+    "promise": 0.61
+   },
+   "wealth": {
+    "score": 0.18,
+    "label": "mixed",
+    "stability": -0.38,
+    "promise": 0.39
+   },
+   "children": {
+    "score": 0.09,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.09
+   },
+   "property": {
+    "score": -1.48,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -1.18
+   },
+   "education": {
+    "score": 0.72,
+    "label": "mixed",
+    "stability": -0.33,
+    "promise": 0.9
+   },
+   "foreign": {
+    "score": 1.0,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.67
+   },
+   "health": {
+    "score": 0.47,
+    "label": "mixed",
+    "stability": -1.85,
+    "promise": 1.5
+   },
+   "rivals": {
+    "score": 0.16,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.16
+   }
+  },
+  "ali": {
+   "marriage": {
+    "score": 0.96,
+    "label": "good",
+    "stability": 0.49,
+    "promise": 0.83
+   },
+   "career": {
+    "score": 1.4,
+    "label": "good",
+    "stability": 0.25,
+    "promise": 1.4
+   },
+   "business": {
+    "score": 1.3,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.92
+   },
+   "wealth": {
+    "score": 1.29,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.29
+   },
+   "children": {
+    "score": 0.09,
+    "label": "mixed",
+    "stability": 0.25,
+    "promise": -0.25
+   },
+   "property": {
+    "score": 1.5,
+    "label": "good",
+    "stability": -1.5,
+    "promise": 2.09
+   },
+   "education": {
+    "score": 0.94,
+    "label": "good",
+    "stability": -0.25,
+    "promise": 1.07
+   },
+   "foreign": {
+    "score": 0.0,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.33
+   },
+   "health": {
+    "score": 0.56,
+    "label": "mixed",
+    "stability": 0.9,
+    "promise": 0.1
+   },
+   "rivals": {
+    "score": 0.52,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.52
+   }
+  },
+  "grace_kelly": {
+   "marriage": {
+    "score": 0.42,
+    "label": "mixed",
+    "stability": -0.04,
+    "promise": 0.53
+   },
+   "career": {
+    "score": 0.49,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.49
+   },
+   "business": {
+    "score": 1.08,
+    "label": "good",
+    "stability": 0.68,
+    "promise": 0.9
+   },
+   "wealth": {
+    "score": 2.5,
+    "label": "strong",
+    "stability": 0.75,
+    "promise": 2.07
+   },
+   "children": {
+    "score": -0.36,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.36
+   },
+   "property": {
+    "score": 0.54,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.24
+   },
+   "education": {
+    "score": -0.27,
+    "label": "mixed",
+    "stability": 0.33,
+    "promise": -0.45
+   },
+   "foreign": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 1.35,
+    "label": "good",
+    "stability": -0.45,
+    "promise": 2.03
+   },
+   "rivals": {
+    "score": 1.24,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.24
+   }
+  },
+  "tiger_woods": {
+   "marriage": {
+    "score": 0.43,
+    "label": "mixed",
+    "stability": -1.04,
+    "promise": 1.1
+   },
+   "career": {
+    "score": 1.87,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.87
+   },
+   "business": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 1.64,
+    "promise": 1.07
+   },
+   "wealth": {
+    "score": 1.54,
+    "label": "good",
+    "stability": 1.12,
+    "promise": 1.11
+   },
+   "children": {
+    "score": 1.73,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 1.45
+   },
+   "property": {
+    "score": 0.57,
+    "label": "mixed",
+    "stability": -1.5,
+    "promise": 1.06
+   },
+   "education": {
+    "score": 1.59,
+    "label": "good",
+    "stability": -0.25,
+    "promise": 1.68
+   },
+   "foreign": {
+    "score": 0.33,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.67
+   },
+   "health": {
+    "score": 0.82,
+    "label": "good",
+    "stability": 0.45,
+    "promise": 0.77
+   },
+   "rivals": {
+    "score": -0.32,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": -0.32
+   }
+  },
+  "hemingway": {
+   "marriage": {
+    "score": 0.73,
+    "label": "mixed",
+    "stability": -0.03,
+    "promise": 0.96
+   },
+   "career": {
+    "score": 1.89,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.89
+   },
+   "business": {
+    "score": 1.2,
+    "label": "good",
+    "stability": 1.36,
+    "promise": 0.82
+   },
+   "wealth": {
+    "score": 2.64,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 2.43
+   },
+   "children": {
+    "score": 0.55,
+    "label": "mixed",
+    "stability": 0.75,
+    "promise": 0.2
+   },
+   "property": {
+    "score": 1.89,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 2.19
+   },
+   "education": {
+    "score": 0.67,
+    "label": "mixed",
+    "stability": 0.08,
+    "promise": 0.63
+   },
+   "foreign": {
+    "score": 1.17,
+    "label": "good",
+    "stability": -0.75,
+    "promise": 1.5
+   },
+   "health": {
+    "score": 0.24,
+    "label": "mixed",
+    "stability": -0.9,
+    "promise": 0.91
+   },
+   "rivals": {
+    "score": 0.05,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.05
+   }
+  },
+  "jackie": {
+   "marriage": {
+    "score": 0.44,
+    "label": "mixed",
+    "stability": -0.5,
+    "promise": 0.53
+   },
+   "career": {
+    "score": 1.22,
+    "label": "good",
+    "stability": 1.5,
+    "promise": 0.73
+   },
+   "business": {
+    "score": 0.94,
+    "label": "good",
+    "stability": -0.5,
+    "promise": 0.94
+   },
+   "wealth": {
+    "score": 2.39,
+    "label": "strong",
+    "stability": 1.5,
+    "promise": 1.75
+   },
+   "children": {
+    "score": -0.3,
+    "label": "mixed",
+    "stability": -0.75,
+    "promise": 0.11
+   },
+   "property": {
+    "score": 0.24,
+    "label": "mixed",
+    "stability": 1.0,
+    "promise": -0.36
+   },
+   "education": {
+    "score": -0.43,
+    "label": "mixed",
+    "stability": 0.25,
+    "promise": -0.54
+   },
+   "foreign": {
+    "score": 0.5,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.5
+   },
+   "health": {
+    "score": 0.8,
+    "label": "good",
+    "stability": -1.4,
+    "promise": 1.62
+   },
+   "rivals": {
+    "score": 1.5,
+    "label": "good",
+    "stability": 0.0,
+    "promise": 1.5
+   }
+  },
+  "kamala_harris": {
+   "marriage": {
+    "score": -1.84,
+    "label": "care",
+    "stability": -1.24,
+    "promise": -1.57
+   },
+   "career": {
+    "score": -1.32,
+    "label": "care",
+    "stability": -0.75,
+    "promise": -1.09
+   },
+   "business": {
+    "score": 0.38,
+    "label": "mixed",
+    "stability": -0.07,
+    "promise": 0.42
+   },
+   "wealth": {
+    "score": 1.76,
+    "label": "good",
+    "stability": 0.38,
+    "promise": 1.54
+   },
+   "children": {
+    "score": -1.6,
+    "label": "care",
+    "stability": 0.0,
+    "promise": -1.59
+   },
+   "property": {
+    "score": -0.04,
+    "label": "mixed",
+    "stability": 0.25,
+    "promise": -0.28
+   },
+   "education": {
+    "score": 0.04,
+    "label": "mixed",
+    "stability": 0.33,
+    "promise": -0.09
+   },
+   "foreign": {
+    "score": 1.17,
+    "label": "good",
+    "stability": 0.75,
+    "promise": 0.83
+   },
+   "health": {
+    "score": 0.06,
+    "label": "mixed",
+    "stability": -1.05,
+    "promise": 0.61
+   },
+   "rivals": {
+    "score": 0.63,
+    "label": "mixed",
+    "stability": 0.0,
+    "promise": 0.63
+   }
+  }
+ }
+}

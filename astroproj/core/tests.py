@@ -3192,3 +3192,63 @@ class ReportSectionsTests(TestCase):
 def i18n_planet(p):
     from core.pdf import i18n
     return i18n.planet(p, "en")
+
+
+class CalibrationTests(TestCase):
+    """Phase 6: the calibration set and harness (calibration/charts.json, calibration/run.py)."""
+
+    def _run(self):
+        import importlib.util
+        from pathlib import Path
+        spec = importlib.util.spec_from_file_location(
+            "calibration_run", Path(__file__).resolve().parent.parent / "calibration" / "run.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_charts_file_is_aa_or_a_with_dated_events(self):
+        import json
+        from pathlib import Path
+        data = json.loads((Path(__file__).resolve().parent.parent / "calibration" / "charts.json")
+                          .read_text(encoding="utf-8"))
+        charts = data["charts"]
+        self.assertGreaterEqual(len(charts), 40)
+        self.assertGreaterEqual(sum(1 for c in charts if c["group"] == "indian"), 15)
+        self.assertEqual(len({c["key"] for c in charts}), len(charts))
+        topics = {"marriage", "career", "business", "wealth", "children", "property", "education", "foreign",
+                  "health", "rivals"}
+        for c in charts:
+            self.assertIn(c["rodden"], ("AA", "A"), c["key"])
+            datetime.strptime(c["birth"]["local"], "%Y-%m-%d %H:%M")
+            self.assertTrue(c["sources"]["astrotheme"] and c["sources"]["wikipedia"], c["key"])
+            scored = [e for e in c["events"] if e["event_type"] in ("positive", "setback")]
+            self.assertGreaterEqual(len(scored), 3, c["key"])
+            for e in c["events"]:
+                datetime.strptime(e["date"], "%Y-%m-%d")
+                self.assertIn(e["topic"], topics, (c["key"], e))
+                self.assertIn(e["event_type"], ("positive", "setback", "death"), (c["key"], e))
+        self.assertGreater(sum(1 for c in charts if any(e["event_type"] == "setback" for e in c["events"])), 35)
+
+    def test_helpers(self):
+        run = self._run()
+        lo, hi = datetime(2000, 1, 1), datetime(2010, 1, 1)
+        wins = [(datetime(2000, 1, 1), datetime(2005, 1, 1), 2), (datetime(2004, 1, 1), datetime(2006, 1, 1), 3)]
+        self.assertAlmostEqual(run.coverage(wins, lo, hi), 0.6, places=2)
+        self.assertTrue(run.inside(datetime(2004, 6, 1), wins))
+        self.assertAlmostEqual(run.binom_p(0, 10, 0.3), 1.0)
+        self.assertLess(run.binom_p(10, 10, 0.3), 0.001)
+
+    def test_one_chart_scores_end_to_end(self):
+        import json
+        from pathlib import Path
+        import pytz
+        run = self._run()
+        charts = json.loads((Path(__file__).resolve().parent.parent / "calibration" / "charts.json")
+                            .read_text(encoding="utf-8"))["charts"]
+        diana = next(c for c in charts if c["key"] == "diana")
+        rows, verdicts = run.score_chart(diana, pytz.timezone("Asia/Kolkata").localize(run.REPORT_DATE))
+        self.assertEqual(len(rows), 4)                      # the death is never scored
+        for row in rows:
+            self.assertIn(row["hit"], (True, False))
+            self.assertTrue(0 <= row["coverage"] <= 1)
+        self.assertIn("marriage", verdicts)

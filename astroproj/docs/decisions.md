@@ -98,3 +98,23 @@ be reversed quickly.
     widths and draws one cell per line, in the Devanagari font itself (with the Latin font first, a line starting
     with digits drew them with the wrong font's glyphs). Hindi now builds in ~40-50 s. Hindi paragraphs are
     left-aligned instead of justified. `book.py` was not changed (it holds the owner's uncommitted edits).
+
+## Phase 6 (calibration)
+
+31. **Source.** AstroDatabank shows a browser-check page to automated readers, so it was not retried. Birth data
+    and Rodden ratings come from astrotheme.com (it republishes the Rodden rating and time source); events from the
+    English Wikipedia article. Both URLs are stored per chart.
+32. **Only AA and A**: 72 candidates checked, 42 kept (18 Indian, 24 others; 23 AA, 19 A). Half Indian was not
+    reachable: many well-known Indian times are B, C or DD (including Amitabh Bachchan, DD, 15:00 vs 16:00 in the
+    sample report), or have no time.
+33. **Event rules**: year-only dates dropped; month-only dates scored on the 15th; deaths kept only to end the life
+    span, never scored (the report never predicts death). Events extracted from article summaries are flagged in
+    `events_note` per chart.
+34. **What counts as a hit**: the harness tests the report's own timing rule over the whole life (every Antardasha),
+    not just the 2-3 windows the report prints, so the coverage is known and the random baseline is exact.
+    "Difficult" periods for setbacks are defined in `calibration/run.py` (6th/8th/12th lords or weak planets there,
+    linked to the topic); the report itself has no such list except the health "extra care" windows.
+35. **No weight changed.** No factor failed clearly across many charts; the weakest result (marriage timing, 7 of
+    30 against an expected 10) has p = 0.18 for doing that much worse than chance. Weights stay "provisional".
+36. **Bug found by the test**: `coverage()` double-counted overlapping windows. Antardashas never overlap, so the
+    published numbers were unaffected (tables regenerated and identical); fixed anyway.

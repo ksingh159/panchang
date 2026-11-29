@@ -1,5 +1,16 @@
 # Calibration dataset (engine upgrade, Phase 6)
 
+**Status (29 Nov 2026):** 42 charts rated AA/A in `charts.json`, harness in `run.py`, results in
+`docs/calibration-results.md` (generated tables in `tables.md`, every scored event in `results.json`).
+
+    python calibration/run.py --out calibration/tables.md --json calibration/results.json
+
+AstroDatabank blocks automated reading, so the birth data and Rodden ratings were taken from astrotheme.com (which
+republishes them with the time source) and the events from Wikipedia; the file's `sources` give both URLs per chart.
+The file format is the one below, with `{"_about": ..., "charts": [...]}` around the list, plus `group` (indian /
+other), `sources`, `events_note`, and `precision: "month"` for month-only dates (scored on the 15th). Deaths are
+recorded as `event_type: "death"` only to end the life span; they are never scored.
+
 Purpose: test the judgement layer's windows against real, dated life events, per topic, against a random baseline.
 Nothing here is used at report time. Weights in `core/interpret/config/weights.json` stay "provisional" until this
 harness has 50-100 charts with reliable birth times (Rodden AA or A).

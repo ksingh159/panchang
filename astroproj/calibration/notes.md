@@ -26,3 +26,10 @@ make them come out right.
   Phase 6 should check whether the factor separates charts at all on a larger set.
 - Plain debility and an enemy sign both score -0.5 in the planet-strength table (see weights.json). Flagged for
   review.
+
+## Phase 6 (29 Nov 2026)
+- Amitabh Bachchan's time is rated **DD** on astrotheme (15:00 given there), while the sample reports use 16:00
+  (war time UTC+6:30 applied). He was therefore left out of the calibration set. The clearest "mismatch" logged above
+  is on a chart whose birth time is not reliable.
+- Diana, Obama and Jobs are in the set (A, AA, AA); none of their results was used to set anything.
+- Results: see docs/calibration-results.md. No weight changed.
