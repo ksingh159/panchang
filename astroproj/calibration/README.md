@@ -1,9 +1,38 @@
 # Calibration dataset (engine upgrade, Phase 6)
 
-**Status (29 Nov 2026):** 42 charts rated AA/A in `charts.json`, harness in `run.py`, results in
-`docs/calibration-results.md` (generated tables in `tables.md`, every scored event in `results.json`).
+**Status (29 Nov 2026):** 42 charts rated AA/A, split into a dev set (`charts.json`, 27 charts) and a held-out set
+(`holdout.json`, 15 charts). Harness in `run.py`, results in `docs/calibration-results.md`. Those results, and the
+current `tables.md` / `results.json`, come from the single run over all 42 charts made before the split; no weight was
+changed in that run, so the held-out charts have been scored once but never used to tune anything.
 
-    python calibration/run.py --out calibration/tables.md --json calibration/results.json
+    python calibration/run.py                    # dev set -> tables.md, results.json
+    python calibration/run.py --set holdout      # held-out set -> holdout-tables.md, holdout-results.json
+
+## Dev / held-out split
+
+Any future tuning is done on the dev set only. The held-out set is run once, at the end, to check that a change
+that helped on dev also helps on charts it was never fitted to. `core/tests.py` (`CalibrationTests`) fails if any
+code or config other than `calibration/run.py` names `holdout.json`, or if `run.py` opens it without `--set holdout`.
+
+- **Seed:** `20261129`. **Method:** charts grouped by (`group`, `rodden`); 15 held-out places shared out in
+  proportion to group size (largest remainder); within each group the keys are sorted, shuffled with
+  `random.Random(20261129)` (one generator, groups taken in sorted order), and the first n are held out. Chart order
+  in both files is the original order; each chart's block is unchanged.
+
+| Group | Charts | Held out | Held-out keys |
+|---|---|---|---|
+| indian, A | 13 | 5 | gavaskar, madhuri, nehru, salman, srk |
+| indian, AA | 5 | 2 | rajiv, sanjay_gandhi |
+| other, A | 9 | 3 | churchill, clinton, jackie |
+| other, AA | 15 | 5 | elizabeth2, grace_kelly, hemingway, jobs, kamala_harris |
+
+| Set | Charts | Indian / other | AA / A | Scored events (positive / setback) |
+|---|---|---|---|---|
+| dev (`charts.json`) | 27 | 11 / 16 | 13 / 14 | 129 (88 / 41) |
+| held out (`holdout.json`) | 15 | 7 / 8 | 7 / 8 | 67 (45 / 22) |
+
+Jobs is in the held-out set (logged in `notes.md` during Phase 3; not chosen, it fell there by the seed). New charts
+go into `charts.json` unless a new split is made and recorded here.
 
 AstroDatabank blocks automated reading, so the birth data and Rodden ratings were taken from astrotheme.com (which
 republishes them with the time source) and the events from Wikipedia; the file's `sources` give both URLs per chart.

@@ -118,3 +118,7 @@ be reversed quickly.
     30 against an expected 10) has p = 0.18 for doing that much worse than chance. Weights stay "provisional".
 36. **Bug found by the test**: `coverage()` double-counted overlapping windows. Antardashas never overlap, so the
     published numbers were unaffected (tables regenerated and identical); fixed anyway.
+37. **Held-out split** (29 Nov 2026): 15 of the 42 charts moved to `calibration/holdout.json`, stratified by
+    Indian/other and AA/A, seed 20261129 (details in `calibration/README.md`). The other 27 are the dev set. Tune on
+    dev only; run `--set holdout` once to confirm. A test stops anything else from reading the held-out file. Nothing
+    was tuned when the split was made.

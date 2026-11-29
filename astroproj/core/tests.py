@@ -3206,14 +3206,14 @@ class CalibrationTests(TestCase):
         spec.loader.exec_module(mod)
         return mod
 
-    def test_charts_file_is_aa_or_a_with_dated_events(self):
+    def test_dev_charts_file_is_aa_or_a_with_dated_events(self):
         import json
         from pathlib import Path
         data = json.loads((Path(__file__).resolve().parent.parent / "calibration" / "charts.json")
                           .read_text(encoding="utf-8"))
         charts = data["charts"]
-        self.assertGreaterEqual(len(charts), 40)
-        self.assertGreaterEqual(sum(1 for c in charts if c["group"] == "indian"), 15)
+        self.assertEqual(len(charts), 27)                    # dev set; 15 more are held out (README.md)
+        self.assertGreaterEqual(sum(1 for c in charts if c["group"] == "indian"), 10)
         self.assertEqual(len({c["key"] for c in charts}), len(charts))
         topics = {"marriage", "career", "business", "wealth", "children", "property", "education", "foreign",
                   "health", "rivals"}
@@ -3227,7 +3227,7 @@ class CalibrationTests(TestCase):
                 datetime.strptime(e["date"], "%Y-%m-%d")
                 self.assertIn(e["topic"], topics, (c["key"], e))
                 self.assertIn(e["event_type"], ("positive", "setback", "death"), (c["key"], e))
-        self.assertGreater(sum(1 for c in charts if any(e["event_type"] == "setback" for e in c["events"])), 35)
+        self.assertGreater(sum(1 for c in charts if any(e["event_type"] == "setback" for e in c["events"])), 20)
 
     def test_helpers(self):
         run = self._run()
@@ -3252,3 +3252,73 @@ class CalibrationTests(TestCase):
             self.assertIn(row["hit"], (True, False))
             self.assertTrue(0 <= row["coverage"] <= 1)
         self.assertIn("marriage", verdicts)
+
+    # The held-out file name is built here, not written out, so this test does not trip its own scan.
+    HOLDOUT = "holdout" + ".json"
+
+    def test_nothing_but_run_py_names_the_holdout_file(self):
+        """No code or config may point at the held-out set; calibration/run.py names it once, in SETS, and reads
+        it only through load_charts("holdout")."""
+        from pathlib import Path
+        root = Path(__file__).resolve().parent.parent
+        skip_dirs = {".git", "__pycache__", "node_modules", "staticfiles", ".venv", "venv", "env"}
+        code = {".py", ".json", ".toml", ".cfg", ".ini", ".yml", ".yaml", ".txt", ".sh", ".ps1", ".bat", ".js",
+                ".html", ".env"}
+        found = []
+        for path in root.rglob("*"):
+            if any(part in skip_dirs for part in path.relative_to(root).parts) or not path.is_file():
+                continue
+            if path.suffix.lower() not in code and path.name not in ("Procfile", ".env"):
+                continue
+            if path.name == self.HOLDOUT or path.stat().st_size > 5_000_000:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            n = text.count(self.HOLDOUT)
+            if n:
+                found.append((path.relative_to(root).as_posix(), n))
+        self.assertEqual(found, [("calibration/run.py", 1)])
+        src = (root / "calibration" / "run.py").read_text(encoding="utf-8")
+        line = next(l for l in src.splitlines() if self.HOLDOUT in l)
+        self.assertTrue(line.lstrip().startswith('"holdout": ("calibration/' + self.HOLDOUT), line)
+
+    def _opened_by_main(self, argv):
+        """Run run.main(argv) with scoring stubbed out and return every file path it opened."""
+        import builtins
+        import io
+        import sys
+        import tempfile
+        import types
+        from pathlib import Path
+        from unittest import mock
+        run = self._run()
+        opened, real_open, real_path_open = [], io.open, Path.open
+        def spy(file, *a, **k):
+            opened.append(str(file))
+            return real_open(file, *a, **k)
+        def path_spy(self, *a, **k):
+            opened.append(str(self))
+            return real_path_open(self, *a, **k)
+        stub = types.ModuleType("sample_reports")
+        stub.setup = lambda: None
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.dict(sys.modules, {"sample_reports": stub}), \
+                mock.patch.object(run, "score_chart", lambda c, now: ([], {})), \
+                mock.patch.object(io, "open", spy), mock.patch.object(builtins, "open", spy), \
+                mock.patch.object(Path, "open", path_spy), \
+                mock.patch("sys.stdout", io.StringIO()):
+            run.main(argv + ["--out", str(Path(tmp) / "t.md"), "--json", str(Path(tmp) / "r.json")])
+        return [Path(p).name for p in opened]
+
+    def test_holdout_is_read_only_with_set_holdout(self):
+        dev_default = self._opened_by_main([])
+        self.assertIn("charts.json", dev_default)
+        self.assertNotIn(self.HOLDOUT, dev_default)
+        self.assertNotIn(self.HOLDOUT, self._opened_by_main(["--set", "dev"]))
+        held = self._opened_by_main(["--set", "holdout"])
+        self.assertIn(self.HOLDOUT, held)
+        self.assertNotIn("charts.json", held)
+        with self.assertRaises(ValueError):
+            self._run().load_charts("all")
