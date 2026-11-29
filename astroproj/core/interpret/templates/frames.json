@@ -257,5 +257,19 @@
       "A traditional remedy for {planet} is {rem}, never a guarantee",
       "{planet} के लिए पारम्परिक उपाय {rem} है, कोई गारंटी नहीं"
     ]
+  ],
+  "timing_years": [
+    [
+      "Of these, {first} comes first, so the groundwork starts now; {do}",
+      "इनमें {first} सबसे पहले आता है, अतः नींव अभी से रखें; {do}"
+    ],
+    [
+      "The nearest of them is {first}, which leaves the coming months for preparation; {do}",
+      "इनमें सबसे निकट {first} है, जिससे आने वाले महीने तैयारी के लिए बचते हैं; {do}"
+    ],
+    [
+      "Start with {first}, the closest of these years; {do}",
+      "इन वर्षों में सबसे निकट {first} से शुरुआत करें; {do}"
+    ]
   ]
 }

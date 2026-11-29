@@ -2042,5 +2042,164 @@
         "इसके समाप्त होने तक बड़ी नई प्रतिबद्धताओं से बचें"
       ]
     }
+  },
+  "marriage.love": {
+    "love": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "a love marriage, or a match you choose yourself, is favoured in your chart",
+        "आपकी कुण्डली में प्रेम विवाह, या स्वयं चुना गया सम्बन्ध, अनुकूल है"
+      ],
+      "why": [
+        "mainly because {why}",
+        "मुख्यतः इसलिए कि {why}"
+      ],
+      "life": [
+        "day to day, that means trusting your own judgement, while {lord}, ruling your 7th house from your {lord_house}, shapes the kind of person you are drawn to",
+        "रोज़मर्रा में इसका अर्थ है अपने निर्णय पर भरोसा, जबकि {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} तय करते हैं कि आप किस प्रकार के व्यक्ति की ओर आकर्षित होते हैं"
+      ],
+      "do": [
+        "involve your family early so the choice is blessed as well as made",
+        "परिवार को जल्दी शामिल करें, ताकि चुनाव के साथ आशीर्वाद भी मिले"
+      ]
+    },
+    "arranged": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "an arranged marriage, or one your family helps with, is favoured in your chart",
+        "आपकी कुण्डली में परिवार द्वारा तय, या परिवार की सहायता से हुआ विवाह अनुकूल है"
+      ],
+      "why": [
+        "mainly because {why}",
+        "मुख्यतः इसलिए कि {why}"
+      ],
+      "life": [
+        "day to day, that means family introductions and elders' advice work well for you, while {lord}, ruling your 7th house from your {lord_house}, shapes the kind of person who suits you",
+        "रोज़मर्रा में इसका अर्थ है कि परिवार के परिचय और बड़ों की सलाह आपके लिए अच्छी रहती है, जबकि {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} तय करते हैं कि कैसा व्यक्ति आपके अनुकूल है"
+      ],
+      "do": [
+        "meet the person properly and take your time before saying yes",
+        "हाँ कहने से पहले व्यक्ति से ठीक से मिलें और समय लें"
+      ]
+    },
+    "either": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "both are open: a match you choose that your family also blesses suits you best",
+        "दोनों खुले हैं: स्वयं चुना गया और परिवार द्वारा आशीर्वादित सम्बन्ध सबसे अनुकूल है"
+      ],
+      "why": [
+        "the chart's signs for each are balanced",
+        "कुण्डली में दोनों के संकेत बराबर हैं"
+      ],
+      "life": [
+        "day to day, that means staying open to meeting someone yourself and to family introductions, while {lord}, ruling your 7th house from your {lord_house}, shapes the kind of person who suits you",
+        "रोज़मर्रा में इसका अर्थ है स्वयं किसी से मिलने और परिवार के परिचय, दोनों के लिए खुले रहना, जबकि {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} तय करते हैं कि कैसा व्यक्ति आपके अनुकूल है"
+      ],
+      "do": [
+        "let family and your own heart both have a say",
+        "परिवार और अपने मन, दोनों को अपनी बात कहने दें"
+      ]
+    }
+  },
+  "marriage.spouse_work": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, your partner's work leans to the fields of {planets}, such as {fields}",
+        "परम्परा में आपके जीवनसाथी का कार्य {planets} के क्षेत्रों की ओर झुकता है, जैसे {fields}"
+      ],
+      "why": [
+        "the 4th house is the 10th counted from the 7th, so it is read for the partner's career",
+        "चतुर्थ भाव सप्तम से गिनने पर दशम है, अतः इसे जीवनसाथी के करियर के लिए देखा जाता है"
+      ],
+      "life": [
+        "day to day, read this as a leaning rather than a job title, with {lord}, ruling your 7th house from your {lord_house}, adding the partner's style",
+        "रोज़मर्रा में इसे पद के नाम के बजाय झुकाव मानें, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} जीवनसाथी की शैली जोड़ते हैं"
+      ],
+      "do": [
+        "ask about the person's work and values, and do not rule anyone out by this",
+        "व्यक्ति के कार्य और मूल्यों के बारे में पूछें, और इसके आधार पर किसी को अस्वीकार न करें"
+      ]
+    }
+  },
+  "marriage.direction": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, the {sign7} 7th house points {dir_sign} and its ruler points {dir_lord}, counted from your birthplace",
+        "परम्परा में {sign7} राशि का सप्तम भाव {dir_sign} और उसके स्वामी {dir_lord} दिशा की ओर संकेत करते हैं, आपके जन्मस्थान से"
+      ],
+      "why": [
+        "each sign and planet has a traditional direction",
+        "हर राशि और ग्रह की एक पारम्परिक दिशा होती है"
+      ],
+      "life": [
+        "day to day, read it lightly: today a partner can come from anywhere, and {lord}, ruling your 7th house from your {lord_house}, matters more than the map",
+        "रोज़मर्रा में इसे हल्के में लें: आज जीवनसाथी कहीं से भी हो सकते हैं, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} नक्शे से अधिक मायने रखते हैं"
+      ],
+      "do": [
+        "use it as a gentle hint when families look for matches, never as a rule",
+        "परिवार जब सम्बन्ध खोजें तो इसे हल्का संकेत मानें, नियम कभी नहीं"
+      ]
+    }
+  },
+  "career.jobs": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the next period that supports a new job or a change runs from {w1}",
+        "नई नौकरी या बदलाव के लिए अगली सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "update your CV and contacts a few months before it opens",
+        "उस समय से कुछ महीने पहले अपना बायोडाटा और सम्पर्क ताज़ा करें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period links the planets of work strongly, so change when you are ready",
+        "कोई आने वाली अवधि काम के ग्रहों को प्रबलता से नहीं जोड़ती, अतः तैयार होने पर बदलाव करें"
+      ],
+      "do": [
+        "move only when the new offer is clearly better",
+        "केवल तब बदलें जब नया प्रस्ताव स्पष्ट रूप से बेहतर हो"
+      ]
+    }
+  },
+  "career.exams": {
+    "yes": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "the years that most support government and competitive exams are {years}",
+        "सरकारी और प्रतियोगी परीक्षाओं के लिए सबसे सहायक वर्ष {years} हैं"
+      ],
+      "do": [
+        "plan your attempts for those years and prepare a year ahead",
+        "उन वर्षों के लिए अपने प्रयास की योजना बनाएँ और एक वर्ष पहले से तैयारी करें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no year in the coming period stands out for government exams, so steady preparation counts most",
+        "आने वाले समय में सरकारी परीक्षाओं के लिए कोई वर्ष विशेष नहीं है, अतः निरन्तर तैयारी सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "prepare steadily and attempt when you are ready",
+        "निरन्तर तैयारी करें और तैयार होने पर प्रयास करें"
+      ]
+    }
   }
 }

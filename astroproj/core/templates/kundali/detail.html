@@ -289,6 +289,7 @@
             <div class="answer">
                 <strong>{{ t.title|pick }}</strong>
                 <p>{{ t.summary|pick }}</p>
+                {% if t.teaser %}<p class="muted teaser">{{ t.teaser|pick }}</p>{% endif %}
                 {% if t.why %}<details><summary>{% translate "Technical details" %}</summary>
                     <ul>{% for w in t.why %}<li>{{ w|pick }}</li>{% endfor %}</ul>
                     {% if t.reference %}<p class="muted">{% for r in t.reference %}{{ r|pick }} {% endfor %}</p>{% endif %}

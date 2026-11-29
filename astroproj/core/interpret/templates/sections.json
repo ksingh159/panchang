@@ -1,0 +1,120 @@
+{
+  "_about": "Phase 5 report sections (core/interpret/sections.py). [English, Hindi]; lists of 3 are variants chosen by chart hash. Transit wording follows the commonly taught Gochara rule (good houses from the Moon). Remedies never promise a result; gemstones always carry the caution.",
+  "now_md": {
+    "good": [["You are in the {md} Mahadasha, the main planetary period, until {md_end}, a supportive period that brings {md_areas} forward", "आप {md_end} तक {md} महादशा, यानी मुख्य ग्रह-काल, में हैं, जो एक सहायक काल है और {md_areas} को आगे लाता है"],
+             ["Your main planetary period, the {md} Mahadasha, runs until {md_end} and is a supportive one, putting {md_areas} in front", "आपकी मुख्य ग्रह-काल, {md} महादशा, {md_end} तक है और सहायक है, जो {md_areas} को आगे रखती है"],
+             ["The {md} Mahadasha, your main planetary period until {md_end}, works in your favour and highlights {md_areas}", "{md_end} तक की आपकी {md} महादशा, यानी मुख्य ग्रह-काल, आपके पक्ष में है और {md_areas} को उभारती है"]],
+    "mixed": [["You are in the {md} Mahadasha, the main planetary period, until {md_end}, a mixed period that brings {md_areas} forward and rewards effort", "आप {md_end} तक {md} महादशा, यानी मुख्य ग्रह-काल, में हैं, जो मिश्रित है, {md_areas} को आगे लाती है और प्रयास का फल देती है"],
+              ["Your main planetary period, the {md} Mahadasha, runs until {md_end}; it is mixed and puts {md_areas} in front", "आपकी मुख्य ग्रह-काल, {md} महादशा, {md_end} तक है; यह मिश्रित है और {md_areas} को आगे रखती है"],
+              ["The {md} Mahadasha, your main planetary period until {md_end}, gives mixed results and highlights {md_areas}", "{md_end} तक की आपकी {md} महादशा, यानी मुख्य ग्रह-काल, मिश्रित फल देती है और {md_areas} को उभारती है"]],
+    "hard": [["You are in the {md} Mahadasha, the main planetary period, until {md_end}, a demanding period that brings {md_areas} forward and asks for patience", "आप {md_end} तक {md} महादशा, यानी मुख्य ग्रह-काल, में हैं, जो परिश्रम माँगती है, {md_areas} को आगे लाती है और धैर्य चाहती है"],
+             ["Your main planetary period, the {md} Mahadasha, runs until {md_end}; it is demanding and puts {md_areas} under test", "आपकी मुख्य ग्रह-काल, {md} महादशा, {md_end} तक है; यह कठिन है और {md_areas} की परीक्षा लेती है"],
+             ["The {md} Mahadasha, your main planetary period until {md_end}, asks for steady effort around {md_areas}", "{md_end} तक की आपकी {md} महादशा, यानी मुख्य ग्रह-काल, {md_areas} के विषय में निरन्तर प्रयास माँगती है"]]
+  },
+  "now_ad": {
+    "good": [["Within it, the {ad} sub-period until {ad_end} is supportive for {ad_areas}", "इसके भीतर {ad_end} तक की {ad} उप-अवधि {ad_areas} के लिए सहायक है"],
+             ["Inside that, the {ad} sub-period runs until {ad_end} and helps {ad_areas}", "उसके भीतर {ad} उप-अवधि {ad_end} तक है और {ad_areas} में सहायता करती है"],
+             ["The current {ad} sub-period, until {ad_end}, favours {ad_areas}", "वर्तमान {ad} उप-अवधि, {ad_end} तक, {ad_areas} के अनुकूल है"]],
+    "mixed": [["Within it, the {ad} sub-period until {ad_end} gives mixed results for {ad_areas}", "इसके भीतर {ad_end} तक की {ad} उप-अवधि {ad_areas} के लिए मिश्रित फल देती है"],
+              ["Inside that, the {ad} sub-period runs until {ad_end} and keeps {ad_areas} busy", "उसके भीतर {ad} उप-अवधि {ad_end} तक है और {ad_areas} को व्यस्त रखती है"],
+              ["The current {ad} sub-period, until {ad_end}, is mixed for {ad_areas}", "वर्तमान {ad} उप-अवधि, {ad_end} तक, {ad_areas} के लिए मिश्रित है"]],
+    "hard": [["Within it, the {ad} sub-period until {ad_end} asks for care with {ad_areas}", "इसके भीतर {ad_end} तक की {ad} उप-अवधि {ad_areas} में सावधानी माँगती है"],
+             ["Inside that, the {ad} sub-period runs until {ad_end} and tests {ad_areas}", "उसके भीतर {ad} उप-अवधि {ad_end} तक है और {ad_areas} की परीक्षा लेती है"],
+             ["The current {ad} sub-period, until {ad_end}, needs patience around {ad_areas}", "वर्तमान {ad} उप-अवधि, {ad_end} तक, {ad_areas} के विषय में धैर्य माँगती है"]]
+  },
+  "now_pd": [["The shortest cycle running now is the {pd} phase, until {pd_end}", "अभी चल रहा सबसे छोटा चक्र {pd} का है, {pd_end} तक"],
+             ["Day to day, the {pd} phase colours things until {pd_end}", "रोज़मर्रा में {pd_end} तक {pd} का चरण चीज़ों को रंग देता है"],
+             ["At the finest level, the {pd} phase runs until {pd_end}", "सबसे सूक्ष्म स्तर पर {pd} का चरण {pd_end} तक चलता है"]],
+  "now_jupiter": {
+    "good": [["Jupiter now passes your {jup_h} counted from the Moon, a helpful position that opens doors", "गुरु अभी चन्द्र से आपके {jup_h} में गोचर कर रहे हैं, जो सहायक स्थिति है और अवसर खोलती है"],
+             ["Jupiter's present transit, in the {jup_h} from your Moon, is a supportive one", "चन्द्र से {jup_h} में गुरु का वर्तमान गोचर सहायक है"],
+             ["With Jupiter in the {jup_h} from your Moon, the background is encouraging", "चन्द्र से {jup_h} में गुरु के होने से वातावरण उत्साहजनक है"]],
+    "mixed": [["Jupiter now passes your {jup_h} counted from the Moon, a quieter position, so growth comes through effort", "गुरु अभी चन्द्र से आपके {jup_h} में गोचर कर रहे हैं, जो शान्त स्थिति है, अतः उन्नति प्रयास से आती है"],
+              ["Jupiter's present transit, in the {jup_h} from your Moon, gives less outside help than usual", "चन्द्र से {jup_h} में गुरु का वर्तमान गोचर सामान्य से कम बाहरी सहायता देता है"],
+              ["With Jupiter in the {jup_h} from your Moon, rely more on your own planning for now", "चन्द्र से {jup_h} में गुरु के होने से अभी अपनी योजना पर अधिक भरोसा रखें"]]
+  },
+  "now_saturn": {
+    "good": [["Saturn's transit, in the {sat_h} from your Moon, helps steady work pay off", "चन्द्र से {sat_h} में शनि का गोचर निरन्तर काम का फल दिलाने में सहायक है"],
+             ["Saturn now sits in the {sat_h} from your Moon, one of its good positions", "शनि अभी चन्द्र से {sat_h} में हैं, जो उनकी अच्छी स्थितियों में से एक है"],
+             ["With Saturn in the {sat_h} from your Moon, discipline brings results", "चन्द्र से {sat_h} में शनि के होने से अनुशासन फल देता है"]],
+    "mixed": [["Saturn's transit, in the {sat_h} from your Moon, asks for patience and a steady pace", "चन्द्र से {sat_h} में शनि का गोचर धैर्य और स्थिर गति माँगता है"],
+              ["Saturn now sits in the {sat_h} from your Moon, so avoid shortcuts", "शनि अभी चन्द्र से {sat_h} में हैं, अतः छोटे रास्तों से बचें"],
+              ["With Saturn in the {sat_h} from your Moon, slow and careful wins", "चन्द्र से {sat_h} में शनि के होने से धीमा और सावधान चलना ही जीतता है"]]
+  },
+  "now_shani": {
+    "sade_sati": [["You are also in Sade Sati, Saturn's seven-and-a-half-year passage over your Moon, until {shani_end}, a time to keep routines firm and decisions careful", "आप {shani_end} तक साढ़े साती में भी हैं, यानी चन्द्र पर शनि का साढ़े सात वर्ष का गोचर, जो दिनचर्या दृढ़ और निर्णय सावधान रखने का समय है"],
+                  ["Sade Sati, Saturn's seven-and-a-half-year passage over your Moon, is running until {shani_end}; it rewards patience and plain hard work", "साढ़े साती, यानी चन्द्र पर शनि का साढ़े सात वर्ष का गोचर, {shani_end} तक चल रही है; यह धैर्य और सीधे परिश्रम का फल देती है"],
+                  ["Saturn's seven-and-a-half-year passage over your Moon, Sade Sati, lasts until {shani_end}, so pace yourself and avoid big risks", "चन्द्र पर शनि का साढ़े सात वर्ष का गोचर, साढ़े साती, {shani_end} तक है, अतः अपनी गति सँभालें और बड़े जोखिम से बचें"]],
+    "dhaiya": [["Saturn's two-and-a-half-year Dhaiya over your Moon runs until {shani_end}, a time for steady effort", "चन्द्र पर शनि की ढैया {shani_end} तक है, जो निरन्तर प्रयास का समय है"],
+               ["A Saturn Dhaiya, its two-and-a-half-year testing transit, runs until {shani_end}", "शनि की ढैया, यानी ढाई वर्ष का परीक्षा वाला गोचर, {shani_end} तक चल रही है"],
+               ["Until {shani_end}, Saturn's Dhaiya asks you to keep things simple and steady", "{shani_end} तक शनि की ढैया आपसे चीज़ों को सरल और स्थिर रखने को कहती है"]]
+  },
+  "now_do": {
+    "good": [["Use this stretch to start the things that matter to you", "इस समय का उपयोग उन कामों को शुरू करने में करें जो आपके लिए महत्वपूर्ण हैं"],
+             ["This is a good time to move on plans you have been holding back", "जिन योजनाओं को रोक रखा है, उन पर आगे बढ़ने का यह अच्छा समय है"],
+             ["Make the most of it: ask, apply, begin", "इसका पूरा लाभ लें: माँगें, आवेदन करें, आरम्भ करें"]],
+    "mixed": [["Use this stretch to finish what is half done before you start new things", "नए काम शुरू करने से पहले इस समय में अधूरे काम पूरे करें"],
+              ["Keep plans realistic and build step by step for now", "अभी योजनाएँ व्यावहारिक रखें और कदम-दर-कदम बनाएँ"],
+              ["Steady effort now sets up the better periods ahead", "अभी का निरन्तर प्रयास आगे की बेहतर अवधियों की नींव रखता है"]],
+    "hard": [["Keep commitments small and your routine firm until this passes", "इसके बीतने तक प्रतिबद्धताएँ छोटी और दिनचर्या दृढ़ रखें"],
+             ["Protect what you have and avoid big risks for now", "अभी जो है उसकी रक्षा करें और बड़े जोखिम से बचें"],
+             ["Patience now is not lost time; it prepares the next good phase", "अभी का धैर्य व्यर्थ समय नहीं है; यह अगले अच्छे दौर की तैयारी है"]]
+  },
+  "month": {
+    "good": [["{month}: a favourable month, with {focus} in focus", "{month}: अनुकूल महीना, {focus} पर ध्यान रहेगा"],
+             ["{month} looks good, and the spotlight is on {focus}", "{month} अच्छा दिखता है, और ध्यान {focus} पर है"],
+             ["{month}: supportive, especially for {focus}", "{month}: सहायक, विशेषकर {focus} के लिए"]],
+    "mixed": [["{month}: a mixed month, with {focus} in focus", "{month}: मिश्रित महीना, {focus} पर ध्यान रहेगा"],
+              ["{month} brings ups and downs, and the spotlight is on {focus}", "{month} में उतार-चढ़ाव हैं, और ध्यान {focus} पर है"],
+              ["{month}: average, with {focus} asking for attention", "{month}: सामान्य, {focus} ध्यान माँगते हैं"]],
+    "careful": [["{month}: a month for care, with {focus} in focus", "{month}: सावधानी का महीना, {focus} पर ध्यान रहेगा"],
+                ["{month} asks for patience, and the spotlight is on {focus}", "{month} धैर्य माँगता है, और ध्यान {focus} पर है"],
+                ["{month}: go slowly, especially with {focus}", "{month}: धीरे चलें, विशेषकर {focus} में"]]
+  },
+  "month_change": {
+    "good": [["{planet} moves into {sign}, your {h} from the Moon, which helps", "{planet} {sign} में, चन्द्र से आपके {h} में आते हैं, जो सहायक है"],
+             ["This month {planet} enters {sign}, a helpful {h} from your Moon", "इस महीने {planet} {sign} में प्रवेश करते हैं, जो चन्द्र से सहायक {h} है"],
+             ["{planet} changes sign to {sign}, your {h} from the Moon, a welcome shift", "{planet} राशि बदलकर {sign} में, चन्द्र से आपके {h} में आते हैं, जो स्वागत योग्य बदलाव है"]],
+    "mixed": [["{planet} moves into {sign}, your {h} from the Moon, which asks for patience", "{planet} {sign} में, चन्द्र से आपके {h} में आते हैं, जो धैर्य माँगता है"],
+              ["This month {planet} enters {sign}, the {h} from your Moon, a slower position", "इस महीने {planet} {sign} में प्रवेश करते हैं, जो चन्द्र से {h} है, एक धीमी स्थिति"],
+              ["{planet} changes sign to {sign}, your {h} from the Moon, so adjust plans calmly", "{planet} राशि बदलकर {sign} में, चन्द्र से आपके {h} में आते हैं, अतः योजनाएँ शान्ति से बदलें"]]
+  },
+  "month_tip": {
+    "good": [["Push forward on the matters of your {house}", "अपने {house} के विषयों में आगे बढ़ें"],
+             ["Start or ask for what you want in your {house} matters", "{house} के विषयों में जो चाहते हैं उसे आरम्भ करें या माँगें"],
+             ["A good month to act on your {house} plans", "{house} की योजनाओं पर काम करने का अच्छा महीना"]],
+    "mixed": [["Keep a steady pace with the matters of your {house}", "{house} के विषयों में स्थिर गति रखें"],
+              ["Finish pending work in your {house} matters", "{house} के अधूरे काम पूरे करें"],
+              ["Plan more than you push in your {house} matters", "{house} के विषयों में ज़ोर लगाने से अधिक योजना बनाएँ"]],
+    "careful": [["Avoid big new commitments in your {house} matters", "{house} के विषयों में बड़ी नई प्रतिबद्धताओं से बचें"],
+                ["Double-check decisions about your {house} matters", "{house} के विषयों के निर्णय दोबारा जाँचें"],
+                ["Rest well and keep your {house} matters simple", "अच्छा विश्राम करें और {house} के विषय सरल रखें"]]
+  },
+  "rating_label": {"good": ["Favourable", "अनुकूल"], "mixed": ["Mixed", "मिश्रित"], "careful": ["Take care", "सावधानी"]},
+  "gem_reason": {
+    "lagna_lord": ["{planet} rules your rising sign, so strengthening it supports you as a whole", "{planet} आपके लग्न के स्वामी हैं, अतः इन्हें बल देना आपको सम्पूर्ण रूप से सहारा देता है"],
+    "yogakaraka": ["{planet} rules both a pillar house and a house of fortune in your chart, the most helpful planet for your rising sign", "{planet} आपकी कुण्डली में केन्द्र और भाग्य दोनों भावों के स्वामी हैं, जो आपके लग्न के लिए सबसे सहायक ग्रह है"],
+    "lord5": ["{planet} rules your 5th house of intelligence and children and is well placed", "{planet} आपके बुद्धि और सन्तान के पंचम भाव के स्वामी हैं और अच्छी स्थिति में हैं"],
+    "lord9": ["{planet} rules your 9th house of fortune and is well placed", "{planet} आपके भाग्य के नवम भाव के स्वामी हैं और अच्छी स्थिति में हैं"]
+  },
+  "gem_extra": ["Blue Sapphire is traditionally tried for a few days first and taken off at once if anything feels wrong", "नीलम को परम्परा में पहले कुछ दिन परखा जाता है और कुछ भी ठीक न लगे तो तुरन्त उतार दिया जाता है"],
+  "gem_caution": ["Consult a qualified astrologer before wearing any gemstone, and buy only a natural, tested stone. A gemstone is a traditional support, not a guarantee, and it never replaces medical, legal or financial advice.", "कोई भी रत्न पहनने से पहले योग्य ज्योतिषी से परामर्श करें, और केवल प्राकृतिक, जाँचा हुआ रत्न ही लें। रत्न पारम्परिक सहारा है, गारंटी नहीं, और यह कभी भी चिकित्सकीय, कानूनी या आर्थिक सलाह का स्थान नहीं लेता।"],
+  "remedy_note": ["These remedies are tradition, chosen from the planets this report most often asks you to support. Do one steadily rather than many at once; none of them guarantees a result.", "ये उपाय परम्परा से हैं, उन ग्रहों के लिए चुने गए जिन्हें यह रिपोर्ट सबसे अधिक सहारा देने को कहती है। एक साथ अनेक के बजाय एक उपाय निरन्तर करें; कोई भी उपाय परिणाम की गारंटी नहीं देता।"],
+  "support_line": [["{planet} is named in {n} of your answers. Its day is {day}; give {charity} on that day and wear {colour} if you like", "{planet} आपके {n} उत्तरों में आते हैं। इनका दिन {day} है; उस दिन {charity} दान करें और चाहें तो {colour} रंग पहनें"],
+                   ["{n} of your answers point to {planet}. On {day}, a small gift of {charity} and a little {colour} in your clothes are the traditional support", "आपके {n} उत्तर {planet} की ओर संकेत करते हैं। {day} को {charity} का छोटा दान और वस्त्रों में थोड़ा {colour} रंग पारम्परिक सहारा है"],
+                   ["Support {planet}, which comes up in {n} answers: {day} is its day, {charity} its charity and {colour} its colour", "{planet} को सहारा दें, जो {n} उत्तरों में आते हैं: {day} इनका दिन है, {charity} इनका दान और {colour} इनका रंग"]],
+  "past_line": {
+    "good": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: a supportive time for {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} के लिए सहायक समय"],
+             ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: {areas} were likely to move forward", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} के आगे बढ़ने की सम्भावना थी"],
+             ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: a likely high point for {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} का सम्भावित ऊँचा समय"]],
+    "mixed": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: {areas} were active, with mixed results", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} सक्रिय रहे, मिश्रित फल के साथ"],
+              ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: a busy time around {areas}", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} के आस-पास व्यस्त समय"],
+              ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: {areas} took effort", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} में परिश्रम लगा"]],
+    "hard": [["{start} to {end} (age {a1}-{a2}), {md} period, {ad} sub-period: a testing time around {areas}", "{start} से {end} (आयु {a1}-{a2}), {md} महादशा, {ad} उप-अवधि: {areas} में परीक्षा का समय"],
+             ["{start} to {end} (age {a1}-{a2}), {md}/{ad}: {areas} likely asked for patience", "{start} से {end} (आयु {a1}-{a2}), {md}/{ad}: {areas} ने सम्भवतः धैर्य माँगा"],
+             ["{start} to {end} (age {a1}-{a2}), under {md} and {ad}: a likely low point for {areas}, later made up", "{start} से {end} (आयु {a1}-{a2}), {md} और {ad} के अधीन: {areas} का सम्भावित कठिन समय, जिसकी बाद में भरपाई हुई"]]
+  },
+  "teaser": [["The full report explains these {n} answers in plain words, with the periods to watch and a remedy for {planet}", "पूरी रिपोर्ट इन {n} उत्तरों को सरल शब्दों में, देखने योग्य अवधियों और {planet} के उपाय के साथ समझाती है"],
+             ["In the full PDF: why the chart says this, when it is most likely, and what to do, including a remedy for {planet}", "पूरी पीडीएफ़ में: कुण्डली ऐसा क्यों कहती है, कब सबसे सम्भावित है, और क्या करें, {planet} के उपाय सहित"],
+             ["The paid report gives each of these {n} answers in full, with timing and a traditional remedy for {planet}", "सशुल्क रिपोर्ट इन {n} उत्तरों में से हर एक को पूरा, समय और {planet} के पारम्परिक उपाय के साथ देती है"]]
+}

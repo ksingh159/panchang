@@ -130,6 +130,9 @@ FOCUS = {
     "foreign.travel": ["links", "d1_12th"], "foreign.work": ["links", "house:10"], "foreign.settle": ["links", "d1_12th"],
     "health.constitution": ["d1_1st", "lagna_lord"], "health.vitality": ["d1_1st", "lagna_lord", "moon", "sun"],
     "health.care": ["lords_6_8", "malefic_in_lagna", "d1_1st"],
+    "marriage.love": ["house:5", "d1_7th", "venus"], "marriage.spouse_work": ["house:4", "house:7"],
+    "marriage.direction": ["house:7"], "career.jobs": ["d1_10th", "lord10_strength"],
+    "career.exams": ["sun", "harsh_in_6th", "d1_10th"],
 }
 JUDGED_AS = {"marriage": "marriage", "career": "career", "business": "business", "wealth": "wealth",
              "rivals": "rivals", "property": "property", "children": "children", "education": "education",
@@ -464,7 +467,9 @@ def context(r, topic, q, lang):
            "md_end": str(md["end_date"].year) if md else str(r.now.year + 5),
            "ad": _pl(ad["planet"], lang) if ad else "", "year": str(r.now.year)}
     ctx["Area"] = _cap(ctx["area"])
-    windows = (r.windows.get(topic) or {}).get("kept") or []
+    windows = (q.get("facts") or {}).get("windows")
+    if windows is None:
+        windows = (r.windows.get(topic) or {}).get("kept") or []
     if topic == "dashas":
         windows = []
     ctx["_windows"] = windows
@@ -473,6 +478,8 @@ def context(r, topic, q, lang):
         if len(windows) > 1:
             ctx["w2"], ctx["w2_dasha"] = _window_text(windows[1], lang, r)
     for k, v in (q.get("facts") or {}).items():
+        if k == "windows":
+            continue
         if isinstance(v, tuple) or (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v)):
             ctx[k] = v[i]
         elif isinstance(v, str):
@@ -623,6 +630,9 @@ def paragraph(r, t, q):
         elif topic == "dashas" and ctx.get("next_ad"):
             tf = pick(r, qid, "timing", frames["timing_dasha_ad"])[i]
             tctx = {"next_ad": ctx["next_ad"], "next_start": ctx["next_start"], "do": do}
+        elif qid == "career.exams" and q.get("state") == "yes":
+            tf = pick(r, qid, "timing", frames["timing_years"])[i]
+            tctx = {"first": ctx["years"].split(",")[0].split(" ")[0], "do": do}
         elif is_when and len(wins) > 1:
             tf = pick(r, qid, "timing", frames["timing_after"])[i]
             tctx = {"win": ctx["w2"], "dasha": ctx["w2_dasha"], "do": do}
@@ -646,7 +656,9 @@ def paragraph(r, t, q):
         out = {k: v[:-1] + [_end(_cap(remedy_sentence(r, qid, meta_planet, k, compact=True)), k)]
                for k, v in out.items()}
     out = {k: " ".join(v) for k, v in out.items()}
-    cited_reason = None if (core.get("when") and (r.windows.get(topic) or {}).get("kept")) else reason
+    has_w = (q.get("facts") or {}).get("windows") if "windows" in (q.get("facts") or {}) else \
+        (r.windows.get(topic) or {}).get("kept")
+    cited_reason = None if (core.get("when") and has_w) else reason
     meta["cited"] = [dict(key=x["key"], contribution=x["contribution"], role=role)
                      for x, role in ((cited_reason, "strength" if pol == "+" else "weakness"), (favour, "strength"))
                      if x]
@@ -791,5 +803,5 @@ def guarantee_ok(sentence):
     """A sentence may mention a guarantee only to deny it."""
     if not re.search(r"guarant", sentence, re.I):
         return True
-    return bool(re.search(r"\b(not|no|never|nothing)\b[^.;]*guarant|guarant[^.;]*\bnot\b", sentence, re.I))
+    return bool(re.search(r"\b(not|no|never|nothing|none)\b[^.;]*guarant|guarant[^.;]*\bnot\b", sentence, re.I))
 BANNED_HI = ["मृत्यु", "मौत", "आयु कम", "निःसन्तान", "बाँझ", "तलाक निश्चित", "निश्चित रूप से"]

@@ -97,3 +97,13 @@ Measured on the long paragraph (`para`), which the PDF prints; the free page kee
 Checked by `CompositionTests`: 80-150 words in every answer, < 10% repeated sentences across the 8 charts, no cited
 reason pointing the wrong way, at most one technical term per sentence and always explained, Hindi for every
 fragment and no English left in Hindi paragraphs, banned words absent, every remedy disclaims a guarantee.
+
+## Phase 5 (new questions and sections, 29 Nov 2026)
+| Set | Answers/chart | Words per answer (avg / min / max) | Repeated sentences | Age-inappropriate | Wrongly removed | Unreconciled | PDF build (s) |
+|---|---|---|---|---|---|---|---|
+| all 8 | 46, 46, 46, 46, 59, 59, 51, 53 | 139.3 / 118 / 150 | 2.7% | 0 | 0 | 0 | en 24-30, hi 41-48 |
+
+New answers (young natives only, by life stage): love or arranged, the partner's work, the direction, job timing,
+government exam years. New PDF chapters: Your Top 10 Answers (chapter 1), Your Time Right Now and the Next 12
+Months, Your Past, Your Personal Remedies. Hindi PDF build time was 110-130 s after Phase 4 and is 41-48 s after the
+fast Hindi wrapper (`core/pdf/fastwrap.py`).

@@ -60,3 +60,41 @@ be reversed quickly.
     factor); if nothing is weak, the planet behind the main reason. Gemstones are never in paragraphs.
 18. **Health** uses its own vitality frames and never the word "promise"; the "banned words" test also forbids
     "divorce", "death", "lifespan", "diagnosis", disease names and "infertile/childless" anywhere in paragraphs.
+
+## Phase 5 (new sections)
+
+19. **Love vs arranged** (tradition, no single verse): love points for a 5th-7th lord link or exchange of houses,
+    Venus with Mars or the Moon, Rahu in the 5th or 7th; arranged points for the 7th lord with the 2nd/9th lords,
+    Jupiter or Saturn touching the 7th. A lead of 2 points decides; otherwise "both are open". Asked only when the
+    branch is first marriage or companionship (not for a married profile).
+20. **Partner's work** from the 4th house (the 10th counted from the 7th) and its lord, using the existing career
+    field table. **Direction** from the 7th sign's element (fire east, earth south, air west, water north) and the
+    7th lord's traditional direction; the text says to read it lightly.
+21. **Job timing** uses the 10th and 6th lords (with planets in the 10th, Saturn, Mercury) through the same
+    life-stage gate as the career windows; not asked at the legacy stage.
+22. **Government exam years**: years where the sub-period lord is the Sun, the 10th lord, the 6th lord or Jupiter for
+    at least 6 months, or 3 months with Jupiter transiting a kendra or trikona from the Lagna. Only ages 18-35
+    (common Indian exam age limits, with relaxations), only when age <= 33 or the profile says student/looking.
+    A year that is mostly over on the report date (from September) is not offered.
+23. **12-month forecast**: Gochara from the Moon sign (good houses as commonly taught; weights Jupiter/Saturn 2,
+    Rahu/Mars 1, Sun/Venus/Mercury 0.5; an unfavourable house counts minus half the weight) plus the month's
+    sub-period lord strength. Focus of each month = the house the Sun transits from the Lagna. No Phaladeepika
+    chapter is cited because the edition was not re-checked here (the plan asked to verify before citing).
+24. **Gemstones** only for the Lagna lord, a yogakaraka, and 5th/9th lords that do not also rule the 6th, 8th or 12th,
+    are not debilitated and not in a dusthana. Rahu and Ketu never get a stone. Blue Sapphire carries an extra
+    trial-period caution; every stone sits under a "consult a qualified astrologer before wearing" box.
+25. **Rudraksha left out**: the mukhi-to-planet mapping differs between sources and could not be verified offline.
+26. **Planets to support** on the remedies page are the three planets most often chosen as the remedy planet in the
+    answer paragraphs, with their beej mantra, day, colour and charity (tradition).
+27. **Your past** lists every sub-period since age 15 with the areas its planet rules and occupies and a tone from
+    the planet's strength; it is phrased as "likely" and invites the reader to check it against their life.
+28. **Top 10** front page: a priority list by age (under 40: marriage, career, exams, money, studies; 40+: the
+    current period, legacy, money, health, married life, children), first sentence of each paragraph without the
+    "In short," opener. It is chapter 1, so every later chapter number moved by one (the free page is unchanged).
+29. **Free page**: keeps the short answers and adds one teaser line per topic (count of answers and the remedy
+    planet). Paragraphs, forecast, past, remedies and Top 10 are only in the PDF.
+30. **Hindi PDF speed**: with the long paragraphs a Hindi PDF took 110-130 s (fpdf2's line breaking re-shapes the
+    whole line with HarfBuzz after every character). New `core/pdf/fastwrap.py` wraps Hindi text by cached word
+    widths and draws one cell per line, in the Devanagari font itself (with the Latin font first, a line starting
+    with digits drew them with the wrong font's glyphs). Hindi now builds in ~40-50 s. Hindi paragraphs are
+    left-aligned instead of justified. `book.py` was not changed (it holds the owner's uncommitted edits).

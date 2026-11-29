@@ -3066,3 +3066,129 @@ class CompositionTests(TestCase):
         import inspect
         from core.pdf import kundali_report
         self.assertIn('q.get("para")', inspect.getsource(kundali_report._chapter_answers))
+
+
+class ReportSectionsTests(TestCase):
+    """Phase 5: love vs arranged, the partner's work and direction, job timing, exam years, "Your time right now",
+    the 12-month forecast, the personal remedies page, "Your past" and the Top 10 front page. The free page keeps
+    the short answers plus a one-line teaser; the rest is in the paid PDF only."""
+
+    FAMOUS = CompositionTests.CHARTS
+    PROFILES = CompositionTests.PROFILES
+
+    def _full(self, key):
+        import pytz
+        from core.kundali_calculator import KundaliCalculator
+        from core.models import Kundali
+        from core.pdf import kundali_report
+        from core.utils.geo import localize_birth, timezone_for
+        from core.view_kundali import save_dashas_to_database
+        when, lat, lon, kind = self.FAMOUS[key]
+        tz = timezone_for(lat, lon)
+        local = localize_birth(datetime.strptime(when, "%Y-%m-%d %H:%M"), tz, lon)
+        d = KundaliCalculator(local, lat, lon, local.utcoffset().total_seconds() / 3600).calculate_all_data()
+        k = Kundali.objects.create(name=key, birth_date=local.replace(tzinfo=None), birth_place=key, birth_lat=lat,
+                                   birth_lon=lon, birth_timezone=tz, kundali_type=kind,
+                                   planetary_positions=d["d1_chart"], divisional_charts=d["divisional_charts"],
+                                   houses=d["houses"], ascendant=d["ascendant"], dashas=d["structured_dashas"],
+                                   **(self.PROFILES.get(key) or {}))
+        save_dashas_to_database(k, d["structured_dashas"])
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 11, 28, 12))
+        data = kundali_report.collect(k, now)
+        return kundali_report.life_answers(k, data, now), data, k
+
+    def _qids(self, life):
+        return {q.get("qid"): (t, q) for t in life["topics"] for q in t["qa"]}
+
+    def test_new_marriage_questions_follow_the_life_stage(self):
+        life, _, _ = self._full("t25")                       # single, 25
+        q = self._qids(life)
+        self.assertIn(q["marriage.love"][1]["state"], ("love", "arranged", "either"))
+        for qid in ("marriage.love", "marriage.spouse_work", "marriage.direction"):
+            self.assertIn("para", q[qid][1], qid)
+        married, _, _ = self._full("t33")                    # married: no "love or arranged" question
+        self.assertNotIn("marriage.love", self._qids(married))
+
+    def test_job_timing_and_exam_years(self):
+        life, _, _ = self._full("t25")
+        q = self._qids(life)
+        self.assertIn("career.jobs", q)
+        self.assertIn("career.exams", q)
+        years = q["career.exams"][1]["facts"].get("years")
+        if years:
+            for y in years[0].replace(" and ", ", ").split(", "):
+                self.assertGreaterEqual(int(y), 2027)       # 2026 is nearly over on the report date
+                self.assertGreaterEqual(int(y) - 2001, 18)
+        old, _, _ = self._full("amitabh")
+        self.assertNotIn("career.exams", self._qids(old))
+        self.assertNotIn("career.jobs", self._qids(old))     # legacy stage
+
+    def test_sections_are_complete_in_both_languages(self):
+        life, data, _ = self._full("t25")
+        sec = life["sections"]
+        self.assertEqual(len(sec["top10"]), 10)
+        for item in sec["top10"]:
+            self.assertTrue(item["a"][0] and item["a"][1], item["qid"])
+            self.assertRegex(item["a"][1], r"[ऀ-ॿ]")
+        en, hi = sec["now"]
+        self.assertIn(i18n_planet(data["current"]["md"]["planet"]), en)
+        self.assertRegex(hi, r"[ऀ-ॿ]")
+        self.assertEqual(len(sec["forecast"]), 12)
+        months = [(r["year"], r["month"]) for r in sec["forecast"]]
+        self.assertEqual(months[0], (2026, 11))
+        self.assertEqual(len(set(months)), 12)
+        for row in sec["forecast"]:
+            self.assertIn(row["rating"], ("good", "mixed", "careful"))
+            self.assertRegex(row["text"][1], r"[ऀ-ॿ]")
+        for row in sec["past"]:
+            self.assertGreaterEqual(row["age"][0], 15)
+            self.assertLessEqual(row["end"], datetime(2026, 11, 28, 12))
+
+    def test_gemstones_only_for_lagna_lord_yogakaraka_and_strong_benefics(self):
+        from core.interpret import sections
+        for key in ("diana", "jobs", "amitabh", "t25", "t45"):
+            life, _, _ = self._full(key)
+            rem = life["sections"]["remedies"]
+            self.assertIn("Consult a qualified astrologer", rem["caution"][0])
+            self.assertIn("not a guarantee", rem["caution"][0])
+            self.assertTrue(rem["gems"])
+            for g in rem["gems"]:
+                self.assertNotIn(g["planet"], ("Rahu", "Ketu"))
+                if g["planet"] == "Saturn":
+                    self.assertTrue(g["extra_caution"])
+            for row in rem["support"]:
+                self.assertIn(row["planet"], sections.BEEJ)
+
+    def test_safety_in_the_new_sections(self):
+        import re
+        from core.interpret.compose import BANNED_EN, guarantee_ok, sentences
+        for key in ("diana", "t25", "t45"):
+            life, _, _ = self._full(key)
+            sec = life["sections"]
+            texts = [sec["now"][0]] + [r["text"][0] for r in sec["forecast"]] + [r["text"][0] for r in sec["past"]]
+            texts += [r["line"][0] for r in sec["remedies"]["support"]] + [sec["remedies"]["caution"][0],
+                                                                         sec["remedies"]["note"][0]]
+            for text in texts:
+                text = re.sub(r"Cancer", "", text)
+                for pat in BANNED_EN:
+                    self.assertNotRegex(text, re.compile(pat, re.I))
+                for s in sentences(text):
+                    self.assertTrue(guarantee_ok(s), s)
+                self.assertNotIn("the the", text)
+
+    def test_free_page_shows_short_answers_and_a_teaser_only(self):
+        res = self.client.post("/kundali/generate", {"name": "Sample", "birth_date": "2000-05-15",
+                                                     "birth_time": "10:30", "lat": "25.3176", "lon": "82.9739",
+                                                     "timezone": "Asia/Kolkata", "kundali_type": "bride"})
+        page = self.client.get(res["Location"])
+        self.assertContains(page, 'class="muted teaser"')
+        html = page.content.decode()
+        self.assertNotIn("Your Top 10 Answers", html)
+        self.assertNotIn("The next 12 months", html)
+        self.assertNotIn("Mantra (108 times", html)
+        self.assertNotIn("main planetary period", html)       # no paragraph text on the free page
+
+
+def i18n_planet(p):
+    from core.pdf import i18n
+    return i18n.planet(p, "en")

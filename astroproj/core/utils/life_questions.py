@@ -344,6 +344,114 @@ def _upapada(r):
     return ul
 
 
+# Phase 5: love or arranged, the partner's work, the direction (all tradition; see docs/decisions.md)
+SIGN_DIRECTION = {"fire": pair("east", "पूर्व"), "earth": pair("south", "दक्षिण"), "air": pair("west", "पश्चिम"),
+                  "water": pair("north", "उत्तर")}
+PLANET_DIRECTION = {"Sun": pair("east", "पूर्व"), "Moon": pair("north-west", "उत्तर-पश्चिम"),
+                    "Mars": pair("south", "दक्षिण"), "Mercury": pair("north", "उत्तर"),
+                    "Jupiter": pair("north-east", "उत्तर-पूर्व"), "Venus": pair("south-east", "दक्षिण-पूर्व"),
+                    "Saturn": pair("west", "पश्चिम"), "Rahu": pair("south-west", "दक्षिण-पश्चिम"),
+                    "Ketu": pair("north-east", "उत्तर-पूर्व")}
+
+
+def love_or_arranged(r):
+    """(verdict, love points, arranged points, reasons): love when the 5th (romance) and 7th (marriage) are linked,
+    Venus meets Mars or the Moon, or Rahu sits in the 5th or 7th; arranged when the 7th lord links with the 2nd
+    (family) or 9th (tradition) or Jupiter or Saturn touches the 7th. Commonly taught; no single classical verse."""
+    l5, l7 = r.lord(5), r.lord(7)
+    love, arr, why = 0, 0, []
+    if l5 == l7 or r.ch.link(l5, l7):
+        love += 2
+        why.append(pair("the rulers of romance (5th) and marriage (7th) are linked", "प्रेम (पंचम) और विवाह (सप्तम) के स्वामी जुड़े हैं"))
+    if r.house_of(l5) == 7 or r.house_of(l7) == 5:
+        love += 2
+        why.append(pair("the ruler of one of the 5th and 7th houses sits in the other", "पंचम और सप्तम में से एक का स्वामी दूसरे में बैठा है"))
+    if r.signs["Venus"] in (r.signs["Mars"], r.signs["Moon"]):
+        love += 1
+        why.append(pair("Venus shares a sign with Mars or the Moon", "शुक्र मंगल या चन्द्र के साथ एक राशि में हैं"))
+    if r.house_of("Rahu") in (5, 7):
+        love += 1
+        why.append(pair("Rahu sits in the 5th or 7th house", "राहु पंचम या सप्तम भाव में हैं"))
+    if r.house_of(l7) in (2, 9) or r.house_of(r.lord(2)) == 7 or r.house_of(r.lord(9)) == 7:
+        arr += 2
+        why.append(pair("the ruler of marriage links with the houses of family and tradition (2nd, 9th)", "विवाह के स्वामी कुटुम्ब और परम्परा के भावों (द्वितीय, नवम) से जुड़े हैं"))
+    if "Jupiter" in r.occupants(7) or "Jupiter" in r.aspecting(7):
+        arr += 1
+        why.append(pair("Jupiter, the planet of tradition, touches the 7th house", "परम्परा के ग्रह गुरु सप्तम भाव को स्पर्श करते हैं"))
+    if "Saturn" in r.occupants(7) or "Saturn" in r.aspecting(7):
+        arr += 1
+        why.append(pair("Saturn touches the 7th house, which favours a considered choice", "शनि सप्तम भाव को स्पर्श करते हैं, जो सोच-समझकर चुनाव के अनुकूल है"))
+    verdict = "love" if love >= arr + 2 else "arranged" if arr >= love + 2 else "either"
+    return verdict, love, arr, why
+
+
+def _marriage_extra(r):
+    verdict, love, arr, why = love_or_arranged(r)
+    t = {"love": pair("a love marriage, or a match you choose yourself, is favoured",
+                      "प्रेम विवाह, या स्वयं चुना गया सम्बन्ध, अनुकूल है"),
+         "arranged": pair("an arranged marriage, or one your family helps with, is favoured",
+                          "परिवार द्वारा तय, या परिवार की सहायता से हुआ विवाह अनुकूल है"),
+         "either": pair("both are open: a match you choose that the family also blesses suits you best",
+                        "दोनों खुले हैं: स्वयं चुना गया और परिवार द्वारा आशीर्वादित सम्बन्ध सबसे अनुकूल है")}[verdict]
+    # the partner's work: the 10th from the 7th is the 4th house
+    l4 = r.lord(4)
+    work = [p for p in dict.fromkeys(r.occupants(4) + [l4]) if p in CAREER][:2]
+    s7 = r.sign_of_house(7)
+    d_sign, d_lord = SIGN_DIRECTION[ELEMENT[s7]], PLANET_DIRECTION[r.lord(7)]
+    qa = [
+        _qa("Love or arranged marriage?", "प्रेम विवाह या परिवार द्वारा तय?",
+            _cap(t[0]) + (f" ({_and([w[0] for w in why[:2]], 'en')})." if why else "."),
+            t[1] + (f" ({_and([w[1] for w in why[:2]], 'hi')})।" if why else "।")),
+        _qa("What might the partner do for a living?", "जीवनसाथी का कार्य क्या हो सकता है?",
+            f"Traditionally the 4th house (the 10th from the 7th) points to fields of {_pls(work, 'en')}: "
+            f"{CAREER[work[0]][0]}.",
+            f"परम्परा में चतुर्थ भाव (सप्तम से दशम) {_pls(work, 'hi')} के क्षेत्रों की ओर संकेत करता है: {CAREER[work[0]][1]}।"),
+        _qa("Which direction might the partner come from?", "जीवनसाथी किस दिशा से हो सकते हैं?",
+            f"Traditionally the {_sg(s7, 'en')} 7th house points {d_sign[0]}, and its ruler {_pl(r.lord(7), 'en')} "
+            f"{d_lord[0]}, from your birthplace.",
+            f"परम्परा में {_sg(s7, 'hi')} राशि का सप्तम भाव {d_sign[1]} और उसके स्वामी {_pl(r.lord(7), 'hi')} "
+            f"{d_lord[1]} दिशा की ओर संकेत करते हैं, आपके जन्मस्थान से।"),
+    ]
+    _tag(qa, {
+        "Love or arranged": ("marriage.love", verdict, {"why": pair(_and([w[0] for w in why[:2]], "en"),
+                                                                   _and([w[1] for w in why[:2]], "hi")) if why else None,
+                                                       "love_pts": love, "arr_pts": arr}),
+        "What might the partner do": ("marriage.spouse_work", "any", {"planets": pair(_pls(work, "en"), _pls(work, "hi")),
+                                                                     "fields": pair(CAREER[work[0]][0], CAREER[work[0]][1])}),
+        "Which direction": ("marriage.direction", "any", {"dir_sign": d_sign, "dir_lord": d_lord,
+                                                          "sign7": pair(_sg(s7, "en"), _sg(s7, "hi"))}),
+    })
+    return qa
+
+
+def exam_years(r, years=9, max_age=35, min_age=18):
+    """Years that favour government and competitive exams: the Antardasha lord is the Sun (government), the 10th
+    lord (status), the 6th lord (competition) or Jupiter for at least half the year, or for a quarter of it with
+    Jupiter transiting a kendra or trikona from the Lagna. Only up to age ``max_age`` (exam age limits)."""
+    from datetime import datetime as _dt
+    good = {"Sun", r.lord(10), r.lord(6), "Jupiter"}
+    out = []
+    first = r.now.year if r.now.month < 9 else r.now.year + 1      # a year that is mostly over is not offered
+    for y in range(first, first + years):
+        if r.birth and (y - r.birth.year) > max_age:
+            break
+        if r.birth and (y - r.birth.year) < min_age:
+            continue
+        months = 0
+        for m in range(1, 13):
+            d = _dt(y, m, 15)
+            for block in r.dashas:
+                for ad in block.get("antardashas") or []:
+                    if ad["start_date"] <= d < ad["end_date"] and ad["planet"] in good:
+                        months += 1
+        jd = swe.julday(y, 7, 1, 12.0)
+        j = int(swe.calc_ut(jd, swe.JUPITER, swe.FLG_SWIEPH | swe.FLG_SIDEREAL)[0][0] // 30)
+        jup_ok = _count(r.asc, j) in (1, 4, 5, 7, 9, 10)
+        if months >= 6 or (months >= 3 and jup_ok):
+            out.append(y)
+    return out[:4]
+
+
 def marriage(r):
     lord7 = r.lord(7)
     karakas = ["Venus"] + (["Jupiter"] if r.kind == "bride" else [])
@@ -496,6 +604,8 @@ def marriage(r):
             "Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"),
     ]
     best_dt = next((w["dt"] for w in windows if w.get("dt")), None)
+    if first_like or br == "companionship":                 # phase 5: three questions people ask before marrying
+        qa += _marriage_extra(r)
     _tag(qa, {
         when[0][0]: ("marriage.when", "window" if first else "none", {"dt": best_dt}),
         "Early, timely": ("marriage.pace", pace, {"delay": pair(_and([d[0] for d in delay], "en"),
@@ -569,6 +679,32 @@ CAREER = {
                  "तकनीक, विदेशी कम्पनियाँ, शोध, अपरम्परागत क्षेत्र"),
     "Ketu": pair("research, coding, healing, spiritual work", "शोध, कोडिंग, उपचार, आध्यात्मिक कार्य"),
 }
+
+
+def _career_extra(r, br, l10, occ10):
+    from ..interpret import stages
+    raw = r.periods([l10, r.lord(6)], occ10 + ["Saturn", "Mercury"], limit=3)
+    jobs = stages.gate("career", br, raw, r.birth) if r.gate else raw
+    jobs = sorted(jobs, key=lambda w: w["start"])[:3]
+    out = []
+    span = lambda w, lang: f"{_when(w['start'], lang)} - {_when(w['end'], lang)}"
+    out.append(_qa("When might a job change or a new job come?", "नौकरी में बदलाव या नई नौकरी कब?",
+                   ("Periods that support a new job or a change: " + "; ".join(span(w, "en") for w in jobs) + ".")
+                   if jobs else "No coming period links the planets of work strongly; change when you are ready.",
+                   ("नई नौकरी या बदलाव के लिए सहायक अवधियाँ: " + "; ".join(span(w, "hi") for w in jobs) + "।")
+                   if jobs else "कोई आने वाली अवधि काम के ग्रहों को प्रबलता से नहीं जोड़ती; तैयार होने पर बदलाव करें।"))
+    out[-1].update(qid="career.jobs", state="window" if jobs else "none", facts={"windows": jobs})
+    young = r.age is not None and r.age <= 33 or (r.profile or {}).get("occupation") in ("student", "looking")
+    if young:
+        ys = exam_years(r)
+        ytxt = pair(_and([str(y) for y in ys], "en"), _and([str(y) for y in ys], "hi"))
+        out.append(_qa("Which years favour government exams?", "सरकारी परीक्षाओं के लिए कौन-से वर्ष अनुकूल?",
+                       f"The years that most support government and competitive exams: {ytxt[0]}." if ys else
+                       "No year in the coming period stands out; steady preparation counts most.",
+                       f"सरकारी और प्रतियोगी परीक्षाओं के लिए सबसे सहायक वर्ष: {ytxt[1]}।" if ys else
+                       "आने वाले समय में कोई वर्ष विशेष नहीं; निरन्तर तैयारी सबसे महत्वपूर्ण है।"))
+        out[-1].update(qid="career.exams", state="yes" if ys else "none", facts={"years": ytxt if ys else None})
+    return out
 
 
 def career(r):
@@ -677,6 +813,8 @@ def career(r):
                         pair(f"The next period that supports a career step is {pt_en}.",
                              f"करियर के अगले कदम के लिए सहायक अवधि {pt_hi} है।"))}[br]
         qa.insert(1, _qa(when[0][0], when[0][1], *(when[1] if first else none)))
+    if br != "legacy":                                        # phase 5: job timing and exam years
+        qa += _career_extra(r, br, l10, occ10)
     yn = lambda b: "yes" if b else "no"
     leader_names = pair(_and([y['name'][0] for y in leader[:3]], 'en'), _and([y['name'][1] for y in leader[:3]], 'hi'))
     lead1 = {"yoga1": leader[0]["name"] if leader else None, "n_more": max(0, len(leader) - 1)}
@@ -1446,4 +1584,7 @@ def build(**ctx):
             t["qa"] = [q for q in t["qa"] if not q["q"][0].startswith(("When", "Any delay", "When to"))]
     from ..interpret import compose          # phase 4: the long paragraph of every answer, for the PDF
     compose.compose_all(r, topics)
-    return {"topics": topics, "personality": personality(r)}
+    out = {"topics": topics, "personality": personality(r), "_reading": r}
+    from ..interpret import sections         # phase 5: the free page's one-line teaser under each topic
+    sections.teasers(r, out)
+    return out

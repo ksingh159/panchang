@@ -461,13 +461,18 @@ def life_answers(k, data, now, gate=True):
             names.append((title[0] + (" (reduced)" if d.get("severity") == "low" else ""),
                           title[1] + (" (न्यून)" if d.get("severity") == "low" else "")))
     a = data["avakhada"]
-    return life_questions.build(
+    life = life_questions.build(
         signs=signs, lons=lons, asc=data["asc_sign"], asc_lon=data["asc_lon"], retro=retro, dashas=data["dashas"],
         birth=data["birth"], now=now, kind=getattr(k, "kundali_type", "groom"),
         mangal=(found.get("mangal") or {}).get("mangal"), yogas=data["yogas"], moon_nak=(a["nak"], a["pada"]),
         gana=a.get("gana"), birth_panchang=_birth_panchang(k, data["birth"]), dosha_names=names,
         profile=k.profile() if hasattr(k, "profile") else {}, gate=gate, asc_shift=lagna_shift(k),
         historical=data.get("historical"))
+    r = life.pop("_reading", None)
+    if r is not None and not data.get("historical"):
+        from ..interpret import sections            # phase 5: Top 10, time now, 12 months, remedies, the past
+        life["sections"] = sections.build(r, data, life, now)
+    return life
 
 
 HISTORICAL_LIKELY, HISTORICAL_CERTAIN = 125, 130     # years since birth
@@ -540,6 +545,24 @@ ANSWER_WORDS = {
 }
 
 
+def _para(pdf, lang, text, size=10, style="", color=INK, align="J"):
+    """Hindi goes through the fast wrapper (core/pdf/fastwrap.py: fpdf's own wrapping is quadratic for shaped
+    text); English keeps fpdf's justified multi_cell."""
+    if lang == "hi":
+        from . import fastwrap
+        fastwrap.para(pdf, text, size=size, style=style, color=color, ink=INK)
+    else:
+        pdf.para(text, size=size, style=style, color=color, align=align)
+
+
+def _bullets(pdf, lang, items, size=10, color=SAFFRON, indent=4):
+    if lang == "hi":
+        from . import fastwrap
+        fastwrap.bullets(pdf, items, size=size, color=color, indent=indent)
+    else:
+        pdf.bullets(items, size=size, color=color, indent=indent)
+
+
 def _chapter_answers(pdf, data, lang, number):
     """The customer questions, each with a short answer first and the planetary reasons after it."""
     pk = lambda pair: i18n.pick(pair, lang)
@@ -557,22 +580,121 @@ def _chapter_answers(pdf, data, lang, number):
         pdf.callout("", pk(t["summary"]), color=MAROON)
         for q in t["qa"]:
             pdf.need(14)
-            pdf.para(pk(q["q"]), size=10, style="B", color=MAROON, align="L")
-            pdf.para(pk(q.get("para") or q["a"]), size=9.8, align="L")     # phase 4: the full paragraph
+            _para(pdf, lang, pk(q["q"]), size=10, style="B", color=MAROON, align="L")
+            _para(pdf, lang, pk(q.get("para") or q["a"]), size=9.8, align="L")     # phase 4: the full paragraph
         if t["timing"]:
             pdf.need(14)
             pdf.h3(W["timing"])
-            pdf.bullets([pk(x) for x in t["timing"]], size=9.4, color=GREEN)
+            _bullets(pdf, lang, [pk(x) for x in t["timing"]], size=9.4, color=GREEN)
         if t["why"]:
             pdf.h3(W["why"])
-            pdf.bullets([pk(x) for x in t["why"]], size=8.6, color=MUTED)
+            _bullets(pdf, lang, [pk(x) for x in t["why"]], size=8.6, color=MUTED)
         if t["caveats"]:
             pdf.h3(W["keep"])
-            pdf.bullets([pk(x) for x in t["caveats"]], size=8.8, color=SAFFRON)
+            _bullets(pdf, lang, [pk(x) for x in t["caveats"]], size=8.8, color=SAFFRON)
         if t["reference"]:
-            pdf.para(W["basis"] + ": " + " ".join(pk(x) for x in t["reference"]), size=8, style="I", color=MUTED,
+            _para(pdf, lang, W["basis"] + ": " + " ".join(pk(x) for x in t["reference"]), size=8, style="I", color=MUTED,
                      align="L")
         pdf.ln(2)
+
+
+SECTION_WORDS = {
+    "en": {"top10": "Your Top 10 Answers", "now": "Your Time Right Now and the Next 12 Months",
+           "past": "Your Past, Read from the Chart", "remedies": "Your Personal Remedies",
+           "top10_intro": "The ten answers that matter most at your stage of life, each in one sentence. The full "
+                          "answer, with its reasons, timing and remedy, is in chapter 4.",
+           "now_intro": "Where you stand in the planetary periods today, and what each of the coming twelve months "
+                        "looks like. Months are read from the transits counted from your Moon sign (the commonly "
+                        "taught Gochara rule) together with the sub-period running in that month.",
+           "months": "The next 12 months", "past_intro": "Each sub-period since you were 15, with the areas of life "
+                     "its planet rules and occupies. Use it to check the chart against your own life: where the "
+                     "themes match, the timing ahead is more likely to fit too. Past periods are read from the same "
+                     "rules as the future ones; nothing here judges what happened.",
+           "rem_intro": "Remedies chosen for your chart, from tradition. They support your own effort; none of them "
+                        "guarantees a result.",
+           "gems": "Gemstones (only for the planets that suit your rising sign)", "support": "Planets to support",
+           "mantra": "Mantra (108 times on its day)", "wear": "Wear", "no_gems": "No gemstone is suggested."},
+    "hi": {"top10": "आपके 10 प्रमुख उत्तर", "now": "आपका वर्तमान समय और आने वाले 12 महीने",
+           "past": "आपका अतीत, कुण्डली से", "remedies": "आपके व्यक्तिगत उपाय",
+           "top10_intro": "आपके जीवन के इस चरण में सबसे महत्वपूर्ण दस उत्तर, हर एक एक वाक्य में। कारण, समय और उपाय सहित "
+                          "पूरा उत्तर अध्याय 4 में है।",
+           "now_intro": "आज आप ग्रह-दशाओं में कहाँ हैं, और आने वाला हर महीना कैसा दिखता है। महीने आपकी चन्द्र राशि से गिने "
+                        "गए गोचर (प्रचलित गोचर नियम) और उस महीने की उप-अवधि से पढ़े गए हैं।",
+           "months": "आने वाले 12 महीने", "past_intro": "15 वर्ष की आयु से हर उप-अवधि, उसके ग्रह के स्वामित्व और स्थिति "
+                     "वाले जीवन-क्षेत्रों के साथ। इससे कुण्डली को अपने जीवन से मिलाकर देखें: जहाँ विषय मेल खाते हैं, वहाँ आगे का "
+                     "समय भी अधिक सटीक बैठने की सम्भावना है। अतीत की अवधियाँ उन्हीं नियमों से पढ़ी गई हैं; यहाँ किसी घटना का "
+                     "मूल्यांकन नहीं है।",
+           "rem_intro": "आपकी कुण्डली के लिए चुने गए पारम्परिक उपाय। ये आपके प्रयास को सहारा देते हैं; कोई भी परिणाम की "
+                        "गारंटी नहीं देता।",
+           "gems": "रत्न (केवल आपके लग्न के अनुकूल ग्रहों के लिए)", "support": "सहारा देने योग्य ग्रह",
+           "mantra": "मन्त्र (उसके दिन 108 बार)", "wear": "धारण", "no_gems": "कोई रत्न सुझाया नहीं गया।"},
+}
+
+
+def _chapter_top10(pdf, data, lang, number):
+    sec = data["life"].get("sections") or {}
+    W = SECTION_WORDS[lang]
+    pdf.chapter(number, W["top10"], W["top10_intro"])
+    for n, item in enumerate(sec.get("top10") or [], 1):
+        pdf.need(16)
+        _para(pdf, lang, f"{n}. " + i18n.pick(item["q"], lang), size=10.5, style="B", color=MAROON, align="L")
+        _para(pdf, lang, i18n.pick(item["a"], lang), size=9.8, align="L")
+
+
+def _chapter_now(pdf, data, lang, number):
+    sec = data["life"].get("sections") or {}
+    W = SECTION_WORDS[lang]
+    pdf.chapter(number, W["now"], W["now_intro"])
+    if sec.get("now"):
+        pdf.callout("", i18n.pick(sec["now"], lang), color=MAROON)
+    pdf.h2(W["months"])
+    colour = {"good": GREEN, "mixed": SAFFRON, "careful": MAROON}
+    for row in sec.get("forecast") or []:
+        pdf.need(14)
+        _para(pdf, lang, i18n.pick(row["label"], lang), size=8.6, style="B", color=colour[row["rating"]], align="L")
+        _para(pdf, lang, i18n.pick(row["text"], lang), size=9.6, align="L")
+
+
+def _chapter_past(pdf, data, lang, number):
+    sec = data["life"].get("sections") or {}
+    W = SECTION_WORDS[lang]
+    pdf.chapter(number, W["past"], W["past_intro"])
+    md = None
+    for row in sec.get("past") or []:
+        if row["md"] != md:
+            md = row["md"]
+            pdf.need(16)
+            pdf.h3(f"{i18n.planet(md, lang)} {'Mahadasha' if lang == 'en' else 'महादशा'}")
+        _bullets(pdf, lang, [i18n.pick(row["text"], lang)], size=9.2,
+                    color={"good": GREEN, "mixed": SAFFRON, "hard": MAROON}[row["tone"]])
+
+
+def _chapter_remedies(pdf, data, lang, number):
+    sec = (data["life"].get("sections") or {}).get("remedies") or {}
+    W = SECTION_WORDS[lang]
+    pdf.chapter(number, W["remedies"], W["rem_intro"])
+    pdf.h2(W["gems"])
+    if sec.get("gems"):
+        for g in sec["gems"]:
+            pdf.need(18)
+            _para(pdf, lang, f"{i18n.pick(g['gem'], lang)} ({i18n.planet(g['planet'], lang)})", size=10.2, style="B",
+                     color=MAROON, align="L")
+            _para(pdf, lang, i18n.pick(g["why"], lang) + ("." if lang == "en" else "।") + f" {W['wear']}: "
+                     + i18n.pick(g["wear"], lang) + ("." if lang == "en" else "।"), size=9.6, align="L")
+            if g.get("extra_caution"):
+                _para(pdf, lang, i18n.pick(g["extra_caution"], lang) + ("." if lang == "en" else "।"), size=9, style="I",
+                         color=MAROON, align="L")
+    else:
+        _para(pdf, lang, W["no_gems"], size=9.6, align="L")
+    pdf.callout("", i18n.pick(sec.get("caution") or ("", ""), lang), color=MAROON)
+    pdf.h2(W["support"])
+    for row in sec.get("support") or []:
+        pdf.need(18)
+        _para(pdf, lang, i18n.planet(row["planet"], lang), size=10.2, style="B", color=MAROON, align="L")
+        _para(pdf, lang, i18n.pick(row["line"], lang) + ("." if lang == "en" else "।"), size=9.6, align="L")
+        _para(pdf, lang, f"{W['mantra']}: " + i18n.pick(row["mantra"], lang), size=9.4, style="I", color=SAFFRON, align="L")
+    if sec.get("note"):
+        _para(pdf, lang, i18n.pick(sec["note"], lang), size=8.8, style="I", color=MUTED, align="L")
 
 
 def _month_key(k):
@@ -581,9 +703,9 @@ def _month_key(k):
     return "amanta_month" if getattr(profile, "month_system", "") == "amanta" else "purnimanta_month"
 
 
-def _chapter_birth(pdf, k, data, lang):
+def _chapter_birth(pdf, k, data, lang, number=1):
     L = lambda key: i18n.w(key, lang)
-    pdf.chapter(1, L("ch_birth"))
+    pdf.chapter(number, L("ch_birth"))
     b = data["birth"]
     pdf.kv_table([
         (L("name"), k.name),
@@ -1188,25 +1310,34 @@ def build(k, *, lang, licensee, email, order_ref, now=None):
         f"{i18n.nakshatra(data['avakhada']['nak'], lang)}",
     ], images=["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"])
     pdf.contents_page()
-    _chapter_birth(pdf, k, data, lang)
+    sections = data["life"].get("sections")
+    n = 1
+    if sections:                                    # phase 5: the ten answers that matter most, first
+        _chapter_top10(pdf, data, lang, number=n)
+        n += 1
+    _chapter_birth(pdf, k, data, lang, number=n)
     if data["historical"]:
         pdf.callout("Historical chart" if lang == "en" else "ऐतिहासिक कुण्डली",
                     i18n.pick(HISTORICAL_TEXT[data["historical"]], lang), color=MAROON)
     # For the customer first: who you are and the questions people ask; the pandit's technical chapters after.
-    _chapter_you(pdf, data, lang, number=2)
-    _chapter_answers(pdf, data, lang, number=3)
-    _chapter_planets(pdf, data, lang, number=4)
-    _chapter_lagna(pdf, data, lang, number=5)
-    _chapter_yoga(pdf, data, lang, number=6)
-    _chapter_dosha(pdf, data, lang, number=7)
-    _chapter_dasha(pdf, data, lang, number=8)
-    _chapter_transit(pdf, data, lang, now, number=9)
-    _chapter_shani(pdf, k, data, lang, number=10)
-    _chapter_vargas(pdf, data, lang, number=11)     # divisional charts last
+    chapters = [lambda m: _chapter_you(pdf, data, lang, number=m), lambda m: _chapter_answers(pdf, data, lang, number=m)]
+    if sections:
+        chapters += [lambda m: _chapter_now(pdf, data, lang, number=m),
+                     lambda m: _chapter_past(pdf, data, lang, number=m),
+                     lambda m: _chapter_remedies(pdf, data, lang, number=m)]
+    chapters += [lambda m: _chapter_planets(pdf, data, lang, number=m), lambda m: _chapter_lagna(pdf, data, lang, number=m),
+                 lambda m: _chapter_yoga(pdf, data, lang, number=m), lambda m: _chapter_dosha(pdf, data, lang, number=m),
+                 lambda m: _chapter_dasha(pdf, data, lang, number=m),
+                 lambda m: _chapter_transit(pdf, data, lang, now, number=m),
+                 lambda m: _chapter_shani(pdf, k, data, lang, number=m),
+                 lambda m: _chapter_vargas(pdf, data, lang, number=m)]     # divisional charts last
+    for ch in chapters:
+        n += 1
+        ch(n)
     pdf.font(10)
     notes_h = sum(len(pdf.multi_cell(pdf.body_w - 5, 5.3, n, dry_run=True, output="LINES")) * 5.3 + 1.6
                   for n in NOTES[lang])
-    pdf.chapter(12, i18n.w("ch_notes", lang), min_space=notes_h + 75)   # the notes and colophon stay together
+    pdf.chapter(n + 1, i18n.w("ch_notes", lang), min_space=notes_h + 75)   # the notes and colophon stay together
     pdf.bullets(NOTES[lang], size=10)
     pdf.colophon()
     raw = bytes(pdf.output())
