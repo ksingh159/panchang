@@ -20,6 +20,8 @@ from . import i18n
 
 FONT_DIR = Path(__file__).resolve().parent.parent / "data" / "fonts"
 PLANET_IMG = Path(settings.BASE_DIR) / "static" / "planets"
+LOGO_IMG = Path(settings.BASE_DIR) / "static" / "brand" / "pdf-cover-logo-1800w.png"   # transparent, sits on PAPER
+HEADER_LOGO_IMG = Path(settings.BASE_DIR) / "static" / "brand" / "pdf-page-header-logo.png"   # 482 x 160, about 3:1
 
 # Palette: deep maroon and saffron on warm paper
 INK = (43, 33, 28)
@@ -135,7 +137,12 @@ class Book(FPDF):
         self.set_y(10)
         self.font(8)
         self.set_text_color(*MUTED)
-        self.cell(self.body_w / 2, 5, self.running_title.upper() if self.lang == "en" else self.running_title)
+        logo_w = 0
+        if HEADER_LOGO_IMG.exists():   # the small brand logo at the left of the running head
+            info = self.image(str(HEADER_LOGO_IMG), x=self.l_margin, y=9.6, h=5.4)
+            logo_w = info.rendered_width + 2.5
+            self.set_xy(self.l_margin + logo_w, 10)
+        self.cell(self.body_w / 2 - logo_w, 5, self.running_title.upper() if self.lang == "en" else self.running_title)
         self.cell(self.body_w / 2, 5, self.chapter_name, align="R", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
         self.set_draw_color(*GOLD)
         self.set_line_width(0.4)
@@ -208,17 +215,23 @@ class Book(FPDF):
         for cx, cy in ((13, 13), (self.w - 13, 13), (13, self.h - 13), (self.w - 13, self.h - 13)):
             self.set_fill_color(*SAFFRON)
             self.circle(cx, cy, 1.6, style="F")
-        # planet medallions across the top
+        # site logo at the top, planet medallions beneath it
+        top = 34
+        if LOGO_IMG.exists():
+            logo_w = 80    # the full logo (elephant over the name and slogan) is about 1.63:1
+            info = self.image(str(LOGO_IMG), x=(self.w - logo_w) / 2, y=20, w=logo_w)
+            top = 20 + info.rendered_height + 4
         imgs = [i for i in (planet_image(n) for n in images) if i]
         if imgs:
-            size = 15
-            gap = 4
+            size = 12
+            gap = 3.5
             total = len(imgs) * size + (len(imgs) - 1) * gap
             x = (self.w - total) / 2
             for path in imgs:
-                self.image(path, x=x, y=34, w=size, h=size)
+                self.image(path, x=x, y=top, w=size, h=size)
                 x += size + gap
-        self.set_y(64)
+            top += size
+        self.set_y(max(64, top + 6))
         self.font(11)
         self.set_text_color(*SAFFRON)
         self.cell(0, 6, "॥ श्री गणेशाय नमः ॥", align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
@@ -242,6 +255,10 @@ class Book(FPDF):
         self.font(11)
         for line in lines:
             self.multi_cell(0, 6.5, line, align="C", new_x=XPos.LMARGIN, new_y=YPos.NEXT)
+        # the bottom block sits inside the bottom margin: without this the last line (the tagline) broke onto an
+        # otherwise blank page 2
+        auto, b_margin = self.auto_page_break, self.b_margin
+        self.set_auto_page_break(False)
         self.set_y(-52)
         self.ornament(self.w / 2, self.get_y())
         self.ln(6)
@@ -258,6 +275,7 @@ class Book(FPDF):
         self.set_text_color(*GOLD)
         self.cell(0, 5, self.t("tagline"), align="C")
         self.set_text_color(*INK)
+        self.set_auto_page_break(auto, b_margin)
 
     def ornament(self, cx, cy, width=50):
         self.set_draw_color(*GOLD)

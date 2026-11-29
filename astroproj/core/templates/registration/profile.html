@@ -58,7 +58,7 @@
     .page-header h2 {
         font-size: 32px;
         margin-bottom: 8px;
-        color: #8b4513;
+        color: var(--vp-maroon);
     }
 
     .page-header p {
@@ -105,7 +105,7 @@
     .card-title {
         font-size: 20px;
         font-weight: 600;
-        color: #8b4513;
+        color: var(--vp-maroon);
         display: flex;
         align-items: center;
         gap: 8px;
@@ -162,7 +162,7 @@
     .form-label {
         display: block;
         margin-bottom: 8px;
-        color: #8b4513;
+        color: var(--vp-maroon);
         font-weight: 600;
         font-size: 14px;
     }
@@ -179,15 +179,15 @@
 
     .form-input:focus {
         outline: none;
-        border-color: #d2691e;
-        box-shadow: 0 0 0 3px rgba(210, 105, 30, 0.1);
+        border-color: var(--vp-saffron);
+        box-shadow: 0 0 0 3px rgba(238, 140, 48, 0.1);
     }
 
     /* Grid and flex children default to min-width:auto, so date/time and number inputs
        (which have a wide intrinsic size) pushed past the card edge. Let them shrink. */
     .card, .profile-grid > *, .form-row > *, .form-group { min-width: 0; }
     .form-input { max-width: 100%; min-width: 0; }
-    .form-hint { display: block; margin-top: 6px; color: #777; font-size: 12.5px; line-height: 1.45; }
+    .form-hint { display: block; margin-top: 6px; color: #666; font-size: 12.5px; line-height: 1.45; }
 
     .form-row {
         display: grid;
@@ -213,7 +213,7 @@
         left: 0;
         right: 0;
         background: white;
-        border: 2px solid #d2691e;
+        border: 2px solid var(--vp-saffron);
         border-top: none;
         border-radius: 0 0 8px 8px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
@@ -253,7 +253,7 @@
     .btn-primary {
         width: 100%;
         padding: 14px;
-        background: linear-gradient(135deg, #8b4513, #d2691e);
+        background: var(--vp-maroon);
         color: white;
         border: none;
         border-radius: 8px;
@@ -261,12 +261,12 @@
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
-        box-shadow: 0 2px 8px rgba(139, 69, 19, 0.3);
+        box-shadow: 0 2px 8px rgba(139, 26, 43, 0.3);
     }
 
     .btn-primary:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.4);
+        box-shadow: 0 4px 12px rgba(139, 26, 43, 0.4);
     }
 
     .btn-primary:active {
@@ -294,7 +294,7 @@
     /* Section Divider */
     .section-divider {
         height: 2px;
-        background: linear-gradient(to right, transparent, #d2691e, transparent);
+        background: linear-gradient(to right, transparent, var(--vp-saffron), transparent);
         margin: 32px 0;
     }
 </style>

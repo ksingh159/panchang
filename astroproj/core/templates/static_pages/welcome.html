@@ -4,16 +4,17 @@
 {% block meta_description %}{% translate "Free Hindu panchang for your city: festivals and vrats by Kashi rules, every grahan on a live globe with sutak, shubh muhurat, seasonal aahaar, baby names by nakshatra, kundali and gochar." %}{% endblock %}
 {% block extra_css %}
 <style>
-  .lp { --ink:#3b2410; --muted:#6d5a48; --brand:#8b4513; --accent:#d2691e; --soft:#fff7ee; --line:#f0e2d2;
+  .lp { --ink:#3b2410; --muted:#6d5a48; --brand:var(--vp-maroon); --accent:var(--vp-saffron); --soft:#fff7ee; --line:#f0e2d2;
         max-width:1180px; margin:0 auto; padding:0 16px 56px; color:var(--ink); }
   .lp h1 { font-size:clamp(30px,4.6vw,52px); line-height:1.08; margin:0 0 14px; color:var(--brand); letter-spacing:-.015em; }
   .lp h2 { font-size:clamp(24px,3vw,34px); line-height:1.15; margin:0 0 10px; color:var(--brand); letter-spacing:-.01em; }
   .lp .sub { color:var(--muted); font-size:18px; line-height:1.55; max-width:56ch; margin:0 0 22px; }
   .lp-btns { display:flex; flex-wrap:wrap; gap:12px; }
   .lp-btn { display:inline-block; padding:13px 22px; border-radius:10px; font-weight:600; text-decoration:none;
-            background:linear-gradient(135deg,var(--brand),var(--accent)); color:#fff; }
-  .lp-btn.ghost { background:#fff; color:var(--brand); border:2px solid var(--line); }
-  .lp-btn:hover { filter:brightness(1.06); }
+            background:var(--brand); color:#fff; }
+  .lp-btn.ghost { background:var(--vp-cream); color:var(--brand); border:2px solid var(--brand); }
+  .lp-btn:hover { background:var(--vp-saffron); color:var(--vp-ink); }
+  .lp-btn.ghost:hover { background:#fff; color:var(--brand); }
 
   /* hero */
   .lp-hero { text-align:center; padding:44px 0 8px; }
@@ -43,7 +44,7 @@
   .lp-globe:hover img { transform:scale(1.02); }
   .lp-globe span { display:inline-block; margin-top:14px; font-size:14px; font-weight:600; color:var(--brand); }
   .lp-feature { text-align:center; margin-top:56px; }
-  .lp-feature .kicker { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:8px; }
+  .lp-feature .kicker { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--brand); margin-bottom:8px; }
   .lp-feature p { color:var(--muted); font-size:17px; line-height:1.55; max-width:60ch; margin:0 auto 16px; }
   .lp-feature .lp-chips { justify-content:center; }
   .lp-feature .lp-btn { display:inline-block; }
@@ -55,7 +56,7 @@
   .lp-row { display:grid; grid-template-columns:1fr 1.35fr; gap:44px; align-items:center; margin-top:88px; }
   .lp-row.flip { grid-template-columns:1.35fr 1fr; }
   .lp-row.flip .txt { order:2; }
-  .lp-row .kicker { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--accent); margin-bottom:8px; }
+  .lp-row .kicker { font-size:13px; font-weight:700; text-transform:uppercase; letter-spacing:.09em; color:var(--brand); margin-bottom:8px; }
   .lp-row p { color:var(--muted); font-size:17px; line-height:1.55; margin:0 0 16px; }
   .lp-chips { display:flex; flex-wrap:wrap; gap:8px; margin:0 0 20px; padding:0; list-style:none; }
   .lp-chips li { font-size:14px; background:#fff; border:1px solid var(--line); border-radius:8px; padding:6px 11px; }

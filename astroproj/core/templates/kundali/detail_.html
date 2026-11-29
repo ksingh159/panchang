@@ -6,21 +6,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="stylesheet" href="{% static 'css/kundali.css' %}">
 <style>
+:root { --vp-maroon: #8B1A2B; --vp-saffron: #EE8C30; --vp-cream: #FBF7EE; --vp-gold: #F0C882; --vp-ink: #3C281E; }
 body{margin:0;font-family:Arial,sans-serif;background:#f5f1e9;color:#333;font-size:14px;}
 .container{max-width:1200px;margin:20px auto;background:white;padding:20px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,0.1);}
-.kundali-header{text-align:center;background:linear-gradient(135deg,#8b4513,#d2691e);color:white;padding:15px;border-radius:8px;margin-bottom:20px;}
+.kundali-header{text-align:center;background:var(--vp-maroon);color:white;padding:15px;border-radius:8px;margin-bottom:20px;}
 .kundali-header h1{margin:0 0 10px 0;font-size:20px;}
 .kundali-header p{margin:5px 0;font-size:14px;}
 .chart-section{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;}
-.chart-container{background:#fffaf0;border:2px solid #8b4513;border-radius:8px;padding:15px;min-width:400px;flex:1;display:flex;flex-direction:column;align-items:center;}
+.chart-container{background:#fffaf0;border:2px solid var(--vp-maroon);border-radius:8px;padding:15px;min-width:400px;flex:1;display:flex;flex-direction:column;align-items:center;}
 .chart-controls{margin-bottom:15px;display:flex;gap:10px;align-items:center;}
-.chart-controls select{padding:5px 10px;border:1px solid #8b4513;border-radius:4px;background:white;}
+.chart-controls select{padding:5px 10px;border:1px solid var(--vp-maroon);border-radius:4px;background:white;}
 #kundaliSvg{background:#fffaf0;display:block;max-width:500px;height:auto;}
-.planet-info{background:#f8f0e0;border:1px solid #d2691e;border-radius:8px;padding:15px;flex:1;min-width:300px;}
-.planet-info h2{color:#8b4513;margin-top:0;font-size:16px;}
+.planet-info{background:#f8f0e0;border:1px solid var(--vp-saffron);border-radius:8px;padding:15px;flex:1;min-width:300px;}
+.planet-info h2{color:var(--vp-maroon);margin-top:0;font-size:16px;}
 .tabs{display:flex;gap:10px;margin-top:20px;}
 .tab{padding:8px 16px;background:#f0f0f0;border-radius:6px;cursor:pointer;}
-.tab.active{background:#8b4513;color:white;}
+.tab.active{background:var(--vp-maroon);color:white;}
 .tab-content{margin-top:10px;display:none;}
 .tab-content.active{display:block;}
 
@@ -45,7 +46,7 @@ body{margin:0;font-family:Arial,sans-serif;background:#f5f1e9;color:#333;font-si
 .planet-venus{color:#ff69b4 !important;}
 .planet-saturn{color:#808080 !important;}
 .planet-rahu{color:#000 !important;}
-.planet-ketu{color:#8b4513 !important;}
+.planet-ketu{color:var(--vp-maroon) !important;}
 </style>
 </head>
 <body>
@@ -242,7 +243,7 @@ const message = document.createElementNS("http://www.w3.org/2000/svg", "text");
 message.setAttribute("x", center);
 message.setAttribute("y", center);
 message.setAttribute("text-anchor", "middle");
-message.setAttribute("fill", "#8b4513");
+message.setAttribute("fill", "#8B1A2B");
 message.setAttribute("font-size", "16");
 message.textContent = "Navamsa chart data not calculated";
 svg.appendChild(message);
@@ -286,7 +287,7 @@ outerRect.setAttribute("y", center - outer);
 outerRect.setAttribute("width", outer * 2);
 outerRect.setAttribute("height", outer * 2);
 outerRect.setAttribute("fill", "none");
-outerRect.setAttribute("stroke", "#8b4513");
+outerRect.setAttribute("stroke", "#8B1A2B");
 outerRect.setAttribute("stroke-width", "2");
 svg.appendChild(outerRect);
 
@@ -296,7 +297,7 @@ innerRect.setAttribute("y", center - inner);
 innerRect.setAttribute("width", inner * 2);
 innerRect.setAttribute("height", inner * 2);
 innerRect.setAttribute("fill", "none");
-innerRect.setAttribute("stroke", "#8b4513");
+innerRect.setAttribute("stroke", "#8B1A2B");
 innerRect.setAttribute("stroke-width", "2");
 innerRect.setAttribute("transform", `rotate(45 ${center} ${center})`);
 svg.appendChild(innerRect);
@@ -306,7 +307,7 @@ diag1.setAttribute("x1", center - outer);
 diag1.setAttribute("y1", center - outer);
 diag1.setAttribute("x2", center + outer);
 diag1.setAttribute("y2", center + outer);
-diag1.setAttribute("stroke", "#8b4513");
+diag1.setAttribute("stroke", "#8B1A2B");
 diag1.setAttribute("stroke-width", "1");
 svg.appendChild(diag1);
 
@@ -315,7 +316,7 @@ diag2.setAttribute("x1", center + outer);
 diag2.setAttribute("y1", center - outer);
 diag2.setAttribute("x2", center - outer);
 diag2.setAttribute("y2", center + outer);
-diag2.setAttribute("stroke", "#8b4513");
+diag2.setAttribute("stroke", "#8B1A2B");
 diag2.setAttribute("stroke-width", "1");
 svg.appendChild(diag2);
 
@@ -331,7 +332,7 @@ number.setAttribute("y", pos.y);
 number.setAttribute("text-anchor", "middle");
 number.setAttribute("font-size", "14");
 number.setAttribute("font-weight", "bold");
-number.setAttribute("fill", "#8b4513");
+number.setAttribute("fill", "#8B1A2B");
 number.textContent = i;
 svg.appendChild(number);
 
@@ -341,7 +342,7 @@ sign.setAttribute("x", pos.signPos.x);
 sign.setAttribute("y", pos.signPos.y);
 sign.setAttribute("text-anchor", "middle");
 sign.setAttribute("font-size", "10");
-sign.setAttribute("fill", "#d2691e");
+sign.setAttribute("fill", "#8B1A2B");
 sign.textContent = zodiacSigns[houseSigns[i]] || '';
 svg.appendChild(sign);
 }
@@ -390,7 +391,7 @@ title.setAttribute("y", 25);
 title.setAttribute("text-anchor", "middle");
 title.setAttribute("font-size", "14");
 title.setAttribute("font-weight", "bold");
-title.setAttribute("fill", "#8b4513");
+title.setAttribute("fill", "#8B1A2B");
 title.textContent = chartType === 'lagna' ? 'Lagna Chart (Rashi)' : 
 chartType === 'navamsa' ? 'D9 Chart (Navamsa)' : 'Moon Chart';
 svg.appendChild(title);

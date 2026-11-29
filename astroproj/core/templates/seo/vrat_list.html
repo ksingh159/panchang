@@ -27,10 +27,10 @@
   .vrat .vrow { background:#fff; border:1px solid #ecdfca; border-left:5px solid #e0a800; border-radius:8px; padding:10px 14px; }
   .vrat .vrow.past { opacity:.6; border-left-color:#d9c3a0; }
   .vrat .vrow.today, .vrat .vrow.next { background:#fff4d6; box-shadow:0 0 0 2px #e0a800; }
-  .vrat .vdate { font-weight:700; color:#6b3410; font-size:16px; }
+  .vrat .vdate { font-weight:700; color: var(--vp-maroon); font-size:16px; }
   .vrat .vname { font-weight:600; margin:2px 0 4px; }
   .vrat .vmeta { color:#555; font-size:13px; line-height:1.6; }
-  .vrat .vmeta b { color:#6b3410; font-weight:600; }
+  .vrat .vmeta b { color: var(--vp-maroon); font-weight:600; }
 </style>
 <div class="pg vrat">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'vrat_hub' %}">{% if hindi %}व्रत कैलेंडर{% else %}Vrat calendar{% endif %}</a> › {{ name }} {{ year }}</div>

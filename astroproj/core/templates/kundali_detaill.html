@@ -7,12 +7,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="{% static 'css/kundali.css' %}">
     <style>
+:root { --vp-maroon: #8B1A2B; --vp-saffron: #EE8C30; --vp-cream: #FBF7EE; --vp-gold: #F0C882; --vp-ink: #3C281E; }
         /* Global Styles */
         body { margin:0; font-family:Arial,sans-serif; background:#f5f1e9; color:#333; font-size:14px; }
         .container { max-width:1200px; margin:20px auto; background:white; padding:20px; border-radius:10px; box-shadow:0 2px 10px rgba(0,0,0,0.1); }
         
         /* Header Styles */
-        .main-header { background:linear-gradient(135deg,#8b4513,#d2691e); color:white; padding:15px 0; }
+        .main-header { background:var(--vp-maroon); color:white; padding:15px 0; }
         .header-content { max-width:1200px; margin:0 auto; padding:0 20px; display:flex; justify-content:space-between; align-items:center; }
         .logo { font-size:24px; font-weight:bold; }
         .nav-links { display:flex; gap:20px; }
@@ -24,25 +25,25 @@
         .footer-content { max-width:1200px; margin:0 auto; padding:0 20px; }
         
         /* Kundali Header */
-        .kundali-header { text-align:center; background:linear-gradient(135deg,#8b4513,#d2691e); color:white; padding:15px; border-radius:8px; margin-bottom:20px; }
+        .kundali-header { text-align:center; background:var(--vp-maroon); color:white; padding:15px; border-radius:8px; margin-bottom:20px; }
         .kundali-header h1 { margin:0 0 10px 0; font-size:20px; }
         .kundali-header p { margin:5px 0; font-size:14px; }
         
         /* Chart Section */
         .chart-section { display:flex; flex-wrap:wrap; gap:20px; justify-content:center; }
-        .chart-container { background:#fffaf0; border:2px solid #8b4513; border-radius:8px; padding:15px; min-width:400px; flex:1; display:flex; flex-direction:column; align-items:center; }
+        .chart-container { background:#fffaf0; border:2px solid var(--vp-maroon); border-radius:8px; padding:15px; min-width:400px; flex:1; display:flex; flex-direction:column; align-items:center; }
         .chart-controls { margin-bottom:15px; display:flex; gap:10px; align-items:center; }
-        .chart-controls select { padding:5px 10px; border:1px solid #8b4513; border-radius:4px; background:white; }
+        .chart-controls select { padding:5px 10px; border:1px solid var(--vp-maroon); border-radius:4px; background:white; }
         #kundaliSvg { background:#fffaf0; display:block; max-width:500px; height:auto; }
         
         /* Planet Info */
-        .planet-info { background:#f8f0e0; border:1px solid #d2691e; border-radius:8px; padding:15px; flex:1; min-width:300px; }
-        .planet-info h2 { color:#8b4513; margin-top:0; font-size:16px; }
+        .planet-info { background:#f8f0e0; border:1px solid var(--vp-saffron); border-radius:8px; padding:15px; flex:1; min-width:300px; }
+        .planet-info h2 { color:var(--vp-maroon); margin-top:0; font-size:16px; }
         
         /* Tabs */
         .tabs { display:flex; gap:10px; margin-top:20px; }
         .tab { padding:8px 16px; background:#f0f0f0; border-radius:6px; cursor:pointer; }
-        .tab.active { background:#8b4513; color:white; }
+        .tab.active { background:var(--vp-maroon); color:white; }
         .tab-content { margin-top:10px; display:none; }
         .tab-content.active { display:block; }
         
@@ -61,12 +62,12 @@
         /* Saved Kundali List */
         .saved-kundali-section { margin-top:30px; padding:20px; background:#f8f0e0; border-radius:8px; }
         .saved-kundali-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:15px; margin-top:15px; }
-        .kundali-card { background:white; padding:15px; border-radius:6px; border-left:4px solid #8b4513; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
-        .kundali-card h4 { margin:0 0 8px 0; color:#8b4513; }
+        .kundali-card { background:white; padding:15px; border-radius:6px; border-left:4px solid var(--vp-maroon); box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+        .kundali-card h4 { margin:0 0 8px 0; color:var(--vp-maroon); }
         .kundali-card p { margin:4px 0; font-size:12px; color:#666; }
         .kundali-actions { margin-top:10px; display:flex; gap:10px; }
         .btn { padding:6px 12px; border:none; border-radius:4px; cursor:pointer; text-decoration:none; font-size:12px; display:inline-block; }
-        .btn-primary { background:#8b4513; color:white; }
+        .btn-primary { background:var(--vp-maroon); color:white; }
         .btn-secondary { background:#6c757d; color:white; }
         
         /* Planet Colors */
@@ -78,7 +79,7 @@
         .planet-venus { color:#ff69b4 !important; }
         .planet-saturn { color:#808080 !important; }
         .planet-rahu { color:#000 !important; }
-        .planet-ketu { color:#8b4513 !important; }
+        .planet-ketu { color:var(--vp-maroon) !important; }
     </style>
 </head>
 <body>
@@ -185,7 +186,7 @@
 
         <!-- Saved Kundali List Section -->
         <div class="saved-kundali-section">
-            <h2 style="color:#8b4513; margin-top:0;">📚 Your Saved Kundalis</h2>
+            <h2 style="color:var(--vp-maroon); margin-top:0;">📚 Your Saved Kundalis</h2>
             
             {% if user_kundalis %}
                 <div class="saved-kundali-grid">
@@ -204,7 +205,7 @@
                     {% endfor %}
                 </div>
             {% else %}
-                <p>No saved kundalis found. <a href="{% url 'create_kundali' %}" style="color:#8b4513;">Create your first kundali</a></p>
+                <p>No saved kundalis found. <a href="{% url 'create_kundali' %}" style="color:var(--vp-maroon);">Create your first kundali</a></p>
             {% endif %}
             
             <div style="text-align:center; margin-top:20px;">
@@ -219,9 +220,9 @@
             <p>&copy; {% now "Y" %} {{ SITE_NAME }} - Ancient Wisdom, Modern Insights</p>
             <p>Explore the cosmic influences on your life through Vedic astrology</p>
             <div style="margin-top:10px;">
-                <a href="#" style="color:#d2691e; margin:0 10px;">Privacy Policy</a>
-                <a href="#" style="color:#d2691e; margin:0 10px;">Terms of Service</a>
-                <a href="#" style="color:#d2691e; margin:0 10px;">Contact Us</a>
+                <a href="#" style="color:var(--vp-maroon); margin:0 10px;">Privacy Policy</a>
+                <a href="#" style="color:var(--vp-maroon); margin:0 10px;">Terms of Service</a>
+                <a href="#" style="color:var(--vp-maroon); margin:0 10px;">Contact Us</a>
             </div>
         </div>
     </footer>
@@ -432,10 +433,10 @@
             };
 
             // Draw chart framework
-            createRect(center-outer, center-outer, outer*2, outer*2, "#8b4513", "none");
-            createRect(center-inner, center-inner, inner*2, inner*2, "#8b4513", "none", 45);
-            createLine(center-outer, center-outer, center+outer, center+outer, "#8b4513");
-            createLine(center+outer, center-outer, center-outer, center+outer, "#8b4513");
+            createRect(center-outer, center-outer, outer*2, outer*2, "#8B1A2B", "none");
+            createRect(center-inner, center-inner, inner*2, inner*2, "#8B1A2B", "none", 45);
+            createLine(center-outer, center-outer, center+outer, center+outer, "#8B1A2B");
+            createLine(center+outer, center-outer, center-outer, center+outer, "#8B1A2B");
 
             // Draw house numbers and zodiac signs
             for(let i = 1; i <= 12; i++){
@@ -448,7 +449,7 @@
                 num.setAttribute("text-anchor", "middle");
                 num.setAttribute("font-size", "14"); 
                 num.setAttribute("font-weight", "bold"); 
-                num.setAttribute("fill", "#8b4513"); 
+                num.setAttribute("fill", "#8B1A2B"); 
                 num.textContent = i;
                 svg.appendChild(num);
                 
@@ -459,7 +460,7 @@
                 sign.setAttribute("y", pos.y - 18); 
                 sign.setAttribute("text-anchor", "middle");
                 sign.setAttribute("font-size", "10"); 
-                sign.setAttribute("fill", "#d2691e");
+                sign.setAttribute("fill", "#8B1A2B");
                 sign.setAttribute("font-weight", "bold");
                 sign.textContent = signText;
                 svg.appendChild(sign);
@@ -530,7 +531,7 @@
             title.setAttribute("text-anchor", "middle");
             title.setAttribute("font-size", "14"); 
             title.setAttribute("font-weight", "bold"); 
-            title.setAttribute("fill", "#8b4513");
+            title.setAttribute("fill", "#8B1A2B");
             title.textContent = `${selectedChartType.toUpperCase()} Chart - Asc: ${ascendantSign} ${ascendantDegree.toFixed(2)}°`;
             svg.appendChild(title);
         }

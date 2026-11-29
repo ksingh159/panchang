@@ -110,7 +110,7 @@
       if (d3.geoDistance(city, [-rotation[0], -rotation[1]]) < 1.5) {
         const [x, y] = projection(city);
         ctx.beginPath(); ctx.arc(x, y, 4.5, 0, 2 * Math.PI); ctx.fillStyle = '#fff'; ctx.fill();
-        ctx.strokeStyle = '#d2691e'; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = '#EE8C30'; ctx.lineWidth = 2; ctx.stroke();
       }
 
       const halo = ctx.createRadialGradient(c, c, r * .96, c, c, r);

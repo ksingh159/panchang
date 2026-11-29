@@ -7,7 +7,7 @@
 {% block content %}
 {% if 'kundali' in next or 'transits' in next %}<div class="auth-stage">{% include 'partials/kundali_teaser.html' %}{% endif %}
 <div class="content-section auth-card" style="max-width: 400px; margin: 50px auto;">
-    <h2 style="text-align: center; color: #8b4513; margin-bottom: 12px;">{% blocktranslate trimmed %}Login to {{ SITE_NAME }}{% endblocktranslate %}</h2>
+    <h2 style="text-align: center; color: var(--vp-maroon); margin-bottom: 12px;">{% blocktranslate trimmed %}Login to {{ SITE_NAME }}{% endblocktranslate %}</h2>
     {% if 'kundali' in next or 'transits' in next %}<p style="text-align:center;color:#666;margin-bottom:20px">{% translate "Sign in free to create and save your own kundali." %}</p>{% endif %}
     
     {% if form.errors %}
@@ -20,16 +20,16 @@
         {% csrf_token %}
         
         <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 5px; color: #8b4513; font-weight: bold;">{% translate "Email:" %}</label>
-            <input type="email" name="username" autocomplete="email" style="width: 100%; padding: 10px; border: 2px solid #d2691e; border-radius: 5px;" required>
+            <label style="display: block; margin-bottom: 5px; color: var(--vp-maroon); font-weight: bold;">{% translate "Email:" %}</label>
+            <input type="email" name="username" autocomplete="email" style="width: 100%; padding: 10px; border: 2px solid var(--vp-saffron); border-radius: 5px;" required>
         </div>
         
         <div style="margin-bottom: 20px;">
-            <label style="display: block; margin-bottom: 5px; color: #8b4513; font-weight: bold;">{% translate "Password:" %}</label>
-            <input type="password" name="password" autocomplete="current-password" style="width: 100%; padding: 10px; border: 2px solid #d2691e; border-radius: 5px;" required>
+            <label style="display: block; margin-bottom: 5px; color: var(--vp-maroon); font-weight: bold;">{% translate "Password:" %}</label>
+            <input type="password" name="password" autocomplete="current-password" style="width: 100%; padding: 10px; border: 2px solid var(--vp-saffron); border-radius: 5px;" required>
         </div>
         
-        <button type="submit" style="width: 100%; padding: 12px; background: linear-gradient(135deg, #8b4513, #d2691e); color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
+        <button type="submit" style="width: 100%; padding: 12px; background: var(--vp-maroon); color: white; border: none; border-radius: 5px; font-size: 16px; cursor: pointer;">
             {% translate "Login" %}
         </button>
         
@@ -42,7 +42,7 @@
     </div>
 
     <div style="text-align: center; margin-top: 20px;">
-        <p>{% translate "Don't have an account?" %} <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" style="color: #d2691e;">{% translate "Register here" %}</a></p>
+        <p>{% translate "Don't have an account?" %} <a href="{% url 'register' %}{% if next %}?next={{ next|urlencode }}{% endif %}" style="color: var(--vp-maroon);">{% translate "Register here" %}</a></p>
     </div>
 </div>
 {% if 'kundali' in next or 'transits' in next %}</div>{% endif %}

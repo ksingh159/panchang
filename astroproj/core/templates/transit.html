@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Astrological Transit Chart</title>
     <style>
+:root { --vp-maroon: #8B1A2B; --vp-saffron: #EE8C30; --vp-cream: #FBF7EE; --vp-gold: #F0C882; --vp-ink: #3C281E; }
         /* Global Styles */
         * {
             margin: 0;
@@ -22,7 +23,7 @@
 
         /* Top Navigation Bar */
         .top-nav {
-            background: linear-gradient(135deg, #8b4513, #d2691e);
+            background: var(--vp-maroon);
             color: white;
             padding: 10px 0;
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
@@ -75,7 +76,7 @@
         /* Main Navigation */
         .main-nav {
             background: white;
-            border-bottom: 2px solid #d2691e;
+            border-bottom: 2px solid var(--vp-saffron);
             box-shadow: 0 2px 5px rgba(0,0,0,0.05);
         }
 
@@ -97,7 +98,7 @@
         .nav-links li a {
             display: block;
             padding: 15px 20px;
-            color: #8b4513;
+            color: var(--vp-maroon);
             text-decoration: none;
             font-weight: 500;
             transition: all 0.3s;
@@ -106,7 +107,7 @@
 
         .nav-links li a:hover,
         .nav-links li a.active {
-            color: #d2691e;
+            color: var(--vp-maroon);
             background: #fffaf0;
         }
 
@@ -117,7 +118,7 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: #d2691e;
+            background: var(--vp-maroon);
         }
 
         .mobile-menu-btn {
@@ -125,7 +126,7 @@
             background: none;
             border: none;
             font-size: 24px;
-            color: #8b4513;
+            color: var(--vp-maroon);
             cursor: pointer;
         }
 
@@ -138,7 +139,7 @@
 
         /* Hero Section */
         .hero {
-            background: linear-gradient(135deg, #8b4513, #d2691e);
+            background: var(--vp-maroon);
             color: white;
             padding: 20px 30px;
             border-radius: 10px;
@@ -169,10 +170,10 @@
         }
 
         .content-section h2 {
-            color: #8b4513;
+            color: var(--vp-maroon);
             font-size: 22px;
             margin-bottom: 20px;
-            border-bottom: 2px solid #d2691e;
+            border-bottom: 2px solid var(--vp-saffron);
             padding-bottom: 10px;
         }
 
@@ -198,12 +199,12 @@
         }
 
         .tab:hover {
-            color: #8b4513;
+            color: var(--vp-maroon);
         }
 
         .tab.active {
-            color: #8b4513;
-            border-bottom-color: #d2691e;
+            color: var(--vp-maroon);
+            border-bottom-color: var(--vp-saffron);
         }
 
         .tab-content {
@@ -232,10 +233,10 @@
 
         .chart-controls select {
             padding: 8px 15px;
-            border: 2px solid #d2691e;
+            border: 2px solid var(--vp-saffron);
             border-radius: 5px;
             background: white;
-            color: #8b4513;
+            color: var(--vp-maroon);
             font-weight: 500;
         }
 
@@ -250,7 +251,7 @@
             display: block;
             background: white;
             border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+            box-shadow: 0 4px 12px rgba(139, 26, 43, 0.2);
         }
 
         .legend {
@@ -283,7 +284,7 @@
 
         /* Footer */
         .footer {
-            background: linear-gradient(135deg, #8b4513, #d2691e);
+            background: var(--vp-maroon);
             color: white;
             padding: 30px 20px 20px;
             margin-top: 40px;
@@ -633,11 +634,11 @@
             drawZodiacWheel();
             
             // Draw concentric circles
-            drawCircle(outerRadius, '#8b4513', 2);
-            drawCircle(transitRadius, '#d2691e', 1.5);
-            drawCircle(natalRadius, '#d2691e', 1.5);
-            drawCircle(zodiacRadius, '#8b4513', 2);
-            drawCircle(innerRadius, '#8b4513', 2);
+            drawCircle(outerRadius, '#8B1A2B', 2);
+            drawCircle(transitRadius, '#EE8C30', 1.5);
+            drawCircle(natalRadius, '#EE8C30', 1.5);
+            drawCircle(zodiacRadius, '#8B1A2B', 2);
+            drawCircle(innerRadius, '#8B1A2B', 2);
             
             // Draw radial lines (12 divisions)
             drawRadialLines();
@@ -674,7 +675,7 @@
                           centerY + innerRadius * Math.sin(angle));
                 ctx.lineTo(centerX + outerRadius * Math.cos(angle),
                           centerY + outerRadius * Math.sin(angle));
-                ctx.strokeStyle = '#d2691e';
+                ctx.strokeStyle = '#EE8C30';
                 ctx.lineWidth = 1;
                 ctx.stroke();
             }
@@ -707,7 +708,7 @@
                 const x = centerX + radius * Math.cos(angle);
                 const y = centerY + radius * Math.sin(angle);
                 
-                ctx.fillStyle = '#8b4513';
+                ctx.fillStyle = '#8B1A2B';
                 ctx.fillText(zodiacSigns[i], x, y);
                 
                 // Draw sign name
@@ -722,7 +723,7 @@
         
         function drawHouseNumbers() {
             ctx.font = 'bold 16px Arial';
-            ctx.fillStyle = '#8b4513';
+            ctx.fillStyle = '#8B1A2B';
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             

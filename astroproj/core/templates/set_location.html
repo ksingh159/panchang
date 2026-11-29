@@ -3,7 +3,7 @@
 {% block content %}
 <div class="container" style="max-width: 600px; margin: 50px auto;">
     <div class="card">
-        <h2 style="color: #8b4513; margin-bottom: 20px;">Set Your Location</h2>
+        <h2 style="color: var(--vp-maroon); margin-bottom: 20px;">Set Your Location</h2>
         <form method="POST">
             {% csrf_token %}
             <div style="margin-bottom: 15px;">
@@ -30,7 +30,7 @@
                     <!-- Add more timezones as needed -->
                 </select>
             </div>
-            <button type="submit" style="background: #8b4513; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+            <button type="submit" style="background: var(--vp-maroon); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
                 Save Preferences
             </button>
         </form>

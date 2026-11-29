@@ -109,10 +109,10 @@
 
     .dropdown-selected {
         padding: 10px 15px;
-        border: 2px solid #d2691e;
+        border: 2px solid var(--vp-saffron);
         border-radius: 5px;
         background: white;
-        color: #8b4513;
+        color: var(--vp-maroon);
         font-weight: 500;
         cursor: pointer;
         display: flex;
@@ -128,7 +128,7 @@
 
     .dropdown-arrow {
         font-size: 10px;
-        color: #8b4513;
+        color: var(--vp-maroon);
         transition: transform 0.3s;
         margin-left: 10px;
     }
@@ -357,12 +357,12 @@
     }
 
     .tab:hover {
-        color: #8b4513;
+        color: var(--vp-maroon);
     }
 
     .tab.active {
-        color: #8b4513;
-        border-bottom-color: #d2691e;
+        color: var(--vp-maroon);
+        border-bottom-color: var(--vp-saffron);
     }
 
     .tab-content {
@@ -390,10 +390,10 @@
 
     .chart-controls select {
         padding: 8px 15px;
-        border: 2px solid #d2691e;
+        border: 2px solid var(--vp-saffron);
         border-radius: 5px;
         background: white;
-        color: #8b4513;
+        color: var(--vp-maroon);
         font-weight: 500;
     }
 
@@ -408,7 +408,7 @@
         display: block;
         background: white;
         border-radius: 10px;
-        box-shadow: 0 4px 12px rgba(139, 69, 19, 0.2);
+        box-shadow: 0 4px 12px rgba(139, 26, 43, 0.2);
     }
 
     .legend {
@@ -438,7 +438,7 @@
     #chartCanvas { width: 100%; max-width: 900px; height: auto; }
     .detail-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 14px; }
     .detail-summary div { background: linear-gradient(135deg, #fff8ec, #fdf0dc); border: 1px solid #ecdfca; border-radius: 10px; padding: 12px 14px; }
-    .detail-summary span { display: block; font-size: 12px; color: #8b4513; text-transform: uppercase; letter-spacing: .06em; }
+    .detail-summary span { display: block; font-size: 12px; color: var(--vp-maroon); text-transform: uppercase; letter-spacing: .06em; }
     .detail-summary strong { display: block; font-size: 16px; color: #5a2d0c; }
     .detail-summary em { font-size: 13px; color: #777; font-style: normal; }
     .contact-list { background: #eef4fb; border-left: 4px solid #3498db; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; font-size: 14px; }
@@ -451,7 +451,7 @@
     .house-tile.kendra { background: #fff5dc; border: 2px solid #c98a00; }
     .house-no { position: absolute; left: 10px; top: 10px; width: 24px; height: 24px; line-height: 24px; text-align: center; border-radius: 50%; background: #e9dcc6; font-weight: 700; font-size: 12px; }
     .kendra .house-no { background: #c98a00; color: #fff; }
-    .house-sign { color: #8b4513; font-weight: 600; font-size: 13px; margin-bottom: 4px; }
+    .house-sign { color: var(--vp-maroon); font-weight: 600; font-size: 13px; margin-bottom: 4px; }
     @media (max-width: 720px) { .legend { gap: 12px; } .custom-dropdown { width: 100%; max-width: 300px; } .content-section { padding: 14px; } }
     
     /* Table styles for planetary details */
@@ -466,7 +466,7 @@
     }
 
     .planetary-table th {
-        background: #8b4513;
+        background: var(--vp-maroon);
         color: white;
         padding: 12px 15px;
         text-align: left;
@@ -508,13 +508,13 @@
 
     .zodiac-sign {
         font-weight: 500;
-        color: #8b4513;
+        color: var(--vp-maroon);
     }
     /* Planet Tooltip Styles */
     .planet-tooltip {
         position: absolute;
         background: rgba(255, 255, 255, 0.95);
-        border: 2px solid #8b4513;
+        border: 2px solid var(--vp-maroon);
         border-radius: 8px;
         padding: 12px;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
@@ -527,7 +527,7 @@
 
     .planet-tooltip h4 {
         margin: 0 0 8px 0;
-        color: #8b4513;
+        color: var(--vp-maroon);
         font-size: 16px;
         border-bottom: 1px solid #e0e0e0;
         padding-bottom: 4px;
@@ -551,7 +551,7 @@
     }
 
     .planet-tooltip .planet-detail .value {
-        color: #8b4513;
+        color: var(--vp-maroon);
         font-weight: 500;
     }
 
@@ -718,16 +718,16 @@
             ctx.font = 'bold 24px Arial';
             ctx.fillStyle = '#2c3e50';
             ctx.fillText(sign.symbol, config.center_x + (r - 12) * Math.cos(mid), config.center_y + (r - 12) * Math.sin(mid));
-            place(r + 24, sgn(sign.name), 'bold 11px Arial', '#8b4513');
+            place(r + 24, sgn(sign.name), 'bold 11px Arial', '#8B1A2B');
         }
     }
 
     function drawCircles() {
         const c = config;
-        drawCircle(c.center_x, c.center_y, c.outer_radius, '#8b4513', 2.5);
+        drawCircle(c.center_x, c.center_y, c.outer_radius, '#8B1A2B', 2.5);
         drawCircle(c.center_x, c.center_y, c.natal_radius, '#a08a6a', 1.2);
-        drawCircle(c.center_x, c.center_y, c.zodiac_radius, '#8b4513', 2);
-        drawCircle(c.center_x, c.center_y, c.inner_radius, '#8b4513', 2);
+        drawCircle(c.center_x, c.center_y, c.zodiac_radius, '#8B1A2B', 2);
+        drawCircle(c.center_x, c.center_y, c.inner_radius, '#8B1A2B', 2);
         for (let i = 0; i < 12; i++) {           // kendra outlines go on top of their neighbours
             if (![1, 4, 7, 10].includes(houseOfSign(i))) continue;
             const [a0, a1] = signAngles(i);
@@ -818,13 +818,13 @@
         ctx.lineTo(cx - config.zodiac_radius, cy);
         ctx.moveTo(cx + config.zodiac_radius, cy);
         ctx.lineTo(cx + r, cy);
-        ctx.strokeStyle = '#8b4513';
+        ctx.strokeStyle = '#8B1A2B';
         ctx.lineWidth = 2;
         ctx.stroke();
         if (!chartData.selected_kundali_id) return;
         const asc = chartData.ascendant || 0;
         ctx.font = 'bold 13px "Segoe UI", Arial, sans-serif';
-        ctx.fillStyle = '#8b4513';
+        ctx.fillStyle = '#8B1A2B';
         ctx.textBaseline = 'middle';
         ctx.textAlign = 'right';
         ctx.fillText(`${TL.asc} ${sgn(chartData.signs[asc].name)}`, cx - r - 8, cy);
@@ -1130,7 +1130,7 @@
                 <thead><tr><th>${TL.graha}</th><th>${TL.natal}</th><th>${TL.transit_today}</th><th>${TL.from_lagna}</th><th>${TL.from_moon}</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table></div>
-            <h3 style="color:#8b4513;margin:20px 0 8px">${TL.houses_note}</h3>
+            <h3 style="color:var(--vp-maroon);margin:20px 0 8px">${TL.houses_note}</h3>
             <div class="house-grid">${houses}</div>`;
     }
 

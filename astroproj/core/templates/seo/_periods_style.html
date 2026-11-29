@@ -7,13 +7,13 @@
   .periods .prow.k-good { border-left-color:#2e8b57; }
   .periods .prow.k-neutral { border-left-color:#d4a017; }
   .periods .prow.k-avoid { border-left-color:#c0392b; }
-  .periods .ptime { font-weight:700; color:#6b3410; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .periods .ptime { font-weight:700; color: var(--vp-maroon); white-space:nowrap; font-variant-numeric:tabular-nums; }
   .periods .pname { font-weight:600; }
   .periods .pgood { grid-column:1 / -1; color:#555; font-size:13px; line-height:1.5; }
   .periods .prow.now { background:#fff4d6; box-shadow:0 0 0 2px #e0a800; }
   .periods .prow.now .ptime::after { content:" ● {{ T.now|pick }}"; color:#b8860b; font-size:12px; }
   .periods .now-card { background:linear-gradient(135deg,#fff4d6,#ffe9b8); border-color:#e8c48f; text-align:center; }
-  .periods .now-name { font-size:24px; font-weight:700; color:#6b3410; margin:2px 0; }
-  .periods .now-time { color:#6b3410; }
+  .periods .now-name { font-size:24px; font-weight:700; color: var(--vp-maroon); margin:2px 0; }
+  .periods .now-time { color: var(--vp-maroon); }
   @media (max-width:600px) { .periods .plist { grid-template-columns:1fr; } .periods .now-name { font-size:21px; } }
 </style>

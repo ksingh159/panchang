@@ -81,7 +81,7 @@ urlpatterns = [
     path('yogas/<slug:yoga>/<int:year>/', views.yoga_calendar, name='yoga_calendar'),
 
     # SEO plumbing
-    path('favicon.ico', RedirectView.as_view(url=static_url('favicon.svg'), permanent=True)),
+    path('favicon.ico', RedirectView.as_view(url=static_url('icons/favicon.ico'), permanent=True)),
     path('robots.txt', views.robots_txt, name='robots_txt'),
     path('ads.txt', views.ads_txt, name='ads_txt'),
     path('<slug:key>.txt', views.indexnow_key, name='indexnow_key'),   # IndexNow ownership file (Bing)

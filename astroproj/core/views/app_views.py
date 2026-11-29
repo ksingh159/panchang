@@ -37,12 +37,12 @@ def _manifest(hindi):
         "start_url": start + "?source=app",
         "scope": "/",
         "display": "standalone",
-        "background_color": "#fffaf0",
-        "theme_color": "#8b4513",
+        "background_color": "#FBF7EE",
+        "theme_color": "#8B1A2B",
         "icons": [
             {"src": static("icons/icon-192.png"), "sizes": "192x192", "type": "image/png", "purpose": "any"},
             {"src": static("icons/icon-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "any"},
-            {"src": static("icons/maskable-512.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
+            {"src": static("icons/icon-512-maskable.png"), "sizes": "512x512", "type": "image/png", "purpose": "maskable"},
         ],
         "shortcuts": [
             {"name": "आज का पंचांग" if hindi else "Aaj Ka Panchang", "url": start},

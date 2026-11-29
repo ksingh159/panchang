@@ -1,7 +1,7 @@
 /* Kundali Chart Styles */
 .kundali-chart {
     background: #fffaf0;
-    border: 3px solid #8b4513;
+    border: 3px solid var(--vp-maroon);
     border-radius: 8px;
     padding: 10px;
     margin: 0 auto;
@@ -10,14 +10,14 @@
 
 /* House number styles */
 .house-number {
-    fill: #8b4513;
+    fill: var(--vp-maroon);
     font-size: 14px;
     font-weight: bold;
     font-family: Arial, sans-serif;
 }
 
 .zodiac-sign {
-    fill: #d2691e;
+    fill: var(--vp-maroon);
     font-size: 10px;
     font-family: Arial, sans-serif;
     text-anchor: middle;
@@ -95,4 +95,4 @@
 .planet-venus { color: #ff69b4; }
 .planet-saturn { color: #808080; }
 .planet-rahu { color: #000; }
-.planet-ketu { color: #8b4513; }
+.planet-ketu { color: var(--vp-maroon); }

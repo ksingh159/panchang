@@ -34,7 +34,7 @@
     name: "{{ SITE_NAME|escapejs }}", description: "{{ info.title|escapejs }}",
     prefill: { name: "{{ p.buyer_name|escapejs }}", email: "{{ p.buyer_email|escapejs }}", contact: "{{ p.buyer_phone|escapejs }}" },
     notes: { ref: "{{ p.ref }}" },
-    theme: { color: "#8b4513" },
+    theme: { color: "#8B1A2B" },
     handler: function (r) {
       done.razorpay_order_id.value = r.razorpay_order_id;
       done.razorpay_payment_id.value = r.razorpay_payment_id;
