@@ -25,7 +25,8 @@
 <style nonce="{{ csp_nonce }}">
   .vrat .vlist { display:grid; gap:8px; }
   .vrat .vrow { background:#fff; border:1px solid #ecdfca; border-left:5px solid #e0a800; border-radius:8px; padding:10px 14px; }
-  .vrat .vrow.past { opacity:.6; border-left-color:#d9c3a0; }
+  /* past rows: a grey-cream card instead of 60% opacity, which faded the text to 2.5-3.5:1 (WCAG AA needs 4.5) */
+  .vrat .vrow.past { background:#f6f1e8; border-left-color:#d9c3a0; }
   .vrat .vrow.today, .vrat .vrow.next { background:#fff4d6; box-shadow:0 0 0 2px #e0a800; }
   .vrat .vdate { font-weight:700; color: var(--vp-maroon); font-size:16px; }
   .vrat .vname { font-weight:600; margin:2px 0 4px; }

@@ -734,16 +734,7 @@
                     <!-- Working Logout Form -->
                     <form method="post" action="{% url 'logout' %}" style="display: inline;">
                         {% csrf_token %}
-                        <button type="submit" style="
-                            background: rgba(255,0,0,0.3);
-                            border: 1px solid rgba(255,255,255,0.5);
-                            color: white;
-                            padding: 6px 12px;
-                            border-radius: 4px;
-                            cursor: pointer;
-                            font-size: 13px;
-                            text-decoration: none;
-                        ">
+                        <button type="submit" class="logout-btn">
                             {% translate "Logout" %}
                         </button>
                     </form>

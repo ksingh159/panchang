@@ -273,6 +273,10 @@
         transform: translateY(0);
     }
 
+    /* the delete button keeps white on red when hovered (the shared hover's ink text was 1.9:1 on red) */
+    .btn-primary.btn-danger { background: #a12a2a; color: #fff; }
+    .btn-primary.btn-danger:hover { background: #87201f; color: #fff; }
+
     /* Empty State */
     .empty-state {
         text-align: center;
@@ -288,7 +292,7 @@
 
     .empty-state-text {
         font-size: 16px;
-        color: #999;
+        color: #666;
     }
 
     /* Section Divider */
@@ -577,7 +581,7 @@
                     <label class="form-label" for="del-confirm">Type DELETE to confirm</label>
                     <input type="text" name="confirm" id="del-confirm" class="form-input" pattern="DELETE" autocomplete="off" required>
                 </div>
-                <button type="submit" class="btn-primary" style="background:#a12a2a">Delete my account</button>
+                <button type="submit" class="btn-primary btn-danger">Delete my account</button>
             </form>
         </div>
     </div>

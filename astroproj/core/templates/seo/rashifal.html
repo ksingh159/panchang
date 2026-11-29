@@ -41,7 +41,7 @@
         <span class="rf-sym">{{ r.symbol }}</span>
         <div>
           <h2><a href="{% url 'rashifal_sign' r.slug %}">{{ r.name|pick }}</a>{% if not hindi %} <span class="muted">({{ r.western }})</span>{% endif %}</h2>
-          <div class="rf-stars" aria-label="{{ T.rating|pick }} {{ r.rating }}/5">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</div>
+          <div class="rf-stars" aria-label="{{ T.rating|pick }} {{ r.rating }}/5">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">☆</span>{% endif %}{% endfor %}</div>
         </div>
       </div>
       <p class="rf-headline">{{ r.say.headline }}</p>

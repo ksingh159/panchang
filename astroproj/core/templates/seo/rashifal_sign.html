@@ -28,7 +28,7 @@
     <div>
       <h1>{{ h1 }}</h1>
       <div class="muted">{{ d_label }}, {% if hindi %}{{ weekday_hi }}{% else %}{{ d|date:"l" }} · {{ r.western }}{% endif %} · <time datetime="{{ computed_at|date:'c' }}">{{ T.updated|pick }} {{ computed_at|time:"H:i" }} IST</time></div>
-      <div class="rf-stars" aria-label="{{ T.rating|pick }} {{ r.rating }}/5">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</div>
+      <div class="rf-stars" aria-label="{{ T.rating|pick }} {{ r.rating }}/5">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">☆</span>{% endif %}{% endfor %}</div>
     </div>
   </div>
   <p class="rf-headline big">{{ r.say.headline }}</p>
@@ -38,7 +38,7 @@
   <div class="card rf-parts">
     <strong>{{ T.parts_h|pick }}</strong>
     {% for p in r.parts_of_day %}
-    <div class="rf-part"><span class="lbl">{{ p.label|pick }}</span><span class="rf-stars">{% for _ in "12345" %}{% if forloop.counter <= p.stars %}★{% else %}<span class="off">★</span>{% endif %}{% endfor %}</span><div class="muted">{{ p.moon|pick }}</div></div>
+    <div class="rf-part"><span class="lbl">{{ p.label|pick }}</span><span class="rf-stars">{% for _ in "12345" %}{% if forloop.counter <= p.stars %}★{% else %}<span class="off">☆</span>{% endif %}{% endfor %}</span><div class="muted">{{ p.moon|pick }}</div></div>
     {% endfor %}
   </div>
   {% endif %}
