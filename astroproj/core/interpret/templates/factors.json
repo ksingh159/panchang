@@ -1,0 +1,169 @@
+{
+  "_about": "Plain clauses for judgement factors that are not a house or a planet's dignity (core/interpret/compose.py factor_clause). 'pos' is used only when the factor's value is positive, 'neg' only when it is negative, 'half' for a half value. At most one technical term per clause, explained in the same clause. [English, Hindi].",
+  "raj_yoga": {
+    "pos": [
+      "a sound Raj Yoga, a combination for rising in status, is formed in your chart",
+      "आपकी कुण्डली में सुदृढ़ राज योग, यानी पद में उन्नति का योग, बना है"
+    ],
+    "half": [
+      "a Raj Yoga, a combination for rising in status, is formed but held back by weak planets",
+      "राज योग, यानी पद में उन्नति का योग, बना है पर निर्बल ग्रहों से दबा हुआ है"
+    ]
+  },
+  "mahapurusha": {
+    "pos": [
+      "{name}, one of the five 'great person' combinations, is formed in your chart",
+      "आपकी कुण्डली में {name} बना है, जो पाँच 'महापुरुष' योगों में से एक है"
+    ],
+    "half": [
+      "{name}, one of the five 'great person' combinations, is formed but dimmed by the Sun's closeness",
+      "{name}, जो पाँच 'महापुरुष' योगों में से एक है, बना है पर सूर्य की निकटता से मन्द है"
+    ]
+  },
+  "dhana_yoga": {
+    "pos": [
+      "a Dhana Yoga, a combination for wealth, links your houses of money and fortune",
+      "धन योग, यानी धन का योग, आपके धन और भाग्य के भावों को जोड़ता है"
+    ],
+    "half": [
+      "a Dhana Yoga, a combination for wealth, links your houses of money",
+      "धन योग, यानी धन का योग, आपके धन के भावों को जोड़ता है"
+    ]
+  },
+  "trines": {
+    "pos": [
+      "your houses of fortune, the 5th and the 9th, are well supported",
+      "आपके भाग्य के भाव, पंचम और नवम, को अच्छा सहारा है"
+    ],
+    "neg": [
+      "your houses of fortune, the 5th and the 9th, are on the weak side",
+      "आपके भाग्य के भाव, पंचम और नवम, कुछ निर्बल हैं"
+    ]
+  },
+  "upapada_2nd": {
+    "neg": [
+      "harsh planets sit next to the Upapada, the point read for married life",
+      "विवाहित जीवन के लिए देखे जाने वाले बिन्दु, उपपद, के पास कठोर ग्रह बैठे हैं"
+    ]
+  },
+  "mangal_dosha": {
+    "neg": [
+      "an active Mangal Dosha, Mars placed where it can heat up married life, is present",
+      "सक्रिय मंगल दोष है, यानी मंगल ऐसी जगह है जहाँ वह दाम्पत्य में गर्मी ला सकता है"
+    ]
+  },
+  "lagna_lord_service": {
+    "pos": [
+      "the ruler of your rising sign sits in the 6th house of service",
+      "आपके लग्न के स्वामी सेवा के षष्ठ भाव में बैठे हैं"
+    ]
+  },
+  "tenth_lord_in_6": {
+    "pos": [
+      "the ruler of your 10th house of career sits in the 6th house of service",
+      "आपके करियर के दशम भाव के स्वामी सेवा के षष्ठ भाव में बैठे हैं"
+    ]
+  },
+  "mercury_on_10th": {
+    "pos": [
+      "Mercury, the planet of trade, is linked with your 10th house of work",
+      "व्यापार के ग्रह बुध आपके कर्म के दशम भाव से जुड़े हैं"
+    ]
+  },
+  "lagna_lord_trade": {
+    "pos": [
+      "the ruler of your rising sign sits in a house of trade and initiative",
+      "आपके लग्न के स्वामी व्यापार और पहल के भाव में बैठे हैं"
+    ]
+  },
+  "tenth_lord_in_7": {
+    "pos": [
+      "the ruler of your 10th house of career sits in the 7th house of trade",
+      "आपके करियर के दशम भाव के स्वामी व्यापार के सप्तम भाव में बैठे हैं"
+    ]
+  },
+  "harsh_in_6th": {
+    "pos": [
+      "firm planets in your 6th house give you the grit to beat rivals",
+      "आपके षष्ठ भाव के कठोर ग्रह प्रतिद्वन्द्वियों को हराने का दम देते हैं"
+    ]
+  },
+  "lord6_hidden": {
+    "pos": [
+      "the ruler of your 6th house of rivals sits in a hidden house, which shrinks opposition",
+      "शत्रुओं के षष्ठ भाव के स्वामी छिपे भाव में बैठे हैं, जिससे विरोध घटता है"
+    ]
+  },
+  "harsha_yoga": {
+    "pos": [
+      "Harsha Yoga, a combination that turns obstacles into wins, is formed",
+      "हर्ष योग बना है, जो बाधाओं को विजय में बदलने वाला योग है"
+    ]
+  },
+  "lords_6_8": {
+    "pos": [
+      "the rulers of your 6th and 8th houses stay in hidden houses, away from your body",
+      "आपके षष्ठ और अष्टम भाव के स्वामी छिपे भावों में, शरीर से दूर रहते हैं"
+    ],
+    "neg": [
+      "the ruler of your 6th or 8th house sits in your 1st house of the body",
+      "आपके षष्ठ या अष्टम भाव के स्वामी शरीर के प्रथम भाव में बैठे हैं"
+    ]
+  },
+  "malefic_in_lagna": {
+    "neg": [
+      "a harsh planet sits in your 1st house of the body without a gentle planet's help",
+      "शरीर के प्रथम भाव में कठोर ग्रह बिना सौम्य ग्रह की सहायता के बैठा है"
+    ]
+  },
+  "links": {
+    "pos": [
+      "your chart has several clear links to foreign lands",
+      "आपकी कुण्डली में विदेश से कई स्पष्ट सम्बन्ध हैं"
+    ],
+    "half": [
+      "your chart has one clear link to foreign lands",
+      "आपकी कुण्डली में विदेश से एक स्पष्ट सम्बन्ध है"
+    ]
+  },
+  "yoga_kind": {
+    "raj": [
+      "{name}, a combination for rising in status, joins the rulers of effort and of luck",
+      "{name}, यानी पद में उन्नति का योग, परिश्रम और भाग्य के स्वामियों को जोड़ता है"
+    ],
+    "mahapurusha": [
+      "{name} places a strong planet in a pillar house, so that planet's best qualities show in you",
+      "{name} एक बली ग्रह को केन्द्र भाव में रखता है, जिससे उस ग्रह के श्रेष्ठ गुण आपमें दिखते हैं"
+    ],
+    "dhana": [
+      "{name} links the houses of money and fortune, which raises the chance of building wealth",
+      "{name} धन और भाग्य के भावों को जोड़ता है, जिससे धन संचय की सम्भावना बढ़ती है"
+    ],
+    "chandra": [
+      "{name} supports the Moon, so the mind stays steady and people warm to you",
+      "{name} चन्द्र को सहारा देता है, जिससे मन स्थिर रहता है और लोग आपसे जुड़ते हैं"
+    ],
+    "surya": [
+      "{name} supports the Sun, which helps confidence and standing",
+      "{name} सूर्य को सहारा देता है, जिससे आत्मविश्वास और प्रतिष्ठा बढ़ती है"
+    ],
+    "other": [
+      "{name} adds a helpful quality of its own to the chart",
+      "{name} कुण्डली में अपना एक सहायक गुण जोड़ता है"
+    ]
+  },
+  "yoga_key": {
+    "neecha_bhanga": [
+      "{name} means a planet's weakness is cancelled, which turns early struggle into later strength",
+      "{name} का अर्थ है कि किसी ग्रह की निर्बलता कट जाती है, जिससे आरम्भिक संघर्ष बाद में शक्ति बनता है"
+    ],
+    "dhana": [
+      "{name}, a combination for wealth, links the houses of money and fortune",
+      "{name}, यानी धन का योग, धन और भाग्य के भावों को जोड़ता है"
+    ],
+    "harsha": [
+      "{name}, a combination that turns obstacles into wins, gives strength against rivals",
+      "{name}, जो बाधाओं को विजय में बदलने वाला योग है, शत्रुओं के विरुद्ध बल देता है"
+    ]
+  }
+}

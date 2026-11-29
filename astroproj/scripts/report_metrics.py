@@ -10,7 +10,7 @@ report_metrics - measure the "Your Questions Answered" text of the kundali repor
 
 It runs the same engine the PDF prints from (kundali_report.collect + life_answers) on a throwaway in-memory database.
 Metrics:
-    answers            question/answer pairs per chart
+    answers            question/answer pairs per chart (from phase 4 the long paragraph is measured)
     words              average / min / max words per answer (English)
     repeated           share of answer sentences that appear word for word in two or more charts
     age_inappropriate  future windows outside a sensible age for the question asked: first marriage after 45 (70 if
@@ -80,7 +80,7 @@ def chart_metrics(name, life, birth, now):
     answers, late, removed, contra = [], [], [], []
     topics = {t["key"]: t for t in life["topics"]}
     for t in life["topics"]:
-        answers += [q["a"][0] for q in t["qa"]]
+        answers += [(q.get("para") or q["a"])[0] for q in t["qa"]]      # phase 4: the paragraph when present
         if "windows" in t:                                   # phase 2 onwards: structured windows with ages
             lo, hi = sensible(t["key"], t.get("branch"))
             for w in t["windows"]:

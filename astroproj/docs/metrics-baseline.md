@@ -87,3 +87,13 @@ good->strong; Jobs wealth mixed->good (fix 3: his mildly negative 2nd house is n
 care->mixed, business care->mixed, wealth mixed->good; Test 17 marriage mixed->good, wealth mixed->good, children
 care->mixed; Test 25 property mixed->good; Test 33 career mixed->good; Test 45 wealth mixed->good, health
 good->strong. Full list with factors: owner-private/review/fixes-judgements.md.
+
+## Phase 4 (paragraphs, 28 Nov 2026)
+Measured on the long paragraph (`para`), which the PDF prints; the free page keeps the short answer.
+| Set | Answers/chart | Words per answer (avg / min / max) | Repeated sentences | Age-inappropriate | Wrongly removed | Unreconciled | PDF build (s, en) |
+|---|---|---|---|---|---|---|---|
+| all 8 | 46, 46, 46, 46, 54, 54, 50, 49 | **139.4 / 118 / 150** | **2.5%** | 0 | 0 | 0 | 20.2-30.4 |
+
+Checked by `CompositionTests`: 80-150 words in every answer, < 10% repeated sentences across the 8 charts, no cited
+reason pointing the wrong way, at most one technical term per sentence and always explained, Hindi for every
+fragment and no English left in Hindi paragraphs, banned words absent, every remedy disclaims a guarantee.

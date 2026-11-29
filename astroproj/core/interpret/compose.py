@@ -1,0 +1,795 @@
+"""
+Narrative layer (docs/engine-upgrade-plan.md, phase 4): one 80-150 word paragraph per customer question, in English
+and Hindi, written from the judgement layer's decision for that chart. No LLM at report time; every sentence comes
+from the reviewed fragment library in ``templates/*.json``.
+
+Slots, in order (the brief's "direct answer -> main reason -> daily life -> in your favour -> timing -> what to do"):
+    S1  direct answer + main reason       "{frame(core)}; {reason frame}{factor clause}."
+    S2  daily life                        promise + stability of the topic ("high promise, uneven path"), with a
+                                          topic-specific consequence; or the question's own "life" line
+    S3  in your favour                    the strongest positive factor not already cited
+    S4  timing + practical step           the topic's windows (dasha), then the question's "do" line
+    S5  traditional remedy                for the planet behind the weakest cited factor, always "no guarantee"
+Every sentence carries something of this chart (a planet, a house, a date), which keeps sentences from repeating
+word for word across charts.
+
+Variants: each frame has 3-4 variants; the choice is ``sha1(chart fingerprint, question id, slot) % n`` so the same
+chart always reads the same, and different charts (and different questions in one chart) read differently.
+
+Plain language: at most one technical term per sentence, and a term is always explained in the same sentence
+(``TERMS`` below is the glossary the tests use). Health text never uses the word "promise". Remedies never promise
+a result. Every cited factor is recorded in ``meta["cited"]`` with its contribution and role, so tests can check
+that a reason never cites a factor pointing the wrong way.
+"""
+import hashlib
+import json
+import re
+from functools import lru_cache
+from pathlib import Path
+
+from ..pdf import i18n
+
+TEMPLATES = Path(__file__).resolve().parent / "templates"
+MONTHS_HI = ["जनवरी", "फ़रवरी", "मार्च", "अप्रैल", "मई", "जून", "जुलाई", "अगस्त", "सितम्बर", "अक्टूबर", "नवम्बर",
+             "दिसम्बर"]
+HI_ORD = {1: "प्रथम", 2: "द्वितीय", 3: "तृतीय", 4: "चतुर्थ", 5: "पंचम", 6: "षष्ठ", 7: "सप्तम", 8: "अष्टम", 9: "नवम",
+          10: "दशम", 11: "एकादश", 12: "द्वादश"}
+
+# Glossary: technical terms (English) and the plain explanation that must accompany them in the same sentence.
+TERMS = {
+    "Mahadasha": ["main planetary period"], "Navamsha": ["chart read for marriage"],
+    "Dashamsha": ["chart read for career"], "Saptamsha": ["chart read for children"],
+    "Chaturthamsha": ["chart read for property"], "Hora": ["chart read for wealth"],
+    "Siddhamsha": ["chart read for learning"], "Upapada": ["point read for married life"],
+    "Mangal Dosha": ["Mars placed where", "dosha that needs most attention"],
+    "Raj Yoga": ["combination for rising", "combination for success"],
+    "Dhana Yoga": ["combination for wealth", "combination for success"],
+    "Harsha Yoga": ["turns obstacles", "combination for success"], "Lagna": ["rising sign"],
+    "Mahapurusha": ["great person"], "Neecha Bhanga": ["weakness is cancelled", "combination for success"],
+}
+
+HOUSE_MEANING = {
+    1: ("the body and overall vitality", "शरीर और सम्पूर्ण ओज"), 2: ("savings and family", "बचत और कुटुम्ब"),
+    3: ("courage and initiative", "साहस और पहल"), 4: ("home, property and peace of mind", "घर, सम्पत्ति और मन की शान्ति"),
+    5: ("children, intelligence and studies", "सन्तान, बुद्धि और विद्या"),
+    6: ("service, competition and daily work", "सेवा, प्रतिस्पर्धा और दैनिक कार्य"),
+    7: ("marriage and partnership", "विवाह और साझेदारी"), 8: ("sudden change and hidden matters", "आकस्मिक परिवर्तन और गुप्त विषय"),
+    9: ("fortune, father and teachers", "भाग्य, पिता और गुरु"), 10: ("career and status", "करियर और पद"),
+    11: ("income and gains", "आय और लाभ"), 12: ("expenses and foreign lands", "व्यय और विदेश"),
+}
+STATE_PLAIN = {
+    "exalted": ("at its strongest by sign", "राशि से सर्वाधिक बली"),
+    "moolatrikona": ("in one of its best signs", "अपनी श्रेष्ठ राशि में"),
+    "own": ("in its own sign, where it is at home", "अपनी ही राशि में, जहाँ वह सहज है"),
+    "friend": ("in a friendly sign", "मित्र राशि में"), "neutral": ("in a neutral sign", "सम राशि में"),
+    "enemy": ("in an unfriendly sign", "शत्रु राशि में"),
+    "debilitated": ("at its weakest by sign", "राशि से सबसे निर्बल"),
+    "debilitated_cancelled": ("weak by sign, though that weakness is cancelled and it gains strength with time",
+                              "राशि से निर्बल, पर वह निर्बलता कट जाती है और समय के साथ बल बढ़ता है"),
+}
+STRONG_BASE = ("exalted", "moolatrikona", "own", "friend")
+
+# the main house and plain area noun of each topic
+TOPIC_HOUSE = {"marriage": 7, "career": 10, "employment": 6, "business": 7, "wealth": 2, "rivals": 6, "property": 4,
+               "children": 5, "education": 5, "foreign": 12, "health": 1, "yogas": 1, "dashas": 1}
+TOPIC_KARAKA = {"marriage": "Venus", "career": "Sun", "business": "Mercury", "wealth": "Jupiter", "rivals": "Mars",
+                "property": "Mars", "children": "Jupiter", "education": "Mercury", "foreign": "Rahu", "health": "Sun",
+                "yogas": "Jupiter", "dashas": "Jupiter", "employment": "Saturn"}
+# planet factors: (en role, hi role) per topic; None = "the ruler of your Nth house"
+PLANET_ROLE = {
+    ("marriage", "venus"): ("Venus, the planet of love and marriage", "शुक्र, प्रेम और विवाह के ग्रह,"),
+    ("marriage", "jupiter_for_bride"): ("Jupiter, which tradition reads for the husband in a woman's chart",
+                                        "गुरु, जिन्हें परम्परा स्त्री की कुण्डली में पति का कारक मानती है,"),
+    ("career", "sun"): ("the Sun, the planet of status", "सूर्य, पद और प्रतिष्ठा के ग्रह,"),
+    ("employment", "saturn"): ("Saturn, the planet of service and discipline", "शनि, सेवा और अनुशासन के ग्रह,"),
+    ("business", "mercury"): ("Mercury, the planet of trade", "बुध, व्यापार के ग्रह,"),
+    ("children", "jupiter"): ("Jupiter, the planet of children", "गुरु, सन्तान के ग्रह,"),
+    ("property", "mars"): ("Mars, the planet of land", "मंगल, भूमि के ग्रह,"),
+    ("property", "venus"): ("Venus, the planet of comforts and vehicles", "शुक्र, सुख और वाहन के ग्रह,"),
+    ("education", "mercury"): ("Mercury, the planet of the intellect", "बुध, बुद्धि के ग्रह,"),
+    ("education", "jupiter"): ("Jupiter, the planet of wisdom", "गुरु, ज्ञान के ग्रह,"),
+    ("rivals", "mars"): ("Mars, the planet of courage", "मंगल, साहस के ग्रह,"),
+    ("rivals", "saturn"): ("Saturn, the planet of endurance", "शनि, धैर्य और सहनशक्ति के ग्रह,"),
+    ("health", "moon"): ("the Moon, the planet of the mind", "चन्द्र, मन के ग्रह,"),
+    ("health", "sun"): ("the Sun, the planet of vitality", "सूर्य, ओज के ग्रह,"),
+}
+ROLE_HOUSE = {"lord10_strength": 10, "lord6_strength": 6, "lord4_strength": 4, "lagna_lord": 1}
+VARGA_PLAIN = {9: ("the Navamsha, the chart read for marriage", "नवमांश, जो विवाह के लिए देखी जाने वाली कुण्डली है,"),
+               10: ("the Dashamsha, the chart read for career", "दशमांश, जो करियर के लिए देखी जाने वाली कुण्डली है,"),
+               7: ("the Saptamsha, the chart read for children", "सप्तमांश, जो सन्तान के लिए देखी जाने वाली कुण्डली है,"),
+               4: ("the Chaturthamsha, the chart read for property", "चतुर्थांश, जो सम्पत्ति के लिए देखी जाने वाली कुण्डली है,"),
+               2: ("the Hora, the chart read for wealth", "होरा, जो धन के लिए देखी जाने वाली कुण्डली है,"),
+               24: ("the Siddhamsha, the chart read for learning", "सिद्धांश, जो विद्या के लिए देखी जाने वाली कुण्डली है,")}
+
+# which factors (or "house:N") a question's reason is drawn from, in order of relevance
+FOCUS = {
+    "marriage.when": ["d1_7th", "venus", "varga_d9", "jupiter_for_bride"], "marriage.pace": ["d1_7th", "venus"],
+    "marriage.life": ["varga_d9", "d1_7th", "upapada_2nd", "venus"], "marriage.partner": ["house:7"],
+    "marriage.strain": ["upapada_2nd", "mangal_dosha", "d1_7th"], "marriage.mangal": ["mangal_dosha", "house:7"],
+    "career.fields": ["lord10_strength", "house:10"], "career.when": ["d1_10th", "lord10_strength", "raj_yoga"],
+    "career.legacy": ["raj_yoga", "mahapurusha", "d1_10th"], "career.legacy_when": ["d1_10th", "lord10_strength"],
+    "career.sector": ["sun", "d1_10th"], "career.stable": ["d1_10th", "varga_d10"],
+    "career.promo": ["raj_yoga", "mahapurusha", "lord10_strength", "d1_10th"], "career.abroad": ["house:12", "house:10"],
+    "business.kinds": ["mercury", "house:7"], "business.partner": ["d1_7th", "house:7"],
+    "business.loss": ["house:2", "d1_11th"], "business.when": ["d1_7th", "mercury", "d1_11th"],
+    "wealth.accum": ["d1_2nd", "d1_11th", "dhana_yoga", "varga_d2"], "wealth.income": ["d1_11th"],
+    "wealth.sources": ["d1_11th", "trines"], "wealth.sudden": ["house:8", "d1_11th"],
+    "wealth.spend": ["house:12", "d1_2nd"],
+    "rivals.overcome": ["harsh_in_6th", "lord6_hidden", "harsha_yoga", "mars", "saturn"],
+    "rivals.opposition": ["lord6_hidden", "harsh_in_6th", "house:6"], "rivals.exams": ["mars", "harsh_in_6th", "house:5"],
+    "rivals.disputes": ["house:6", "mars"], "rivals.workplace": ["house:10", "house:6"],
+    "property.own": ["d1_4th", "varga_d4", "lord4_strength"], "property.inherit": ["house:8", "house:4"],
+    "property.disputes": ["house:4", "mars"], "property.vehicles": ["venus", "house:4"],
+    "children.head": ["d1_5th", "jupiter", "varga_d7"], "children.when": ["d1_5th", "jupiter"],
+    "children.delay": ["d1_5th", "varga_d7", "jupiter"], "children.family": ["house:2"],
+    "children.parents": ["house:4", "house:9"], "children.duties": ["house:2", "house:4"],
+    "education.aptitude": ["d1_5th", "mercury", "jupiter", "varga_d24"], "education.fields": ["mercury", "jupiter"],
+    "education.later": ["d1_5th", "d1_4th"], "education.higher": ["house:9", "jupiter"],
+    "education.when": ["d1_5th", "d1_4th"], "education.breaks": ["d1_4th", "d1_5th"],
+    "education.abroad": ["house:12", "house:9"],
+    "foreign.travel": ["links", "d1_12th"], "foreign.work": ["links", "house:10"], "foreign.settle": ["links", "d1_12th"],
+    "health.constitution": ["d1_1st", "lagna_lord"], "health.vitality": ["d1_1st", "lagna_lord", "moon", "sun"],
+    "health.care": ["lords_6_8", "malefic_in_lagna", "d1_1st"],
+}
+JUDGED_AS = {"marriage": "marriage", "career": "career", "business": "business", "wealth": "wealth",
+             "rivals": "rivals", "property": "property", "children": "children", "education": "education",
+             "foreign": "foreign", "health": "health"}
+LABEL_GROUP = {"strong": "good+", "good": "good+", "mixed": "mixed", "care": "care"}
+MIN_WORDS, MAX_WORDS = 80, 150
+
+
+@lru_cache(maxsize=None)
+def library(name):
+    return json.loads((TEMPLATES / f"{name}.json").read_text(encoding="utf-8"))
+
+
+# ------------------------------------------------------------------ small words
+def _ord(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def _house(n, lang):
+    return f"{_ord(n)} house" if lang == "en" else f"{HI_ORD[n]} भाव"
+
+
+def _pl(p, lang):
+    name = i18n.planet(p, lang)
+    return ("the " + name) if lang == "en" and p in ("Sun", "Moon") else name
+
+
+def _cap(t):
+    return t[:1].upper() + t[1:] if t else t
+
+
+def _month(d, lang):
+    return d.strftime("%b %Y") if lang == "en" else f"{MONTHS_HI[d.month - 1]} {d.year}"
+
+
+def _join(items, lang):
+    items = [i for i in items if i]
+    if len(items) <= 1:
+        return "".join(items)
+    return ", ".join(items[:-1]) + (" and " if lang == "en" else " और ") + items[-1]
+
+
+def fingerprint(r):
+    return f"{r.asc_lon:.3f}|{r.lons.get('Moon', 0):.3f}|{r.birth}" if r.asc_lon is not None else str(r.lons)
+
+
+def pick(r, qid, slot, options):
+    """Deterministic variant: the same chart and question always read the same."""
+    if not options:
+        return None
+    h = int(hashlib.sha1(f"{fingerprint(r)}|{qid}|{slot}".encode()).hexdigest(), 16)
+    return options[h % len(options)]
+
+
+def fill(text, ctx):
+    out = text
+    for k, v in ctx.items():
+        if isinstance(v, str):
+            out = out.replace("{" + k + "}", v)
+    out = out.replace("{A}", "")    # guard
+    return re.sub(r"\s+([,;:.।])", r"\1", re.sub(r"  +", " ", out)).strip()
+
+
+# ------------------------------------------------------------------ factor clauses (plain words)
+def _state_plain(state, lang):
+    i = 0 if lang == "en" else 1
+    combust = state.endswith("_combust")
+    base = state[:-len("_combust")] if combust else state
+    txt = STATE_PLAIN[base][i]
+    if combust:
+        if base in STRONG_BASE:
+            txt += " but too close to the Sun, which dims it" if lang == "en" else " पर सूर्य के बहुत निकट होने से मन्द"
+        else:
+            txt += " and also too close to the Sun" if lang == "en" else " और सूर्य के बहुत निकट भी"
+    return txt
+
+
+def _verb(lang):
+    return "is" if lang == "en" else "हैं"
+
+
+def planet_clause(r, p, state, role, lang):
+    """'Venus, the planet of love and marriage, is in its own sign' / Hindi."""
+    st = _state_plain(state, lang)
+    if lang == "en":
+        role = role.rstrip(",")
+        return f"{role}{',' if ', ' in role else ''} is {st}"
+    return f"{role} {st} हैं"
+
+
+def _house_helpers(r, h, positive):
+    """The part of a house's score that explains its sign, as (en, hi)."""
+    from ..utils import kundali_houses as kh
+    from ..interpret.judge import strength_state
+    house = r.houses[h - 1]
+    p = house["parts"]
+    lord = r.lord(h)
+    lh = r.house_of(lord)
+    order = sorted(("lord_place", "lord_dignity", "occupants", "aspects", "karaka"),
+                   key=lambda k: -p[k] if positive else p[k])
+    for part in order:
+        v = p[part]
+        if (positive and v <= 0) or (not positive and v >= 0):
+            continue
+        L = (_pl(lord, "en"), _pl(lord, "hi"))
+        if part == "lord_place":
+            if lh == h:
+                return (f"its ruler {L[0]} sits in it", f"इसके स्वामी {L[1]} इसी भाव में बैठे हैं")
+            if positive:
+                kind = ("your rising sign" if lh == 1 else f"a pillar house, your {_ord(lh)}" if lh in (4, 7, 10) else
+                        f"a house of fortune, your {_ord(lh)}" if lh in (5, 9) else
+                        f"a house of gains, your {_ord(lh)}" if lh in (2, 11) else
+                        f"another difficult house, your {_ord(lh)}, which cancels much of the trouble")
+                kind_hi = ("आपके लग्न में" if lh == 1 else f"केन्द्र भाव, आपके {HI_ORD[lh]} में" if lh in (4, 7, 10) else
+                           f"भाग्य के भाव, आपके {HI_ORD[lh]} में" if lh in (5, 9) else
+                           f"लाभ के भाव, आपके {HI_ORD[lh]} में" if lh in (2, 11) else
+                           f"दूसरे कठिन भाव, आपके {HI_ORD[lh]} में, जिससे कष्ट बहुत कट जाता है")
+                return (f"its ruler {L[0]} sits in {kind}", f"इसके स्वामी {L[1]} {kind_hi} बैठे हैं")
+            kind = {6: "your 6th house of obstacles", 8: "your 8th house of sudden change",
+                    12: "your 12th house of expense and distance"}.get(lh, f"your {_ord(lh)} house")
+            kind_hi = {6: "बाधाओं के षष्ठ भाव में", 8: "आकस्मिक परिवर्तन के अष्टम भाव में",
+                       12: "व्यय और दूरी के द्वादश भाव में"}.get(lh, f"{HI_ORD[lh]} भाव में")
+            return (f"its ruler {L[0]} sits in {kind}", f"इसके स्वामी {L[1]} {kind_hi} बैठे हैं")
+        if part == "lord_dignity":
+            st = strength_state(r, lord)
+            return (f"its ruler {L[0]} is {_state_plain(st, 'en')}", f"इसके स्वामी {L[1]} {_state_plain(st, 'hi')} हैं")
+        if part == "occupants":
+            occ = [q for q in r.occupants(h) if q != lord]
+            gentle = [q for q in occ if q in ("Jupiter", "Venus", "Mercury", "Moon")]
+            harsh = [q for q in occ if q not in gentle]
+            names = gentle if positive and gentle else harsh if harsh else occ
+            if not names:
+                continue
+            en = _join([_pl(q, "en") for q in names], "en")
+            hi = _join([_pl(q, "hi") for q in names], "hi")
+            if positive:
+                return (f"{en} {'sits' if len(names) == 1 else 'sit'} in it", f"{hi} इसमें बैठे हैं")
+            return (f"the harsh {en} {'sits' if len(names) == 1 else 'sit'} in it",
+                    f"कठोर स्वभाव के {hi} इसमें बैठे हैं")
+        if part == "aspects":
+            asp = kh._aspecting(r.ch, h)
+            l1 = r.lord(1)
+            if positive:
+                names = [q for q in asp if q in ("Jupiter", "Venus", "Mercury", "Moon") or q == l1]
+                if not names:
+                    continue
+                return (f"{_join([_pl(q, 'en') for q in names], 'en')} {'casts' if len(names) == 1 else 'cast'} a "
+                        f"protective gaze on it",
+                        f"{_join([_pl(q, 'hi') for q in names], 'hi')} की रक्षक दृष्टि इस पर है")
+            names = [q for q in asp if q in ("Saturn", "Mars") and q not in (lord, l1)]
+            if not names:
+                continue
+            return (f"{_join([_pl(q, 'en') for q in names], 'en')} {'presses' if len(names) == 1 else 'press'} on it "
+                    f"by aspect",
+                    f"{_join([_pl(q, 'hi') for q in names], 'hi')} की दृष्टि इस पर दबाव डालती है")
+        if part == "karaka":
+            k = kh.TOPIC[h][1]
+            return ((f"{_pl(k, 'en')}, its natural significator, is strong", f"इसके नैसर्गिक कारक {_pl(k, 'hi')} बली हैं")
+                    if positive else
+                    (f"{_pl(k, 'en')}, its natural significator, is weak", f"इसके नैसर्गिक कारक {_pl(k, 'hi')} निर्बल हैं"))
+    return None
+
+
+def house_clause(r, h, value):
+    if not r.houses or value == 0:
+        return None
+    helper = _house_helpers(r, h, value > 0)
+    m = HOUSE_MEANING[h]
+    mild = abs(value) < 0.5
+    if value > 0:
+        head = (f"your {_ord(h)} house of {m[0]} {'has some support' if mild else 'is well supported'}",
+                f"आपके {m[1]} के {HI_ORD[h]} भाव को {'कुछ' if mild else 'अच्छा'} सहारा है")
+    else:
+        head = (f"your {_ord(h)} house of {m[0]} is under {'mild ' if mild else ''}strain",
+                f"आपके {m[1]} के {HI_ORD[h]} भाव पर {'हल्का ' if mild else ''}दबाव है")
+    if not helper:
+        return head
+    return (f"{head[0]}, as {helper[0]}", f"{head[1]}, क्योंकि {helper[1]}")
+
+
+def factor_clause(r, topic, f):
+    """(en, hi) plain clause for one judgement factor row, in the direction of its value; None when nothing to say."""
+    from .judge import strength_state
+    key, v = f["key"], f["value"]
+    if v == 0:
+        return None
+    pos = v > 0
+    if key.startswith("d1_"):
+        h = {"d1_1st": 1, "d1_2nd": 2, "d1_3rd": 3, "d1_4th": 4, "d1_5th": 5, "d1_6th": 6, "d1_7th": 7,
+             "d1_10th": 10, "d1_11th": 11, "d1_12th": 12}[key]
+        return house_clause(r, h, v)
+    if key.startswith("varga_"):
+        n = int(key.split("_d")[1])
+        name = VARGA_PLAIN[n]
+        from ..utils import varga as _varga
+        lord = r.lord({9: 7, 10: 10, 7: 5, 4: 4, 2: 2, 24: 5}[n])
+        vs = _varga.varga_sign(r.lons[lord], n)
+        where = (f"with {_pl(lord, 'en')} there in {i18n.sign(vs, 'en')}", f"जहाँ {_pl(lord, 'hi')} {i18n.sign(vs, 'hi')} में हैं")
+        return ((f"{name[0]}, confirms the birth chart, {where[0]}", f"{name[1]} जन्म कुण्डली की पुष्टि करती है, {where[1]}")
+                if pos else
+                (f"{name[0]}, shows that this area needs more patience, {where[0]}",
+                 f"{name[1]} दिखाती है कि इस क्षेत्र में अधिक धैर्य चाहिए, {where[1]}"))
+    if f.get("planet") or key in ROLE_HOUSE or (topic, key) in PLANET_ROLE or key in ("venus", "jupiter", "mars",
+                                                                                         "mercury", "saturn", "sun",
+                                                                                         "moon", "jupiter_for_bride"):
+        if key in ROLE_HOUSE:
+            h = ROLE_HOUSE[key]
+            p = r.lord(h)
+            role = ((f"{_pl(p, 'en')}, the ruler of your rising sign" if h == 1 else
+                     f"{_pl(p, 'en')}, the ruler of your {_ord(h)} house of {HOUSE_MEANING[h][0]}"),
+                    (f"{_pl(p, 'hi')}, आपके लग्न के स्वामी," if h == 1 else
+                     f"{_pl(p, 'hi')}, आपके {HOUSE_MEANING[h][1]} के {HI_ORD[h]} भाव के स्वामी,"))
+        else:
+            p = {"jupiter_for_bride": "Jupiter"}.get(key, key.capitalize())
+            role = PLANET_ROLE.get((topic, key), (_pl(p, "en"), _pl(p, "hi")))
+        st = strength_state(r, p)
+        return (planet_clause(r, p, st, _cap(role[0]) if False else role[0], "en"), planet_clause(r, p, st, role[1], "hi"))
+    lib = library("factors")
+    entry = lib.get(key)
+    if not entry:
+        return None
+    side = entry["pos"] if pos else entry.get("neg")
+    if not side:
+        return None
+    if key == "raj_yoga" and v < 1:
+        side = entry["half"]
+    if key == "dhana_yoga" and v < 1:
+        side = entry["half"]
+    if key == "links" and v < 1:
+        side = entry["half"]
+    if key == "mahapurusha":
+        names = (f.get("detail") or "").replace("weakened by combustion: ", "")
+        first = names.split(";")[0].strip() or "Mahapurusha"
+        hi_name = i18n_yoga_hi(first)
+        side = entry["pos"] if v >= 1 else entry["half"]
+        return (side[0].replace("{name}", first), side[1].replace("{name}", hi_name))
+    return tuple(side)
+
+
+def i18n_yoga_hi(name_en):
+    from ..utils.kundali_yogas import INFO
+    for key, row in INFO.items():
+        if row[0][0] == name_en:
+            return row[0][1]
+    return name_en
+
+
+# ------------------------------------------------------------------ choosing what to cite
+def _rows(r, topic):
+    if topic not in JUDGED_AS:
+        return []
+    return r.judge(JUDGED_AS[topic])["factors"]
+
+
+def _focus_items(r, qid, topic):
+    """Candidate (key, contribution, clause, planet) for this question: its focus list first, then the topic."""
+    rows = {f["key"]: f for f in _rows(r, topic)}
+    out = []
+    for item in FOCUS.get(qid, []) + [k for k in rows]:
+        if any(o["key"] == item for o in out):
+            continue
+        if item.startswith("house:"):
+            h = int(item.split(":")[1])
+            if not r.houses:
+                continue
+            v = max(-1.0, min(1.0, r.houses[h - 1]["parts"]["d1"] / 4))
+            c = house_clause(r, h, v)
+            if c:
+                out.append({"key": item, "contribution": round(v, 2), "clause": c, "planet": r.lord(h)})
+        elif item in rows:
+            f = rows[item]
+            c = factor_clause(r, topic, f)
+            if c and f["contribution"] != 0:
+                out.append({"key": item, "contribution": f["contribution"], "clause": c, "planet": _factor_planet(r, topic, f)})
+    return out
+
+
+def _factor_planet(r, topic, f):
+    key = f["key"]
+    if key in ROLE_HOUSE:
+        return r.lord(ROLE_HOUSE[key])
+    if key in ("venus", "jupiter", "mars", "mercury", "saturn", "sun", "moon"):
+        return key.capitalize()
+    if key == "jupiter_for_bride":
+        return "Jupiter"
+    if key.startswith("d1_") or key.startswith("varga_"):
+        return r.lord(TOPIC_HOUSE.get(topic, 1)) if key.startswith("varga_") else r.lord(int(re.sub(r"\D", "", key)))
+    if key in ("mangal_dosha", "harsh_in_6th"):
+        return "Mars"
+    if key == "upapada_2nd":
+        return "Venus"
+    return TOPIC_KARAKA.get(topic, "Jupiter")
+
+
+# ------------------------------------------------------------------ context
+def _window_text(w, lang, r, with_ages=True):
+    ads = list(dict.fromkeys(w["ads"]))[:2]           # at most two names keep the sentence readable
+    ad = _join([i18n.planet(p, lang) for p in ads], lang)
+    many = len(list(dict.fromkeys(w["ads"]))) > 1
+    ages = ""
+    if with_ages and r.birth and r.age is not None and r.age < 40:
+        a1, a2 = int((w["start"] - r.birth).days / 365.25), int((w["end"] - r.birth).days / 365.25)
+        ages = f" (about age {a1}-{a2})" if lang == "en" else f" (लगभग {a1}-{a2} वर्ष की आयु)"
+    md = _pl(w["md"], lang)
+    if lang == "en":
+        span = f"{_month(w['start'], 'en')} to {_month(w['end'], 'en')}{ages}"
+        dasha = f"the {ad} sub-period{'s' if many else ''} of your {md} Mahadasha (main planetary period)"
+    else:
+        span = f"{_month(w['start'], 'hi')} से {_month(w['end'], 'hi')} तक{ages}"
+        dasha = f"आपकी {md} महादशा (मुख्य ग्रह-काल) में {ad} की उप-{'अवधियाँ' if many else 'अवधि'}"
+    return span, dasha
+
+
+def _current_dasha(r):
+    for block in r.dashas:
+        m = block.get("mahadasha") or {}
+        if m.get("start_date") and m["start_date"] <= r.now < m["end_date"]:
+            ad = next((a for a in block.get("antardashas") or [] if a["start_date"] <= r.now < a["end_date"]), None)
+            return m, ad
+    return None, None
+
+
+def context(r, topic, q, lang):
+    i = 0 if lang == "en" else 1
+    lib = library("topics")
+    h = TOPIC_HOUSE.get(topic, 1)
+    lord = r.lord(h)
+    md, ad = _current_dasha(r)
+    ctx = {"area": lib["area"].get(topic, lib["area"]["yogas"])[i], "house": _house(h, lang),
+           "lord": _pl(lord, lang), "lord_house": _house(r.house_of(lord), lang),
+           "md": _pl(md["planet"], lang) if md else _pl(lord, lang),
+           "md_end": str(md["end_date"].year) if md else str(r.now.year + 5),
+           "ad": _pl(ad["planet"], lang) if ad else "", "year": str(r.now.year)}
+    ctx["Area"] = _cap(ctx["area"])
+    windows = (r.windows.get(topic) or {}).get("kept") or []
+    if topic == "dashas":
+        windows = []
+    ctx["_windows"] = windows
+    if windows:
+        ctx["w1"], ctx["w1_dasha"] = _window_text(windows[0], lang, r)
+        if len(windows) > 1:
+            ctx["w2"], ctx["w2_dasha"] = _window_text(windows[1], lang, r)
+    for k, v in (q.get("facts") or {}).items():
+        if isinstance(v, tuple) or (isinstance(v, list) and len(v) == 2 and all(isinstance(x, str) for x in v)):
+            ctx[k] = v[i]
+        elif isinstance(v, str):
+            ctx[k] = i18n.planet(v, lang) if v in i18n_planets() else v
+        elif hasattr(v, "year") and hasattr(v, "month"):
+            ctx[k] = _month(v, lang)
+    if topic == "dashas" and md:
+        blocks = [b for b in r.dashas if (b.get("mahadasha") or {}).get("planet") == md["planet"]]
+        ads = [a for b in blocks for a in (b.get("antardashas") or [])]
+        if ad:
+            ctx["ad_end"] = _month(ad["end_date"], lang)
+            nxt = next((a for a in ads if a["start_date"] >= ad["end_date"]), None)
+            if nxt:
+                ctx["next_ad"], ctx["next_start"] = _pl(nxt["planet"], lang), _month(nxt["start_date"], lang)
+    if windows:
+        ctx["w1_start"], ctx["w1_end"] = _month(windows[0]["start"], lang), _month(windows[0]["end"], lang)
+    ctx["mars_house"] = _house(r.house_of("Mars"), lang)
+    ctx["rahu_house"], ctx["venus_house"] = _house(r.house_of("Rahu"), lang), _house(r.house_of("Venus"), lang)
+    ctx["lagna_sign"] = i18n.sign(r.asc, lang)
+    facts = q.get("facts") or {}
+    if facts.get("areas"):
+        ctx["areas_txt"] = "; ".join(HOUSE_MEANING[h][i] for h in facts["areas"])
+    if facts.get("yoga1"):
+        ctx["yoga1"] = facts["yoga1"][i]
+        n = facts.get("n_more") or 0
+        ctx["more"] = ("" if not n else f", along with {n} other helpful combination{'s' if n > 1 else ''}"
+                       if lang == "en" else f", और साथ में {n} अन्य सहायक योग")
+    if facts.get("dosha1"):
+        ctx["dosha1"] = facts["dosha1"][i]
+        n = facts.get("n_dmore") or 0
+        ctx["dmore"] = ("" if not n else f", with {n} more to watch" if lang == "en" else f", और {n} अन्य पर भी ध्यान दें")
+    from .judge import LABEL_WORDS
+    if q.get("state") in LABEL_WORDS:
+        ctx["label"] = LABEL_WORDS[q["state"]][i]
+    if q.get("facts", {}).get("dt"):
+        ctx["dt"] = _month(q["facts"]["dt"], lang)
+    return ctx
+
+
+@lru_cache(maxsize=1)
+def i18n_planets():
+    return {"Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"}
+
+
+# ------------------------------------------------------------------ one paragraph
+def _core(qid, state, branch):
+    lib = library("questions").get(qid) or {}
+    for key in (f"{state}@{branch}", state, LABEL_GROUP.get(state, "")):
+        if key and key in lib:
+            return lib[key]
+    return lib.get("any")
+
+
+def _polarity(core, r, topic):
+    pol = core.get("pol", "L")
+    if pol in ("+", "-", "0"):
+        return pol
+    label = r.judge(JUDGED_AS[topic])["label"] if topic in JUDGED_AS else "mixed"
+    return "+" if label in ("strong", "good") else "-"
+
+
+def _shape_sentence(r, topic, qid, lang):
+    """S2 from the judgement's promise and stability, with the topic's own consequence."""
+    lib = library("topics")
+    j = r.judge(JUDGED_AS[topic])
+    i = 0 if lang == "en" else 1
+    p, s = j["promise"]["label"], j["stability"]["label"]
+    frames = lib["health_promise" if topic == "health" else "promise"][p]
+    head = pick(r, qid, "promise", frames)[i]
+    path = pick(r, qid, "path", lib["health_path" if topic == "health" else "path"][s])[i] if s != "steady" else ""
+    cons = pick(r, qid, "cons", lib["consequence"][topic][s])[i]
+    h = TOPIC_HOUSE.get(topic, 1)
+    lord = r.lord(h)
+    ctx = {"area": lib["area"][topic][i], "Area": _cap(lib["area"][topic][i]), "lord": _pl(lord, lang),
+           "house": _house(h, lang), "lord_house": _house(r.house_of(lord), lang)}
+    head = fill(head, ctx)
+    joiner = ": " if lang == "en" else "; "
+    text = f"{head}{path}{joiner}{cons}"
+    return _cap(text) + ("." if lang == "en" else "।")
+
+
+def paragraph(r, t, q):
+    """(en, hi) paragraph and meta for one question; None when the question has no library entry."""
+    qid = q.get("qid")
+    if not qid:
+        return None
+    topic = qid.split(".")[0]
+    branch = t.get("branch") or r.windows.get(topic, {}).get("branch") or "default"
+    core = _core(qid, q.get("state"), branch)
+    if not core:
+        return None
+    frames = library("frames")
+    meta = {"qid": qid, "state": q.get("state"), "cited": [], "slots": []}
+    pol = _polarity(core, r, topic)
+    # reason and favour candidates
+    if qid in ("career.mode", "business.suit"):
+        items = _jb_items(r)
+    elif topic in ("yogas", "dashas"):
+        items = _special_items(r, qid, q)
+    else:
+        items = _focus_items(r, qid, topic)
+    reason = None
+    if pol in ("+", "-"):
+        sign = 1 if pol == "+" else -1
+        cand = [x for x in items if x["contribution"] * sign > 0]
+        reason = cand[0] if cand else None
+    favour = next((x for x in sorted(items, key=lambda x: -x["contribution"])
+                   if x["contribution"] > 0 and x is not reason), None)
+    weak = next((x for x in sorted(items, key=lambda x: x["contribution"]) if x["contribution"] < 0), None)
+    out = {}
+    meta_planet = (weak or reason or favour or {}).get("planet") or TOPIC_KARAKA.get(topic, "Jupiter")
+    for lang in ("en", "hi"):
+        i = 0 if lang == "en" else 1
+        ctx = context(r, topic, q, lang)
+        sents = []
+        # S1: direct + reason
+        a = fill(core["a"][i], ctx)
+        fam = core.get("f", "plain")
+        d = pick(r, qid, "direct", frames["direct"][fam])[i]
+        direct = d.replace("{A}", _cap(a)).replace("{a}", a)
+        wins = ctx.get("_windows") or []
+        is_when = core.get("when", False) and bool(wins)
+        if is_when:
+            direct += "; " + fill(pick(r, qid, "reason", frames["when_reason"])[i], {"dasha": ctx["w1_dasha"]})
+        elif reason:
+            rf = pick(r, qid, "reason", frames["reason_pos" if pol == "+" else "reason_neg"])[i]
+            direct += "; " + rf.replace("{c}", reason["clause"][i])
+        elif pol == "0" and core.get("why"):
+            direct += "; " + fill(core["why"][i], ctx)
+        sents.append(_end(_cap(direct), lang))
+        # S2: daily life
+        if core.get("life"):
+            sents.append(_end(_cap(fill(core["life"][i], ctx)), lang))
+        elif topic in JUDGED_AS:
+            sents.append(_shape_sentence(r, topic, qid, lang))
+        # S3: in your favour
+        if favour:
+            fv = pick(r, qid, "favour", frames["favour"])[i]
+            sents.append(_end(_cap(fv.replace("{c}", favour["clause"][i])), lang))
+        else:
+            sents.append(_end(_cap(fill(pick(r, qid, "favour", frames["favour_none"])[i], ctx)), lang))
+        # S4: timing + practical
+        do = fill(core["do"][i], ctx)
+        ctx.pop("_windows", None)
+        if topic == "dashas" and qid == "dashas.md" and ctx.get("ad_end"):
+            tf = pick(r, qid, "timing", frames["timing_dasha_md"])[i]
+            tctx = {"ad": ctx["ad"], "ad_end": ctx["ad_end"], "do": do}
+        elif topic == "dashas" and ctx.get("next_ad"):
+            tf = pick(r, qid, "timing", frames["timing_dasha_ad"])[i]
+            tctx = {"next_ad": ctx["next_ad"], "next_start": ctx["next_start"], "do": do}
+        elif is_when and len(wins) > 1:
+            tf = pick(r, qid, "timing", frames["timing_after"])[i]
+            tctx = {"win": ctx["w2"], "dasha": ctx["w2_dasha"], "do": do}
+        elif is_when:
+            tf = pick(r, qid, "timing", frames["timing_last"])[i]
+            tctx = {"start1": ctx["w1_start"], "end1": ctx["w1_end"], "do": do}
+        elif wins:
+            tf = pick(r, qid, "timing", frames["timing_window"])[i]
+            tctx = {"win": ctx["w1"], "dasha": ctx["w1_dasha"], "do": do}
+        else:
+            tf = pick(r, qid, "timing", frames["timing_none"])[i]
+            tctx = {"md": ctx["md"], "md_end": ctx["md_end"], "do": do}
+        sents.append(_end(_cap(fill(tf, tctx)), lang))
+        # S5: traditional remedy
+        rp = meta_planet
+        sents.append(_end(_cap(remedy_sentence(r, qid, rp, lang)), lang))
+        out[lang] = sents
+    if len(" ".join(out["en"]).split()) > MAX_WORDS and len(out["en"]) >= 5:      # drop the same slot in both
+        out = {k: v[:2] + v[3:] for k, v in out.items()}
+    if len(" ".join(out["en"]).split()) > MAX_WORDS:                               # then a compact remedy
+        out = {k: v[:-1] + [_end(_cap(remedy_sentence(r, qid, meta_planet, k, compact=True)), k)]
+               for k, v in out.items()}
+    out = {k: " ".join(v) for k, v in out.items()}
+    cited_reason = None if (core.get("when") and (r.windows.get(topic) or {}).get("kept")) else reason
+    meta["cited"] = [dict(key=x["key"], contribution=x["contribution"], role=role)
+                     for x, role in ((cited_reason, "strength" if pol == "+" else "weakness"), (favour, "strength"))
+                     if x]
+    meta["remedy_planet"] = (weak or reason or favour or {}).get("planet") or TOPIC_KARAKA.get(topic, "Jupiter")
+    return (out["en"], out["hi"]), meta
+
+
+def _end(text, lang):
+    text = text.rstrip(" ;,")
+    if lang == "en":
+        return text if text.endswith((".", "!", "?")) else text + "."
+    return text if text.endswith(("।", "?", "!")) else text + "।"
+
+
+def _fit(sents, lang):
+    """Keep the paragraph within 80-150 words (English counts decide; Hindi follows the same slots)."""
+    text = " ".join(sents)
+    if len(text.split()) > MAX_WORDS and len(sents) >= 5:
+        sents = sents[:2] + sents[3:]                    # drop "in your favour" first
+        text = " ".join(sents)
+    return text
+
+
+def remedy_sentence(r, qid, planet, lang, compact=False):
+    i = 0 if lang == "en" else 1
+    rem = pick(r, qid, "remedy_item", library("remedies")[planet])[i]
+    frame = pick(r, qid, "remedy", library("frames")["remedy_compact" if compact else "remedy"])[i]
+    ruled = [h for h in range(1, 13) if r.lord(h) == planet]
+    at = r.house_of(planet)
+    if ruled:
+        hs_en = _join([_ord(h) for h in ruled], "en") + (" houses" if len(ruled) > 1 else " house")
+        hs_hi = _join([HI_ORD[h] for h in ruled], "hi") + " भाव"
+        role = (f"rules your {hs_en} and sits in your {_ord(at)}" if lang == "en" else
+                f"आपके {hs_hi} के स्वामी हैं और {HI_ORD[at]} भाव में बैठे हैं")
+    else:
+        role = (f"sits in your {_ord(at)} house of {HOUSE_MEANING[at][0]}" if lang == "en" else
+                f"आपके {HOUSE_MEANING[at][1]} के {HI_ORD[at]} भाव में बैठे हैं")
+    return fill(frame, {"planet": _pl(planet, lang), "role": role, "rem": rem})
+
+
+# ------------------------------------------------------------------ job vs business, yogas, dashas
+def _jb_items(r):
+    """Factors cited by the job-vs-business reconciliation, as clause items (strength or weakness by sign)."""
+    jb = r.job_vs_business()
+    sides = {"job": ("employment", r.judge("employment")), "business": ("business", r.judge("business"))}
+    out = []
+    for c in jb.get("cited", []):
+        topic, j = sides[c["side"]]
+        f = next((x for x in j["factors"] if x["key"] == c["key"]), None)
+        if not f:
+            continue
+        clause = factor_clause(r, topic, f)
+        if clause:
+            out.append({"key": f"{c['side']}:{f['key']}", "contribution": f["contribution"], "clause": clause,
+                        "planet": _factor_planet(r, topic, f)})
+    for topic, j in sides.values():         # the rest of both sides, for "in your favour"
+        for f in j["factors"]:
+            k = f"{'job' if topic == 'employment' else 'business'}:{f['key']}"
+            if f["contribution"] and not any(o["key"] == k for o in out):
+                clause = factor_clause(r, topic, f)
+                if clause:
+                    out.append({"key": k, "contribution": f["contribution"], "clause": clause,
+                                "planet": _factor_planet(r, topic, f)})
+    return out
+
+
+def _special_items(r, qid, q):
+    from .judge import strength_state, strength_value
+    facts = q.get("facts") or {}
+    out = []
+    if qid.startswith("dashas."):
+        p = facts.get("planet")
+        if p:
+            st = strength_state(r, p)
+            v = strength_value(r, p)
+            role = (_pl(p, "en"), _pl(p, "hi"))
+            clause = (planet_clause(r, p, st, f"{role[0]}, the planet of this period,", "en"),
+                      planet_clause(r, p, st, f"इस अवधि के ग्रह {role[1]}", "hi"))
+            out.append({"key": f"planet:{p}", "contribution": v if v else (0.25 if q.get("state") == "good" else -0.25),
+                        "clause": clause, "planet": p})
+    if qid == "yogas.main":
+        kinds = library("factors")["yoga_kind"]
+        from ..utils.kundali_yogas import INFO
+        for k in facts.get("keys", [])[:2]:
+            kind = INFO.get(k, (None, "other"))[1]
+            txt = library("factors")["yoga_key"].get(k) or kinds.get(kind) or kinds["other"]
+            nm = INFO[k][0] if k in INFO else (k, k)
+            out.append({"key": f"yoga:{k}", "contribution": 1.0,
+                        "clause": (txt[0].replace("{name}", nm[0]), txt[1].replace("{name}", nm[1])),
+                        "planet": next((y["planets"][0] for y in r.yogas if y["key"] == k and y.get("planets")),
+                                       "Jupiter")})
+    # the Lagna lord's strength as a general support or weakness
+    l1 = r.lord(1)
+    st = strength_state(r, l1)
+    v = strength_value(r, l1)
+    if v:
+        out.append({"key": "lagna_lord", "contribution": v, "planet": l1,
+                    "clause": (planet_clause(r, l1, st, f"{_pl(l1, 'en')}, the ruler of your rising sign,", "en"),
+                               planet_clause(r, l1, st, f"आपके लग्न के स्वामी {_pl(l1, 'hi')}", "hi"))})
+    return out
+
+
+# ------------------------------------------------------------------ all answers
+def compose_all(r, topics):
+    """Adds ``para`` (en, hi) and ``para_meta`` to every answer that has a library entry."""
+    for t in topics:
+        for q in t["qa"]:
+            res = paragraph(r, t, q)
+            if res:
+                q["para"], q["para_meta"] = res
+    return topics
+
+
+# ------------------------------------------------------------------ checks used by the tests
+SENT = re.compile(r"(?<=[.!?।])\s+")
+
+
+def sentences(text):
+    return [s for s in SENT.split(text) if s.strip()]
+
+
+def terms_in(sentence):
+    found = []
+    for term in TERMS:
+        if re.search(r"\b" + re.escape(term) + r"\b", sentence):
+            found.append(term)
+    # one name counts once: "Neecha Bhanga Raj Yoga", "Harsha Yoga (Viparita Raj)", "Mahapurusha" inside a yoga gloss
+    if "Neecha Bhanga" in found and "Raj Yoga" in found and \
+            not re.search(r"(?<!Bhanga )\bRaj Yoga\b", sentence):
+        found.remove("Raj Yoga")
+    if "Mahapurusha" in found and len(found) > 1:
+        found.remove("Mahapurusha")
+    return found
+
+
+BANNED_EN = [r"\bdeath\b", r"\bdie\b", r"\bdies\b", r"\bdying\b", r"\blifespan\b", r"\blongevity\b",
+             r"\bfatal\b", r"\bterminal\b", r"\bcancer\b", r"\bdiabetes\b", r"\binfertil", r"\bbarren\b",
+             r"\bdivorce\b", r"\bcertainly\b", r"\bdefinitely\b", r"\bdiagnos", r"\bwidow"]
+
+
+def guarantee_ok(sentence):
+    """A sentence may mention a guarantee only to deny it."""
+    if not re.search(r"guarant", sentence, re.I):
+        return True
+    return bool(re.search(r"\b(not|no|never|nothing)\b[^.;]*guarant|guarant[^.;]*\bnot\b", sentence, re.I))
+BANNED_HI = ["मृत्यु", "मौत", "आयु कम", "निःसन्तान", "बाँझ", "तलाक निश्चित", "निश्चित रूप से"]

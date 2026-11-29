@@ -272,6 +272,18 @@ def _qa(q_en, q_hi, a_en, a_hi):
     return {"q": (q_en, q_hi), "a": (a_en, a_hi)}
 
 
+def _tag(qa, spec):
+    """Phase 4: give each answer a question id, the state the engine decided (yes/no, label, window ...) and the
+    facts behind it, so core/interpret/compose.py can write the long paragraph from the same decision.
+    ``spec`` maps the English question (or its start) to (qid, state, facts)."""
+    for q in qa:
+        for start, (qid, state, facts) in spec.items():
+            if q["q"][0].startswith(start):
+                q.update(qid=qid, state=state, facts=facts or {})
+                break
+    return qa
+
+
 def _house_line(r, h):
     """'7th house in Taurus, lord Venus in the 10th; verdict Supportive' as (en, hi)."""
     s, lord = r.sign_of_house(h), r.lord(h)
@@ -483,6 +495,22 @@ def marriage(r):
         _qa("Mangal Dosha and matching", "मंगल दोष और मिलान", mangal_line[0] + " For a partner's chart, use Kundali "
             "Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"),
     ]
+    best_dt = next((w["dt"] for w in windows if w.get("dt")), None)
+    _tag(qa, {
+        when[0][0]: ("marriage.when", "window" if first else "none", {"dt": best_dt}),
+        "Early, timely": ("marriage.pace", pace, {"delay": pair(_and([d[0] for d in delay], "en"),
+                                                                _and([d[1] for d in delay], "hi")) if delay else None}),
+        life_q[0]: ("marriage.life", lvl, {"harmony": pair(_and([h[0] for h in harmony], "en"),
+                                                          _and([h[1] for h in harmony], "hi")) if harmony else None}),
+        "What is the partner": ("marriage.partner", "any", {"sign": pair(_sg(s7, "en"), _sg(s7, "hi")),
+                                                             "nature": pair(_and(nat_en, "en"), _and(nat_hi, "hi"))}),
+        "Are there obstacles": ("marriage.strain", "both" if strain and ul_harsh else "strain" if strain else
+                                "upapada" if ul_harsh else "none",
+                                {"strain": pair(_pls(strain, "en"), _pls(strain, "hi")) if strain else None,
+                                 "ul": pair(_pls(ul_harsh, "en"), _pls(ul_harsh, "hi")) if ul_harsh else None}),
+        "Mangal Dosha": ("marriage.mangal", "none" if not m or not m.get("present") else "cancelled"
+                         if m.get("cancelled") else "low" if m.get("severity") == "low" else "present", {}),
+    })
     span_en = f"{_when(first['start'], 'en')} - {_when(first['end'], 'en')}" if first else ""
     span_hi = f"{_when(first['start'], 'hi')} - {_when(first['end'], 'hi')}" if first else ""
     summary = {
@@ -649,6 +677,23 @@ def career(r):
                         pair(f"The next period that supports a career step is {pt_en}.",
                              f"करियर के अगले कदम के लिए सहायक अवधि {pt_hi} है।"))}[br]
         qa.insert(1, _qa(when[0][0], when[0][1], *(when[1] if first else none)))
+    yn = lambda b: "yes" if b else "no"
+    leader_names = pair(_and([y['name'][0] for y in leader[:3]], 'en'), _and([y['name'][1] for y in leader[:3]], 'hi'))
+    lead1 = {"yoga1": leader[0]["name"] if leader else None, "n_more": max(0, len(leader) - 1)}
+    _tag(qa, {
+        "Which career fields": ("career.fields", "any", {"planets": pair(_pls(fields, "en"), _pls(fields, "hi")),
+                                                        "fields": pair(CAREER[fields[0]][0], CAREER[fields[0]][1])}),
+        "When might the first job": ("career.when", "window" if first else "none", {}),
+        "When is finding work": ("career.when", "window" if first else "none", {}),
+        "When is the next career step": ("career.when", "window" if first else "none", {}),
+        "Which periods favour recognition": ("career.legacy_when", "window" if first else "none", {}),
+        "Recognition and legacy": ("career.legacy", yn(leader), {"yogas": leader_names, **lead1}),
+        "Government or private": ("career.sector", sector, {}),
+        "Job or independent": ("career.mode", r.job_vs_business()["verdict"], {}),
+        "Is the career stable": ("career.stable", "change" if change else "steady", {}),
+        "Promotion, leadership": ("career.promo", yn(leader), {"yogas": leader_names, **lead1}),
+        "Work abroad": ("career.abroad", yn(abroad), {}),
+    })
     why = [_house_line(r, 10),
            pair(f"10th lord {_pl(l10, 'en')} is in {_sg(nav_sign, 'en')} in the Navamsha, ruled by {_pl(source, 'en')}: "
                 f"the source of work (Brihat Jataka ch. 10, Karmajiva)",
@@ -704,6 +749,15 @@ def business(r):
             ("सहायक अवधियाँ: " + "; ".join(r.period_text(w, "hi") for w in windows) + "।") if windows else
             "कोई आने वाली अवधि व्यापार के ग्रहों को प्रबलता से नहीं जोड़ती; तैयारी और योजना पक्की होने पर आरम्भ करें।"),
     ]
+    _tag(qa, {
+        "Is business suitable": ("business.suit", r.job_vs_business()["verdict"], {}),
+        "Which kinds of business": ("business.kinds", "any", {"fields": pair(CAREER[fields[0]][0], CAREER[fields[0]][1])
+                                                              if fields else pair("trade", "व्यापार")}),
+        "Is partnership": ("business.partner", level(partner)[0], {}),
+        "Are losses": ("business.loss", "yes" if loss else "no",
+                       {"houses": pair(_and([_hen(h) for h in loss], "en"), _and([_hhi(h) for h in loss], "hi"))}),
+        "When is it good to start": ("business.when", "window" if windows else "none", {}),
+    })
     why = [_house_line(r, 7), _house_line(r, 3), _house_line(r, 11), _house_line(r, 2),
            pair(r.strength_note('Mercury', 'en'), r.strength_note('Mercury', 'hi'))]
     summary = pair(f"Business - aptitude: {apt_w[0]}; gains: {suc_w[0]}; partnership: {par_w[0]}.",
@@ -747,6 +801,14 @@ def wealth(r):
             "व्यय अधिक हो सकता है (द्वितीयेश या एकादशेश द्वादश में, या द्वादश भाव पीड़ित); बजट और बचत की आदत सहायक।"
             if spend else "भारी व्यय का विशेष संकेत नहीं।"),
     ]
+    _tag(qa, {
+        "Will wealth": ("wealth.accum", lvl, {"dhana": pair(_and([y['name'][0] for y in dhana], 'en'),
+                                                          _and([y['name'][1] for y in dhana], 'hi')) if dhana else None}),
+        "Regular income": ("wealth.income", level(r.hscore(11))[0], {}),
+        "Several sources": ("wealth.sources", "yes" if many else "no", {}),
+        "Sudden gains": ("wealth.sudden", "yes" if sudden else "no", {}),
+        "Expenses and": ("wealth.spend", "yes" if spend else "no", {}),
+    })
     why = [_house_line(r, 2), _house_line(r, 11), _house_line(r, 5), _house_line(r, 9)]
     if r.houses:
         why.append(pair(r.houses[1]["varga"][0], r.houses[1]["varga"][1]))
@@ -797,6 +859,13 @@ def rivals(r):
             "षष्ठेश का दशम से सम्बन्ध: सहकर्मियों से कभी-कभी टकराव; स्पष्ट भूमिकाएँ सहायक।" if work else
             "कार्यस्थल पर टकराव का विशेष संकेत नहीं।"),
     ]
+    _tag(qa, {
+        "Can I overcome": ("rivals.overcome", "yes" if win >= 2 else "no", {}),
+        "Strong opposition": ("rivals.opposition", "yes" if strong_opp else "no", {}),
+        "Competitive examinations": ("rivals.exams", "yes" if exams >= 3 else "no", {}),
+        "Disputes or": ("rivals.disputes", "yes" if dispute else "no", {}),
+        "Workplace conflicts": ("rivals.workplace", "yes" if work else "no", {}),
+    })
     why = [_house_line(r, 6), pair(r.strength_note('Mars', 'en'), r.strength_note('Mars', 'hi')),
            pair(r.strength_note('Saturn', 'en'), r.strength_note('Saturn', 'hi'))]
     summary = pair("Rivals and obstacles: " + ("good capacity to overcome them." if win >= 2 else
@@ -836,6 +905,12 @@ def property_(r):
             "Venus supports vehicles and comforts." if vehicles else "Comforts come steadily with income.",
             "शुक्र वाहन और सुख-सुविधा का समर्थन करते हैं।" if vehicles else "सुख-सुविधा आय के साथ धीरे-धीरे आती है।"),
     ]
+    _tag(qa, {
+        "Is owning a house": ("property.own", lvl, {}),
+        "Inherited property": ("property.inherit", "yes" if inherit else "no", {}),
+        "Property disputes": ("property.disputes", "yes" if dispute else "no", {}),
+        "Vehicles and": ("property.vehicles", "yes" if vehicles else "no", {}),
+    })
     why = [_house_line(r, 4), pair(f"Land - {r.strength_note('Mars', 'en')}", f"भूमि - {r.strength_note('Mars', 'hi')}"),
            pair(f"Vehicles - {r.strength_note('Venus', 'en')}", f"वाहन - {r.strength_note('Venus', 'hi')}")]
     if r.houses:
@@ -912,6 +987,14 @@ def children(r):
             "usual kind.", "हाँ, पारिवारिक उत्तरदायित्व जीवन में उल्लेखनीय रहेंगे।" if duties else
             "पारिवारिक उत्तरदायित्व सामान्य प्रकार के हैं।"),
     ]
+    _tag(qa, {
+        head_q[0]: ("children.head", lvl, {}),
+        when[0][0]: ("children.when", "window" if first else "none", {}),
+        "Any delay": ("children.delay", "yes" if slow else "no", {}),
+        "Family life": ("children.family", level(r.hscore(2))[0], {}),
+        "Relationship with parents": ("children.parents", "any", {"mother": mother, "father": father}),
+        "Are family responsibilities": ("children.duties", "yes" if duties else "no", {}),
+    })
     why = [_house_line(r, 5), pair(r.strength_note('Jupiter', 'en'), r.strength_note('Jupiter', 'hi'))]
     if r.houses:
         why.append(pair(r.houses[4]["varga"][0].split(". In the Siddhamsha")[0],
@@ -974,6 +1057,17 @@ def education(r):
             "No strong link for study abroad.", "विदेश में शिक्षा का सम्बन्ध है।" if abroad else
             "विदेश में शिक्षा का प्रबल सम्बन्ध नहीं।"),
         ]
+    _tag(qa, {
+        "Learning aptitude": ("education.aptitude", lvl, {}),
+        "Which fields of study": ("education.fields", "kinds" if kinds_en else "open",
+                                  {"kinds": pair(_and(kinds_en, "en"), _and(kinds_hi, "hi")) if kinds_en else None}),
+        "Learning later": ("education.later", "window" if first else "none", {}),
+        "Higher studies": ("education.higher", "yes" if higher else "no", {}),
+        "When are studies": ("education.when", "window" if first else "none", {}),
+        "Breaks in": ("education.breaks", "yes" if breaks else "no",
+                      {"names": pair(_pls(breaks, "en"), _pls(breaks, "hi")) if breaks else None}),
+        "Education abroad": ("education.abroad", "yes" if abroad else "no", {}),
+    })
     why = [_house_line(r, 4), _house_line(r, 5), _house_line(r, 9)]
     if r.houses and "Siddhamsha" in r.houses[4]["varga"][0]:
         why.append(pair("In the Siddhamsha (D24)" + r.houses[4]["varga"][0].split("In the Siddhamsha (D24)")[1],
@@ -1006,6 +1100,11 @@ def foreign(r):
         _qa("Settling abroad or only travel?", "विदेश में बसना या केवल यात्रा?",
             f"The chart leans to {kind_t[0]}.", f"कुण्डली {kind_t[1]} की ओर झुकती है।"),
     ]
+    _tag(qa, {
+        "Is foreign travel": ("foreign.travel", "yes" if travel or work or settle else "no", {}),
+        "Work abroad": ("foreign.work", "yes" if work else "no", {}),
+        "Settling abroad": ("foreign.settle", kind, {}),
+    })
     why = [_house_line(r, 12), _house_line(r, 9), pair(f"Rahu in the {_hen(r.house_of('Rahu'))}",
                                                        f"राहु {_hhi(r.house_of('Rahu'))} में")]
     summary = pair(f"Foreign lands: the chart leans to {kind_t[0]}.", f"विदेश: कुण्डली {kind_t[1]} की ओर झुकती है।")
@@ -1043,6 +1142,12 @@ def health(r):
             ("इन अवधियों में विश्राम, दिनचर्या और जाँच पर अधिक ध्यान दें: " + "; ".join(r.period_text(w, "hi") for w in windows)
              + "।") if windows else "कोई विशेष अवधि नहीं; नियमित दिनचर्या रखें।"),
     ]
+    _tag(qa, {
+        "General constitution": ("health.constitution", SIGN_DOSHA[r.asc], {"lagna": pair(_sg(r.asc, "en"),
+                                                                                         _sg(r.asc, "hi"))}),
+        "Vitality and": ("health.vitality", lvl, {}),
+        "When to take extra care": ("health.care", "window" if windows else "none", {}),
+    })
     why = [_house_line(r, 1), pair(r.strength_note('Sun', 'en'), r.strength_note('Sun', 'hi')),
            pair(r.strength_note('Moon', 'en'), r.strength_note('Moon', 'hi'))]
     summary = pair(f"Health and vitality: {words[0]}.", f"स्वास्थ्य और ओज: {words[1]}।")
@@ -1184,6 +1289,18 @@ def yogas_summary(r, doshas):
                       f"details in the Yogas chapter; they describe periods of strain, not fixed outcomes.",
                       f"{_and([y['name'][1] for y in hard], 'hi')}: विवरण योग अध्याय में; ये तनाव के समय बताते हैं, "
                       f"निश्चित परिणाम नहीं।"))
+    _tag(qa, {
+        "Which yogas matter": ("yogas.main", "yes" if main else "no",
+                               {"keys": [y["key"] for y in main], "yoga1": main[0]["name"] if main else None,
+                                "n_more": max(0, len(main) - 1),
+                                "names": pair(_and([y['name'][0] for y in main], 'en'),
+                                              _and([y['name'][1] for y in main], 'hi'))}),
+        "Which doshas": ("yogas.doshas", "yes" if doshas else "no",
+                         {"names": pair(_and([d[0] for d in doshas], "en"), _and([d[1] for d in doshas], "hi")),
+                          "dosha1": doshas[0] if doshas else None, "n_dmore": max(0, len(doshas) - 1)}),
+        "Any difficult yogas": ("yogas.hard", "yes", {"names": pair(_and([y['name'][0] for y in hard], 'en'),
+                                                                    _and([y['name'][1] for y in hard], 'hi'))}),
+    })
     summary = pair(f"Yogas: {len(main)} major" + (f" ({_and([y['name'][0] for y in main[:2]], 'en')})" if main else "")
                    + f"; doshas needing attention: {len(doshas)}.",
                    f"योग: {len(main)} प्रमुख" + (f" ({_and([y['name'][1] for y in main[:2]], 'hi')})" if main else "")
@@ -1231,6 +1348,9 @@ def dashas(r, topics):
         st = r.strength(p)[1]
         tone = pair("supportive", "सहायक") if r.strength(p)[0] >= 1 else pair("mixed, needing effort", "मिश्रित, परिश्रम अपेक्षित")
         hi_label = "महादशा" if label == "Mahadasha" else "अन्तर्दशा"
+        dasha_facts = {"planet": p, "start": d["start_date"], "end": d["end_date"], "areas": areas,
+                       "yogas": pair(_and([y['name'][0] for y in yogas[:3]], 'en'),
+                                     _and([y['name'][1] for y in yogas[:3]], 'hi')) if yogas else None}
         qa.append(_qa(f"What does the current {_pl(p, 'en')} {label} bring?",
                       f"वर्तमान {_pl(p, 'hi')} {hi_label} क्या लाती है?",
                       f"{_when(d['start_date'], 'en')} - {_when(d['end_date'], 'en')}. It brings forward "
@@ -1241,6 +1361,8 @@ def dashas(r, topics):
                       f"{'; '.join(AREA[h][1] for h in areas)} को आगे लाती है (जिन भावों के ये स्वामी हैं और जहाँ बैठे हैं)। "
                       f"अतः यह अवधि {tone[1]} है।" +
                       (f" यह {_and([y['name'][1] for y in yogas[:3]], 'hi')} को भी जगाती है।" if yogas else "")))
+        qa[-1].update(qid="dashas.md" if label == "Mahadasha" else "dashas.ad",
+                      state="good" if r.strength(p)[0] >= 1 else "mixed", facts=dasha_facts)
     table = []
     for t in topics:
         if t["key"] in ("marriage", "career", "business", "property", "rivals") and t["timing"]:
@@ -1322,4 +1444,6 @@ def build(**ctx):
         for t in topics:
             t["timing"] = []
             t["qa"] = [q for q in t["qa"] if not q["q"][0].startswith(("When", "Any delay", "When to"))]
+    from ..interpret import compose          # phase 4: the long paragraph of every answer, for the PDF
+    compose.compose_all(r, topics)
     return {"topics": topics, "personality": personality(r)}

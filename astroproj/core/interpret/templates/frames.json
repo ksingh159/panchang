@@ -1,0 +1,261 @@
+{
+  "_about": "Shared sentence frames for the Phase 4 paragraphs (core/interpret/compose.py). Each list holds 3-4 variants as [English, Hindi]; the composer picks one by a hash of the chart and question. {a}/{A} = the question's direct answer core, {c} = a factor clause, {win} = a window in plain words, {dasha} = the dasha behind it, {do} = the practical step, {md}/{md_end} = the current Mahadasha lord and its end year, {planet}/{role}/{rem} = remedy parts. Remedy frames must never promise a result.",
+  "direct": {
+    "yes": [
+      [
+        "Yes, {a}",
+        "हाँ, {a}"
+      ],
+      [
+        "In short, yes: {a}",
+        "संक्षेप में, हाँ: {a}"
+      ],
+      [
+        "The short answer is yes: {a}",
+        "सीधा उत्तर है, हाँ: {a}"
+      ],
+      [
+        "Yes, the chart supports it: {a}",
+        "हाँ, कुण्डली इसका समर्थन करती है: {a}"
+      ]
+    ],
+    "no": [
+      [
+        "Not strongly: {a}",
+        "प्रबल रूप से नहीं: {a}"
+      ],
+      [
+        "In short, no: {a}",
+        "संक्षेप में, नहीं: {a}"
+      ],
+      [
+        "The short answer is no: {a}",
+        "सीधा उत्तर है, नहीं: {a}"
+      ],
+      [
+        "Not as a main theme: {a}",
+        "मुख्य विषय के रूप में नहीं: {a}"
+      ]
+    ],
+    "plain": [
+      [
+        "{A}",
+        "{a}"
+      ],
+      [
+        "In short, {a}",
+        "संक्षेप में, {a}"
+      ],
+      [
+        "Put simply, {a}",
+        "सरल शब्दों में, {a}"
+      ],
+      [
+        "The direct answer: {a}",
+        "सीधा उत्तर: {a}"
+      ]
+    ]
+  },
+  "reason_pos": [
+    [
+      "mainly because {c}",
+      "मुख्यतः इसलिए कि {c}"
+    ],
+    [
+      "chiefly because {c}",
+      "मुख्य रूप से क्योंकि {c}"
+    ],
+    [
+      "and the main reason is that {c}",
+      "और इसका मुख्य कारण यह है कि {c}"
+    ],
+    [
+      "which rests mostly on one fact: {c}",
+      "जिसका मुख्य आधार यह है कि {c}"
+    ]
+  ],
+  "reason_neg": [
+    [
+      "mainly because {c}",
+      "मुख्यतः इसलिए कि {c}"
+    ],
+    [
+      "and the main reason is that {c}",
+      "और इसका मुख्य कारण यह है कि {c}"
+    ],
+    [
+      "because {c}",
+      "क्योंकि {c}"
+    ],
+    [
+      "since {c}",
+      "चूँकि {c}"
+    ]
+  ],
+  "favour": [
+    [
+      "In your favour, {c}",
+      "आपके पक्ष में यह है कि {c}"
+    ],
+    [
+      "What works for you is that {c}",
+      "आपके लिए सहायक बात यह है कि {c}"
+    ],
+    [
+      "On the helpful side, {c}",
+      "सहायक पक्ष यह है कि {c}"
+    ],
+    [
+      "Helping you along, {c}",
+      "आपकी सहायता इस बात से होती है कि {c}"
+    ]
+  ],
+  "favour_none": [
+    [
+      "In your favour is time: your current {md} period runs until {md_end}, long enough to build this up patiently",
+      "आपके पक्ष में समय है: आपका वर्तमान {md} काल {md_end} तक चलता है, जो धैर्य से इसे बनाने के लिए पर्याप्त है"
+    ],
+    [
+      "What helps is that nothing in the chart blocks steady effort here, and the {md} period you are in, until {md_end}, rewards patience",
+      "सहायक बात यह है कि कुण्डली में कुछ भी निरन्तर प्रयास को नहीं रोकता, और {md_end} तक चलने वाला आपका {md} काल धैर्य का फल देता है"
+    ],
+    [
+      "On the helpful side, the {md} period you are in lasts until {md_end}, which leaves room for slow, solid progress",
+      "सहायक पक्ष यह है कि आपका {md} काल {md_end} तक है, जिससे धीमी पर ठोस प्रगति के लिए समय मिलता है"
+    ]
+  ],
+  "timing_window": [
+    [
+      "The next supportive period runs from {win}, during {dasha}; {do}",
+      "अगली सहायक अवधि {win} है, {dasha} के दौरान; {do}"
+    ],
+    [
+      "Timing favours {win}, the time of {dasha}; {do}",
+      "समय {win} अनुकूल है, जब {dasha} चलती है; {do}"
+    ],
+    [
+      "Watch the stretch from {win}, which is {dasha}; {do}",
+      "{win} के समय पर ध्यान दें, जो {dasha} है; {do}"
+    ],
+    [
+      "The best window ahead is {win}, in {dasha}; {do}",
+      "आगे का सबसे अच्छा समय {win} है, {dasha} में; {do}"
+    ]
+  ],
+  "timing_after": [
+    [
+      "After that, a second supportive stretch runs from {win}, during {dasha}; {do}",
+      "उसके बाद दूसरी सहायक अवधि {win} है, {dasha} के दौरान; {do}"
+    ],
+    [
+      "If that first window passes, {win} helps again, during {dasha}; {do}",
+      "यदि पहली अवधि निकल जाए, तो {win} फिर सहायक है, {dasha} में; {do}"
+    ],
+    [
+      "A later window follows from {win}, which is {dasha}; {do}",
+      "इसके बाद {win} एक और अवधि आती है, जो {dasha} है; {do}"
+    ]
+  ],
+  "timing_none": [
+    [
+      "No single coming period stands out for this, so through your current {md} Mahadasha (main planetary period), which runs until {md_end}, {do}",
+      "आने वाली कोई एक अवधि इसके लिए विशेष नहीं है, अतः {md_end} तक चलने वाली अपनी वर्तमान {md} महादशा (मुख्य ग्रह-काल) में {do}"
+    ],
+    [
+      "The coming years show no one marked window for this; during your {md} Mahadasha (main planetary period), until {md_end}, {do}",
+      "आने वाले वर्षों में इसके लिए कोई एक स्पष्ट समय नहीं है; {md_end} तक की अपनी {md} महादशा (मुख्य ग्रह-काल) में {do}"
+    ],
+    [
+      "Timing here depends on steady effort more than on one period; while the {md} Mahadasha (main planetary period) runs, until {md_end}, {do}",
+      "यहाँ समय किसी एक अवधि से अधिक निरन्तर प्रयास पर निर्भर है; {md_end} तक {md} महादशा (मुख्य ग्रह-काल) के चलते {do}"
+    ]
+  ],
+  "remedy": [
+    [
+      "As a traditional remedy for {planet}, which {role}, try {rem}; it supports your effort but does not guarantee a result",
+      "{planet} के लिए, जो {role}, पारम्परिक उपाय है {rem}; यह आपके प्रयास को सहारा देता है, परिणाम की गारंटी नहीं देता"
+    ],
+    [
+      "Tradition suggests {rem} for {planet}, which {role}; treat it as support for your own effort, never as a guarantee",
+      "परम्परा में {planet} के लिए, जो {role}, {rem} बताया गया है; इसे अपने प्रयास का सहारा मानें, गारंटी नहीं"
+    ],
+    [
+      "For {planet}, which {role}, the traditional remedy is {rem}; like every remedy, it helps effort along and does not guarantee anything",
+      "{planet} के लिए, जो {role}, पारम्परिक उपाय {rem} है; हर उपाय की तरह यह प्रयास में सहायक है, किसी बात की गारंटी नहीं देता"
+    ],
+    [
+      "A traditional remedy for {planet}, which {role}, is {rem}; it is a support, not a guarantee of any result",
+      "{planet} के लिए, जो {role}, एक पारम्परिक उपाय {rem} है; यह सहारा है, किसी परिणाम की गारंटी नहीं"
+    ]
+  ],
+  "when_reason": [
+    [
+      "these dates come from {dasha}, whose planets carry this area in your chart",
+      "ये तिथियाँ {dasha} से आती हैं, जिसके ग्रह आपकी कुण्डली में यह क्षेत्र सँभालते हैं"
+    ],
+    [
+      "that stretch is {dasha}, when the planets of this area are in charge",
+      "वह समय {dasha} है, जब इस क्षेत्र के ग्रह सक्रिय रहते हैं"
+    ],
+    [
+      "the window is {dasha}, which links the planets of this area",
+      "यह समय {dasha} है, जो इस क्षेत्र के ग्रहों को जोड़ती है"
+    ]
+  ],
+  "timing_last": [
+    [
+      "No second window stands out after {end1}, so {do}",
+      "{end1} के बाद कोई दूसरी अवधि विशेष नहीं है, अतः {do}"
+    ],
+    [
+      "After {end1} the chart shows no other marked window for this, so {do}",
+      "{end1} के बाद कुण्डली इसके लिए कोई और स्पष्ट समय नहीं दिखाती, अतः {do}"
+    ],
+    [
+      "That is the clearest window in the coming years, opening in {start1}; {do}",
+      "आने वाले वर्षों में यही सबसे स्पष्ट समय है, जो {start1} में खुलता है; {do}"
+    ]
+  ],
+  "timing_dasha_md": [
+    [
+      "Within it, the current {ad} sub-period runs until {ad_end}; {do}",
+      "इसके भीतर वर्तमान {ad} उप-अवधि {ad_end} तक चलती है; {do}"
+    ],
+    [
+      "Inside this long period, the {ad} sub-period is running now, until {ad_end}; {do}",
+      "इस लम्बे काल के भीतर अभी {ad} की उप-अवधि {ad_end} तक चल रही है; {do}"
+    ],
+    [
+      "Right now its {ad} sub-period is active, until {ad_end}; {do}",
+      "अभी इसकी {ad} उप-अवधि {ad_end} तक सक्रिय है; {do}"
+    ]
+  ],
+  "timing_dasha_ad": [
+    [
+      "After it, the {next_ad} sub-period begins in {next_start}; {do}",
+      "इसके बाद {next_start} में {next_ad} की उप-अवधि आरम्भ होती है; {do}"
+    ],
+    [
+      "When it ends, the {next_ad} sub-period follows from {next_start}; {do}",
+      "इसके समाप्त होने पर {next_start} से {next_ad} की उप-अवधि आती है; {do}"
+    ],
+    [
+      "Next comes the {next_ad} sub-period, from {next_start}; {do}",
+      "इसके बाद {next_start} से {next_ad} की उप-अवधि आती है; {do}"
+    ]
+  ],
+  "remedy_compact": [
+    [
+      "For {planet}, tradition suggests {rem}, though no remedy can guarantee a result",
+      "{planet} के लिए परम्परा {rem} बताती है, पर कोई उपाय परिणाम की गारंटी नहीं दे सकता"
+    ],
+    [
+      "Traditionally, {rem} helps {planet}; it supports effort and is not a guarantee",
+      "परम्परा में {rem} {planet} के लिए सहायक है; यह प्रयास का सहारा है, गारंटी नहीं"
+    ],
+    [
+      "A traditional remedy for {planet} is {rem}, never a guarantee",
+      "{planet} के लिए पारम्परिक उपाय {rem} है, कोई गारंटी नहीं"
+    ]
+  ]
+}

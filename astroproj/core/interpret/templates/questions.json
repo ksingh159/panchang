@@ -1,0 +1,2046 @@
+{
+  "_about": "Per-question answer cores for the Phase 4 paragraphs. Key = question id, then the state the engine decided (state@branch first, then state, then the label group good+/mixed/care, then 'any'). a = direct answer core; do = practical step (imperative); f = direct frame family (yes/no/plain); pol = which way the main reason must point (+ strength, - weakness, 0 none, L from the topic label); life = the question's own daily-life line (else the topic's promise/stability line); when = the answer itself is a window, so the timing slot gives the next one. Placeholders: {w1} {w1_dasha} {w2} {lord} {house} {lord_house} {md} {md_end} {year} and the facts of the question. [English, Hindi].",
+  "marriage.when": {
+    "window@first_marriage": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the first period that supports marriage runs from {w1}",
+        "विवाह का समर्थन करने वाली पहली अवधि {w1} है"
+      ],
+      "do": [
+        "meet families and decide in that window rather than rushing earlier",
+        "उसी अवधि में परिवारों से मिलें और निर्णय लें, पहले जल्दबाज़ी न करें"
+      ]
+    },
+    "window@first_marriage_single": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the next period that supports marriage runs from {w1}",
+        "विवाह का समर्थन करने वाली अगली अवधि {w1} है"
+      ],
+      "do": [
+        "stay open to proposals and let family and friends know you are looking",
+        "प्रस्तावों के लिए खुले रहें और परिवार व मित्रों को बताएँ कि आप तलाश में हैं"
+      ]
+    },
+    "window@first_marriage_if": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "if you are not yet married, the first period that supports marriage runs from {w1}, and if you are, it is a time that strengthens the marriage",
+        "यदि अभी विवाह नहीं हुआ है, तो विवाह की पहली सहायक अवधि {w1} है, और यदि हो चुका है, तो यह दाम्पत्य को दृढ़ करने वाला समय है"
+      ],
+      "do": [
+        "use that window for the big family decisions",
+        "परिवार के बड़े निर्णयों के लिए उसी समय का उपयोग करें"
+      ]
+    },
+    "window@harmony": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that most strengthens married life runs from {w1}",
+        "दाम्पत्य जीवन को सबसे अधिक दृढ़ करने वाली अवधि {w1} है"
+      ],
+      "do": [
+        "plan time together, a trip or a shared project, in those years",
+        "उन वर्षों में साथ का समय, कोई यात्रा या साझा कार्य योजना में रखें"
+      ]
+    },
+    "window@harmony_if": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period from {w1} supports marriage or a close partnership, whichever applies to you",
+        "{w1} की अवधि विवाह या निकट साझेदारी का समर्थन करती है, जो भी आप पर लागू हो"
+      ],
+      "do": [
+        "give that partnership more time and attention in those years",
+        "उन वर्षों में उस साझेदारी को अधिक समय और ध्यान दें"
+      ]
+    },
+    "window@companionship": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the chart supports a caring companionship, or a new marriage if you wish it, especially from {w1}",
+        "कुण्डली स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह का समर्थन करती है, विशेषकर {w1}"
+      ],
+      "do": [
+        "take your time, and choose only what brings you peace",
+        "समय लें, और वही चुनें जिससे आपको शान्ति मिले"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of marriage strongly, so timing rests more on your own choices",
+        "कोई आने वाली दशा विवाह के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय आपके अपने निर्णयों पर अधिक निर्भर है"
+      ],
+      "do": [
+        "decide when you feel ready rather than waiting for a sign",
+        "किसी संकेत की प्रतीक्षा के बजाय तैयार महसूस होने पर निर्णय लें"
+      ]
+    }
+  },
+  "marriage.pace": {
+    "delayed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the chart leans to marriage later than average, after some patience",
+        "कुण्डली औसत से कुछ देर से, धैर्य के बाद विवाह की ओर झुकती है"
+      ],
+      "do": [
+        "treat a later marriage as a choice that often brings a more settled bond",
+        "देर से विवाह को ऐसा चुनाव मानें जो प्रायः अधिक स्थिर सम्बन्ध देता है"
+      ]
+    },
+    "early": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to marriage at a comfortable, possibly early age",
+        "कुण्डली सहज, सम्भवतः कम आयु में विवाह की ओर झुकती है"
+      ],
+      "do": [
+        "finish the studies or training you need before you commit",
+        "प्रतिबद्ध होने से पहले आवश्यक पढ़ाई या प्रशिक्षण पूरा करें"
+      ]
+    },
+    "timely": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "the chart leans to marriage at the usual age, neither early nor late",
+        "कुण्डली सामान्य आयु में, न जल्दी न देर से, विवाह की ओर झुकती है"
+      ],
+      "do": [
+        "let things take their natural course without pressure",
+        "बिना दबाव के चीज़ों को स्वाभाविक रूप से चलने दें"
+      ]
+    }
+  },
+  "marriage.life": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 7th house shows {label} for married life",
+        "आपका सप्तम भाव दाम्पत्य जीवन के लिए {label} दिखाता है"
+      ],
+      "do": [
+        "keep the small daily courtesies that hold a marriage together",
+        "वे छोटी दैनिक बातें बनाए रखें जो दाम्पत्य को जोड़े रखती हैं"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "married life shows mixed indications, good in parts and testing in parts",
+        "दाम्पत्य जीवन मिश्रित संकेत दिखाता है, कुछ अच्छे और कुछ परीक्षा लेने वाले"
+      ],
+      "do": [
+        "talk through money and family duties early, before they become arguments",
+        "धन और पारिवारिक दायित्वों पर पहले ही बात कर लें, विवाद बनने से पहले"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "married life asks for patience and effort in your chart",
+        "आपकी कुण्डली में दाम्पत्य जीवन धैर्य और परिश्रम माँगता है"
+      ],
+      "do": [
+        "choose a calm, mature partner and match charts carefully in Kundali Milan",
+        "शान्त, परिपक्व जीवनसाथी चुनें और कुण्डली मिलान ध्यान से करें"
+      ]
+    }
+  },
+  "marriage.partner": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, the 7th house in {sign} describes a partner who is {nature}",
+        "परम्परा में {sign} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {nature} हों"
+      ],
+      "why": [
+        "the sign on the 7th house and any planet in it colour the partner's nature",
+        "सप्तम भाव की राशि और उसमें बैठे ग्रह जीवनसाथी के स्वभाव को रंग देते हैं"
+      ],
+      "life": [
+        "day to day, such a partner responds best to respect for their own way of doing things, and {lord}, ruling your 7th house from your {lord_house}, adds its own colour",
+        "रोज़मर्रा में ऐसा जीवनसाथी अपने तरीके के सम्मान से सबसे अच्छा जुड़ता है, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} भी अपना रंग जोड़ते हैं"
+      ],
+      "do": [
+        "read this as a tendency, and let the person you meet speak for themselves",
+        "इसे प्रवृत्ति मानें, और जिनसे मिलें उन्हें स्वयं अपनी पहचान बताने दें"
+      ]
+    }
+  },
+  "marriage.strain": {
+    "both": {
+      "f": "yes",
+      "pol": "0",
+      "a": [
+        "{strain} in the 7th house and harsh planets near the Upapada, the point read for married life, ask for extra patience, though this is not a prediction of separation",
+        "सप्तम भाव में {strain} और विवाहित जीवन के बिन्दु, उपपद, के पास कठोर ग्रह अधिक धैर्य माँगते हैं, पर यह अलगाव का फलकथन नहीं है"
+      ],
+      "do": [
+        "agree on how you settle disagreements, and never let them run for days",
+        "मतभेद सुलझाने का तरीका तय कर लें, और उन्हें कई दिन न खिंचने दें"
+      ]
+    },
+    "strain": {
+      "f": "yes",
+      "pol": "0",
+      "a": [
+        "{strain} in the 7th house can bring friction at times, which patience and clear talk ease",
+        "सप्तम भाव में {strain} कभी-कभी टकराव ला सकते हैं, जिन्हें धैर्य और स्पष्ट बातचीत कम करते हैं"
+      ],
+      "do": [
+        "share goals openly and keep anger out of money talks",
+        "लक्ष्य खुलकर बाँटें और धन की बातों में क्रोध न लाएँ"
+      ]
+    },
+    "upapada": {
+      "f": "yes",
+      "pol": "0",
+      "a": [
+        "harsh planets near the Upapada, the point read for married life, ask for extra care over the years, though this is not a prediction of separation",
+        "विवाहित जीवन के बिन्दु, उपपद, के पास कठोर ग्रह वर्षों तक अधिक सावधानी माँगते हैं, पर यह अलगाव का फलकथन नहीं है"
+      ],
+      "do": [
+        "respect each other's families and keep promises made at home",
+        "एक-दूसरे के परिवार का सम्मान करें और घर में किए वादे निभाएँ"
+      ]
+    },
+    "none": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "no harsh planet sits in the 7th house or near the Upapada",
+        "सप्तम भाव में या उपपद के पास कोई कठोर ग्रह नहीं है"
+      ],
+      "do": [
+        "still keep the habit of talking things through",
+        "फिर भी बातों को सुलझाने की आदत बनाए रखें"
+      ]
+    }
+  },
+  "marriage.mangal": {
+    "none": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is not present in your chart",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, आपकी कुण्डली में नहीं है"
+      ],
+      "do": [
+        "for a partner's chart, use Kundali Milan on this site",
+        "जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें"
+      ],
+      "why": [
+        "Mars, in your {mars_house}, sits in none of the houses the rule checks",
+        "आपके {mars_house} में बैठे मंगल नियम द्वारा जाँचे जाने वाले किसी भाव में नहीं हैं"
+      ]
+    },
+    "cancelled": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present but cancelled by a classical exception",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है पर शास्त्रीय अपवाद (परिहार) से भंग है"
+      ],
+      "do": [
+        "mention the cancellation when charts are matched",
+        "कुण्डली मिलान के समय इस परिहार का उल्लेख करें"
+      ],
+      "why": [
+        "so, with Mars in your {mars_house}, it needs no special worry",
+        "अतः {mars_house} में बैठे मंगल के साथ इसकी विशेष चिन्ता की आवश्यकता नहीं"
+      ]
+    },
+    "low": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present only in a reduced form",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, केवल न्यून रूप में है"
+      ],
+      "do": [
+        "match it with the partner's chart in Kundali Milan",
+        "कुण्डली मिलान में जीवनसाथी की कुण्डली से इसका मिलान करें"
+      ],
+      "why": [
+        "so, with Mars in your {mars_house}, it matters less than a full dosha",
+        "अतः {mars_house} में बैठे मंगल के साथ यह पूर्ण दोष से कम महत्वपूर्ण है"
+      ]
+    },
+    "present": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है"
+      ],
+      "do": [
+        "prefer a partner whose chart has a similar Mars placement, and match carefully",
+        "ऐसे जीवनसाथी को प्राथमिकता दें जिनकी कुण्डली में मंगल की स्थिति समान हो, और ध्यान से मिलान करें"
+      ],
+      "why": [
+        "so, with Mars in your {mars_house}, matching with the partner's chart matters",
+        "अतः {mars_house} में बैठे मंगल के साथ जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
+      ]
+    }
+  },
+  "career.fields": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the fields of {planets} suit you best, such as {fields}",
+        "{planets} के क्षेत्र आपके लिए सबसे अनुकूल हैं, जैसे {fields}"
+      ],
+      "why": [
+        "the ruler of your 10th house and the sign it holds in the Navamsha, the chart read for marriage and inner strength, point there",
+        "आपके दशम भाव के स्वामी और नवमांश में उनकी राशि इसी ओर संकेत करते हैं"
+      ],
+      "life": [
+        "day to day, work in these fields tends to feel natural to you, and {lord}, ruling your 10th house from your {lord_house}, shapes the style of your work",
+        "रोज़मर्रा में इन क्षेत्रों का काम आपको स्वाभाविक लगता है, और {lord_house} में बैठे आपके दशम भाव के स्वामी {lord} काम की शैली तय करते हैं"
+      ],
+      "do": [
+        "pick training that leads into one of these fields",
+        "ऐसा प्रशिक्षण चुनें जो इनमें से किसी क्षेत्र में ले जाए"
+      ]
+    }
+  },
+  "career.when": {
+    "window@first_job": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the first period that supports starting work runs from {w1}",
+        "काम शुरू करने के लिए पहली सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "build skills and a portfolio before then, and apply widely when it opens",
+        "उससे पहले कौशल और अनुभव बनाएँ, और समय आने पर व्यापक रूप से आवेदन करें"
+      ]
+    },
+    "window@job_search": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that most supports finding work runs from {w1}",
+        "काम मिलने के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "apply widely in that stretch and use every contact you have",
+        "उस समय व्यापक रूप से आवेदन करें और हर परिचित की सहायता लें"
+      ]
+    },
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the next period that supports a career step runs from {w1}",
+        "करियर के अगले कदम के लिए सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "prepare for the step now so you are ready when it opens",
+        "अभी से उस कदम की तैयारी करें, ताकि समय आने पर आप तैयार हों"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the career planets strongly, so steady effort counts most",
+        "कोई आने वाली दशा करियर के ग्रहों को प्रबलता से नहीं जोड़ती, अतः निरन्तर प्रयास सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "grow your skills a little every year",
+        "हर वर्ष अपने कौशल थोड़े बढ़ाते रहें"
+      ]
+    }
+  },
+  "career.legacy": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "the chart has {yoga1}, a classical combination for success{more}, and these raise the chance of recognition for your life's work",
+        "कुण्डली में {yoga1}, यानी सफलता का शास्त्रीय योग{more}, है, और ये आपके जीवन-कार्य के सम्मान की सम्भावना बढ़ाते हैं"
+      ],
+      "do": [
+        "share your experience by mentoring, writing or teaching",
+        "मार्गदर्शन, लेखन या अध्यापन से अपना अनुभव बाँटें"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "recognition comes from the work you have built rather than from one striking combination",
+        "सम्मान किसी एक विशेष योग से नहीं, आपके किए कार्य से आता है"
+      ],
+      "do": [
+        "mentor younger people and record what you know",
+        "युवाओं का मार्गदर्शन करें और अपना ज्ञान लिखित रखें"
+      ]
+    }
+  },
+  "career.legacy_when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that favours recognition or new projects runs from {w1}",
+        "सम्मान या नए कार्यों के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "start that project or accept that role in those years",
+        "उन वर्षों में वह कार्य आरम्भ करें या वह भूमिका स्वीकार करें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for new projects, so choose them by your own energy and interest",
+        "नए कार्यों के लिए कोई अवधि विशेष नहीं है, अतः अपनी ऊर्जा और रुचि से चुनें"
+      ],
+      "do": [
+        "take on only what you enjoy",
+        "केवल वही काम लें जिसमें आनन्द आए"
+      ]
+    }
+  },
+  "career.sector": {
+    "government": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to government or public-sector work",
+        "कुण्डली सरकारी या सार्वजनिक क्षेत्र के काम की ओर झुकती है"
+      ],
+      "do": [
+        "prepare for public-sector exams or roles in large institutions",
+        "सार्वजनिक क्षेत्र की परीक्षाओं या बड़े संस्थानों की भूमिकाओं की तैयारी करें"
+      ]
+    },
+    "private": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to private-sector or independent work",
+        "कुण्डली निजी क्षेत्र या स्वतन्त्र कार्य की ओर झुकती है"
+      ],
+      "do": [
+        "look for private firms where results are rewarded quickly",
+        "ऐसी निजी संस्थाएँ देखें जहाँ परिणाम का फल जल्दी मिले"
+      ]
+    },
+    "either": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "the chart does not lean clearly to government or private work, so both are open",
+        "कुण्डली सरकारी या निजी काम की ओर स्पष्ट नहीं झुकती, अतः दोनों खुले हैं"
+      ],
+      "do": [
+        "choose by the field you like rather than by the sector",
+        "क्षेत्र (सेक्टर) के बजाय अपनी पसन्द के विषय से चुनें"
+      ]
+    }
+  },
+  "career.mode": {
+    "both": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "both a job and your own work are open to you",
+        "नौकरी और अपना काम, दोनों आपके लिए खुले हैं"
+      ],
+      "do": [
+        "start in a job, and build your own work alongside once you have savings",
+        "नौकरी से शुरू करें, और बचत होने पर साथ-साथ अपना काम बनाएँ"
+      ]
+    },
+    "own": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your own work or business suits you better than a job",
+        "नौकरी से अधिक अपना काम या व्यापार आपके अनुकूल है"
+      ],
+      "do": [
+        "plan for independence, but keep a fixed income until the venture stands",
+        "स्वतन्त्रता की योजना बनाएँ, पर काम जमने तक कोई निश्चित आय बनाए रखें"
+      ]
+    },
+    "job": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "a job suits you better as the main path",
+        "मुख्य मार्ग के रूप में नौकरी अधिक अनुकूल है"
+      ],
+      "do": [
+        "aim for a role with some independence inside a good organisation",
+        "किसी अच्छी संस्था में कुछ स्वतन्त्रता वाली भूमिका का लक्ष्य रखें"
+      ]
+    },
+    "neither_clear": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "neither a job nor your own business stands out strongly",
+        "न नौकरी न अपना व्यापार प्रबल रूप से उभरता है"
+      ],
+      "do": [
+        "work steadily in a field you know while you build skills",
+        "कौशल बढ़ाते हुए जाने-पहचाने क्षेत्र में निरन्तर काम करें"
+      ]
+    }
+  },
+  "career.stable": {
+    "change": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "changes of role or field are likely at times, and they can be steps up",
+        "कभी-कभी भूमिका या क्षेत्र में बदलाव सम्भव है, और ये उन्नति के कदम भी हो सकते हैं"
+      ],
+      "do": [
+        "keep your skills portable and your contacts warm",
+        "अपने कौशल को हर जगह काम आने योग्य और सम्पर्कों को जीवित रखें"
+      ]
+    },
+    "steady": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "your career shows a steady course, with changes coming mainly in the dasha periods",
+        "आपका करियर स्थिर मार्ग दिखाता है, बदलाव मुख्यतः दशाओं में आते हैं"
+      ],
+      "do": [
+        "build depth in one organisation or field",
+        "एक संस्था या क्षेत्र में गहराई बनाएँ"
+      ]
+    }
+  },
+  "career.promo": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "the chart has {yoga1}, a classical combination for success{more}, and these raise the chance of rising to responsibility",
+        "कुण्डली में {yoga1}, यानी सफलता का शास्त्रीय योग{more}, है, और ये उत्तरदायित्व तक पहुँचने की सम्भावना बढ़ाते हैं"
+      ],
+      "do": [
+        "say yes to responsibility when it is offered",
+        "उत्तरदायित्व मिलने पर उसे स्वीकार करें"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no Raj Yoga, a combination for rising in status, is formed, so growth comes through steady work and skill",
+        "कोई राज योग, यानी पद में उन्नति का योग, नहीं बनता, अतः उन्नति निरन्तर कार्य और कौशल से आती है"
+      ],
+      "do": [
+        "make your results visible to those who decide promotions",
+        "अपने परिणाम उन लोगों तक पहुँचाएँ जो पदोन्नति तय करते हैं"
+      ]
+    }
+  },
+  "career.abroad": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "there are links between your 10th house of career and foreign lands, which raise the chance of work abroad or with foreign companies",
+        "आपके करियर के दशम भाव का विदेश से सम्बन्ध है, जो विदेश या विदेशी कम्पनियों में काम की सम्भावना बढ़ाता है"
+      ],
+      "do": [
+        "learn the language and paperwork of the country you aim for",
+        "जिस देश का लक्ष्य है, उसकी भाषा और कागज़ी प्रक्रिया सीखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "there is no strong link for work abroad, so work is more likely in your own country",
+        "विदेश में काम का प्रबल सम्बन्ध नहीं है, अतः काम अपने देश में अधिक सम्भावित है"
+      ],
+      "why": [
+        "{lord}, the ruler of your 10th house, has no tie with the 12th house of foreign lands",
+        "आपके दशम भाव के स्वामी {lord} का विदेश के द्वादश भाव से सम्बन्ध नहीं है"
+      ],
+      "do": [
+        "look for foreign clients from home if the idea appeals",
+        "यदि रुचि हो, तो देश में रहकर विदेशी ग्राहकों से काम खोजें"
+      ]
+    }
+  },
+  "business.suit": {
+    "both": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "business suits you, and so does a job",
+        "व्यापार आपके अनुकूल है, और नौकरी भी"
+      ],
+      "do": [
+        "test a business idea on the side before you leave a salary",
+        "वेतन छोड़ने से पहले किसी व्यापारिक विचार को साथ-साथ परखें"
+      ]
+    },
+    "own": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "business suits you better than a job",
+        "नौकरी से अधिक व्यापार आपके अनुकूल है"
+      ],
+      "do": [
+        "write a plan, start lean and keep a reserve for six months",
+        "योजना लिखें, कम खर्च से शुरू करें और छह महीने का भण्डार रखें"
+      ]
+    },
+    "job": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "a job suits you better as the main income, with business as a side venture",
+        "मुख्य आय के रूप में नौकरी अधिक अनुकूल है, और व्यापार अतिरिक्त कार्य के रूप में"
+      ],
+      "do": [
+        "use your business sense inside a role with some independence",
+        "अपनी व्यापारिक समझ को कुछ स्वतन्त्रता वाली भूमिका में उपयोग करें"
+      ]
+    },
+    "neither_clear": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "business and a job are evenly matched in your chart",
+        "आपकी कुण्डली में व्यापार और नौकरी बराबर हैं"
+      ],
+      "do": [
+        "keep risk small and decide after a trial year",
+        "जोखिम कम रखें और एक वर्ष के परीक्षण के बाद निर्णय लें"
+      ]
+    }
+  },
+  "business.kinds": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "kinds of business that suit you include {fields}",
+        "आपके अनुकूल व्यापार में {fields} आते हैं"
+      ],
+      "why": [
+        "the rulers of your 7th and 10th houses, and the planets in them, point there",
+        "आपके सप्तम और दशम भाव के स्वामी, और उनमें बैठे ग्रह, इसी ओर संकेत करते हैं"
+      ],
+      "life": [
+        "in practice, a trade close to these fields will feel familiar, and {lord}, ruling your 7th house of trade from your {lord_house}, colours how you deal",
+        "व्यवहार में इन क्षेत्रों के निकट का व्यापार परिचित लगता है, और {lord_house} में बैठे व्यापार के सप्तम भाव के स्वामी {lord} आपके लेन-देन का ढंग तय करते हैं"
+      ],
+      "do": [
+        "start with a field where you already have contacts",
+        "ऐसे क्षेत्र से शुरू करें जहाँ आपके पहले से सम्पर्क हों"
+      ]
+    }
+  },
+  "business.partner": {
+    "good+": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "partnership shows {label} in your chart",
+        "आपकी कुण्डली में साझेदारी के लिए {label} है"
+      ],
+      "do": [
+        "still put every partnership agreement in writing",
+        "फिर भी हर साझेदारी का समझौता लिखित में रखें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "partnership shows mixed indications",
+        "साझेदारी में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "keep agreements in writing and roles clearly divided",
+        "समझौते लिखित में और भूमिकाएँ स्पष्ट बाँटकर रखें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "partnership needs care in your chart",
+        "आपकी कुण्डली में साझेदारी सावधानी माँगती है"
+      ],
+      "do": [
+        "prefer working alone, or keep any partner's share small and written",
+        "अकेले काम करना पसन्द करें, या साझेदार का हिस्सा छोटा और लिखित रखें"
+      ]
+    }
+  },
+  "business.loss": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "the ruler of your {houses} house sits in a house of expense or change, so business money can swing",
+        "आपके {houses} भाव के स्वामी व्यय या परिवर्तन के भाव में हैं, अतः व्यापार का धन ऊपर-नीचे हो सकता है"
+      ],
+      "do": [
+        "keep reserves and avoid heavy borrowing",
+        "भण्डार रखें और भारी ऋण से बचें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked sign of business losses, so ordinary care with money is enough",
+        "व्यापारिक हानि का विशेष संकेत नहीं है, अतः धन में सामान्य सावधानी पर्याप्त है"
+      ],
+      "do": [
+        "review accounts every quarter all the same",
+        "फिर भी हर तिमाही हिसाब की समीक्षा करें"
+      ]
+    }
+  },
+  "business.when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "a good time to start or expand runs from {w1}",
+        "आरम्भ या विस्तार का अच्छा समय {w1} है"
+      ],
+      "do": [
+        "prepare the plan and the capital before that window opens",
+        "वह समय आने से पहले योजना और पूँजी तैयार रखें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period links the business planets strongly, so start when you are ready and the plan is sound",
+        "कोई आने वाली अवधि व्यापार के ग्रहों को प्रबलता से नहीं जोड़ती, अतः तैयारी और योजना पक्की होने पर आरम्भ करें"
+      ],
+      "do": [
+        "let the numbers, not the calendar, decide",
+        "कैलेण्डर नहीं, आँकड़ों को निर्णय करने दें"
+      ]
+    }
+  },
+  "wealth.accum": {
+    "good+": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "savings and income show {label}, so wealth can build over the years",
+        "बचत और आय में {label} है, अतः वर्षों में धन बन सकता है"
+      ],
+      "do": [
+        "automate a fixed share of every income into savings",
+        "हर आय का निश्चित भाग अपने-आप बचत में जाने की व्यवस्था करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "wealth shows mixed indications: it can build, but not without discipline",
+        "धन में मिश्रित संकेत हैं: यह बन सकता है, पर अनुशासन के बिना नहीं"
+      ],
+      "do": [
+        "save first and spend what is left, not the other way round",
+        "पहले बचाएँ और बचा हुआ खर्च करें, उल्टा नहीं"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "building wealth asks for patience and effort in your chart",
+        "आपकी कुण्डली में धन संचय धैर्य और परिश्रम माँगता है"
+      ],
+      "do": [
+        "keep debts small and build an emergency fund first",
+        "ऋण कम रखें और पहले आपात निधि बनाएँ"
+      ]
+    }
+  },
+  "wealth.income": {
+    "good+": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "regular income is well supported by your 11th house of gains",
+        "आपके लाभ के एकादश भाव से नियमित आय को अच्छा सहारा है"
+      ],
+      "do": [
+        "ask for the raise your work deserves",
+        "अपने काम के अनुसार वेतन-वृद्धि माँगें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "regular income shows mixed indications, steady in some years and uneven in others",
+        "नियमित आय में मिश्रित संकेत हैं, कुछ वर्षों में स्थिर और कुछ में असमान"
+      ],
+      "do": [
+        "keep a second, small source of income ready",
+        "आय का एक दूसरा, छोटा स्रोत तैयार रखें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "regular income asks for patience in your chart",
+        "आपकी कुण्डली में नियमित आय धैर्य माँगती है"
+      ],
+      "do": [
+        "choose stable employers over high but unsure pay",
+        "ऊँचे पर अनिश्चित वेतन से अधिक स्थिर संस्था चुनें"
+      ]
+    }
+  },
+  "wealth.sources": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "more than one source of income is indicated",
+        "एक से अधिक आय स्रोत के संकेत हैं"
+      ],
+      "do": [
+        "add a second stream only once the first is secure",
+        "पहला स्रोत सुरक्षित होने पर ही दूसरा जोड़ें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "income is more likely to come from one main source",
+        "आय मुख्यतः एक स्रोत से आने की सम्भावना है"
+      ],
+      "why": [
+        "{lord}, the ruler of your 2nd house, works through one main channel and your 11th house holds no cluster of planets",
+        "आपके द्वितीय भाव के स्वामी {lord} एक मुख्य माध्यम से काम करते हैं और एकादश भाव में ग्रहों का समूह नहीं है"
+      ],
+      "do": [
+        "grow your main income rather than spreading thin",
+        "बिखरने के बजाय अपनी मुख्य आय बढ़ाएँ"
+      ]
+    }
+  },
+  "wealth.sudden": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "the chart raises the chance of sudden or unexpected gains",
+        "कुण्डली अचानक या अप्रत्याशित लाभ की सम्भावना बढ़ाती है"
+      ],
+      "do": [
+        "treat such gains as a bonus, never as a plan, and save them",
+        "ऐसे लाभ को योजना नहीं, अतिरिक्त मानें और उसे बचाएँ"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "there is no strong sign of sudden gains, so wealth comes through steady work",
+        "अचानक लाभ का प्रबल संकेत नहीं है, अतः धन निरन्तर कार्य से आता है"
+      ],
+      "why": [
+        "neither the 8th house of the unexpected nor Rahu, placed in your {rahu_house}, links with your 11th house of gains",
+        "न अप्रत्याशित का अष्टम भाव न {rahu_house} में बैठे राहु आपके लाभ के एकादश भाव से जुड़ते हैं"
+      ],
+      "do": [
+        "avoid lotteries and speculative tips",
+        "लॉटरी और सट्टे की सलाह से बचें"
+      ]
+    }
+  },
+  "wealth.spend": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "spending can run high, so a budget and a saving habit matter",
+        "खर्च अधिक हो सकता है, अतः बजट और बचत की आदत महत्वपूर्ण है"
+      ],
+      "do": [
+        "wait a week before any large purchase",
+        "किसी बड़ी खरीद से पहले एक सप्ताह रुकें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked sign of heavy expenses",
+        "भारी व्यय का विशेष संकेत नहीं है"
+      ],
+      "do": [
+        "keep a simple monthly budget to stay that way",
+        "ऐसे ही बने रहने के लिए सरल मासिक बजट रखें"
+      ]
+    }
+  },
+  "rivals.overcome": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "the chart gives a good capacity to overcome rivals and obstacles",
+        "कुण्डली शत्रु और बाधाओं पर विजय की अच्छी क्षमता देती है"
+      ],
+      "do": [
+        "compete openly and on merit",
+        "खुलकर और योग्यता से प्रतिस्पर्धा करें"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "rivals can be handled with preparation, though they will not simply melt away",
+        "तैयारी से प्रतिद्वन्द्वियों से निपटा जा सकता है, पर वे यूँ ही नहीं हटेंगे"
+      ],
+      "do": [
+        "prepare well and avoid needless confrontations",
+        "अच्छी तैयारी करें और अनावश्यक टकराव से बचें"
+      ]
+    }
+  },
+  "rivals.opposition": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "opponents can be capable, so stay well prepared",
+        "विरोधी सक्षम हो सकते हैं, अतः पूरी तैयारी रखें"
+      ],
+      "do": [
+        "keep your work documented and your promises in writing",
+        "अपना कार्य लिखित और वादे लिखित में रखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no sign of unusually strong opposition",
+        "असामान्य रूप से प्रबल विरोध का संकेत नहीं है"
+      ],
+      "do": [
+        "deal with ordinary competition calmly",
+        "सामान्य प्रतिस्पर्धा से शान्ति से निपटें"
+      ]
+    }
+  },
+  "rivals.exams": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "support for success in competitive exams is good",
+        "प्रतियोगी परीक्षाओं में सफलता का अच्छा समर्थन है"
+      ],
+      "do": [
+        "follow a fixed timetable with regular mock tests",
+        "नियमित अभ्यास परीक्षाओं के साथ तय समय-सारिणी अपनाएँ"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "success in competitive exams comes with steady, well-planned preparation rather than luck",
+        "प्रतियोगी परीक्षाओं में सफलता भाग्य से नहीं, निरन्तर और योजनाबद्ध तैयारी से आती है"
+      ],
+      "do": [
+        "start early and revise weak subjects first",
+        "जल्दी शुरू करें और पहले कमज़ोर विषय दोहराएँ"
+      ]
+    }
+  },
+  "rivals.disputes": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "there is some tendency to disputes, though this is not a prediction of legal trouble",
+        "विवाद की कुछ प्रवृत्ति है, पर यह कानूनी समस्या का फलकथन नहीं है"
+      ],
+      "do": [
+        "settle matters by agreement rather than a long fight",
+        "लम्बे संघर्ष के बजाय समझौते से मामले सुलझाएँ"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked tendency to disputes",
+        "विवाद की विशेष प्रवृत्ति नहीं है"
+      ],
+      "do": [
+        "keep papers in order all the same",
+        "फिर भी कागज़ात व्यवस्थित रखें"
+      ]
+    }
+  },
+  "rivals.workplace": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "the ruler of your 6th house is linked with your 10th house of work, so friction with colleagues can arise",
+        "आपके षष्ठ भाव के स्वामी कर्म के दशम भाव से जुड़े हैं, अतः सहकर्मियों से टकराव हो सकता है"
+      ],
+      "do": [
+        "keep roles clear and put decisions in email",
+        "भूमिकाएँ स्पष्ट रखें और निर्णय ईमेल में लिखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no special sign of workplace conflict",
+        "कार्यस्थल पर टकराव का विशेष संकेत नहीं है"
+      ],
+      "do": [
+        "keep good relations with the people you report to",
+        "जिनके अधीन काम करते हैं, उनसे अच्छे सम्बन्ध रखें"
+      ]
+    }
+  },
+  "property.own": {
+    "good+": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "owning property shows {label} in your chart",
+        "आपकी कुण्डली में सम्पत्ति के स्वामित्व के लिए {label} है"
+      ],
+      "do": [
+        "start a dedicated savings fund for the down payment",
+        "पहली किस्त के लिए अलग बचत खाता शुरू करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "owning property shows mixed indications, possible but not without patience",
+        "सम्पत्ति के स्वामित्व में मिश्रित संकेत हैं, सम्भव पर धैर्य के साथ"
+      ],
+      "do": [
+        "buy only with clear papers and a loan you can easily repay",
+        "केवल साफ़ कागज़ात और आसानी से चुकने वाले ऋण के साथ खरीदें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "owning property asks for patience and effort in your chart",
+        "आपकी कुण्डली में सम्पत्ति धैर्य और परिश्रम माँगती है"
+      ],
+      "do": [
+        "save steadily and rent until a sound deal comes",
+        "निरन्तर बचत करें और ठोस सौदा मिलने तक किराये पर रहें"
+      ]
+    }
+  },
+  "property.inherit": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "there is a link between your 4th house and the houses of inheritance, which raises the chance of family property",
+        "आपके चतुर्थ भाव का उत्तराधिकार के भावों से सम्बन्ध है, जो पैतृक सम्पत्ति की सम्भावना बढ़ाता है"
+      ],
+      "do": [
+        "keep family papers and records in order",
+        "परिवार के कागज़ात और रिकॉर्ड व्यवस्थित रखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "there is no strong sign of inherited property, so property comes mainly from your own effort",
+        "पैतृक सम्पत्ति का प्रबल संकेत नहीं है, अतः सम्पत्ति मुख्यतः अपने प्रयास से आती है"
+      ],
+      "why": [
+        "{lord}, the ruler of your 4th house, has no tie with the 8th or 9th houses of inheritance",
+        "आपके चतुर्थ भाव के स्वामी {lord} का उत्तराधिकार के अष्टम या नवम भाव से सम्बन्ध नहीं है"
+      ],
+      "do": [
+        "plan to buy from your own savings",
+        "अपनी बचत से खरीदने की योजना बनाएँ"
+      ]
+    }
+  },
+  "property.disputes": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "there is some chance of disagreements over property",
+        "सम्पत्ति पर मतभेद की कुछ सम्भावना है"
+      ],
+      "do": [
+        "check every paper before buying and register everything",
+        "खरीदने से पहले हर कागज़ जाँचें और सब कुछ पंजीकृत कराएँ"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked sign of property disputes",
+        "सम्पत्ति विवाद का विशेष संकेत नहीं है"
+      ],
+      "do": [
+        "still have a lawyer read the papers",
+        "फिर भी किसी वकील से कागज़ात पढ़वाएँ"
+      ]
+    }
+  },
+  "property.vehicles": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "your chart supports vehicles and comforts",
+        "आपकी कुण्डली वाहन और सुख-सुविधा का समर्थन करती है"
+      ],
+      "do": [
+        "buy within your means and keep the vehicle well serviced",
+        "अपनी क्षमता के भीतर खरीदें और वाहन की नियमित सर्विस कराएँ"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "comforts come steadily with income rather than all at once",
+        "सुख-सुविधा एक साथ नहीं, आय के साथ धीरे-धीरे आती है"
+      ],
+      "why": [
+        "Venus, the planet of comfort, placed in your {venus_house}, is neither strong nor linked with your 4th house",
+        "सुख के ग्रह शुक्र, जो {venus_house} में हैं, न बली हैं न आपके चतुर्थ भाव से जुड़े हैं"
+      ],
+      "do": [
+        "add comforts one at a time as savings allow",
+        "बचत के अनुसार एक-एक करके सुविधाएँ जोड़ें"
+      ]
+    }
+  },
+  "children.head": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for children",
+        "आपका पंचम भाव और गुरु सन्तान के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "give children time and attention more than things",
+        "सन्तान को वस्तुओं से अधिक समय और ध्यान दें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children show mixed indications",
+        "सन्तान सम्बन्धी विषयों में मिश्रित संकेत हैं"
+      ],
+      "do": [
+        "stay patient and, for any health question, see a doctor early",
+        "धैर्य रखें और स्वास्थ्य के किसी प्रश्न पर जल्दी चिकित्सक से मिलें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children ask for patience and effort, which is never a fixed outcome",
+        "सन्तान सम्बन्धी विषय धैर्य और परिश्रम माँगते हैं, जो कोई निश्चित परिणाम नहीं है"
+      ],
+      "do": [
+        "plan calmly and take good medical guidance when needed",
+        "शान्ति से योजना बनाएँ और आवश्यकता होने पर अच्छा चिकित्सकीय मार्गदर्शन लें"
+      ]
+    }
+  },
+  "children.when": {
+    "window@having": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the favourable period for children runs from {w1}",
+        "सन्तान के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan health check-ups for both partners before then",
+        "उससे पहले दोनों जीवनसाथियों की स्वास्थ्य जाँच की योजना रखें"
+      ]
+    },
+    "window@having_if": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "if you are planning a family, the favourable period runs from {w1}",
+        "यदि आप परिवार की योजना बना रहे हैं, तो अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan health check-ups for both partners before then",
+        "उससे पहले दोनों जीवनसाथियों की स्वास्थ्य जाँच की योजना रखें"
+      ]
+    },
+    "window@welfare": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that favours your children's progress and your bond with them runs from {w1}",
+        "आपकी सन्तान की उन्नति और उनसे आपके सम्बन्ध के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "back their big decisions in those years",
+        "उन वर्षों में उनके बड़े निर्णयों में साथ दें"
+      ]
+    },
+    "window@welfare_if": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "if you have children, the period that favours their progress runs from {w1}",
+        "यदि आपकी सन्तान है, तो उनकी उन्नति के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "back their big decisions in those years",
+        "उन वर्षों में उनके बड़े निर्णयों में साथ दें"
+      ]
+    },
+    "window@family": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that favours family life and close relationships runs from {w1}",
+        "पारिवारिक जीवन और निकट सम्बन्धों के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan family gatherings and shared time then",
+        "उस समय परिवार के मिलन और साथ के समय की योजना रखें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती"
+      ],
+      "do": [
+        "follow medical advice rather than waiting for a period",
+        "किसी अवधि की प्रतीक्षा के बजाय चिकित्सकीय सलाह का पालन करें"
+      ]
+    }
+  },
+  "children.delay": {
+    "yes": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "some patience may be needed, which is common and never a fixed outcome",
+        "कुछ धैर्य की आवश्यकता हो सकती है, जो सामान्य है और कोई निश्चित परिणाम नहीं"
+      ],
+      "do": [
+        "for any health concern, consult a doctor early",
+        "स्वास्थ्य सम्बन्धी किसी चिन्ता पर जल्दी चिकित्सक से मिलें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked sign of delay",
+        "विलम्ब का विशेष संकेत नहीं है"
+      ],
+      "do": [
+        "keep both partners' health in good order",
+        "दोनों जीवनसाथियों का स्वास्थ्य अच्छा बनाए रखें"
+      ]
+    }
+  },
+  "children.family": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "family life shows {label}",
+        "पारिवारिक जीवन में {label} है"
+      ],
+      "do": [
+        "keep regular family meals and festivals together",
+        "परिवार के साथ नियमित भोजन और त्योहार मनाएँ"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "family life shows mixed indications, warm at times and tense at others",
+        "पारिवारिक जीवन में मिश्रित संकेत हैं, कभी स्नेह और कभी तनाव"
+      ],
+      "do": [
+        "speak gently at home, especially about money",
+        "घर में, विशेषकर धन के विषय में, नम्रता से बोलें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "family life asks for patience and effort",
+        "पारिवारिक जीवन धैर्य और परिश्रम माँगता है"
+      ],
+      "do": [
+        "choose your words carefully in family talks",
+        "पारिवारिक बातचीत में शब्द सोच-समझकर चुनें"
+      ]
+    }
+  },
+  "children.parents": {
+    "any": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "with your mother the chart shows {mother}, and with your father {father}",
+        "माता से कुण्डली {mother} दिखाती है, और पिता से {father}"
+      ],
+      "why": [
+        "the 4th house and the Moon describe the mother, the 9th house and the Sun the father",
+        "चतुर्थ भाव और चन्द्र माता को, नवम भाव और सूर्य पिता को दर्शाते हैं"
+      ],
+      "life": [
+        "day to day, the stronger of these bonds is the one to lean on, and {lord}, ruling your 5th house from your {lord_house}, links them with your own children",
+        "रोज़मर्रा में इनमें से अधिक दृढ़ सम्बन्ध का सहारा लें, और {lord_house} में बैठे आपके पंचम भाव के स्वामी {lord} इन्हें आपकी सन्तान से जोड़ते हैं"
+      ],
+      "do": [
+        "give the weaker bond a little more time and patience",
+        "कमज़ोर सम्बन्ध को थोड़ा अधिक समय और धैर्य दें"
+      ]
+    }
+  },
+  "children.duties": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "family duties are likely to weigh noticeably in your life",
+        "पारिवारिक उत्तरदायित्व आपके जीवन में उल्लेखनीय रहने की सम्भावना है"
+      ],
+      "do": [
+        "share duties fairly with siblings and keep some time for yourself",
+        "भाई-बहनों से दायित्व उचित रूप से बाँटें और अपने लिए भी समय रखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "family duties are of the usual kind",
+        "पारिवारिक उत्तरदायित्व सामान्य प्रकार के हैं"
+      ],
+      "do": [
+        "stay in touch with older relatives all the same",
+        "फिर भी बड़े सम्बन्धियों से सम्पर्क बनाए रखें"
+      ]
+    }
+  },
+  "education.aptitude": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "learning shows {label} in your chart",
+        "आपकी कुण्डली में विद्या के लिए {label} है"
+      ],
+      "do": [
+        "aim high in the subjects you love",
+        "जिन विषयों से प्रेम है, उनमें ऊँचा लक्ष्य रखें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "learning shows mixed indications, with real ability that needs a routine",
+        "विद्या में मिश्रित संकेत हैं, वास्तविक क्षमता है जिसे दिनचर्या चाहिए"
+      ],
+      "do": [
+        "study at the same time every day",
+        "हर दिन एक ही समय पर पढ़ें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "learning asks for patience and effort, and good teachers make the difference",
+        "विद्या धैर्य और परिश्रम माँगती है, और अच्छे शिक्षक अन्तर लाते हैं"
+      ],
+      "do": [
+        "find a teacher or study partner who keeps you on track",
+        "ऐसा शिक्षक या साथी खोजें जो आपको नियमित रखे"
+      ]
+    }
+  },
+  "education.fields": {
+    "kinds": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "{kinds} studies are supported",
+        "{kinds} शिक्षा का समर्थन है"
+      ],
+      "do": [
+        "choose the field among these that you enjoy most",
+        "इनमें से वह क्षेत्र चुनें जिसमें सबसे अधिक आनन्द आए"
+      ]
+    },
+    "open": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "any field you are drawn to can work, as no single kind stands out",
+        "जिस विषय में रुचि हो वह काम कर सकता है, क्योंकि कोई एक प्रकार विशेष नहीं"
+      ],
+      "why": [
+        "no harsh planet, Mercury or Jupiter leans hard on your 5th house, whose ruler is {lord}",
+        "कोई कठोर ग्रह, बुध या गुरु आपके पंचम भाव पर, जिसके स्वामी {lord} हैं, प्रबल प्रभाव नहीं डालते"
+      ],
+      "do": [
+        "follow your interest and the job market together",
+        "रुचि और रोज़गार के अवसर, दोनों देखकर चुनें"
+      ]
+    }
+  },
+  "education.later": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "courses, self-study or teaching others are supported, especially from {w1}",
+        "पाठ्यक्रम, स्वाध्याय या दूसरों को पढ़ाना अनुकूल है, विशेषकर {w1}"
+      ],
+      "do": [
+        "pick one course or skill to finish in that time",
+        "उस समय में पूरा करने के लिए एक पाठ्यक्रम या कौशल चुनें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "courses, self-study or teaching others are supported whenever you choose them",
+        "पाठ्यक्रम, स्वाध्याय या दूसरों को पढ़ाना जब भी चुनें, अनुकूल है"
+      ],
+      "do": [
+        "learn a little every week",
+        "हर सप्ताह थोड़ा सीखें"
+      ]
+    }
+  },
+  "education.higher": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "higher studies are supported",
+        "उच्च शिक्षा का समर्थन है"
+      ],
+      "do": [
+        "apply for the degree you want, including competitive places",
+        "मनचाही डिग्री के लिए, प्रतिस्पर्धी संस्थानों सहित, आवेदन करें"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "higher studies are possible with steady effort",
+        "निरन्तर प्रयास से उच्च शिक्षा सम्भव है"
+      ],
+      "do": [
+        "choose a course you can finish while working if needed",
+        "आवश्यक हो तो ऐसा पाठ्यक्रम चुनें जो काम के साथ पूरा हो सके"
+      ]
+    }
+  },
+  "education.when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "studies are best supported from {w1}",
+        "पढ़ाई के लिए सबसे अनुकूल समय {w1} है"
+      ],
+      "do": [
+        "schedule your hardest exams and applications in that stretch",
+        "सबसे कठिन परीक्षाएँ और आवेदन उसी समय में रखें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for studies, so steady study counts most",
+        "पढ़ाई के लिए कोई आने वाली अवधि विशेष नहीं है, अतः निरन्तर अध्ययन सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "keep a fixed daily study hour",
+        "पढ़ाई का एक निश्चित दैनिक समय रखें"
+      ]
+    }
+  },
+  "education.breaks": {
+    "yes": {
+      "f": "yes",
+      "pol": "-",
+      "a": [
+        "{names} in the 4th or 5th house can bring a break or change of subject, which can be made up",
+        "चतुर्थ या पंचम भाव में {names} पढ़ाई में विराम या विषय-परिवर्तन ला सकते हैं, जिसकी भरपाई सम्भव है"
+      ],
+      "do": [
+        "if a break comes, set a return date and keep it",
+        "यदि विराम आए, तो लौटने की तिथि तय करें और उसे निभाएँ"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "there is no marked sign of breaks in education",
+        "पढ़ाई में रुकावट का विशेष संकेत नहीं है"
+      ],
+      "do": [
+        "keep the momentum through exam years",
+        "परीक्षा के वर्षों में गति बनाए रखें"
+      ]
+    }
+  },
+  "education.abroad": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "there is a link for study abroad in your chart",
+        "आपकी कुण्डली में विदेश में शिक्षा का सम्बन्ध है"
+      ],
+      "do": [
+        "start language tests and applications a year ahead",
+        "भाषा परीक्षा और आवेदन एक वर्ष पहले शुरू करें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "there is no strong link for study abroad",
+        "विदेश में शिक्षा का प्रबल सम्बन्ध नहीं है"
+      ],
+      "why": [
+        "the ruler of your 12th house of foreign lands does not touch your 5th house, ruled by {lord}",
+        "विदेश के द्वादश भाव के स्वामी आपके पंचम भाव को, जिसके स्वामी {lord} हैं, स्पर्श नहीं करते"
+      ],
+      "do": [
+        "consider good programmes at home or online",
+        "देश में या ऑनलाइन अच्छे पाठ्यक्रमों पर विचार करें"
+      ]
+    }
+  },
+  "foreign.travel": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "foreign travel is indicated in your chart",
+        "आपकी कुण्डली में विदेश यात्रा का संकेत है"
+      ],
+      "do": [
+        "keep your passport and papers ready",
+        "पासपोर्ट और कागज़ात तैयार रखें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "trips abroad are possible but are not a theme of the chart",
+        "विदेश यात्राएँ सम्भव हैं पर कुण्डली का मुख्य विषय नहीं"
+      ],
+      "why": [
+        "{lord}, the ruler of your 12th house of foreign lands, has no tie with the 9th house of long journeys",
+        "विदेश के द्वादश भाव के स्वामी {lord} का लम्बी यात्रा के नवम भाव से सम्बन्ध नहीं है"
+      ],
+      "do": [
+        "travel for pleasure when you can",
+        "जब हो सके, आनन्द के लिए यात्रा करें"
+      ]
+    }
+  },
+  "foreign.work": {
+    "yes": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "work abroad or with foreign links is indicated",
+        "विदेश में या विदेशी सम्बन्धों से काम का संकेत है"
+      ],
+      "do": [
+        "look for employers with offices abroad",
+        "ऐसे नियोक्ता देखें जिनके कार्यालय विदेश में हों"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "work abroad is not strongly indicated",
+        "विदेश में काम का प्रबल संकेत नहीं है"
+      ],
+      "why": [
+        "{lord}, the ruler of your 12th house of foreign lands, has no tie with your 10th house of career",
+        "विदेश के द्वादश भाव के स्वामी {lord} का आपके करियर के दशम भाव से सम्बन्ध नहीं है"
+      ],
+      "do": [
+        "build your career at home first",
+        "पहले अपने देश में करियर बनाएँ"
+      ]
+    }
+  },
+  "foreign.settle": {
+    "settlement": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to long stays or settling abroad",
+        "कुण्डली विदेश में लम्बे निवास या बसने की ओर झुकती है"
+      ],
+      "do": [
+        "plan residency paperwork early",
+        "निवास के कागज़ात की योजना जल्दी बनाएँ"
+      ]
+    },
+    "work": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to work abroad or with foreign links rather than settling",
+        "कुण्डली बसने के बजाय विदेश में या विदेशी सम्बन्धों से काम की ओर झुकती है"
+      ],
+      "do": [
+        "keep a base at home while you work abroad",
+        "विदेश में काम करते हुए अपने देश में आधार बनाए रखें"
+      ]
+    },
+    "travel": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to travel abroad rather than settling",
+        "कुण्डली बसने के बजाय विदेश यात्रा की ओर झुकती है"
+      ],
+      "do": [
+        "enjoy trips, and keep roots at home",
+        "यात्राओं का आनन्द लें, और अपने देश में जड़ें बनाए रखें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the chart leans to life mainly in your own country",
+        "कुण्डली मुख्यतः अपने देश में जीवन की ओर झुकती है"
+      ],
+      "why": [
+        "{lord}, the ruler of your 12th house of foreign lands, sits in your {lord_house} with few links abroad",
+        "विदेश के द्वादश भाव के स्वामी {lord} {lord_house} में हैं, और विदेश से सम्बन्ध कम हैं"
+      ],
+      "do": [
+        "build where you are",
+        "जहाँ हैं वहीं निर्माण करें"
+      ]
+    }
+  },
+  "health.constitution": {
+    "pitta": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, a {lagna} rising sign gives a warm, pitta constitution: active and sharp",
+        "परम्परा में {lagna} लग्न उष्ण, पित्त प्रकृति देता है: सक्रिय और तीक्ष्ण"
+      ],
+      "why": [
+        "tradition matches each rising sign, here {lagna}, with one of the three bodily natures",
+        "परम्परा हर लग्न को, यहाँ {lagna} को, तीन शारीरिक प्रकृतियों में से एक से जोड़ती है"
+      ],
+      "life": [
+        "day to day, such a nature runs hot, so cooling food and calm in arguments help, and {lord}, ruling your rising sign from your {lord_house}, shapes your energy",
+        "रोज़मर्रा में ऐसी प्रकृति में गर्मी अधिक रहती है, अतः ठण्डा भोजन और विवाद में शान्ति सहायक है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} आपकी ऊर्जा तय करते हैं"
+      ],
+      "do": [
+        "avoid overheating, spicy excess and late-night anger",
+        "अधिक गर्मी, अधिक मसाले और देर रात के क्रोध से बचें"
+      ]
+    },
+    "vata": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, a {lagna} rising sign gives an airy, vata constitution: quick and light",
+        "परम्परा में {lagna} लग्न वात प्रकृति देता है: तेज़ और हल्की"
+      ],
+      "why": [
+        "tradition matches each rising sign, here {lagna}, with one of the three bodily natures",
+        "परम्परा हर लग्न को, यहाँ {lagna} को, तीन शारीरिक प्रकृतियों में से एक से जोड़ती है"
+      ],
+      "life": [
+        "day to day, such a nature tires when routine slips, so regular meals and sleep help, and {lord}, ruling your rising sign from your {lord_house}, shapes your energy",
+        "रोज़मर्रा में दिनचर्या बिगड़ने पर ऐसी प्रकृति थकती है, अतः नियमित भोजन और नींद सहायक हैं, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} आपकी ऊर्जा तय करते हैं"
+      ],
+      "do": [
+        "keep regular hours and warm, simple food",
+        "नियमित समय और गरम, सादा भोजन रखें"
+      ]
+    },
+    "kapha": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, a {lagna} rising sign gives a steady, kapha constitution with good stamina",
+        "परम्परा में {lagna} लग्न कफ प्रकृति देता है, अच्छी सहनशक्ति के साथ"
+      ],
+      "why": [
+        "tradition matches each rising sign, here {lagna}, with one of the three bodily natures",
+        "परम्परा हर लग्न को, यहाँ {lagna} को, तीन शारीरिक प्रकृतियों में से एक से जोड़ती है"
+      ],
+      "life": [
+        "day to day, such a nature needs movement, so daily exercise and light food help, and {lord}, ruling your rising sign from your {lord_house}, shapes your energy",
+        "रोज़मर्रा में ऐसी प्रकृति को गतिविधि चाहिए, अतः दैनिक व्यायाम और हल्का भोजन सहायक है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} आपकी ऊर्जा तय करते हैं"
+      ],
+      "do": [
+        "walk or exercise every day and keep meals light",
+        "हर दिन चलें या व्यायाम करें और भोजन हल्का रखें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, a {lagna} rising sign gives a balanced, mixed constitution",
+        "परम्परा में {lagna} लग्न सम, मिश्रित प्रकृति देता है"
+      ],
+      "why": [
+        "tradition matches each rising sign, here {lagna}, with one of the three bodily natures",
+        "परम्परा हर लग्न को, यहाँ {lagna} को, तीन शारीरिक प्रकृतियों में से एक से जोड़ती है"
+      ],
+      "life": [
+        "day to day, such a nature does well on moderation in everything, and {lord}, ruling your rising sign from your {lord_house}, shapes your energy",
+        "रोज़मर्रा में ऐसी प्रकृति हर बात में संयम से अच्छी रहती है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} आपकी ऊर्जा तय करते हैं"
+      ],
+      "do": [
+        "keep balance in food, work and rest",
+        "भोजन, काम और विश्राम में सन्तुलन रखें"
+      ]
+    }
+  },
+  "health.vitality": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "vitality and resilience show {label} in your chart",
+        "आपकी कुण्डली में ओज और सहनशक्ति के लिए {label} है"
+      ],
+      "do": [
+        "protect that reserve with sleep and exercise",
+        "नींद और व्यायाम से इस भण्डार की रक्षा करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "vitality shows mixed indications, good in some phases and lower in others",
+        "ओज में मिश्रित संकेत हैं, कुछ दौर में अच्छा और कुछ में कम"
+      ],
+      "do": [
+        "rest before you are tired and keep yearly check-ups",
+        "थकने से पहले विश्राम करें और वार्षिक जाँच कराएँ"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "vitality asks for care and a steady routine",
+        "ओज देखभाल और नियमित दिनचर्या माँगता है"
+      ],
+      "do": [
+        "keep regular check-ups with a doctor and do not skip rest",
+        "चिकित्सक से नियमित जाँच कराएँ और विश्राम न छोड़ें"
+      ]
+    }
+  },
+  "health.care": {
+    "window": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "give rest, routine and check-ups more attention from {w1}, though this is not a medical prediction",
+        "{w1} की अवधि में विश्राम, दिनचर्या और जाँच पर अधिक ध्यान दें, पर यह चिकित्सकीय फलकथन नहीं है"
+      ],
+      "when": true,
+      "do": [
+        "book a routine check-up at the start of that stretch",
+        "उस समय के आरम्भ में एक सामान्य जाँच करा लें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no particular coming period stands out for extra care",
+        "आने वाली कोई अवधि अधिक ध्यान के लिए विशेष नहीं है"
+      ],
+      "do": [
+        "keep a steady routine and yearly check-ups",
+        "नियमित दिनचर्या और वार्षिक जाँच रखें"
+      ]
+    }
+  },
+  "yogas.main": {
+    "yes": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the combination that matters most in your chart is {yoga1}{more}",
+        "आपकी कुण्डली में सबसे महत्वपूर्ण योग {yoga1}{more} है"
+      ],
+      "life": [
+        "in daily life, a yoga works mainly when the dasha of its planets runs, so its effect comes in phases, and {lord}, ruling your rising sign from your {lord_house}, carries them all",
+        "दैनिक जीवन में कोई योग मुख्यतः अपने ग्रहों की दशा में फल देता है, अतः उसका प्रभाव चरणों में आता है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} इन सबको आगे ले जाते हैं"
+      ],
+      "do": [
+        "time your biggest efforts to the periods of the planets that form them",
+        "अपने सबसे बड़े प्रयास इन योगों को बनाने वाले ग्रहों की दशाओं में करें"
+      ]
+    },
+    "no": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "no major combination for status, wealth or greatness is fully formed, so the chart works through steady effort",
+        "पद, धन या महानता का कोई प्रमुख योग पूर्ण रूप से नहीं बनता, अतः कुण्डली निरन्तर प्रयास से फल देती है"
+      ],
+      "why": [
+        "{lord}, the ruler of your rising sign, and the other strong planets do not join in the classical patterns",
+        "आपके लग्न के स्वामी {lord} और अन्य बली ग्रह शास्त्रीय योगों के रूप में नहीं जुड़ते"
+      ],
+      "life": [
+        "in daily life, that means results track effort closely, and {lord}, ruling your rising sign from your {lord_house}, decides the pace",
+        "दैनिक जीवन में इसका अर्थ है कि फल प्रयास के साथ-साथ चलता है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} गति तय करते हैं"
+      ],
+      "do": [
+        "build skills and habits that compound over years",
+        "ऐसे कौशल और आदतें बनाएँ जो वर्षों में बढ़ती जाएँ"
+      ]
+    }
+  },
+  "yogas.doshas": {
+    "yes": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the dosha that needs most attention in your chart is {dosha1}{dmore}",
+        "आपकी कुण्डली में सबसे अधिक ध्यान योग्य दोष {dosha1}{dmore} है"
+      ],
+      "why": [
+        "these placements are traditionally seen as sources of strain, eased by a strong ruler of your rising sign such as {lord} can be",
+        "परम्परा में इन ग्रह स्थितियों को तनाव का स्रोत माना जाता है, जिन्हें आपके लग्न के बली स्वामी {lord} कम कर सकते हैं"
+      ],
+      "life": [
+        "in daily life, a dosha shows as a recurring friction in its area, not as a fixed outcome, and {lord}, ruling your rising sign from your {lord_house}, helps you carry it",
+        "दैनिक जीवन में दोष अपने क्षेत्र में बार-बार के घर्षण के रूप में दिखता है, निश्चित परिणाम के रूप में नहीं, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} इसे सँभालने में सहायता करते हैं"
+      ],
+      "do": [
+        "read the dosha chapter and follow one remedy steadily rather than many at once",
+        "दोष अध्याय पढ़ें और एक साथ अनेक के बजाय एक उपाय निरन्तर करें"
+      ]
+    },
+    "no": {
+      "f": "no",
+      "pol": "+",
+      "a": [
+        "none of the checked doshas is active in your chart",
+        "जाँचे गए दोषों में से कोई आपकी कुण्डली में सक्रिय नहीं है"
+      ],
+      "life": [
+        "in daily life, that removes one common worry, and {lord}, ruling your rising sign from your {lord_house}, works without that drag",
+        "दैनिक जीवन में इससे एक सामान्य चिन्ता हटती है, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} बिना उस बाधा के काम करते हैं"
+      ],
+      "do": [
+        "spend your effort on the areas this report marks for care instead",
+        "अपना प्रयास उन क्षेत्रों पर लगाएँ जिन्हें यह रिपोर्ट सावधानी के लिए बताती है"
+      ]
+    }
+  },
+  "yogas.hard": {
+    "yes": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the chart has {names}, which describe periods of strain rather than fixed outcomes",
+        "कुण्डली में {names} हैं, जो निश्चित परिणाम नहीं, तनाव के समय बताते हैं"
+      ],
+      "why": [
+        "such combinations act mainly in the periods of their own planets, while {lord}, the ruler of your rising sign, steadies you",
+        "ऐसे योग मुख्यतः अपने ग्रहों की दशा में फल देते हैं, जबकि आपके लग्न के स्वामी {lord} आपको स्थिर रखते हैं"
+      ],
+      "life": [
+        "in daily life, they ask for extra care in those phases, and {lord}, ruling your rising sign from your {lord_house}, helps you through them",
+        "दैनिक जीवन में ये उन दौर में अधिक सावधानी माँगते हैं, और {lord_house} में बैठे आपके लग्न के स्वामी {lord} उनसे निकलने में सहायता करते हैं"
+      ],
+      "do": [
+        "read the details in the Yogas chapter",
+        "विवरण योग अध्याय में पढ़ें"
+      ]
+    }
+  },
+  "dashas.md": {
+    "good": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your current {planet} Mahadasha, the main planetary period, runs from {start} to {end} and is supportive",
+        "आपकी वर्तमान {planet} महादशा, यानी मुख्य ग्रह-काल, {start} से {end} तक है और सहायक है"
+      ],
+      "life": [
+        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies,, so those areas move faster now",
+        "दैनिक जीवन में यह {areas_txt} को आगे लाती है, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं, अतः वे क्षेत्र अभी तेज़ चलते हैं"
+      ],
+      "do": [
+        "start long-term plans in this period",
+        "इस अवधि में दीर्घकालीन योजनाएँ शुरू करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "your current {planet} Mahadasha, the main planetary period, runs from {start} to {end} and is mixed, asking for effort",
+        "आपकी वर्तमान {planet} महादशा, यानी मुख्य ग्रह-काल, {start} से {end} तक है और मिश्रित है, परिश्रम माँगती है"
+      ],
+      "life": [
+        "in daily life, it brings forward {areas_txt}, the areas {planet} rules and occupies,, with gains that come through work",
+        "दैनिक जीवन में यह {areas_txt} को आगे लाती है, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं, और लाभ परिश्रम से आता है"
+      ],
+      "do": [
+        "pace yourself and finish what you start",
+        "अपनी गति सँभालें और जो शुरू करें उसे पूरा करें"
+      ]
+    }
+  },
+  "dashas.ad": {
+    "good": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the current {planet} sub-period runs from {start} to {end} and is supportive",
+        "वर्तमान {planet} की उप-अवधि {start} से {end} तक है और सहायक है"
+      ],
+      "life": [
+        "in daily life, {areas_txt}, the areas {planet} rules and occupies, come into focus for these months",
+        "दैनिक जीवन में इन महीनों में {areas_txt} केन्द्र में आते हैं, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं"
+      ],
+      "do": [
+        "use these months for the matters of those houses",
+        "इन महीनों का उपयोग उन भावों के विषयों के लिए करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the current {planet} sub-period runs from {start} to {end} and is mixed, asking for effort",
+        "वर्तमान {planet} की उप-अवधि {start} से {end} तक है और मिश्रित है, परिश्रम माँगती है"
+      ],
+      "life": [
+        "in daily life, {areas_txt}, the areas {planet} rules and occupies, need more care for these months",
+        "दैनिक जीवन में इन महीनों में {areas_txt} पर अधिक ध्यान चाहिए, जिनके स्वामी {planet} हैं या जहाँ वे बैठे हैं"
+      ],
+      "do": [
+        "avoid big new commitments until it ends",
+        "इसके समाप्त होने तक बड़ी नई प्रतिबद्धताओं से बचें"
+      ]
+    }
+  }
+}

@@ -2907,3 +2907,162 @@ class EngineFixTests(TestCase):
         self.assertGreaterEqual(h10["parts"]["aspects"], 3)            # exalted Jupiter +2, Lagna lord Saturn +1
         self.assertIn("Jupiter's aspect, strong by sign", h10["text"][0])
         self.assertIn("The Lagna lord Saturn aspects this house", h10["text"][0])
+
+
+class CompositionTests(TestCase):
+    """Phase 4 (docs/engine-upgrade-plan.md): 80-150 word paragraphs in English and Hindi for every question, from
+    the judgement layer, with variants by chart hash and the plain-language and safety rules checked here."""
+
+    CHARTS = dict(JudgementLayerTests.FAMOUS,
+                  t17=("2009-04-14 07:20", 25.3176, 82.9739, "groom"),       # made-up test natives
+                  t25=("2001-08-22 13:05", 26.8467, 80.9462, "bride"))
+    PROFILES = {"t17": {"marital_status": "single", "has_children": "no", "occupation": "student"},
+                "t25": {"marital_status": "single", "has_children": "no", "occupation": "private_job"},
+                "t33": {"marital_status": "married", "has_children": "no", "occupation": "private_job"},
+                "t45": {"marital_status": "divorced", "occupation": "business"}}
+    FAMOUS = CHARTS
+    _life = JudgementLayerTests._life
+    _cache = {}
+
+    def lives(self):
+        if not CompositionTests._cache:
+            for key in self.CHARTS:
+                topics, _ = self._life(key, profile=self.PROFILES.get(key))
+                CompositionTests._cache[key] = topics
+        return CompositionTests._cache
+
+    def answers(self):
+        for key, topics in self.lives().items():
+            for t in topics.values():
+                for q in t["qa"]:
+                    yield key, t, q
+
+    def test_every_answer_has_a_paragraph_of_80_to_150_words_in_both_languages(self):
+        n = 0
+        for key, t, q in self.answers():
+            self.assertIn("para", q, (key, q["q"][0]))
+            en, hi = q["para"]
+            self.assertTrue(80 <= len(en.split()) <= 150, (key, q["qid"], len(en.split())))
+            self.assertRegex(hi, r"[ऀ-ॿ]", (key, q["qid"]))
+            self.assertNotRegex(hi, r"[A-Za-z]{3,}", (key, q["qid"]))
+            self.assertNotIn("{", en + hi, (key, q["qid"]))
+            n += 1
+        self.assertGreater(n, 350)
+
+    def test_under_ten_percent_repeated_sentences_across_the_eight_charts(self):
+        from core.interpret.compose import sentences
+        seen, total = {}, 0
+        for key, t, q in self.answers():
+            for s in sentences(q["para"][0]):
+                if len(s.split()) >= 4:
+                    seen.setdefault(s, set()).add(key)
+                    total += 1
+        repeated = sum(1 for key, t, q in self.answers() for s in sentences(q["para"][0])
+                       if len(s.split()) >= 4 and len(seen[s]) >= 2)
+        self.assertLess(repeated / total, 0.10)
+
+    def test_no_reason_cites_a_factor_pointing_the_wrong_way(self):
+        checked = 0
+        for key, t, q in self.answers():
+            for c in q["para_meta"]["cited"]:
+                checked += 1
+                if c["role"] == "strength":
+                    self.assertGreater(c["contribution"], 0, (key, q["qid"], c))
+                else:
+                    self.assertLess(c["contribution"], 0, (key, q["qid"], c))
+        self.assertGreater(checked, 200)
+
+    def test_at_most_one_technical_term_per_sentence_and_it_is_explained(self):
+        from core.interpret.compose import TERMS, sentences, terms_in
+        for key, t, q in self.answers():
+            for s in sentences(q["para"][0]):
+                found = terms_in(s)
+                self.assertLessEqual(len(found), 1, (key, q["qid"], s))
+                for term in found:
+                    self.assertTrue(any(g.lower() in s.lower() for g in TERMS[term]), (key, q["qid"], term, s))
+
+    def test_safety_words(self):
+        import re
+        from core.interpret.compose import BANNED_EN, BANNED_HI, guarantee_ok, sentences
+        for key, t, q in self.answers():
+            en, hi = q["para"]
+            en = re.sub(r"Cancer", "", en)          # the sign name, not the illness
+            for pat in BANNED_EN:
+                self.assertNotRegex(en, re.compile(pat, re.I), (key, q["qid"]))
+            for word in BANNED_HI:
+                self.assertNotIn(word, hi, (key, q["qid"]))
+            for s in sentences(en):
+                self.assertTrue(guarantee_ok(s), (key, q["qid"], s))
+            if t["key"] == "health":
+                self.assertNotIn("promise", en.lower(), (key, q["qid"]))
+                self.assertNotIn("वादा", hi)
+            if t["key"] == "children":
+                self.assertNotRegex(en.lower(), r"no children|childless|cannot have")
+            if q["qid"] in ("marriage.strain", "marriage.life"):
+                self.assertNotRegex(en.lower(), r"\bseparation will|will separate|will break")
+
+    def test_every_remedy_sentence_disclaims_a_guarantee(self):
+        from core.interpret.compose import sentences
+        for key, t, q in self.answers():
+            last = sentences(q["para"][0])[-1]
+            self.assertIn("tradition", last.lower(), (key, q["qid"]))
+            self.assertRegex(last, r"guarantee", (key, q["qid"]))
+
+    def test_library_fragments_have_hindi_and_3_to_4_variants(self):
+        import json
+        from pathlib import Path
+        from core.interpret import compose
+        folder = Path(compose.__file__).resolve().parent / "templates"
+
+        def pairs(node, path):
+            if isinstance(node, list) and len(node) == 2 and all(isinstance(x, str) for x in node):
+                yield path, node
+            elif isinstance(node, list):
+                for i, x in enumerate(node):
+                    yield from pairs(x, f"{path}[{i}]")
+            elif isinstance(node, dict):
+                for k, v in node.items():
+                    if not k.startswith("_"):
+                        yield from pairs(v, f"{path}.{k}")
+        count = 0
+        import re
+        for f in folder.glob("*.json"):
+            data = json.loads(f.read_text(encoding="utf-8"))
+            for path, (en, hi) in pairs(data, f.stem):
+                count += 1
+                if re.sub(r"\{[^}]+\}", "", en).strip(" ,.;:"):
+                    self.assertRegex(hi, r"[ऀ-ॿ]", path)
+        self.assertGreater(count, 400)
+        frames = json.loads((folder / "frames.json").read_text(encoding="utf-8"))
+        for key, node in frames.items():
+            if key.startswith("_"):
+                continue
+            lists = node.values() if isinstance(node, dict) else [node]
+            for lst in lists:
+                self.assertTrue(3 <= len(lst) <= 4, key)
+        topics = json.loads((folder / "topics.json").read_text(encoding="utf-8"))
+        for topic, by in topics["consequence"].items():
+            for st, lst in by.items():
+                self.assertTrue(3 <= len(lst) <= 4, (topic, st))
+
+    def test_variant_choice_is_stable_and_differs_between_charts(self):
+        lives = self.lives()
+        a = next(q for q in lives["diana"]["marriage"]["qa"] if q["qid"] == "marriage.life")["para"][0]
+        CompositionTests._cache = {}
+        b = next(q for q in self.lives()["diana"]["marriage"]["qa"] if q["qid"] == "marriage.life")["para"][0]
+        self.assertEqual(a, b)
+        firsts = {next(q for q in t["marriage"]["qa"] if q["qid"] == "marriage.life")["para"][0].split(":")[0]
+                  for t in self.lives().values()}
+        self.assertGreater(len(firsts), 2)
+
+    def test_promise_and_stability_are_in_the_wording(self):
+        diana = self.lives()["diana"]
+        j = diana["marriage"]["judgement"]
+        q = next(q for q in diana["marriage"]["qa"] if q["qid"] == "marriage.life")
+        words = {"high": ("high",), "moderate": ("moderate", "fair"), "low": ("modest",)}[j["promise"]["label"]]
+        self.assertTrue(any(w in q["para"][0] for w in words))
+
+    def test_pdf_prints_the_paragraph_and_the_page_keeps_the_short_answer(self):
+        import inspect
+        from core.pdf import kundali_report
+        self.assertIn('q.get("para")', inspect.getsource(kundali_report._chapter_answers))

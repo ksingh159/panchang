@@ -1,0 +1,48 @@
+{
+  "_about": "Traditional remedies (upayas) per planet, as gerund phrases that fit the remedy frames in frames.json. These are tradition, not BPHS; the frames always add that a remedy supports effort and guarantees nothing. No gemstones here: gemstones are only on the personal remedies page, with a 'consult before wearing' caution. [English, Hindi].",
+  "Sun": [
+    ["offering water to the rising Sun on Sunday mornings", "रविवार की सुबह उगते सूर्य को जल अर्पित करना"],
+    ["reciting the Aditya Hridayam on Sundays", "रविवार को आदित्य हृदय स्तोत्र का पाठ करना"],
+    ["showing respect to your father and to elders in authority", "पिता और अधिकार वाले बड़ों का सम्मान करना"]
+  ],
+  "Moon": [
+    ["offering water or milk to Shiva on Mondays", "सोमवार को शिव जी को जल या दूध अर्पित करना"],
+    ["chanting 'Om Som Somaya Namah' on Monday evenings", "सोमवार की शाम 'ॐ सोम सोमाय नमः' का जप करना"],
+    ["caring for your mother and giving rice or milk to those in need", "माता की सेवा करना और ज़रूरतमन्दों को चावल या दूध देना"]
+  ],
+  "Mars": [
+    ["reciting the Hanuman Chalisa on Tuesdays", "मंगलवार को हनुमान चालीसा का पाठ करना"],
+    ["giving red lentils to those in need on Tuesdays", "मंगलवार को ज़रूरतमन्दों को मसूर की दाल देना"],
+    ["keeping calm in quarrels and helping your siblings", "झगड़े में शान्त रहना और भाई-बहनों की सहायता करना"]
+  ],
+  "Mercury": [
+    ["reciting the Vishnu Sahasranama on Wednesdays", "बुधवार को विष्णु सहस्रनाम का पाठ करना"],
+    ["feeding green fodder to cows on Wednesdays", "बुधवार को गायों को हरा चारा खिलाना"],
+    ["giving green gram to those in need and keeping your word in dealings", "ज़रूरतमन्दों को हरी मूँग देना और लेन-देन में वचन निभाना"]
+  ],
+  "Jupiter": [
+    ["offering yellow flowers or chana dal at a temple on Thursdays", "गुरुवार को मन्दिर में पीले फूल या चने की दाल अर्पित करना"],
+    ["chanting 'Om Brim Brihaspataye Namah' on Thursdays", "गुरुवार को 'ॐ बृं बृहस्पतये नमः' का जप करना"],
+    ["respecting teachers and helping a student with books or fees", "गुरुजनों का सम्मान करना और किसी विद्यार्थी की पुस्तक या शुल्क में सहायता करना"]
+  ],
+  "Venus": [
+    ["worshipping Lakshmi on Fridays", "शुक्रवार को लक्ष्मी जी की पूजा करना"],
+    ["giving white sweets or rice to young girls on Fridays", "शुक्रवार को कन्याओं को सफ़ेद मिठाई या चावल देना"],
+    ["chanting 'Om Shum Shukraya Namah' on Fridays and keeping your home clean and pleasant", "शुक्रवार को 'ॐ शुं शुक्राय नमः' का जप करना और घर को स्वच्छ व सुन्दर रखना"]
+  ],
+  "Saturn": [
+    ["lighting a mustard-oil lamp under a peepal tree on Saturdays", "शनिवार को पीपल के नीचे सरसों के तेल का दीपक जलाना"],
+    ["reciting the Shani Chalisa or the Hanuman Chalisa on Saturdays", "शनिवार को शनि चालीसा या हनुमान चालीसा का पाठ करना"],
+    ["helping workers, elders and the poor, especially on Saturdays", "विशेषकर शनिवार को श्रमिकों, बुज़ुर्गों और निर्धनों की सहायता करना"]
+  ],
+  "Rahu": [
+    ["worshipping Durga and chanting 'Om Raam Rahave Namah' on Saturdays", "दुर्गा जी की उपासना करना और शनिवार को 'ॐ रां राहवे नमः' का जप करना"],
+    ["giving to the needy on Saturdays and avoiding shortcuts in money matters", "शनिवार को ज़रूरतमन्दों को दान देना और धन के मामलों में छोटे रास्तों से बचना"],
+    ["feeding birds and keeping your sleep and screens in order", "पक्षियों को दाना डालना और नींद व स्क्रीन की आदत ठीक रखना"]
+  ],
+  "Ketu": [
+    ["worshipping Ganesha on Wednesdays or Tuesdays", "बुधवार या मंगलवार को गणेश जी की पूजा करना"],
+    ["chanting 'Om Kem Ketave Namah' and giving blankets in winter", "'ॐ कें केतवे नमः' का जप करना और सर्दियों में कम्बल दान करना"],
+    ["feeding stray dogs and spending some quiet time in prayer", "आवारा कुत्तों को भोजन देना और कुछ समय शान्त प्रार्थना में बिताना"]
+  ]
+}

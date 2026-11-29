@@ -1,0 +1,823 @@
+{
+  "_about": "Daily-life sentence (slot S2): promise (how high the result can go) + stability (how smoothly it comes), then a topic-specific consequence. Stability 'steady' adds no comment on the path. Health never uses the word 'promise': it has its own frames. [English, Hindi].",
+  "area": {
+    "marriage": [
+      "marriage",
+      "विवाह"
+    ],
+    "career": [
+      "your career",
+      "करियर"
+    ],
+    "business": [
+      "business",
+      "व्यापार"
+    ],
+    "wealth": [
+      "wealth",
+      "धन"
+    ],
+    "rivals": [
+      "winning over rivals",
+      "शत्रुओं पर विजय"
+    ],
+    "property": [
+      "property",
+      "सम्पत्ति"
+    ],
+    "children": [
+      "children",
+      "सन्तान"
+    ],
+    "education": [
+      "learning",
+      "विद्या"
+    ],
+    "foreign": [
+      "life abroad",
+      "विदेश"
+    ],
+    "health": [
+      "health",
+      "स्वास्थ्य"
+    ],
+    "yogas": [
+      "your chart's combinations",
+      "कुण्डली के योगों"
+    ],
+    "dashas": [
+      "this period",
+      "इस अवधि"
+    ]
+  },
+  "promise": {
+    "high": [
+      [
+        "With {lord} ruling your {house}, the promise for {area} in your chart is high",
+        "आपके {house} के स्वामी {lord} के कारण आपकी कुण्डली में {area} की सम्भावना ऊँची है"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, holds a high promise for {area}",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली {area} के लिए ऊँची सम्भावना रखती है"
+      ],
+      [
+        "{Area} carries a high promise in your chart, carried by {lord} from your {lord_house}",
+        "आपकी कुण्डली में {area} की सम्भावना प्रबल है, जिसे {lord_house} से {lord} आगे ले जाते हैं"
+      ]
+    ],
+    "moderate": [
+      [
+        "With {lord} ruling your {house}, the promise for {area} in your chart is moderate",
+        "आपके {house} के स्वामी {lord} के कारण आपकी कुण्डली में {area} की सम्भावना मध्यम है"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, holds a fair promise for {area}",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली {area} के लिए ठीक-ठाक सम्भावना रखती है"
+      ],
+      [
+        "{Area} carries a moderate promise in your chart, set by {lord} in your {lord_house}",
+        "आपकी कुण्डली में {area} की सम्भावना मध्यम है, जिसे {lord_house} में बैठे {lord} तय करते हैं"
+      ]
+    ],
+    "low": [
+      [
+        "With {lord} ruling your {house}, the promise for {area} in your chart is modest",
+        "आपके {house} के स्वामी {lord} के कारण आपकी कुण्डली में {area} की सम्भावना सीमित है"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, holds a modest promise for {area}",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली {area} के लिए सीमित सम्भावना रखती है"
+      ],
+      [
+        "{Area} carries only a modest promise in your chart, held down by {lord} in your {lord_house}",
+        "आपकी कुण्डली में {area} की सम्भावना केवल सीमित है, जिसे {lord_house} में बैठे {lord} रोकते हैं"
+      ]
+    ]
+  },
+  "health_promise": {
+    "high": [
+      [
+        "With {lord} ruling your rising sign, your basic vitality reads as good",
+        "लग्न के स्वामी {lord} के कारण आपका मूल ओज अच्छा दिखता है"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, shows a sound reserve of strength",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली में बल का अच्छा भण्डार दिखता है"
+      ],
+      [
+        "Your body's resilience reads as good, carried by {lord} from your {lord_house}",
+        "आपके शरीर की सहनशक्ति अच्छी दिखती है, जिसे {lord_house} से {lord} सँभालते हैं"
+      ]
+    ],
+    "moderate": [
+      [
+        "With {lord} ruling your rising sign, your basic vitality reads as fair",
+        "लग्न के स्वामी {lord} के कारण आपका मूल ओज ठीक-ठाक दिखता है"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, shows an average reserve of strength",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली में बल का सामान्य भण्डार दिखता है"
+      ],
+      [
+        "Your body's resilience reads as average, set by {lord} in your {lord_house}",
+        "आपके शरीर की सहनशक्ति सामान्य दिखती है, जिसे {lord_house} में बैठे {lord} तय करते हैं"
+      ]
+    ],
+    "low": [
+      [
+        "With {lord} ruling your rising sign, your basic vitality needs looking after",
+        "लग्न के स्वामी {lord} के कारण आपके मूल ओज को देखभाल चाहिए"
+      ],
+      [
+        "Your chart, with {lord} placed in your {lord_house}, asks you to guard your reserve of strength",
+        "{lord_house} में बैठे {lord} के साथ आपकी कुण्डली कहती है कि अपने बल के भण्डार की रक्षा करें"
+      ],
+      [
+        "Your body's resilience is something to build up, with {lord} in your {lord_house}",
+        "आपके शरीर की सहनशक्ति बढ़ाने योग्य है, {lord_house} में बैठे {lord} के साथ"
+      ]
+    ]
+  },
+  "path": {
+    "smooth": [
+      [
+        ", and the path is smooth",
+        ", और मार्ग सहज है"
+      ],
+      [
+        ", and it tends to come smoothly",
+        ", और यह प्रायः सहजता से आता है"
+      ],
+      [
+        ", with a smooth path",
+        ", सहज मार्ग के साथ"
+      ]
+    ],
+    "uneven": [
+      [
+        ", though the path is uneven",
+        ", पर मार्ग में उतार-चढ़ाव है"
+      ],
+      [
+        ", but it comes along an uneven path",
+        ", पर यह उतार-चढ़ाव भरे मार्ग से आता है"
+      ],
+      [
+        ", with an uneven path",
+        ", उतार-चढ़ाव वाले मार्ग के साथ"
+      ]
+    ],
+    "rough": [
+      [
+        ", but the path is demanding",
+        ", पर मार्ग कठिन है"
+      ],
+      [
+        ", though it comes along a demanding path",
+        ", पर यह कठिन मार्ग से आता है"
+      ],
+      [
+        ", with a demanding path that asks for patience",
+        ", धैर्य माँगने वाले कठिन मार्ग के साथ"
+      ]
+    ],
+    "steady": [
+      [
+        "",
+        ""
+      ]
+    ]
+  },
+  "consequence": {
+    "marriage": {
+      "smooth": [
+        [
+          "in daily life that means a bond that settles easily and stays warm with ordinary care",
+          "दैनिक जीवन में इसका अर्थ है ऐसा सम्बन्ध जो सहजता से जमता है और सामान्य देखभाल से स्नेहपूर्ण रहता है"
+        ],
+        [
+          "day to day, understanding with a partner comes without much struggle",
+          "रोज़मर्रा में जीवनसाथी से समझ बिना अधिक संघर्ष के बनती है"
+        ],
+        [
+          "in everyday terms, the two of you are likely to find a natural rhythm early",
+          "रोज़मर्रा की भाषा में, आप दोनों को प्रायः जल्दी ही एक स्वाभाविक लय मिल जाती है"
+        ]
+      ],
+      "steady": [
+        [
+          "in daily life that means a bond that grows through ordinary give and take",
+          "दैनिक जीवन में इसका अर्थ है ऐसा सम्बन्ध जो सामान्य लेन-देन से बढ़ता है"
+        ],
+        [
+          "day to day, the relationship rewards plain, regular attention",
+          "रोज़मर्रा में सम्बन्ध सीधे, नियमित ध्यान का फल देता है"
+        ],
+        [
+          "in everyday terms, the marriage grows as much as you put into it",
+          "रोज़मर्रा की भाषा में, विवाह उतना ही बढ़ता है जितना आप उसमें लगाते हैं"
+        ]
+      ],
+      "uneven": [
+        [
+          "in daily life that means a good bond that goes through some testing phases before it settles",
+          "दैनिक जीवन में इसका अर्थ है अच्छा सम्बन्ध, जो जमने से पहले कुछ परीक्षा के दौर से गुज़रता है"
+        ],
+        [
+          "day to day, expect warm spells and tense spells, with the bond growing stronger after each",
+          "रोज़मर्रा में स्नेह और तनाव दोनों के दौर आते हैं, और हर दौर के बाद सम्बन्ध दृढ़ होता है"
+        ],
+        [
+          "in everyday terms, some years ask more of the marriage than others, and the hard ones pass",
+          "रोज़मर्रा की भाषा में, कुछ वर्ष विवाह से अधिक माँगते हैं, और कठिन वर्ष बीत जाते हैं"
+        ]
+      ],
+      "rough": [
+        [
+          "in daily life that means the relationship asks for patience, clear talk and shared goals",
+          "दैनिक जीवन में इसका अर्थ है कि सम्बन्ध धैर्य, स्पष्ट बातचीत और साझा लक्ष्य माँगता है"
+        ],
+        [
+          "day to day, harmony is built slowly and is worth the effort",
+          "रोज़मर्रा में सामंजस्य धीरे-धीरे बनता है और प्रयास के योग्य है"
+        ],
+        [
+          "in everyday terms, the bond is worth building carefully, one honest talk at a time",
+          "रोज़मर्रा की भाषा में, यह सम्बन्ध सावधानी से, एक-एक सच्ची बातचीत से बनाने योग्य है"
+        ]
+      ]
+    },
+    "career": {
+      "smooth": [
+        [
+          "at work that means steady progress, with effort turning into results without long waits",
+          "काम में इसका अर्थ है निरन्तर प्रगति, जहाँ प्रयास बिना लम्बी प्रतीक्षा के फल देता है"
+        ],
+        [
+          "day to day, your work tends to be noticed and rewarded",
+          "रोज़मर्रा में आपका काम प्रायः देखा और सराहा जाता है"
+        ],
+        [
+          "in everyday terms, the right openings tend to find you",
+          "रोज़मर्रा की भाषा में, सही अवसर प्रायः स्वयं आप तक पहुँचते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "at work that means progress that tracks the effort you put in",
+          "काम में इसका अर्थ है प्रगति, जो आपके प्रयास के अनुपात में चलती है"
+        ],
+        [
+          "day to day, skill and consistency count for more than luck",
+          "रोज़मर्रा में भाग्य से अधिक कौशल और निरन्तरता काम आती है"
+        ],
+        [
+          "in everyday terms, each year of good work adds to the next",
+          "रोज़मर्रा की भाषा में, अच्छे काम का हर वर्ष अगले वर्ष में जुड़ता है"
+        ]
+      ],
+      "uneven": [
+        [
+          "at work that means rising in steps, with pauses and the odd setback between the rises",
+          "काम में इसका अर्थ है सीढ़ी-दर-सीढ़ी उन्नति, बीच-बीच में ठहराव और कभी-कभी झटके के साथ"
+        ],
+        [
+          "day to day, some phases move fast and others stall, so plan for both",
+          "रोज़मर्रा में कुछ दौर तेज़ चलते हैं और कुछ रुकते हैं, अतः दोनों की योजना रखें"
+        ],
+        [
+          "in everyday terms, keep learning during the slow phases so you are ready for the fast ones",
+          "रोज़मर्रा की भाषा में, धीमे दौर में सीखते रहें ताकि तेज़ दौर के लिए तैयार रहें"
+        ]
+      ],
+      "rough": [
+        [
+          "at work that means results come late and need persistence, though they do come",
+          "काम में इसका अर्थ है कि फल देर से और लगन से आता है, पर आता है"
+        ],
+        [
+          "day to day, expect more effort than reward for a while before things turn",
+          "रोज़मर्रा में कुछ समय तक फल से अधिक परिश्रम रहता है, फिर स्थिति बदलती है"
+        ],
+        [
+          "in everyday terms, patience at work is not wasted here; it is how the results come",
+          "रोज़मर्रा की भाषा में, यहाँ काम में धैर्य व्यर्थ नहीं जाता; फल इसी से आता है"
+        ]
+      ]
+    },
+    "business": {
+      "smooth": [
+        [
+          "in practice that means deals and partners tend to fall into place",
+          "व्यवहार में इसका अर्थ है कि सौदे और साझेदार प्रायः सहजता से मिलते हैं"
+        ],
+        [
+          "day to day, trade flows with fewer hold-ups than usual",
+          "रोज़मर्रा में व्यापार सामान्य से कम रुकावटों के साथ चलता है"
+        ],
+        [
+          "in everyday terms, customers and suppliers tend to stay with you",
+          "रोज़मर्रा की भाषा में, ग्राहक और आपूर्तिकर्ता प्रायः आपके साथ बने रहते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "in practice that means business grows at the pace of your planning",
+          "व्यवहार में इसका अर्थ है कि व्यापार आपकी योजना की गति से बढ़ता है"
+        ],
+        [
+          "day to day, careful accounts matter more than bold bets",
+          "रोज़मर्रा में साहसी दाँव से अधिक सावधान हिसाब मायने रखता है"
+        ],
+        [
+          "in everyday terms, a business grows as fast as its books stay clean",
+          "रोज़मर्रा की भाषा में, व्यापार उतनी तेज़ी से बढ़ता है जितना उसका हिसाब साफ़ रहता है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in practice that means good seasons and lean seasons, so keep a cash cushion",
+          "व्यवहार में इसका अर्थ है अच्छे और मन्दे दोनों मौसम, अतः नकद भण्डार रखें"
+        ],
+        [
+          "day to day, income from trade can swing, so do not stretch too far in a good month",
+          "रोज़मर्रा में व्यापार की आय ऊपर-नीचे हो सकती है, अतः अच्छे महीने में भी अधिक न फैलाएँ"
+        ],
+        [
+          "in everyday terms, plan for slow months while the busy ones last",
+          "रोज़मर्रा की भाषा में, व्यस्त महीनों में ही धीमे महीनों की योजना बना लें"
+        ]
+      ],
+      "rough": [
+        [
+          "in practice that means a business needs slow building and strict control of borrowing",
+          "व्यवहार में इसका अर्थ है कि व्यापार को धीरे बनाना और ऋण पर कड़ा नियन्त्रण चाहिए"
+        ],
+        [
+          "day to day, start small and grow only from real profits",
+          "रोज़मर्रा में छोटे से शुरू करें और केवल वास्तविक लाभ से बढ़ाएँ"
+        ],
+        [
+          "in everyday terms, protect your capital first and chase growth second",
+          "रोज़मर्रा की भाषा में, पहले पूँजी बचाएँ और विकास बाद में खोजें"
+        ]
+      ]
+    },
+    "wealth": {
+      "smooth": [
+        [
+          "with money that means income and savings build up without much strain",
+          "धन के विषय में इसका अर्थ है कि आय और बचत बिना अधिक तनाव के बढ़ती है"
+        ],
+        [
+          "day to day, money tends to stay once it comes",
+          "रोज़मर्रा में धन आने के बाद प्रायः टिकता है"
+        ],
+        [
+          "in everyday terms, savings build almost on their own once a habit is set",
+          "रोज़मर्रा की भाषा में, आदत बनने के बाद बचत लगभग अपने-आप बढ़ती है"
+        ]
+      ],
+      "steady": [
+        [
+          "with money that means savings grow in line with your habits",
+          "धन के विषय में इसका अर्थ है कि बचत आपकी आदतों के अनुसार बढ़ती है"
+        ],
+        [
+          "day to day, a fixed saving routine does most of the work",
+          "रोज़मर्रा में नियमित बचत की आदत ही अधिकांश काम करती है"
+        ],
+        [
+          "in everyday terms, wealth here is the sum of many small, regular choices",
+          "रोज़मर्रा की भाषा में, यहाँ धन अनेक छोटे, नियमित निर्णयों का जोड़ है"
+        ]
+      ],
+      "uneven": [
+        [
+          "with money that means good years and tight years, so save in the good ones",
+          "धन के विषय में इसका अर्थ है अच्छे और तंग दोनों वर्ष, अतः अच्छे वर्षों में बचाएँ"
+        ],
+        [
+          "day to day, money comes in waves rather than a steady stream",
+          "रोज़मर्रा में धन लगातार धारा के बजाय लहरों में आता है"
+        ],
+        [
+          "in everyday terms, a reserve fund turns the lean years into minor bumps",
+          "रोज़मर्रा की भाषा में, एक आरक्षित निधि तंग वर्षों को छोटे झटकों में बदल देती है"
+        ]
+      ],
+      "rough": [
+        [
+          "with money that means building wealth slowly and guarding against loans and risky bets",
+          "धन के विषय में इसका अर्थ है धीरे-धीरे धन बनाना और ऋण तथा जोखिम भरे दाँव से बचना"
+        ],
+        [
+          "day to day, every saved amount counts, and leaks need watching",
+          "रोज़मर्रा में बचाई गई हर राशि मायने रखती है, और व्यर्थ खर्च पर ध्यान चाहिए"
+        ],
+        [
+          "in everyday terms, slow and safe beats fast and risky for you",
+          "रोज़मर्रा की भाषा में, आपके लिए तेज़ और जोखिम भरे से धीमा और सुरक्षित बेहतर है"
+        ]
+      ]
+    },
+    "rivals": {
+      "smooth": [
+        [
+          "in practice that means competition tends to end in your favour",
+          "व्यवहार में इसका अर्थ है कि प्रतिस्पर्धा प्रायः आपके पक्ष में समाप्त होती है"
+        ],
+        [
+          "day to day, opposition fades when you stand firm",
+          "रोज़मर्रा में आपके दृढ़ रहने पर विरोध कमज़ोर पड़ता है"
+        ],
+        [
+          "in everyday terms, rivals tend to give way before a real fight starts",
+          "रोज़मर्रा की भाषा में, असली लड़ाई शुरू होने से पहले ही प्रतिद्वन्द्वी प्रायः पीछे हट जाते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "in practice that means you win the contests you prepare for",
+          "व्यवहार में इसका अर्थ है कि जिन मुकाबलों की तैयारी करते हैं, उनमें विजय मिलती है"
+        ],
+        [
+          "day to day, preparation decides most contests",
+          "रोज़मर्रा में अधिकांश मुकाबले तैयारी से तय होते हैं"
+        ],
+        [
+          "in everyday terms, the better-prepared side usually wins, so be that side",
+          "रोज़मर्रा की भाषा में, बेहतर तैयारी वाला पक्ष प्रायः जीतता है, अतः वही पक्ष बनें"
+        ]
+      ],
+      "uneven": [
+        [
+          "in practice that means some contests are won and some drag on, so pick your battles",
+          "व्यवहार में इसका अर्थ है कि कुछ मुकाबले जीते जाते हैं और कुछ लम्बे खिंचते हैं, अतः लड़ाई सोच-समझकर चुनें"
+        ],
+        [
+          "day to day, rivals come and go, and patience outlasts them",
+          "रोज़मर्रा में प्रतिद्वन्द्वी आते-जाते हैं, और धैर्य उनसे अधिक टिकता है"
+        ],
+        [
+          "in everyday terms, not every contest is worth entering, and the ones you choose go better",
+          "रोज़मर्रा की भाषा में, हर मुकाबला लड़ने योग्य नहीं होता, और जिन्हें आप चुनते हैं वे बेहतर जाते हैं"
+        ]
+      ],
+      "rough": [
+        [
+          "in practice that means avoiding needless fights and keeping good records",
+          "व्यवहार में इसका अर्थ है अनावश्यक टकराव से बचना और अच्छे लिखित रिकॉर्ड रखना"
+        ],
+        [
+          "day to day, quiet diplomacy works better than open confrontation",
+          "रोज़मर्रा में खुले टकराव से शान्त कूटनीति बेहतर काम करती है"
+        ],
+        [
+          "in everyday terms, a written record protects you more than a raised voice",
+          "रोज़मर्रा की भाषा में, ऊँची आवाज़ से अधिक लिखित रिकॉर्ड आपकी रक्षा करता है"
+        ]
+      ]
+    },
+    "property": {
+      "smooth": [
+        [
+          "in practice that means a home of your own tends to come without long struggle",
+          "व्यवहार में इसका अर्थ है कि अपना घर बिना लम्बे संघर्ष के प्रायः मिल जाता है"
+        ],
+        [
+          "day to day, home life and comforts feel secure",
+          "रोज़मर्रा में घर और सुख-सुविधा सुरक्षित लगती है"
+        ],
+        [
+          "in everyday terms, the right house tends to turn up when you are ready",
+          "रोज़मर्रा की भाषा में, तैयार होने पर सही घर प्रायः मिल जाता है"
+        ]
+      ],
+      "steady": [
+        [
+          "in practice that means property comes in step with savings",
+          "व्यवहार में इसका अर्थ है कि सम्पत्ति बचत के साथ-साथ आती है"
+        ],
+        [
+          "day to day, home matters follow your planning",
+          "रोज़मर्रा में घर के विषय आपकी योजना के अनुसार चलते हैं"
+        ],
+        [
+          "in everyday terms, a home comes once the savings are in place",
+          "रोज़मर्रा की भाषा में, बचत जुट जाने पर घर मिल जाता है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in practice that means a home comes, but deals may need patience and a second try",
+          "व्यवहार में इसका अर्थ है कि घर मिलता है, पर सौदों में धैर्य और दूसरी कोशिश लग सकती है"
+        ],
+        [
+          "day to day, check papers twice and expect some delays",
+          "रोज़मर्रा में कागज़ दो बार जाँचें और कुछ देरी के लिए तैयार रहें"
+        ],
+        [
+          "in everyday terms, the first deal may fall through and a better one follow",
+          "रोज़मर्रा की भाषा में, पहला सौदा टूट सकता है और उसके बाद बेहतर सौदा मिल सकता है"
+        ]
+      ],
+      "rough": [
+        [
+          "in practice that means property needs careful saving and slow, checked steps",
+          "व्यवहार में इसका अर्थ है कि सम्पत्ति के लिए सावधान बचत और धीमे, जाँचे हुए कदम चाहिए"
+        ],
+        [
+          "day to day, rent wisely until the right deal comes",
+          "रोज़मर्रा में सही सौदा आने तक समझदारी से किराये पर रहें"
+        ],
+        [
+          "in everyday terms, a careful buyer does well here and a hasty one does not",
+          "रोज़मर्रा की भाषा में, यहाँ सावधान खरीदार अच्छा करता है और जल्दबाज़ नहीं"
+        ]
+      ]
+    },
+    "children": {
+      "smooth": [
+        [
+          "in family life that means joy through children comes naturally",
+          "पारिवारिक जीवन में इसका अर्थ है कि सन्तान से आनन्द सहज रूप से आता है"
+        ],
+        [
+          "day to day, the bond with children tends to be close",
+          "रोज़मर्रा में सन्तान से सम्बन्ध प्रायः निकट रहता है"
+        ],
+        [
+          "in everyday terms, home life with children tends to feel warm and easy",
+          "रोज़मर्रा की भाषा में, सन्तान के साथ घर का जीवन प्रायः स्नेहपूर्ण और सहज लगता है"
+        ]
+      ],
+      "steady": [
+        [
+          "in family life that means matters around children follow an ordinary course",
+          "पारिवारिक जीवन में इसका अर्थ है कि सन्तान सम्बन्धी विषय सामान्य मार्ग से चलते हैं"
+        ],
+        [
+          "day to day, care and attention shape the bond",
+          "रोज़मर्रा में देखभाल और ध्यान से सम्बन्ध बनता है"
+        ],
+        [
+          "in everyday terms, the time you give shows in the bond you get",
+          "रोज़मर्रा की भाषा में, जितना समय आप देते हैं, वह सम्बन्ध में दिखता है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in family life that means some patience may be needed, with joy following",
+          "पारिवारिक जीवन में इसका अर्थ है कि कुछ धैर्य लग सकता है, और फिर आनन्द आता है"
+        ],
+        [
+          "day to day, some phases ask more of you as a parent than others",
+          "रोज़मर्रा में कुछ दौर माता-पिता के रूप में आपसे अधिक माँगते हैं"
+        ],
+        [
+          "in everyday terms, calm patience in the harder phases pays back later",
+          "रोज़मर्रा की भाषा में, कठिन दौर में शान्त धैर्य बाद में फल देता है"
+        ]
+      ],
+      "rough": [
+        [
+          "in family life that means patience and good medical guidance matter, and this is never a fixed outcome",
+          "पारिवारिक जीवन में इसका अर्थ है कि धैर्य और अच्छा चिकित्सकीय मार्गदर्शन महत्वपूर्ण है, और यह कोई निश्चित परिणाम नहीं है"
+        ],
+        [
+          "day to day, steady care and calm planning help most",
+          "रोज़मर्रा में निरन्तर देखभाल और शान्त योजना सबसे अधिक सहायक है"
+        ],
+        [
+          "in everyday terms, take each step with care and good advice, without worry",
+          "रोज़मर्रा की भाषा में, हर कदम सावधानी और अच्छी सलाह से उठाएँ, बिना चिन्ता के"
+        ]
+      ]
+    },
+    "education": {
+      "smooth": [
+        [
+          "in study that means learning comes easily and sticks",
+          "पढ़ाई में इसका अर्थ है कि विद्या सहजता से आती है और टिकती है"
+        ],
+        [
+          "day to day, concentration comes without much forcing",
+          "रोज़मर्रा में एकाग्रता बिना अधिक ज़ोर के बनती है"
+        ],
+        [
+          "in everyday terms, you pick up new subjects faster than most",
+          "रोज़मर्रा की भाषा में, आप नए विषय अधिकांश लोगों से जल्दी सीखते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "in study that means results follow the hours you put in",
+          "पढ़ाई में इसका अर्थ है कि परिणाम लगाए गए समय के अनुसार आते हैं"
+        ],
+        [
+          "day to day, a fixed study routine pays",
+          "रोज़मर्रा में नियमित अध्ययन फल देता है"
+        ],
+        [
+          "in everyday terms, consistency matters more than talent here",
+          "रोज़मर्रा की भाषा में, यहाँ प्रतिभा से अधिक निरन्तरता मायने रखती है"
+        ]
+      ],
+      "uneven": [
+        [
+          "in study that means bright phases and distracted phases, so keep a routine",
+          "पढ़ाई में इसका अर्थ है तेज़ और भटकाव दोनों के दौर, अतः दिनचर्या बनाए रखें"
+        ],
+        [
+          "day to day, interest can rise and fall, and revision fills the gaps",
+          "रोज़मर्रा में रुचि ऊपर-नीचे हो सकती है, और दोहराव कमी पूरी करता है"
+        ],
+        [
+          "in everyday terms, short daily sessions beat long irregular ones",
+          "रोज़मर्रा की भाषा में, लम्बे अनियमित सत्रों से छोटे दैनिक सत्र बेहतर हैं"
+        ]
+      ],
+      "rough": [
+        [
+          "in study that means learning needs patience and a good teacher",
+          "पढ़ाई में इसका अर्थ है कि विद्या के लिए धैर्य और अच्छा शिक्षक चाहिए"
+        ],
+        [
+          "day to day, small regular steps work better than cramming",
+          "रोज़मर्रा में रटने से अधिक छोटे नियमित कदम काम करते हैं"
+        ],
+        [
+          "in everyday terms, a patient teacher and a quiet place to study make the difference",
+          "रोज़मर्रा की भाषा में, धैर्यवान शिक्षक और पढ़ने का शान्त स्थान अन्तर लाते हैं"
+        ]
+      ]
+    },
+    "foreign": {
+      "smooth": [
+        [
+          "in practice that means travel and links abroad open up without much trouble",
+          "व्यवहार में इसका अर्थ है कि यात्रा और विदेश के सम्बन्ध बिना अधिक कठिनाई के खुलते हैं"
+        ],
+        [
+          "day to day, distant places tend to be kind to you",
+          "रोज़मर्रा में दूर के स्थान प्रायः आपके अनुकूल रहते हैं"
+        ],
+        [
+          "in everyday terms, visas and contacts abroad tend to work out",
+          "रोज़मर्रा की भाषा में, वीज़ा और विदेश के सम्पर्क प्रायः बन जाते हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "in practice that means travel happens when you plan for it",
+          "व्यवहार में इसका अर्थ है कि योजना बनाने पर यात्रा होती है"
+        ],
+        [
+          "day to day, opportunities abroad follow your own effort",
+          "रोज़मर्रा में विदेश के अवसर आपके प्रयास के अनुसार आते हैं"
+        ],
+        [
+          "in everyday terms, plans abroad move at the pace of your preparation",
+          "रोज़मर्रा की भाषा में, विदेश की योजनाएँ आपकी तैयारी की गति से चलती हैं"
+        ]
+      ],
+      "uneven": [
+        [
+          "in practice that means plans abroad may need a second attempt",
+          "व्यवहार में इसका अर्थ है कि विदेश की योजनाओं में दूसरी कोशिश लग सकती है"
+        ],
+        [
+          "day to day, paperwork and timing need extra care",
+          "रोज़मर्रा में कागज़ी काम और समय पर अधिक ध्यान चाहिए"
+        ],
+        [
+          "in everyday terms, keep a fallback plan when you apply abroad",
+          "रोज़मर्रा की भाषा में, विदेश के आवेदन में एक वैकल्पिक योजना साथ रखें"
+        ]
+      ],
+      "rough": [
+        [
+          "in practice that means life abroad is possible but asks for careful preparation",
+          "व्यवहार में इसका अर्थ है कि विदेश सम्भव है पर सावधान तैयारी माँगता है"
+        ],
+        [
+          "day to day, roots at home matter more than distant plans",
+          "रोज़मर्रा में दूर की योजनाओं से अधिक अपने घर की जड़ें मायने रखती हैं"
+        ],
+        [
+          "in everyday terms, short trips may suit you better than a long move",
+          "रोज़मर्रा की भाषा में, लम्बे प्रवास से छोटी यात्राएँ आपके अधिक अनुकूल हो सकती हैं"
+        ]
+      ]
+    },
+    "health": {
+      "smooth": [
+        [
+          "day to day, energy tends to return quickly after effort",
+          "रोज़मर्रा में परिश्रम के बाद ऊर्जा प्रायः जल्दी लौटती है"
+        ],
+        [
+          "in daily life that means a body that recovers well with ordinary rest",
+          "दैनिक जीवन में इसका अर्थ है ऐसा शरीर जो सामान्य विश्राम से अच्छी तरह सँभलता है"
+        ],
+        [
+          "in everyday terms, good habits pay you back quickly",
+          "रोज़मर्रा की भाषा में, अच्छी आदतें आपको जल्दी लाभ देती हैं"
+        ]
+      ],
+      "steady": [
+        [
+          "day to day, energy follows your routine of sleep, food and exercise",
+          "रोज़मर्रा में ऊर्जा आपकी नींद, भोजन और व्यायाम की दिनचर्या के अनुसार चलती है"
+        ],
+        [
+          "in daily life that means habits matter more than anything else",
+          "दैनिक जीवन में इसका अर्थ है कि आदतें सबसे अधिक मायने रखती हैं"
+        ],
+        [
+          "in everyday terms, sleep, food and movement decide how you feel",
+          "रोज़मर्रा की भाषा में, नींद, भोजन और गतिविधि तय करते हैं कि आप कैसा अनुभव करते हैं"
+        ]
+      ],
+      "uneven": [
+        [
+          "day to day, energy can dip in busy phases, so rest before you are tired",
+          "रोज़मर्रा में व्यस्त दौर में ऊर्जा घट सकती है, अतः थकने से पहले विश्राम करें"
+        ],
+        [
+          "in daily life that means some phases need more rest and regular check-ups",
+          "दैनिक जीवन में इसका अर्थ है कि कुछ दौर में अधिक विश्राम और नियमित जाँच चाहिए"
+        ],
+        [
+          "in everyday terms, watch your energy in busy seasons and slow down early",
+          "रोज़मर्रा की भाषा में, व्यस्त मौसम में अपनी ऊर्जा पर ध्यान दें और जल्दी धीमे हो जाएँ"
+        ]
+      ],
+      "rough": [
+        [
+          "day to day, a careful routine and regular check-ups with a doctor matter",
+          "रोज़मर्रा में सावधान दिनचर्या और चिकित्सक से नियमित जाँच महत्वपूर्ण है"
+        ],
+        [
+          "in daily life that means pacing yourself and never ignoring tiredness",
+          "दैनिक जीवन में इसका अर्थ है अपनी गति सँभालना और थकान को कभी अनदेखा न करना"
+        ],
+        [
+          "in everyday terms, rest is part of the work, not a break from it",
+          "रोज़मर्रा की भाषा में, विश्राम काम का हिस्सा है, उससे छुट्टी नहीं"
+        ]
+      ]
+    }
+  },
+  "health_path": {
+    "smooth": [
+      [
+        ", and it holds steady",
+        ", और यह स्थिर रहता है"
+      ],
+      [
+        ", and it recovers well",
+        ", और यह अच्छी तरह सँभलता है"
+      ],
+      [
+        ", and it stays even",
+        ", और यह एक-सा बना रहता है"
+      ]
+    ],
+    "uneven": [
+      [
+        ", though it dips in some phases",
+        ", पर कुछ दौर में घटता है"
+      ],
+      [
+        ", though it rises and falls with your routine",
+        ", पर दिनचर्या के साथ ऊपर-नीचे होता है"
+      ],
+      [
+        ", though some phases ask for more rest",
+        ", पर कुछ दौर अधिक विश्राम माँगते हैं"
+      ]
+    ],
+    "rough": [
+      [
+        ", though it needs careful pacing",
+        ", पर इसे सावधानी से सँभालना होता है"
+      ],
+      [
+        ", though it asks you to slow down at times",
+        ", पर कभी-कभी यह धीमा चलने को कहता है"
+      ],
+      [
+        ", though it needs regular looking after",
+        ", पर इसे नियमित देखभाल चाहिए"
+      ]
+    ],
+    "steady": [
+      [
+        "",
+        ""
+      ]
+    ]
+  }
+}

@@ -558,7 +558,7 @@ def _chapter_answers(pdf, data, lang, number):
         for q in t["qa"]:
             pdf.need(14)
             pdf.para(pk(q["q"]), size=10, style="B", color=MAROON, align="L")
-            pdf.para(pk(q["a"]), size=9.8, align="L")
+            pdf.para(pk(q.get("para") or q["a"]), size=9.8, align="L")     # phase 4: the full paragraph
         if t["timing"]:
             pdf.need(14)
             pdf.h3(W["timing"])
