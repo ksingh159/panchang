@@ -1,9 +1,12 @@
 # Calibration dataset (engine upgrade, Phase 6)
 
 **Status (29 Nov 2026):** 42 charts rated AA/A, split into a dev set (`charts.json`, 27 charts) and a held-out set
-(`holdout.json`, 15 charts). Harness in `run.py`, results in `docs/calibration-results.md`. Those results, and the
-current `tables.md` / `results.json`, come from the single run over all 42 charts made before the split; no weight was
-changed in that run, so the held-out charts have been scored once but never used to tune anything.
+(`holdout.json`, 15 charts). Harness in `run.py`. `docs/calibration-results.md` reports the single run over all 42
+charts made before the split (no weight was changed in it, so the held-out charts have been scored once but never used
+to tune anything). `tables.md` / `results.json` are now the **dev set only** (27 charts, run 29 Nov 2026 after the
+one-strength-scale change); that change left every dev result identical to the same run on the code before it:
+positive events in favourable periods 42 of 88 (lift 1.11, p 0.21), career 28 of 43 (lift 1.16), marriage 6 of 21
+(lift 0.86), setbacks in difficult periods 12 of 41 (lift 0.93).
 
     python calibration/run.py                    # dev set -> tables.md, results.json
     python calibration/run.py --set holdout      # held-out set -> holdout-tables.md, holdout-results.json
