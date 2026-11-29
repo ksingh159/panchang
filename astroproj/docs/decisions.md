@@ -154,3 +154,8 @@ be reversed quickly.
     Moon-sign gochara + the running sub-period and the spotlight is the Sun's house from the Lagna. "You at a Glance"
     names the factor that fired. One format in the past section ("X period, Y sub-period", "age 67" not "67-67").
     Mangal Dosha says which point it is counted from. "Make the most of" for good windows; small counts in words.
+45. **Appearance wording** (owner's rule, 29 Nov 2026): appearance text describes only height, build and frame, face,
+    complexion, eyes and hair, never an intimate part of the body, even where a classical text does. All 12 Lagna
+    descriptions now name the face explicitly ("a round face with soft features", Hindi "गोल चेहरा, कोमल नैन-नक्श").
+    `compose.appearance_ok()` holds the banned words (English and Hindi); the planned "Physical Build and
+    Appearance" section must pass it too.

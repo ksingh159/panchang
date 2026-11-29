@@ -3529,3 +3529,42 @@ class FinalReviewTests(TestCase):
                         self.assertNotRegex(q["para"][0], r"dependable and \w+ and", key)
                     if q.get("qid") == "marriage.mangal" and q.get("state") in ("cancelled", "low", "present"):
                         self.assertIn("counted from", q["para"][0], key)
+
+
+class AppearanceWordingTests(TestCase):
+    """Owner's rule (29 Nov 2026): appearance text names only height, build/frame, face, complexion, eyes and hair,
+    never an intimate part of the body, in English or Hindi; the face is always named explicitly."""
+
+    def test_banned_words_are_caught(self):
+        from core.interpret.compose import appearance_ok
+        for bad in ("a slim waist", "broad chest", "full hips", "strong thighs", "a curvy figure", "breasts"):
+            self.assertFalse(appearance_ok(bad, "en"), bad)
+        for bad in ("पतली कमर", "चौड़ी छाती", "सुडौल देह", "वक्ष", "जाँघें"):
+            self.assertFalse(appearance_ok(bad, "hi"), bad)
+        self.assertTrue(appearance_ok("a round face with soft features and a medium build", "en"))
+        self.assertTrue(appearance_ok("गोल चेहरा, कोमल नैन-नक्श और मध्यम देह", "hi"))
+
+    def test_all_twelve_lagna_descriptions(self):
+        from core.interpret.compose import appearance_ok
+        from core.utils.life_questions import LAGNA_TRAITS
+        self.assertEqual(len(LAGNA_TRAITS), 12)
+        for n, (en, hi) in enumerate(LAGNA_TRAITS):
+            looks_en, looks_hi = en.split(";")[0], hi.split(";")[0]
+            self.assertTrue(appearance_ok(en, "en"), (n, en))
+            self.assertTrue(appearance_ok(hi, "hi"), (n, hi))
+            self.assertRegex(looks_en, r"\bface\b", (n, en))              # named explicitly, never "soft, round features"
+            self.assertRegex(looks_en, r"\b(build|frame)\b", (n, en))
+            self.assertIn("चेहरा", looks_hi, (n, hi))
+            self.assertRegex(looks_hi, r"देह|ढाँचा", (n, hi))
+            self.assertNotRegex(looks_en, r"^(soft|sturdy|slim|lean|tall|neat|balanced|dignified|intense|active),",
+                                (n, en))
+        self.assertTrue(LAGNA_TRAITS[3][0].startswith("a round face with soft features"))
+        self.assertTrue(LAGNA_TRAITS[3][1].startswith("गोल चेहरा, कोमल नैन-नक्श"))
+
+    def test_you_at_a_glance_appearance_on_real_charts(self):
+        from core.interpret.compose import appearance_ok
+        for key, life in FinalReviewTests().lives().items():
+            item = next(i for i in life["personality"] if i["key"] == "appearance")
+            self.assertTrue(appearance_ok(item["text"][0], "en"), (key, item["text"][0]))
+            self.assertTrue(appearance_ok(item["text"][1], "hi"), (key, item["text"][1]))
+            self.assertIn("face", item["text"][0], key)

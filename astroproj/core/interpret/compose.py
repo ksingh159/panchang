@@ -1094,3 +1094,20 @@ def guarantee_ok(sentence):
         return True
     return bool(re.search(r"\b(not|no|never|nothing|none)\b[^.;]*guarant|guarant[^.;]*\bnot\b", sentence, re.I))
 BANNED_HI = ["मृत्यु", "मौत", "आयु कम", "निःसन्तान", "बाँझ", "तलाक निश्चित", "निश्चित रूप से"]
+
+# Appearance text (You at a Glance, and any later "Physical Build and Appearance" section) describes only height,
+# build and frame, face, complexion, eyes and hair. These words must never appear in it, in either language, even
+# where a classical text uses them (owner's rule, 29 Nov 2026).
+BODY_BANNED_EN = [r"\bbreasts?\b", r"\bbust\b", r"\bbosom", r"\bcleavage\b", r"\bchest", r"\bwaist",
+                  r"\bhips?\b", r"\bthighs?\b", r"\bbuttock", r"\bbottom\b", r"\bbelly\b", r"\bnavel\b",
+                  r"\bgenital", r"\bgroin\b", r"\bcurv(e|es|y|aceous)\b", r"\bfigure\b", r"\bsensual",
+                  r"\bsexy\b", r"\btorso\b", r"\blegs?\b", r"\bbody shape\b"]
+BODY_BANNED_HI = ["स्तन", "उरोज", "वक्ष", "छाती", "कमर", "कटि", "नितम्ब", "नितंब", "कूल्हे", "कूल्हा", "जाँघ", "जांघ",
+                  "जंघा", "नाभि", "पेट", "गुप्तांग", "कामुक", "सुडौल"]
+
+
+def appearance_ok(text, lang="en"):
+    """False when appearance text names an intimate part of the body (or a word close to one)."""
+    if lang == "en":
+        return not any(re.search(p, text, re.I) for p in BODY_BANNED_EN)
+    return not any(w in text for w in BODY_BANNED_HI)

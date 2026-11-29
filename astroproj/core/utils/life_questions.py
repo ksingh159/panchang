@@ -1368,19 +1368,36 @@ def health(r):
 
 
 # ================================================================= K. Personality (12 items)
+# Appearance by rising sign, as commonly taught: ONLY height, build and frame, face, complexion, eyes and hair, each
+# named explicitly ("a round face with soft features", not "soft, round features"). Never any other part of the
+# body, even where a classical text describes one (compose.appearance_ok() is the check). Then the temperament.
 LAGNA_TRAITS = [
-    pair("active build, quick movements; bold, pioneering, impatient at times", "सक्रिय देह, तेज़ गति; साहसी, अग्रणी, कभी अधीर"),
-    pair("sturdy, pleasant looks; calm, patient, fond of comfort and beauty", "मज़बूत, सुखद रूप; शान्त, धैर्यवान, सुख और सौन्दर्य प्रिय"),
-    pair("slim, expressive; curious, talkative, quick to learn", "दुबली, भावपूर्ण देह; जिज्ञासु, बातूनी, जल्दी सीखने वाले"),
-    pair("soft, round features; caring, emotional, attached to home", "कोमल, गोल चेहरा; स्नेही, भावुक, घर से जुड़े"),
-    pair("dignified, strong presence; generous, proud, a natural leader", "गरिमामय, प्रभावी उपस्थिति; उदार, स्वाभिमानी, स्वाभाविक नेता"),
-    pair("neat, youthful look; careful, analytical, helpful", "सुव्यवस्थित, युवा रूप; सावधान, विश्लेषक, सहायक"),
-    pair("balanced, graceful; fair-minded, diplomatic, sociable", "सन्तुलित, सुन्दर; न्यायप्रिय, कूटनीतिक, मिलनसार"),
-    pair("intense eyes, strong will; deep, private, determined", "गहरी आँखें, दृढ़ इच्छा; गम्भीर, निजी, दृढ़ निश्चयी"),
-    pair("tall or open look; optimistic, principled, fond of learning and travel", "लम्बा या खुला रूप; आशावादी, सिद्धान्तवादी, ज्ञान और यात्रा प्रिय"),
-    pair("lean, serious look; practical, hard-working, ambitious", "दुबली, गम्भीर छवि; व्यावहारिक, परिश्रमी, महत्वाकांक्षी"),
-    pair("tall, distinctive; independent, idealistic, humanitarian", "लम्बे, विशिष्ट; स्वतन्त्र, आदर्शवादी, मानवतावादी"),
-    pair("soft, dreamy eyes; kind, imaginative, spiritual", "कोमल, स्वप्निल आँखें; दयालु, कल्पनाशील, आध्यात्मिक"),
+    pair("a medium, wiry build, a long face and sharp eyes; bold, pioneering, impatient at times",
+         "मध्यम, फुर्तीली देह, लम्बा चेहरा और तेज़ आँखें; साहसी, अग्रणी, कभी अधीर"),
+    pair("a sturdy, well-set build, a broad face and large, pleasant eyes; calm, patient, fond of comfort and beauty",
+         "मज़बूत, गठी हुई देह, चौड़ा चेहरा और बड़ी, सुन्दर आँखें; शान्त, धैर्यवान, सुख और सौन्दर्य प्रिय"),
+    pair("a tall, slim build, an expressive face and lively eyes; curious, talkative, quick to learn",
+         "लम्बी, दुबली देह, भावपूर्ण चेहरा और चंचल आँखें; जिज्ञासु, बातूनी, जल्दी सीखने वाले"),
+    pair("a round face with soft features and a medium build; caring, emotional, attached to home",
+         "गोल चेहरा, कोमल नैन-नक्श और मध्यम देह; स्नेही, भावुक, घर से जुड़े"),
+    pair("a strong, broad-framed build, a dignified face and thick hair; generous, proud, a natural leader",
+         "मज़बूत, चौड़े ढाँचे की देह, गरिमामय चेहरा और घने बाल; उदार, स्वाभिमानी, स्वाभाविक नेता"),
+    pair("a slim, neat build, a youthful face and clear eyes; careful, analytical, helpful",
+         "दुबली, सुव्यवस्थित देह, युवा चेहरा और स्पष्ट आँखें; सावधान, विश्लेषक, सहायक"),
+    pair("a well-proportioned medium build, a pleasant, balanced face and a clear complexion; fair-minded, "
+         "diplomatic, sociable",
+         "सन्तुलित मध्यम देह, सुखद, सौम्य चेहरा और साफ़ रंगत; न्यायप्रिय, कूटनीतिक, मिलनसार"),
+    pair("a medium, solid build, a strong face and intense eyes; deep, private, determined",
+         "मध्यम, ठोस देह, दृढ़ चेहरा और गहरी आँखें; गम्भीर, निजी, दृढ़ निश्चयी"),
+    pair("a tall, well-built frame, an open face and a broad forehead; optimistic, principled, fond of learning and "
+         "travel",
+         "लम्बा, सुगठित ढाँचा, खुला चेहरा और चौड़ा माथा; आशावादी, सिद्धान्तवादी, ज्ञान और यात्रा प्रिय"),
+    pair("a lean, wiry build, a long, serious face and deep-set eyes; practical, hard-working, ambitious",
+         "दुबली, फुर्तीली देह, लम्बा, गम्भीर चेहरा और गहरी आँखें; व्यावहारिक, परिश्रमी, महत्वाकांक्षी"),
+    pair("a tall build, a distinctive, long face and a clear gaze; independent, idealistic, humanitarian",
+         "लम्बी देह, विशिष्ट, लम्बा चेहरा और स्पष्ट दृष्टि; स्वतन्त्र, आदर्शवादी, मानवतावादी"),
+    pair("a medium, soft build, a gentle face and large, dreamy eyes; kind, imaginative, spiritual",
+         "मध्यम, कोमल देह, सौम्य चेहरा और बड़ी, स्वप्निल आँखें; दयालु, कल्पनाशील, आध्यात्मिक"),
 ]
 MOON_TRAITS = [
     pair("quick feelings, enthusiastic, gets over things fast", "तीव्र भावनाएँ, उत्साही, बातें जल्दी भूलने वाले"),
