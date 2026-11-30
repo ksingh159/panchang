@@ -724,7 +724,7 @@
     <!-- Top Navigation -->
     <div class="top-nav">
         <div class="top-nav-content">
-            <a class="logo" href="{% url 'home' %}" style="color:inherit;text-decoration:none"><picture><source media="(max-width: 600px)" srcset="{% static 'brand/topbar-logo-light-mobile-38h.png' %} 1x, {% static 'brand/topbar-logo-light-mobile-38h@2x.png' %} 2x" width="146" height="38"><img class="logo-img" src="{% static 'brand/topbar-logo-light-40h.png' %}" srcset="{% static 'brand/topbar-logo-light-40h.png' %} 1x, {% static 'brand/topbar-logo-light-40h@2x.png' %} 2x" width="286" height="40" alt="{{ SITE_NAME }} - {{ SITE_TAGLINE }}"></picture></a>
+            <a class="logo" href="{% url 'home' %}" style="color:inherit;text-decoration:none"><picture><source media="(max-width: 600px)" srcset="{% static 'brand/topbar-logo-light-mobile-38h.png' %} 1x, {% static 'brand/topbar-logo-light-mobile-38h@2x.png' %} 2x" width="143" height="38"><img class="logo-img" src="{% static 'brand/topbar-logo-light-40h.png' %}" srcset="{% static 'brand/topbar-logo-light-40h.png' %} 1x, {% static 'brand/topbar-logo-light-40h@2x.png' %} 2x" width="279" height="40" alt="{{ SITE_NAME }} - {{ SITE_TAGLINE }}"></picture></a>
             <div class="user-status">
                 {% if user.is_authenticated %}
                     {% if LANGUAGE_CODE == 'hi' %}<a href="{{ EN_PATH }}" lang="en">English</a>{% else %}<a href="{{ HI_PATH }}" lang="hi">हिन्दी</a>{% endif %}

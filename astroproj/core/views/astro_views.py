@@ -79,30 +79,12 @@ def _sky(moment, lat, lon, live):
 
 def home(request):
     """Homepage with panchang data"""
+    from ..utils import user_city
+    lat, lon, timezone_str, city_name = user_city.default_place()      # also what the error page shows
     try:
-        # Get user's saved location or use defaults
-        if request.user.is_authenticated:
-            profile = getattr(request.user, 'profile', None)
-            lat = profile.latitude if profile else 19.0760
-            lon = profile.longitude if profile else 72.8777
-            timezone_str = profile.timezone if profile else 'Asia/Kolkata'
-            city_name = profile.city if profile else 'Mumbai'
-        else:
-            lat = request.session.get('lat', 19.0760)
-            lon = request.session.get('lon', 72.8777)
-            timezone_str = request.session.get('timezone', 'Asia/Kolkata')
-            city_name = request.session.get('city', 'Mumbai')
-
-        # A place picked in the search box overrides the saved location for this view
-        # (and becomes the session default for anonymous visitors).
-        place_id = request.GET.get('place_id')
-        place_text = request.GET.get('city', '').strip()
-        if place_id or (place_text and place_text != city_name):
-            hit = resolve_place(place_text, geoname_id=place_id)
-            if hit:
-                lat, lon, timezone_str, city_name = hit['lat'], hit['lon'], hit['timezone'], hit['name']
-                if not request.user.is_authenticated:
-                    request.session.update({'lat': lat, 'lon': lon, 'timezone': timezone_str, 'city': city_name})
+        # The one city rule (utils/user_city.py): picked in the box now, else the user's saved city, else the
+        # visitor's last choice, else Varanasi. The hero line and the location box both show city_name.
+        lat, lon, timezone_str, city_name = user_city.current(request)
 
         # Get timezone object
         user_tz = pytz.timezone(timezone_str)
@@ -301,9 +283,9 @@ def home(request):
         context = {
             'error': str(e),
             'target_datetime': datetime.now().strftime("%B %d, %Y %I:%M %p"),
-            'city': 'Mumbai',
-            'coordinates': '19.0760, 72.8777',
-            'timezone': 'Asia/Kolkata',
+            'city': city_name,
+            'coordinates': f"{lat:.4f}, {lon:.4f}",
+            'timezone': timezone_str,
         }
         return render(request, 'home.html', context)
 
@@ -356,8 +338,9 @@ def festival_calendar(request, year=None):
         "categories": categories,
         "category": category,
         "today": today,
-        "city": VARANASI["name"],
-        "user_city": user_city, "timezone": tz_name,
+        # festival DATES follow Kashi rules (Varanasi); puja TIMES and the location box are for the visitor's city
+        "kashi_city": VARANASI["name"],
+        "city": user_city, "user_city": user_city, "timezone": tz_name,
     }
     return render(request, "festival_calendar.html", context)
 

@@ -10,7 +10,8 @@
   order. Committed with this summary in the commit after `d9498cf`.
 - **Earlier commits not yet deployed:** rebrand `4f9236e`, contrast fixes `4177d49`. Nothing was pushed or
   deployed.
-- **Decisions:** 54-64 below.
+- **Decisions:** 54-64 below. Later the same day: brand v2 logos, saffron "Get Panchang" and the one city
+  rule (decisions 65-70).
 
 # Decisions log (unattended run, 28-29 Nov 2026)
 
@@ -244,3 +245,34 @@ be reversed quickly.
 64. **Rollback order.** Migration 0023 adds three NOT NULL columns without a database default, so the older code
     could not create kundalis against them. The checklist says to run `migrate core 0022` before redeploying the
     previous code.
+
+## Brand v2, panchang buttons and the one city rule (30 Nov 2026)
+
+65. **v2 brand files copied byte for byte.** Their sizes are 558×80 and 280×76 for the @2x logos, as specified.
+    The 1x logos are now 279×40 and 143×38, so the `width`/`height` attributes in base.html and 500.html were
+    updated. The mobile @2x (280) is not exactly twice its 1x (143), so on 2x screens the mobile logo draws
+    140 px wide instead of 143. The app icons, favicons, social avatar and elephant masters were identical to v1.
+66. **"Get Panchang" label is #6E1522, not #8B1A2B.** On the saffron #EE8C30 background, the brand maroon
+    #8B1A2B gives 3.7:1. That is under WCAG AA's 4.5:1 for 14 px bold text. #6E1522, a darker shade of the
+    same maroon, gives 4.7:1. The background stays exactly #EE8C30. On hover the button turns maroon with white
+    text (9.2:1). The style is scoped to the panchang date form; the shared `.btn-primary` is unchanged.
+67. **One city rule** in `core/utils/user_city.py`, used by every page with times: a city picked on this
+    request (and remembered in the session), else the signed-in user's profile city, else the visitor's last
+    choice, else Varanasi. Before this there were three rules: the panchang page fell back to Mumbai, most
+    other pages to New Delhi, and aaj ka panchang and choghadiya/hora ignored saved cities. A picked name the
+    GeoNames table cannot find is also looked up in the site's own city list (`cities.py`).
+68. **The profile city always counts as "saved".** The register form's own Mumbai option posts exactly the model
+    default (Mumbai, 19.0760, 72.8777), so "never chose" cannot be told from "chose Mumbai". Email sign-ups
+    must pick a city. New Google sign-ups, who never see a city form, now get the city they last chose as a
+    visitor, else Varanasi, instead of the Mumbai model default. Existing Google accounts keep their stored
+    city.
+69. **Pages that name fixed cities keep them.** `/aaj-ka-panchang/` without a saved city stays the Varanasi +
+    Delhi page, and its location box shows Varanasi. With a saved or picked city other than Varanasi it shows
+    that city, with the city in the H1 and its own lede. City URLs such as `/aaj-ka-choghadiya/delhi/` and
+    `/aaj-ka-panchang/mumbai/` show their URL's city, now also in the location box. Festival *dates* stay
+    computed for Varanasi (Kashi rules) and the lede still says so; the location box and puja times are the
+    visitor's city. These pages are not cached publicly (only the grahan globe JSON is, and it has no city), so
+    a personalised default cannot leak between visitors. Unchanged: the JSON API `/panchang/anonymous/` keeps
+    its New Delhi default for callers that send no coordinates.
+70. **No full suite run (as asked).** 22 page test classes (92 tests), the new `CityRuleTests` and
+    `CrashingPageTests` passed.

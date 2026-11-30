@@ -17,20 +17,16 @@ def panchang_datetime_html(request, year, month, day, hour, minute=0, lat=None, 
         datetime(year, month, day, hour, minute)
     except ValueError:
         raise Http404("No such date or time")
-    city_name = city or ''
+    from ..utils import user_city
+    lat, lon, timezone_str, city_name = user_city.default_place()      # what the error page shows if parsing fails
     try:
-        # Get location preferences
-        if request.user.is_authenticated:
-            profile = getattr(request.user, 'profile', None)
-            lat = float(request.GET.get('lat', profile.latitude if profile else 19.0760))
-            lon = float(request.GET.get('lon', profile.longitude if profile else 72.8777))
-            timezone_str = request.GET.get('tz', profile.timezone if profile else 'Asia/Kolkata')
-            city_name = request.GET.get('city', profile.city if profile else 'Mumbai')
+        # Explicit ?lat&lon[&tz][&city] in the URL win; otherwise the one city rule (utils/user_city.py)
+        if 'lat' in request.GET and 'lon' in request.GET:
+            lat, lon = float(request.GET['lat']), float(request.GET['lon'])
+            timezone_str = request.GET.get('tz', 'Asia/Kolkata')
+            city_name = request.GET.get('city') or f"{lat:.4f}, {lon:.4f}"
         else:
-            lat = float(request.GET.get('lat', request.session.get('lat', 19.0760)))
-            lon = float(request.GET.get('lon', request.session.get('lon', 72.8777)))
-            timezone_str = request.GET.get('tz', request.session.get('timezone', 'Asia/Kolkata'))
-            city_name = request.GET.get('city', request.session.get('city', 'Mumbai'))
+            lat, lon, timezone_str, city_name = user_city.current(request)
         
         try:
             tz = pytz.timezone(timezone_str)

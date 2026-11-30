@@ -21,7 +21,7 @@ from . import i18n
 FONT_DIR = Path(__file__).resolve().parent.parent / "data" / "fonts"
 PLANET_IMG = Path(settings.BASE_DIR) / "static" / "planets"
 LOGO_IMG = Path(settings.BASE_DIR) / "static" / "brand" / "pdf-cover-logo-1800w.png"   # transparent, sits on PAPER
-HEADER_LOGO_IMG = Path(settings.BASE_DIR) / "static" / "brand" / "pdf-page-header-logo.png"   # 482 x 160, about 3:1
+HEADER_LOGO_IMG = Path(settings.BASE_DIR) / "static" / "brand" / "pdf-page-header-logo.png"   # 479 x 160, about 3:1
 
 # Palette: deep maroon and saffron on warm paper
 INK = (43, 33, 28)

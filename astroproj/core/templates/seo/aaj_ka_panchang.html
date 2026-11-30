@@ -46,7 +46,7 @@
 </style>
 <div class="pg aaj">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if city_page %}<a href="{% url 'aaj_ka_panchang' %}">{{ T.h1|pick }}</a> › {{ city_name }}{% else %}{{ T.h1|pick }}{% endif %}</div>
-  <h1>{{ T.h1|pick }}{% if city_page %} {{ city_name }}{% endif %} · {{ d_label }}, {{ first.weekday|t }}{% if not hindi %} ({{ first.vaar }}){% endif %}</h1>
+  <h1>{{ T.h1|pick }}{% if city_name %} {{ city_name }}{% endif %} ·{{ d_label }}, {{ first.weekday|t }}{% if not hindi %} ({{ first.vaar }}){% endif %}</h1>
   {% if custom %}
     <p><span class="aaj-stamp">{{ T.computed_now|pick }} {{ custom.name.0 }}</span></p>
   {% else %}

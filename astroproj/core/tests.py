@@ -3821,3 +3821,49 @@ class CrashingPageTests(TestCase):
     def test_yoga_stats_page_is_removed(self):
         # a developer page of raw database counts with no template, no links and no sitemap entry: removed
         self.assertEqual(self.client.get("/auspicious-yogas/stats/").status_code, 404)
+
+
+class CityRuleTests(TestCase):
+    """One city rule (utils/user_city.py): picked now > the user's saved city > the visitor's last choice > Varanasi.
+    The heading and the location box always show the same city."""
+
+    def _box(self, res):
+        m = re.search(r'name="city" value="([^"]*)"', res.content.decode())
+        return m.group(1) if m else None
+
+    def test_varanasi_by_default_everywhere(self):
+        res = self.client.get("/panchang/")
+        self.assertEqual(self._box(res), "Varanasi")
+        self.assertContains(res, "• Varanasi</p>")
+        res = self.client.get("/aaj-ka-choghadiya/")
+        self.assertContains(res, "<h1>Aaj Ka Choghadiya Varanasi ·")
+        self.assertEqual(self._box(res), "Varanasi")
+        res = self.client.get("/festivals/")
+        self.assertEqual(self._box(res), "Varanasi")
+        self.assertContains(res, "times in the list are for <strong>Varanasi</strong>")
+        self.assertEqual(self._box(self.client.get("/aaj-ka-panchang/")), "Varanasi")
+
+    def test_a_picked_city_is_remembered_on_the_next_pages(self):
+        self.assertEqual(self._box(self.client.get("/shubh-muhurat/?city=Mumbai")), "Mumbai")
+        res = self.client.get("/aaj-ka-choghadiya/")
+        self.assertContains(res, "<h1>Aaj Ka Choghadiya Mumbai ·")
+        self.assertEqual(self._box(res), "Mumbai")
+        res = self.client.get("/panchang/")
+        self.assertEqual(self._box(res), "Mumbai")
+        self.assertContains(res, "• Mumbai</p>")
+        res = self.client.get("/aaj-ka-panchang/")
+        self.assertContains(res, "<h1>Aaj Ka Panchang Mumbai ·")
+        self.assertEqual(self._box(res), "Mumbai")
+        self.assertEqual(self._box(self.client.get("/festivals/")), "Mumbai")
+
+    def test_the_signed_in_users_saved_city_comes_before_the_last_choice(self):
+        u = User.objects.create_user("cityrule", "cityrule@example.com", "pw-12345!")
+        p = u.profile          # login re-saves this cached profile, so set it here
+        p.city, p.latitude, p.longitude, p.timezone = "Pune", 18.5204, 73.8567, "Asia/Kolkata"
+        p.save()
+        self.client.get("/shubh-muhurat/?city=Mumbai")              # chosen before signing in
+        self.client.force_login(u)
+        res = self.client.get("/panchang/")
+        self.assertEqual(self._box(res), "Pune")
+        self.assertContains(res, "• Pune</p>")
+        self.assertEqual(self._box(self.client.get("/panchang-finder/")), "Pune")

@@ -18,12 +18,13 @@
 <div class="pg">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% translate "Festivals" %} › {{ year }}</div>
   <h1>{% blocktranslate trimmed %}Hindu Festival &amp; Vrat Calendar {{ year }}{% endblocktranslate %}</h1>
-  <p class="lede">{% blocktranslate trimmed %}
+  {# the dates are always worked out for Varanasi (Kashi rules); "city" is rebound here so the translation is unchanged #}
+  <p class="lede">{% with city=kashi_city %}{% blocktranslate trimmed %}
     Dates follow <strong>Kashi (Varanasi) rules</strong>: Purnimanta months, and each festival is
     fixed by the kaal (sunrise, pradosh, nishita, madhyahna…) in which its tithi must prevail, as laid down in
     Nirnaya Sindhu and Dharma Sindhu. Computed for {{ city }} sunrise/sunset; local observance may differ by
     a day in other regions or sampradayas.
-  {% endblocktranslate %}</p>
+  {% endblocktranslate %}{% endwith %}</p>
 
   <div class="nav-row">
     <a class="btn alt" href="{% url 'festival_year' previous_year %}">← {{ previous_year }}</a>

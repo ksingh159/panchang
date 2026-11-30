@@ -7,27 +7,22 @@ class CustomSocialAccountAdapter(DefaultSocialAccountAdapter):
         # Handle profile creation for social logins
         user = sociallogin.user
         if user.id:
-            # User already exists, ensure profile exists
+            # User already exists, ensure profile exists (Varanasi, the site's default city)
+            from .utils import user_city
+            lat, lon, tz, name = user_city.default_place()
             UserProfile.objects.get_or_create(
-                user=user,
-                defaults={
-                    'city': 'Mumbai',
-                    'latitude': 19.0760,
-                    'longitude': 72.8777
-                }
-            )
-    
+                user=user, defaults={'city': name, 'latitude': lat, 'longitude': lon, 'timezone': tz})
+
     def save_user(self, request, sociallogin, form=None):
         user = super().save_user(request, sociallogin, form)
-        # Create profile for new social user
-        UserProfile.objects.get_or_create(
-            user=user,
-            defaults={
-                'city': 'Mumbai', 
-                'latitude': 19.0760,
-                'longitude': 72.8777
-            }
-        )
+        # A new social sign-up never picks a city on a form, so the profile (created by the post_save signal with
+        # the model's Mumbai default) gets the city this visitor last chose on the site, else Varanasi
+        # (the one city rule, utils/user_city.py).
+        from .utils import user_city
+        lat, lon, tz, name = user_city.saved(request) or user_city.default_place()
+        profile, _ = UserProfile.objects.get_or_create(user=user)
+        profile.city, profile.latitude, profile.longitude, profile.timezone = name[:100], lat, lon, tz
+        profile.save()
         return user
 
 import logging

@@ -37,17 +37,10 @@ RITU_CHOICES = ["Vasanta", "Grishma", "Varsha", "Sharad", "Hemanta", "Shishira"]
 
 
 def user_location(request):
-    """(lat, lon, tz, city) from ?place_id/?city, profile or session; default New Delhi."""
-    place_id, text = request.GET.get("place_id"), request.GET.get("city", "").strip()
-    if place_id or text:
-        hit = resolve_place(text, geoname_id=place_id)
-        if hit:
-            return hit["lat"], hit["lon"], hit["timezone"], hit["name"]
-    p = getattr(request.user, "profile", None) if request.user.is_authenticated else None
-    if p:
-        return p.latitude, p.longitude, p.timezone or "Asia/Kolkata", p.city
-    s = request.session
-    return s.get("lat", 28.6139), s.get("lon", 77.2090), s.get("timezone", "Asia/Kolkata"), s.get("city", "New Delhi")
+    """(lat, lon, tz, city): the one city rule (utils/user_city.py): picked now, else the user's saved city, else
+    the visitor's last choice, else Varanasi."""
+    from ..utils import user_city
+    return user_city.current(request)
 
 
 def _today(tz):
@@ -300,12 +293,15 @@ def _day_label(x, hindi):
 
 
 def aaj_ka_panchang(request):
-    """Today's panchang for Varanasi and Delhi (stored at 05:30 IST), or for a city the visitor picks."""
+    """Today's panchang for Varanasi and Delhi (stored at 05:30 IST), or for the visitor's city: one picked now,
+    their saved city or their last choice (utils/user_city.py). Varanasi itself keeps the two-city page."""
     from ..utils import aaj_panchang as ap
+    from ..utils import user_city
     snap = ap.today_snapshot()
     custom = None
-    if request.GET.get("city") or request.GET.get("place_id"):
-        lat, lon, tz, city = user_location(request)
+    place = user_city.picked(request) or user_city.saved(request)
+    if place and not user_city.is_default(place):
+        lat, lon, tz, city = place
         custom = ap.city_day({"key": "custom", "name": (city, city), "query": city, "lat": lat, "lon": lon, "tz": tz},
                              _today(tz))
     cities = [custom] if custom else snap["cities"]
@@ -327,7 +323,7 @@ def aaj_ka_panchang_city(request, city):
         return redirect("aaj_ka_panchang", permanent=True)
     if request.GET.get("city") or request.GET.get("place_id"):
         return redirect(f"{reverse('aaj_ka_panchang')}?{request.GET.urlencode()}")
-    snap = ap.today_snapshot()
+    snap = ap.today_snapshot()      # this city's own page: the URL's city, also in the location box (_render_aaj)
     cs = ap.city_snapshot(city)
     hindi = _hindi(request)
     return _render_aaj(request, snap, [cs["city"]], city_page=place, computed_at=cs["computed_at"],
@@ -340,8 +336,11 @@ def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=
     from ..utils import cities as cl
     hindi = _hindi(request)
     i = 1 if hindi else 0
-    name = city_page["name"][i] if city_page else ""
-    lede = ap.TEXT["city_lede"][i].format(city=name) if city_page else ap.TEXT["lede"][i]
+    one = city_page or custom          # a page for one city: its name in the H1, the lede and the location box
+    name = one["name"][i] if one else ""
+    lede = ap.TEXT["city_lede"][i].format(city=name) if one else ap.TEXT["lede"][i]
+    from ..utils import user_city
+    box = one["name"][0] if one else user_city.default_place()[3]       # the default page is Varanasi (+ Delhi)
     response = render(request, "seo/aaj_ka_panchang.html", {
         "d_label": _day_label(snap["date"], hindi),
         "stamp_label": f"{_day_label(computed_at, hindi)}, {computed_at:%H:%M}",
@@ -350,7 +349,7 @@ def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=
         "good_groups": good_groups, "muhurat_rows": ap.muhurat_rows(cities),
         "first": cities[0], "diet": diet,
         "T": ap.TEXT, "tomorrow": snap["date"] + timedelta(days=1), "year": snap["date"].year,
-        "city": custom["name"][0] if custom else "", "timezone": custom["tz"] if custom else "Asia/Kolkata",
+        "city": box, "timezone": one["tz"] if one else "Asia/Kolkata",
         "city_links": cl.PANCHANG_PAGES, "here": city_page["key"] if city_page else "",
         "periods_city": city_page["key"] if city_page else cl.DEFAULT,
     })
@@ -406,8 +405,12 @@ def _periods_page(request, city, template, url_name):
     if place is None:
         raise Http404("City not found")
     custom = False
-    if request.GET.get("city") or request.GET.get("place_id"):
-        lat, lon, tz, name = user_location(request)
+    # A city page (/aaj-ka-choghadiya/delhi/) is that city unless one is picked in its box; the plain page follows
+    # the one city rule (utils/user_city.py): picked now, saved, last chosen, else Varanasi.
+    from ..utils import user_city
+    chosen = user_city.picked(request) or (None if city else user_city.saved(request))
+    if chosen and not (city is None and user_city.is_default(chosen)):
+        lat, lon, tz, name = chosen
         place = {"key": "custom", "name": (name, name), "query": name, "lat": lat, "lon": lon, "tz": tz}
         custom = True
     d = _today(place["tz"]) if custom else ap.today_ist()
@@ -420,7 +423,7 @@ def _periods_page(request, city, template, url_name):
         "p": data, "d": d, "d_label": _day_label(d, hindi), "place": place, "custom": custom, "lede": lede,
         "city_name": name, "cities": cl.CITIES, "here": place["key"], "default_city": cl.DEFAULT,
         "url_name": url_name, "T": PERIOD_TEXT, "year": d.year,
-        "city": place["name"][0] if custom else "", "timezone": place["tz"],
+        "city": place["name"][0], "timezone": place["tz"],       # the location box shows the H1's city
         "weekday_hi": ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"][data["weekday_index"]],
         "panchang_url": (reverse("aaj_ka_panchang") if place["key"] in cl.ON_PANCHANG_INDEX or custom
                          else reverse("aaj_ka_panchang_city", args=[place["key"]])),

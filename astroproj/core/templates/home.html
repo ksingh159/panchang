@@ -5,6 +5,19 @@
 {% block title %}{% blocktranslate trimmed %}Today's Panchang {{ city }} - Tithi, Nakshatra, Rahu Kaal, Choghadiya{% endblocktranslate %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% with tithi=paksha_tithi|t nak=nakshatra|t yog=yoga|t %}{% blocktranslate trimmed %}Aaj ka panchang for {{ city }}: {{ tithi }}, {{ nak }} nakshatra, {{ yog }} yoga, sunrise {{ sunrise }}, Rahu Kaal {{ rahukaalstart }}-{{ rahukaalend }}, choghadiya, hora and festivals.{% endblocktranslate %}{% endwith %}{% endblock %}
 
+{% block extra_css %}
+<style>
+    /* Panchang date form: "Get Panchang" is the saffron primary button. The label is the brand maroon darkened to
+       #6E1522: #8B1A2B on #EE8C30 is 3.7:1, under WCAG AA's 4.5:1 for 14px text; #6E1522 is 4.7:1. */
+    .date-picker-form .btn-primary { background: var(--vp-saffron); color: #6E1522; }
+    .date-picker-form .btn-primary:hover, .date-picker-form .btn-primary:focus-visible { background: var(--vp-maroon); color: #fff; }
+    /* "Reset to Current": secondary, cream with maroon text and border (8.6:1) */
+    .date-picker-form .btn-secondary { background: var(--vp-cream); color: var(--vp-maroon); border: 1px solid var(--vp-maroon);
+                                      text-decoration: none; display: inline-block; }
+    .date-picker-form .btn-secondary:hover { background: #fff; color: var(--vp-maroon); }
+</style>
+{% endblock %}
+
 {% block content %}
 
 <div>
