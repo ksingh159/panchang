@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load static i18n %}
+{# Django renders this for every 404 when DEBUG is False (with the request context, so the full layout works). #}
+{% block title %}Page not found · पृष्ठ नहीं मिला | {{ SITE_NAME }}{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block extra_css %}
+<style>
+  .err-page { max-width: 640px; margin: 40px auto 56px; padding: 32px 24px; text-align: center; background: #fff;
+              border: 1px solid #ecdfca; border-top: 4px solid var(--vp-saffron); border-radius: 12px; }
+  .err-code { font-size: 15px; font-weight: 700; letter-spacing: .12em; color: var(--vp-maroon); margin: 0 0 6px; }
+  .err-page h1 { color: var(--vp-maroon); font-size: 26px; margin: 0 0 6px; }
+  .err-page .hi { font-size: 21px; }
+  .err-page p { color: var(--vp-ink); font-size: 15.5px; line-height: 1.6; margin: 8px 0; }
+  .err-links { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 22px; }
+  .err-links a { display: inline-block; padding: 10px 18px; border-radius: 6px; font-weight: 600; text-decoration: none;
+                 background: var(--vp-maroon); color: #fff; }
+  .err-links a:hover { background: var(--vp-saffron); color: var(--vp-ink); }
+  .err-links a.alt { background: var(--vp-cream); color: var(--vp-maroon); border: 1px solid var(--vp-maroon); }
+  .err-links a.alt:hover { background: #fff; color: var(--vp-maroon); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="err-page">
+  <p class="err-code">404</p>
+  <h1>Page not found</h1>
+  <h1 class="hi" lang="hi">पृष्ठ नहीं मिला</h1>
+  <p>The page you were looking for has moved or does not exist. Please check the address, or start from one of these.</p>
+  <p lang="hi">आप जो पृष्ठ खोज रहे थे वह हटा दिया गया है या मौजूद नहीं है। कृपया पता जाँचें, या यहाँ से आरम्भ करें।</p>
+  <div class="err-links">
+    <a href="{% url 'home' %}">Home · होम</a>
+    <a class="alt" href="{% url 'aaj_ka_panchang' %}">Aaj Ka Panchang · आज का पंचांग</a>
+    <a class="alt" href="{% url 'create_kundali' %}">Create Kundali · कुंडली बनाएँ</a>
+  </div>
+</div>
+{% endblock %}
