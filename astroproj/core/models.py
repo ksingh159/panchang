@@ -53,6 +53,20 @@ class UserProfile(models.Model):
             self.birth_longitude is not None
         ])
 
+    def to_settings_dict(self):
+        """The settings as /settings/ returns them (GET and after a PUT)."""
+        return {
+            "location": {"city": self.city, "state": self.state, "country": self.country,
+                         "lat": self.latitude, "lon": self.longitude, "timezone": self.timezone},
+            "preferences": {"language": self.language, "calculation_method": self.calculation_method,
+                            "month_system": self.month_system, "native_state": self.native_state,
+                            "food_region": self.food_region},
+            "birth": {"date": self.birth_date.isoformat() if self.birth_date else None,
+                      "time": self.birth_time.isoformat() if self.birth_time else None,
+                      "place": self.birth_place, "lat": self.birth_latitude, "lon": self.birth_longitude,
+                      "timezone": self.birth_timezone},
+        }
+
     def save(self, *args, **kwargs):
         # Ensure we have default values
         if not self.city:

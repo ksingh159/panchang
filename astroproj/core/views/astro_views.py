@@ -21,7 +21,7 @@ import math
 
 from ..utils.astro_calculations import (
     get_panchang, calculate_ascendant, get_planetary_positions,get_upcoming_auspicious_yogas, get_upcoming_yogas, search_yogas, 
-    get_yogas_by_combination, get_sarvarth_siddhi_with_tithi, get_yoga_combinations_stats,
+    get_yogas_by_combination, get_sarvarth_siddhi_with_tithi,
     get_zodiac_sign, calculate_house,calculate_sarvarth_sidhi,calculate_amrit_sidhi, calculate_all_pushkar_yog, calculate_ravi_yoga,
 )
 from ..utils.festival_calculations import (
@@ -1336,19 +1336,6 @@ def yoga_search(request):
     }
     
     return render(request, 'yogas/search.html', context)
-
-# You can also add more yoga-related views here
-def yoga_combinations_stats(request):
-    """
-    Show statistics about yoga combinations
-    """
-    stats = get_yoga_combinations_stats()
-    
-    context = {
-        'stats': stats
-    }
-    
-    return render(request, 'yogas/stats.html', context)
 
 #----------------COMPATIBILITY CHECK-----------------
 

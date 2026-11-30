@@ -3766,3 +3766,58 @@ class ReleaseFixTests(TestCase):
                 for x in [t.get("opening", ("", ""))[0]] + [q["para"][0] for q in t["qa"] if q.get("para")]:
                     self.assertNotRegex(x, r"the plain step for your \d+\w\w house", key)
                     self.assertNotRegex(x, r"as your \d+\w\w house( of [^,]+)?, under \w+, shows", key)
+
+
+class CrashingPageTests(TestCase):
+    """Four routes that returned 500 (2026-11-30): each now loads, or is gone on purpose."""
+
+    def setUp(self):
+        from core.models import Kundali
+        self.owner = User.objects.create_user("own4", "own4@example.com", "pw-12345!")
+        self.other = User.objects.create_user("oth4", "oth4@example.com", "pw-12345!")
+        self.kundali = Kundali.objects.create(
+            user=self.owner, name="Mine", birth_date="1990-01-01 12:00:00", birth_place="Delhi", birth_lat=28.6,
+            birth_lon=77.2, birth_timezone="Asia/Kolkata", kundali_type="groom",
+            planetary_positions={"Moon": {"sign": "Taurus"}}, divisional_charts={"d1": {}},
+            ascendant={"sign_sidereal": "Leo", "degree_in_sign": 10}, dashas=[], houses={}, gunmilan={})
+
+    def test_my_kundali_opens_the_owners_own_kundali(self):
+        self.client.force_login(self.owner)
+        res = self.client.get(f"/my-kundalis/{self.kundali.id}/", follow=True)
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.redirect_chain, [(f"/kundali/{self.kundali.id}/", 302)])
+        self.assertEqual(res.context["kundali"].id, self.kundali.id)
+
+    def test_my_kundali_is_404_for_another_user_or_a_missing_id(self):
+        self.client.force_login(self.other)
+        self.assertEqual(self.client.get(f"/my-kundalis/{self.kundali.id}/").status_code, 404)
+        self.assertEqual(self.client.get(f"/my-kundalis/{self.kundali.id + 999}/").status_code, 404)
+
+    def test_settings_get_and_put(self):
+        self.client.force_login(self.owner)
+        res = self.client.get("/settings/")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["location"]["timezone"], "Asia/Kolkata")
+        res = self.client.put("/settings/", {"location": {"lat": 25.3176, "lon": 82.9739, "address": "Varanasi"},
+                                             "preferences": {"language": "hi"}}, content_type="application/json")
+        self.assertEqual(res.status_code, 200)
+        s = res.json()["settings"]
+        self.assertEqual((s["location"]["city"], s["location"]["timezone"], s["preferences"]["language"]),
+                         ("Varanasi", "Asia/Kolkata", "hi"))
+
+    def test_eclipse_detail_logged_in_uses_the_profile_timezone(self):
+        from core.models import Eclipse
+        # no dates: Eclipse.save() makes datetimes aware, which the database refuses while USE_TZ is False
+        e = Eclipse.objects.create(eclipse_type="lunar", magnitude=1.18)
+        profile = self.owner.profile       # login re-saves this cached profile (post_save signal), so set it here
+        profile.timezone, profile.city = "America/New_York", "New York"
+        profile.save()
+        self.client.force_login(self.owner)
+        res = self.client.get(f"/eclipses/{e.id}/")
+        self.assertEqual(res.status_code, 200)
+        self.assertEqual(res.json()["user_location"]["timezone"], "America/New_York")
+        self.assertEqual(res.json()["user_location"]["city"], "New York")
+
+    def test_yoga_stats_page_is_removed(self):
+        # a developer page of raw database counts with no template, no links and no sitemap entry: removed
+        self.assertEqual(self.client.get("/auspicious-yogas/stats/").status_code, 404)

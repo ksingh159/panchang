@@ -27,17 +27,17 @@ class UserSettingsManager:
             coords = UserSettingsManager.geocode_location(city_name)
             if coords:
                 lat, lon, timezone = coords
-                profile.current_city = city_name
-                profile.current_latitude = lat
-                profile.current_longitude = lon
-                profile.current_timezone = timezone
+                profile.city = city_name
+                profile.latitude = lat
+                profile.longitude = lon
+                profile.timezone = timezone
         elif lat is not None and lon is not None:
-            # Use provided coordinates
+            # Use provided coordinates (the current_* fields became city/latitude/longitude/timezone, migration 0010)
             timezone = UserSettingsManager.get_timezone(lat, lon)
-            profile.current_latitude = lat
-            profile.current_longitude = lon
-            profile.current_timezone = timezone
-            profile.current_city = address or f"{lat:.4f}, {lon:.4f}"
+            profile.latitude = lat
+            profile.longitude = lon
+            profile.timezone = timezone
+            profile.city = address or f"{lat:.4f}, {lon:.4f}"
         
         profile.save()
         return profile
@@ -67,28 +67,14 @@ class UserSettingsManager:
     
     @staticmethod
     def update_preferences(user, preferences_dict):
-        """Update user preferences"""
+        """Update user preferences. Only fields UserProfile has: the notification, date-format and kundali-style
+        fields this used to write no longer exist on the model (reading them raised AttributeError)."""
         profile = UserSettingsManager.get_user_settings(user)
-        
-        # Update notification preferences
-        notifications = preferences_dict.get('notifications', {})
-        profile.notify_eclipses = notifications.get('eclipses', profile.notify_eclipses)
-        profile.notify_muhurats = notifications.get('muhurats', profile.notify_muhurats)
-        profile.notify_tithis = notifications.get('tithis', profile.notify_tithis)
-        profile.notify_personal = notifications.get('personal', profile.notify_personal)
-        
-        # Update display preferences
         display = preferences_dict.get('display', {})
-        profile.language = display.get('language', profile.language)
-        profile.date_format = display.get('date_format', profile.date_format)
-        profile.time_format = display.get('time_format', profile.time_format)
-        
-        # Update kundali preferences
-        kundali = preferences_dict.get('kundali', {})
-        profile.kundali_style = kundali.get('style', profile.kundali_style)
-        profile.show_planets = kundali.get('show_planets', profile.show_planets)
-        profile.dasha_system = kundali.get('dasha_system', profile.dasha_system)
-        
+        for field in ('language', 'calculation_method', 'month_system'):
+            value = preferences_dict.get(field, display.get(field))
+            if value:
+                setattr(profile, field, value)
         profile.save()
         return profile
     

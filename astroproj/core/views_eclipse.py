@@ -44,11 +44,12 @@ def eclipse_detail(request, eclipse_id):
         # Get user's settings
         if request.user.is_authenticated:
             user_profile = UserSettingsManager.get_user_settings(request.user)
-            user_tz = pytz.timezone(user_profile.current_timezone)
+            # the current_* fields were renamed to city / latitude / longitude / timezone (migration 0010)
+            user_tz = pytz.timezone(user_profile.timezone)
             location_info = {
-                'city': user_profile.current_city,
-                'timezone': user_profile.current_timezone,
-                'coordinates': f"{user_profile.current_latitude}, {user_profile.current_longitude}"
+                'city': user_profile.city,
+                'timezone': user_profile.timezone,
+                'coordinates': f"{user_profile.latitude}, {user_profile.longitude}"
             }
         else:
             # Default for anonymous users

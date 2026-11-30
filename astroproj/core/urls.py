@@ -103,7 +103,6 @@ urlpatterns = [
      # Auspicious Yogas
     path('auspicious-yogas/', views.auspicious_yogas_dashboard, name='auspicious_yogas'),
     path('auspicious-yogas/search/', views.yoga_search, name='yoga_search'),
-    path('auspicious-yogas/stats/', views.yoga_combinations_stats, name='yoga_stats'),
     
     # Grahan and Aahaar
     path('grahan/', views.grahan_calendar, name='grahan_calendar'),
@@ -131,8 +130,8 @@ urlpatterns = [
     # User Kundali management
     path('my-kundalis/', views.kundali_list, name='kundali_list'),
     
-    # Keep the existing one if you need individual kundali access
-    path('my-kundalis/<int:kundali_id>/', views.kundali_list, name='kundali_list_detail'),
+    # One of the user's own kundalis: 404 for anyone else's, otherwise on to /kundali/<id>/
+    path('my-kundalis/<int:kundali_id>/', views.my_kundali, name='kundali_list_detail'),
     # path('create-kundali/', views.create_kundali, name='create_kundali'),
 
     # Other features

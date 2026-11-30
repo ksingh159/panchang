@@ -404,6 +404,15 @@ def kundali_list(request):
     return render(request, 'kundali/list.html', context)
 
 @login_required
+def my_kundali(request, kundali_id):
+    """/my-kundalis/<id>/: the signed-in user's own kundali, opened at its one page (/kundali/<id>/).
+    Anyone else's kundali, or a missing one, is a 404."""
+    from django.shortcuts import get_object_or_404
+    get_object_or_404(Kundali, id=kundali_id, user=request.user)
+    return redirect('kundali_detail', kundali_id=kundali_id)
+
+
+@login_required
 def create_kundali(request):
     return render(request, 'create_kundali.html')
 
