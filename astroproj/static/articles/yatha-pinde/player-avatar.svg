@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 650" role="img" aria-labelledby="t d">
+  <title id="t">The player is not the character</title>
+  <desc id="d">A player holds a game controller linked to a character on a screen. The player is the Atman; the character is the form taken on, the Avatara. Below, worn-out clothes are set aside for new ones, the Bhagavad Gita's image for taking a new body.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F0C882" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#EE8C30" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#EE8C30" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif; }
+      .h { font-size: 34px; font-weight: 700; fill: #8B1A2B; }
+      .sub { font-size: 21px; fill: #6b5a4e; }
+      .dev { font-size: 26px; font-weight: 700; fill: #C4621A; }
+      .note { font-size: 22px; fill: #3C281E; }
+    </style>
+  </defs>
+  <rect width="600" height="650" rx="26" fill="#FBF7EE"/>
+  <text x="300" y="46" text-anchor="middle" class="h">The player is not the character</text>
+  <text x="300" y="78" text-anchor="middle" class="sub">Avatar is Sanskrit: अवतार, a form taken on</text>
+
+  <!-- player -->
+  <circle cx="120" cy="170" r="72" fill="url(#glow)"/>
+  <circle cx="120" cy="146" r="21" fill="#8B1A2B"/>
+  <path d="M80 214 q40 -60 80 0 z" fill="#8B1A2B"/>
+  <g transform="translate(83 216) scale(0.75)">
+    <path d="M12 8 h72 a20 20 0 0 1 20 20 l6 26 a14 14 0 0 1 -24 10 l-12 -12 h-52 l-12 12 a14 14 0 0 1 -24 -10 l6 -26 a20 20 0 0 1 20 -20z" fill="#3C281E"/>
+    <circle cx="28" cy="30" r="5" fill="#F0C882"/><circle cx="70" cy="26" r="5" fill="#EE8C30"/><circle cx="80" cy="36" r="5" fill="#F0C882"/>
+  </g>
+  <text x="120" y="300" text-anchor="middle" class="dev">आत्मा · Atman</text>
+  <text x="120" y="328" text-anchor="middle" class="note">the player</text>
+
+  <path d="M178 234 C220 234 236 190 290 190" fill="none" stroke="#EE8C30" stroke-width="4" stroke-dasharray="2 9" stroke-linecap="round"/>
+
+  <!-- screen -->
+  <rect x="290" y="104" width="270" height="164" rx="16" fill="#3C281E"/>
+  <rect x="303" y="117" width="244" height="138" rx="9" fill="#5c7fa8"/>
+  <rect x="303" y="222" width="244" height="33" fill="#6a9a4f"/>
+  <circle cx="510" cy="148" r="15" fill="#F0C882"/>
+  <circle cx="420" cy="178" r="13" fill="#EE8C30"/>
+  <rect x="408" y="193" width="24" height="31" rx="7" fill="#8B1A2B"/>
+  <rect x="410" y="222" width="8" height="12" rx="3" fill="#3C281E"/><rect x="422" y="222" width="8" height="12" rx="3" fill="#3C281E"/>
+  <path d="M433 199 l17 -12" stroke="#F0C882" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="411" y="268" width="28" height="12" fill="#3C281E"/><rect x="385" y="278" width="80" height="8" rx="4" fill="#3C281E"/>
+  <text x="425" y="320" text-anchor="middle" class="dev">अवतार · Avatara</text>
+  <text x="425" y="348" text-anchor="middle" class="note">the form you take on</text>
+
+  <line x1="40" y1="376" x2="560" y2="376" stroke="#ecdfca" stroke-width="2"/>
+
+  <text x="300" y="416" text-anchor="middle" class="dev" style="font-size:25px">वासांसि जीर्णानि यथा विहाय</text>
+
+  <g transform="translate(108 436) scale(0.72)">
+    <path d="M40 0 l-40 26 l18 30 l18 -10 v100 h100 v-100 l18 10 l18 -30 l-40 -26 h-22 a24 18 0 0 1 -48 0z" fill="#c9b8a3"/>
+    <path d="M60 70 l14 10 M100 110 l-10 12 M48 120 l12 -6" stroke="#8a7763" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="164" y="580" text-anchor="middle" class="note">worn out</text>
+  <path d="M250 492 H342" stroke="#EE8C30" stroke-width="5"/>
+  <path d="M330 480 L346 492 L330 504" fill="none" stroke="#EE8C30" stroke-width="5" stroke-linejoin="round"/>
+  <g transform="translate(380 436) scale(0.72)">
+    <path d="M40 0 l-40 26 l18 30 l18 -10 v100 h100 v-100 l18 10 l18 -30 l-40 -26 h-22 a24 18 0 0 1 -48 0z" fill="#8B1A2B"/>
+    <path d="M77 20 v120" stroke="#F0C882" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  </g>
+  <text x="436" y="580" text-anchor="middle" class="note">new</text>
+  <text x="300" y="626" text-anchor="middle" class="note" style="font-style:italic">Gita 2.22: old bodies set aside, new ones taken on</text>
+</svg>

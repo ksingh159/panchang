@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 660" role="img" aria-labelledby="t d">
+  <title id="t">33 koti devatas down to one</title>
+  <desc id="d">Yajnavalkya's answers in the Brihadaranyaka Upanishad, narrowing like a funnel: 3,306, then 33, 6, 3, 2, one and a half, and finally one: Prana, the life-force, which is Brahman.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F0C882"/>
+      <stop offset="0.5" stop-color="#EE8C30" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#EE8C30" stop-opacity="0"/>
+    </radialGradient>
+    <style>
+      text { font-family: 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif; }
+      .h { font-size: 36px; font-weight: 700; fill: #8B1A2B; }
+      .sub { font-size: 21px; fill: #6b5a4e; }
+      .row { font-size: 22px; fill: #FBF7EE; }
+      .row tspan.n { font-size: 30px; font-weight: 800; fill: #fff; }
+      .dark { font-size: 22px; fill: #3C281E; }
+    </style>
+  </defs>
+  <rect width="600" height="660" rx="26" fill="#FBF7EE"/>
+  <text x="300" y="48" text-anchor="middle" class="h">"How many gods, really?"</text>
+  <text x="300" y="80" text-anchor="middle" class="sub">Yajnavalkya's answers, Brihadaranyaka 3.9</text>
+
+  <rect x="20" y="100" width="560" height="58" rx="14" fill="#8B1A2B"/>
+  <text x="300" y="139" text-anchor="middle" class="row"><tspan class="n">3,306</tspan>  all the gods of the hymn</text>
+  <rect x="30" y="166" width="540" height="58" rx="14" fill="#9E2A36"/>
+  <text x="300" y="205" text-anchor="middle" class="row"><tspan class="n">33</tspan>  Vasus, Rudras, Adityas, Indra, Prajapati</text>
+  <rect x="50" y="232" width="500" height="58" rx="14" fill="#B0413F"/>
+  <text x="300" y="271" text-anchor="middle" class="row"><tspan class="n">6</tspan>  fire, earth, wind, mid-space, Sun, sky</text>
+  <rect x="90" y="298" width="420" height="58" rx="14" fill="#C4621A"/>
+  <text x="300" y="337" text-anchor="middle" class="row"><tspan class="n">3</tspan>  the three worlds</text>
+  <rect x="125" y="364" width="350" height="58" rx="14" fill="#D9772A"/>
+  <text x="300" y="403" text-anchor="middle" class="row"><tspan class="n">2</tspan>  food and breath</text>
+  <rect x="160" y="430" width="280" height="58" rx="14" fill="#EE8C30"/>
+  <text x="300" y="469" text-anchor="middle" class="row" style="fill:#3C281E"><tspan class="n" style="fill:#3C281E">1½</tspan>  the wind</text>
+
+  <circle cx="300" cy="556" r="66" fill="url(#glow)"/>
+  <circle cx="300" cy="556" r="38" fill="#8B1A2B"/>
+  <path d="M288 543 A18 18 0 1 0 312 543" fill="none" stroke="#F0C882" stroke-width="5" stroke-linecap="round"/>
+  <path d="M300 533 V554" stroke="#F0C882" stroke-width="5" stroke-linecap="round"/>
+  <text x="140" y="552" text-anchor="middle" style="font-size:34px;font-weight:800;fill:#8B1A2B">1</text>
+  <text x="140" y="580" text-anchor="middle" class="dark">the One</text>
+  <text x="462" y="550" text-anchor="middle" style="font-size:28px;font-weight:800;fill:#8B1A2B">प्राण · Prana</text>
+  <text x="462" y="580" text-anchor="middle" class="dark">the life-force</text>
+  <text x="300" y="640" text-anchor="middle" class="dark">"It is Brahman (ब्रह्म); they call it That."</text>
+</svg>

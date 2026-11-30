@@ -4033,3 +4033,6 @@ msgstr "सेवानिवृत्त"
 
 msgid "Optional. Helps us tailor the reading to your stage of life."
 msgstr "वैकल्पिक। इससे पठन को आपके जीवन के चरण के अनुसार ढालने में सहायता मिलती है।"
+
+msgid "By"
+msgstr "लेखक:"

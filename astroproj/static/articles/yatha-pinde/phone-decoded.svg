@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 640" role="img" aria-labelledby="t d">
+  <title id="t">Your phone, decoded</title>
+  <desc id="d">A phone pulled apart into layers. The case is the body (Sharira), the camera and microphone are the senses (Indriya), the apps are the mind and intellect (Manas and Buddhi), the profile is the sense of I (Ahankara). Above it, a glowing person using the phone is the Atman, the witness.</desc>
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F0C882" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#EE8C30" stop-opacity="0.35"/>
+      <stop offset="1" stop-color="#EE8C30" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3C281E"/>
+      <stop offset="1" stop-color="#5A2D2A"/>
+    </linearGradient>
+    <style>
+      text { font-family: 'Segoe UI', 'Noto Sans', 'Noto Sans Devanagari', 'Nirmala UI', Mangal, 'Kohinoor Devanagari', sans-serif; }
+      .h { font-size: 36px; font-weight: 700; fill: #8B1A2B; }
+      .sub { font-size: 21px; fill: #6b5a4e; }
+      .dev { font-size: 26px; font-weight: 700; fill: #C4621A; }
+      .note { font-size: 22px; fill: #3C281E; }
+    </style>
+  </defs>
+  <rect width="600" height="640" rx="26" fill="#FBF7EE"/>
+  <text x="300" y="48" text-anchor="middle" class="h">Your phone, decoded</text>
+  <text x="300" y="80" text-anchor="middle" class="sub">Layer by layer, as the tradition describes you</text>
+
+  <!-- the witness -->
+  <circle cx="95" cy="152" r="62" fill="url(#glow)"/>
+  <circle cx="95" cy="134" r="18" fill="#8B1A2B"/>
+  <path d="M62 192 q33 -48 66 0 z" fill="#8B1A2B"/>
+  <text x="195" y="142" class="dev">आत्मा · Atman</text>
+  <text x="195" y="174" class="note"><tspan font-weight="700">You,</tspan> the one using it: the witness</text>
+  <path d="M95 200 V222" stroke="#EE8C30" stroke-width="4" stroke-dasharray="2 8" stroke-linecap="round"/>
+
+  <!-- profile -->
+  <g transform="translate(20 230)">
+    <rect width="150" height="70" rx="16" fill="#fff" stroke="#8B1A2B" stroke-width="3"/>
+    <circle cx="34" cy="35" r="16" fill="#EE8C30"/><circle cx="34" cy="30" r="6" fill="#fff"/><path d="M23 45 q11 -12 22 0" fill="#fff"/>
+    <rect x="60" y="24" width="72" height="9" rx="4.5" fill="#8B1A2B"/><rect x="60" y="40" width="48" height="8" rx="4" fill="#d9c7b0"/>
+  </g>
+  <text x="195" y="258" class="dev">अहङ्कार · Ahankara</text>
+  <text x="195" y="290" class="note">Profile: "my photos, my account"</text>
+
+  <!-- apps -->
+  <g transform="translate(20 316)">
+    <rect width="150" height="70" rx="16" fill="url(#screen)"/>
+    <g fill="#F0C882">
+      <rect x="14" y="12" width="22" height="20" rx="6"/><rect x="46" y="12" width="22" height="20" rx="6" fill="#EE8C30"/><rect x="78" y="12" width="22" height="20" rx="6"/><rect x="110" y="12" width="22" height="20" rx="6" fill="#EE8C30"/>
+      <rect x="14" y="38" width="22" height="20" rx="6" fill="#EE8C30"/><rect x="46" y="38" width="22" height="20" rx="6"/><rect x="78" y="38" width="22" height="20" rx="6" fill="#EE8C30"/><rect x="110" y="38" width="22" height="20" rx="6"/>
+    </g>
+  </g>
+  <text x="195" y="344" class="dev">मनस् · बुद्धि  Manas, Buddhi</text>
+  <text x="195" y="376" class="note">Apps and processor: mind, intellect</text>
+
+  <!-- senses -->
+  <g transform="translate(20 402)">
+    <rect width="150" height="70" rx="16" fill="#fff" stroke="#8B1A2B" stroke-width="3"/>
+    <circle cx="36" cy="35" r="17" fill="#3C281E"/><circle cx="36" cy="35" r="8" fill="#5c7fa8"/><circle cx="32" cy="31" r="3" fill="#fff"/>
+    <rect x="70" y="22" width="13" height="24" rx="6.5" fill="#8B1A2B"/><path d="M64 38 q13 16 26 0" fill="none" stroke="#8B1A2B" stroke-width="3"/>
+    <path d="M108 22 q16 13 0 26 M118 16 q24 19 0 38" fill="none" stroke="#EE8C30" stroke-width="3.5" stroke-linecap="round"/>
+  </g>
+  <text x="195" y="430" class="dev">इन्द्रिय · Indriya</text>
+  <text x="195" y="462" class="note">Camera, mic, touch: the senses</text>
+
+  <!-- body -->
+  <g transform="translate(20 488)">
+    <rect width="150" height="70" rx="20" fill="#8B1A2B"/>
+    <rect x="9" y="9" width="132" height="52" rx="14" fill="none" stroke="#F0C882" stroke-width="2" opacity="0.6"/>
+    <circle cx="75" cy="54" r="4.5" fill="#F0C882"/>
+  </g>
+  <text x="195" y="516" class="dev">शरीर · Sharira</text>
+  <text x="195" y="548" class="note">The hardware: the body</text>
+
+  <path d="M182 240 V550" stroke="#EE8C30" stroke-width="3" stroke-dasharray="5 7"/>
+
+  <text x="300" y="610" text-anchor="middle" class="note" style="font-style:italic">Every layer can be seen. <tspan font-weight="700" fill="#8B1A2B">The one who sees cannot.</tspan></text>
+</svg>

@@ -167,7 +167,8 @@ def article(request, slug):
            "mainEntityOfPage": url, "inLanguage": "en-IN",
            "datePublished": a.published_at.isoformat() if a.published_at else None,
            "dateModified": a.updated_at.isoformat() if a.updated_at else None,
-           "author": {"@type": "Organization", "name": settings.SITE_NAME},
+           "author": ({"@type": "Person", "name": a.author} if a.author
+                      else {"@type": "Organization", "name": settings.SITE_NAME}),
            "publisher": {"@type": "Organization", "name": settings.SITE_NAME}}]
     if a.faq:
         ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [

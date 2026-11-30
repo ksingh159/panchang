@@ -92,7 +92,7 @@ def draft_upcoming(start=None, days=45):
 # Articles written as Markdown files in articles/*.md
 #
 # The file starts with a block between '---' lines: the page's meta fields (seo_title, meta_description, slug, h1,
-# primary_keyword, secondary_keywords, publish_date, faq_schema, optional topic). It is never shown as page text.
+# primary_keyword, secondary_keywords, publish_date, faq_schema, optional topic and author). It is never shown as page text.
 # ---------------------------------------------------------------------------
 
 import re
@@ -189,6 +189,7 @@ def article_from_file(path):
         "muhurat_purposes": [p for p, _ in muhurat_links(body)],
         "publish_date": date.fromisoformat(str(pub)) if pub else None,
         "related_url": meta.get("related_url") or "",
+        "author": str(meta.get("author") or "").strip()[:120],
     }
 
 

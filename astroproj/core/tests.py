@@ -1752,6 +1752,22 @@ Done.
             Path(d, "x.md").write_text(self.MD, encoding="utf-8")
             return import_article_files(d, today=today)[0]
 
+    def test_author_byline_and_structured_data(self):
+        import json
+        self.MD = self.MD.replace("faq_schema: true", 'author: "Asha Verma"\nfaq_schema: true')
+        a = self._import(date(2026, 11, 20))
+        self.assertEqual(a.author, "Asha Verma")
+        html = self.client.get("/blog/test-article/").content.decode()
+        self.assertIn('class="article-byline"', html)
+        self.assertIn("Asha Verma", html)
+        lds = [json.loads(m) for m in __import__("re").findall(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, 16)]
+        art = next(x for x in lds if x.get("@type") == "Article")
+        self.assertEqual(art["author"], {"@type": "Person", "name": "Asha Verma"})
+
+    def test_no_author_no_byline(self):
+        self._import(date(2026, 11, 20))
+        self.assertNotIn('class="article-byline"', self.client.get("/blog/test-article/").content.decode())
+
     def test_waits_for_publish_date(self):
         self.assertEqual(self._import(date(2026, 11, 18)).status, "draft")
         self.assertEqual(self.client.get("/blog/test-article/").status_code, 404)
