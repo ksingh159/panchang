@@ -5,7 +5,7 @@
 {% block title %}{% translate "Login" %} - {{ SITE_NAME }}{% endblock %}
 
 {% block content %}
-{% if 'kundali' in next or 'transits' in next %}<div class="auth-stage">{% include 'partials/kundali_teaser.html' %}{% endif %}
+{% if 'transits' in next %}<div class="auth-stage">{% include 'partials/transit_teaser.html' %}{% elif 'kundali' in next %}<div class="auth-stage">{% include 'partials/kundali_teaser.html' %}{% endif %}
 <div class="content-section auth-card" style="max-width: 400px; margin: 50px auto;">
     <h2 style="text-align: center; color: var(--vp-maroon); margin-bottom: 12px;">{% blocktranslate trimmed %}Login to {{ SITE_NAME }}{% endblocktranslate %}</h2>
     {% if 'kundali' in next or 'transits' in next %}<p style="text-align:center;color:#666;margin-bottom:20px">{% translate "Sign in free to create and save your own kundali." %}</p>{% endif %}

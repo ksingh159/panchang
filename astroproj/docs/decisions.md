@@ -276,3 +276,13 @@ be reversed quickly.
     its New Delhi default for callers that send no coordinates.
 70. **No full suite run (as asked).** 22 page test classes (92 tests), the new `CityRuleTests` and
     `CrashingPageTests` passed.
+71. **Sample kundali PDF is a made-up "Demo Profile", not a famous person.** The young25 birth data from
+    `scripts/sample_natives.py` (Lucknow, 2001), built by `scripts/build_public_sample.py` into
+    `static/samples/kundali-report-sample(-hi).pdf`, the full 47/44-page report exactly as buyers get it, with
+    the licence line "Sample report · free sample · SAMPLE". Real people's reports (Obama, Diana) were not used
+    on a public page, because of the personal predictions in them. Rebuild and commit after changes to the
+    report. Linked on Create Kundali (below the form) and on the home page's Kundali section, in the page's
+    language with a link to the other one.
+72. **Gochar login backdrop is the transit wheel.** Logged-out visitors sent from `/transits/` to login or
+    register now see `static/landing/transit.webp` (the home page's wheel) blurred behind the form; links
+    from kundali pages keep the blurred kundali teaser.

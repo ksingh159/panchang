@@ -3883,3 +3883,33 @@ class CityRuleTests(TestCase):
         self.assertEqual(self._box(res), "Pune")
         self.assertContains(res, "• Pune</p>")
         self.assertEqual(self._box(self.client.get("/panchang-finder/")), "Pune")
+
+
+class SamplePdfAndGocharTeaserTests(TestCase):
+    """The free sample kundali report is linked on Create Kundali and the home page, in the page's language, and
+    the login page in front of /transits/ shows the transit wheel, not the kundali teaser."""
+
+    def test_sample_pdf_files_exist(self):
+        from django.conf import settings
+        for name in ("kundali-report-sample.pdf", "kundali-report-sample-hi.pdf"):
+            path = settings.BASE_DIR / "static" / "samples" / name
+            self.assertTrue(path.exists(), name)
+            self.assertEqual(path.read_bytes()[:5], b"%PDF-")
+
+    def test_create_kundali_and_home_link_the_sample(self):
+        for url in ("/kundali/create", "/"):
+            res = self.client.get(url)
+            self.assertContains(res, 'class="sample-pdf"')
+            self.assertContains(res, "samples/kundali-report-sample.pdf")
+        hi = self.client.get("/hi/kundali/create")
+        self.assertContains(hi, "नमूना PDF खोलें")
+
+    def test_gochar_login_shows_the_transit_wheel(self):
+        res = self.client.get("/accounts/login/?next=/transits/")
+        self.assertContains(res, "kt-wheel")
+        self.assertContains(res, "landing/transit.webp")
+        self.assertNotContains(res, "kt-head")
+        res = self.client.get("/accounts/login/?next=/kundali/create")
+        self.assertContains(res, "kt-head")
+        self.assertNotContains(res, "kt-wheel")
+        self.assertContains(self.client.get("/register/?next=/transits/"), "kt-wheel")

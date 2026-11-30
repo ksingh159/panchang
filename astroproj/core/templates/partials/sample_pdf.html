@@ -1,0 +1,17 @@
+{% load static %}{# The free sample Complete Kundali Report (scripts/build_public_sample.py). Demo profile, not a real person. #}
+<div class="sample-pdf">
+  <div class="sp-icon" aria-hidden="true">PDF</div>
+  <div class="sp-txt">
+    {% if hindi %}
+    <strong>नमूना रिपोर्ट देखें</strong>
+    <span>एक डेमो प्रोफ़ाइल की सम्पूर्ण कुण्डली रिपोर्ट (PDF): D1 से D60 तक सभी वर्ग कुण्डलियाँ, गोचर, दशाएँ, दोष और उपाय, पुस्तक जैसे लेआउट में।</span>
+    <a class="sp-open" href="{% static 'samples/kundali-report-sample-hi.pdf' %}" target="_blank" rel="noopener">नमूना PDF खोलें</a>
+    <a class="sp-alt" href="{% static 'samples/kundali-report-sample.pdf' %}" target="_blank" rel="noopener" lang="en">English sample</a>
+    {% else %}
+    <strong>See a sample report</strong>
+    <span>The Complete Kundali Report (PDF) for a demo profile: all divisional charts D1 to D60, transits, dashas, doshas and remedies, in a printed-book layout.</span>
+    <a class="sp-open" href="{% static 'samples/kundali-report-sample.pdf' %}" target="_blank" rel="noopener">Open the sample PDF</a>
+    <a class="sp-alt" href="{% static 'samples/kundali-report-sample-hi.pdf' %}" target="_blank" rel="noopener" lang="hi">हिन्दी नमूना</a>
+    {% endif %}
+  </div>
+</div>
