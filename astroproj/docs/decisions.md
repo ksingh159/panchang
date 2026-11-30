@@ -1,3 +1,17 @@
+## Summary: unattended run, 30 Nov 2026
+
+- **Four 500s fixed:** `72a7bd4` (`/my-kundalis/<id>/`, `/settings/`, `/eclipses/<id>/` when signed in, and
+  `/auspicious-yogas/stats/`, which was removed). Full suite passed first (263 tests); nothing to re-fix.
+- **Dev database migrated:** `core.0023_kundali_profile` applied. Nothing is pending now. Backup taken first:
+  `D:\Fyers API\db-backups\db.sqlite3.pre-0023-2026-11-30.bak`, outside the repository.
+- **Branded 404 and 500 pages:** `d9498cf`. Each was rendered once with DEBUG=False: the 404 shows the full
+  layout, and the 500 makes 0 database queries.
+- **`docs/deploy-checklist.md`:** backup, pull/push, migrate (0023), collectstatic, restart, live checks, rollback
+  order. Committed with this summary in the commit after `d9498cf`.
+- **Earlier commits not yet deployed:** rebrand `4f9236e`, contrast fixes `4177d49`. Nothing was pushed or
+  deployed.
+- **Decisions:** 54-64 below.
+
 # Decisions log (unattended run, 28-29 Nov 2026)
 
 Choices made without asking, during the fixes and Phases 4-6. Each says what was chosen and why, so any of them can
@@ -189,3 +203,44 @@ be reversed quickly.
     lord, or the two lords together, score higher); then the opening says "the strongest window is later, in
     <years>; a nearer one comes in <years>".
 53. Joiners "the plain step for your Nth house" and "as your Nth house, under <planet>, shows" removed.
+
+## Route fixes, error pages and deploy notes (unattended, 30 Nov 2026)
+
+54. **Step 1 was already done.** The full suite had passed (263 tests) and the four fixes were committed as
+    `72a7bd4` before this run started, so nothing was re-run or re-committed.
+55. **Backup before migrating the dev database.** `db.sqlite3` was copied before `migrate`. `.gitignore` does not
+    cover a `.bak` file in the project, so the copy was moved to `D:\Fyers API\db-backups\`, outside the
+    repository, where it cannot be committed by accident.
+56. **`/my-kundalis/<id>/` redirects** to `/kundali/<id>/` after a 404-unless-owner check. Rendering the kundali
+    page at a second address would give one page two URLs. `/kundali/<id>/` already refuses other users.
+57. **`/auspicious-yogas/stats/` removed, not built.** It showed raw database counts of yoga combinations, had no
+    template, no links and no sitemap entry, and returned 500 on the live site. It reads as a leftover developer
+    page. A test pins it as 404.
+58. **`/settings/` PUT fixed with GET.** It wrote fields that were renamed (`current_*` → `city`, `latitude`,
+    `longitude`, `timezone` in migration 0010) or never existed (`notify_*`, `date_format`, `kundali_style` ...).
+    It now writes only real fields: location, `language`, `calculation_method`, `month_system`. Not fixed, as
+    outside the four routes: `/settings/sync/` still reads non-existent sync fields, `Eclipse.save()` makes dates
+    aware while `USE_TZ` is False (the database refuses them), and three unrouted panchang API functions still
+    read `current_timezone`.
+59. **404.html extends base.html.** Django renders 404s with the request context, so the full layout works: logo,
+    cream top bar, maroon nav, footer. `noindex, follow`.
+60. **500.html is self-contained, not `{% extends 'base.html' %}`.** Django renders it with no context (no context
+    processors, user or CSP nonce). Base also reads the user, messages and includes. So the page repeats the
+    layout's look using only `{% static %}` and `{% url %}`. It has no scripts, because they would need the
+    nonce; inline styles are allowed (`style-src 'unsafe-inline'`). The site name is written out because
+    `SITE_NAME` comes from a context processor. The nav carries only the three requested links, which wrap on a
+    phone, so no hamburger menu is needed.
+61. **Both error pages show English and Hindi together**, whatever the URL's language, as asked. A broken page
+    should not depend on the language machinery.
+62. **The DEBUG=False render check** ran `collectstatic` into a scratch folder through `override_settings`, so the
+    project's `staticfiles/` was untouched. The local manifest predates the new icons, and hashed names fail
+    without it. The 404 was requested over https with `SITE_URL` cleared, because DEBUG=False otherwise
+    301-redirects to https and the canonical host. The 500 was rendered through Django's own `server_error` view
+    with a query counter (0 queries).
+63. **The deploy checklist is written for Railway**, which is what `railway.json` describes. Migrate (pre-deploy
+    `release`) and collectstatic (build) already run on every deploy. The checklist still lists both, with the
+    log line to look for and the command to run by hand. The backup uses `pg_dump` of `DATABASE_URL`, plus
+    Railway's own backup button.
+64. **Rollback order.** Migration 0023 adds three NOT NULL columns without a database default, so the older code
+    could not create kundalis against them. The checklist says to run `migrate core 0022` before redeploying the
+    previous code.
