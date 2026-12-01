@@ -46,9 +46,9 @@ document.querySelectorAll('[data-food-filter]').forEach(bar => {
       <p class="lede">{% blocktranslate trimmed %}Seasonal guidance on food and daily routine from Ayurveda and Hindu tradition, worked out for today in {{ city }}.{% endblocktranslate %}</p>
     </div>
     <nav class="aa-days" aria-label="{% translate 'Change day' %}">
-      <a href="?date={{ prev|date:'Y-m-d' }}&city={{ city|urlencode }}">← {{ prev|date:"j M" }}</a>
+      <a rel="nofollow" href="?date={{ prev|date:'Y-m-d' }}&city={{ city|urlencode }}">← {{ prev|date:"j M" }}</a>
       <a href="?city={{ city|urlencode }}">{% translate "Today" %}</a>
-      <a href="?date={{ next|date:'Y-m-d' }}&city={{ city|urlencode }}">{{ next|date:"j M" }} →</a>
+      <a rel="nofollow" href="?date={{ next|date:'Y-m-d' }}&city={{ city|urlencode }}">{{ next|date:"j M" }} →</a>
     </nav>
   </header>
   {% include 'partials/location_bar.html' %}

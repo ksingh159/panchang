@@ -74,7 +74,7 @@
       <td>{% if d.masa %}{% if d.adhik %}{% translate "Adhik" %} {% endif %}{{ d.masa|t }}<br><small class="muted">{% if month_label == "Amanta" %}{% translate "Amanta" %}{% else %}{% translate "Purnimanta" %}{% endif %}</small>{% endif %}</td>
       <td>{{ d.sunrise|date:"H:i" }} / {{ d.sunset|date:"H:i" }}</td>
       <td><a href="{% url 'panchang_on_date' d.date.isoformat %}">{% translate "Full panchang for this day" %} ›</a><br>
-        <a href="{% url 'shubh_muhurat' %}?date={{ d.date.isoformat }}">{% translate "Shubh muhurat for this day" %} ›</a></td>
+        <a rel="nofollow" href="{% url 'shubh_muhurat' %}?date={{ d.date.isoformat }}">{% translate "Shubh muhurat for this day" %} ›</a></td>
     </tr>
     {% endfor %}{% endfor %}
     </tbody>

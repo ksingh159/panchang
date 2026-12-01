@@ -12,9 +12,9 @@
     {% translate "Sunrise" %} {{ g.sunrise|time:"H:i" }} · {% translate "Sunset" %} {{ g.sunset|time:"H:i" }}.</p>
 
   <div class="nav-row">
-    <a class="btn alt" href="?date={{ prev|date:'Y-m-d' }}&city={{ city|urlencode }}">← {{ prev|date:"j M" }}</a>
+    <a class="btn alt" rel="nofollow" href="?date={{ prev|date:'Y-m-d' }}&city={{ city|urlencode }}">← {{ prev|date:"j M" }}</a>
     <a class="btn alt" href="?city={{ city|urlencode }}">{% translate "Today" %}</a>
-    <a class="btn alt" href="?date={{ next|date:'Y-m-d' }}&city={{ city|urlencode }}">{{ next|date:"j M" }} →</a>
+    <a class="btn alt" rel="nofollow" href="?date={{ next|date:'Y-m-d' }}&city={{ city|urlencode }}">{{ next|date:"j M" }} →</a>
   </div>
   {% include 'partials/location_bar.html' %}
 
