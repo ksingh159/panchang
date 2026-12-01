@@ -4412,3 +4412,41 @@ msgstr "विवाद किस बारे में है?"
 #: core/templates/kundali/_profile_fields.html
 msgid "Your report then answers when the matter is better supported, whether to settle, and what your chart says about it. It never predicts a court's decision."
 msgstr "तब आपकी रिपोर्ट बताती है कि मामले को कब अधिक सहारा है, समझौता करें या नहीं, और आपकी कुण्डली इसके बारे में क्या कहती है। यह कभी न्यायालय के निर्णय का फलकथन नहीं करती।"
+
+# Django's own Hindi short months (जन, मा, दिस् ...) read as cut-off words; the |date:"M" filter shows the full name
+msgid "jan"
+msgstr "जनवरी"
+
+msgid "feb"
+msgstr "फ़रवरी"
+
+msgid "mar"
+msgstr "मार्च"
+
+msgid "apr"
+msgstr "अप्रैल"
+
+msgid "may"
+msgstr "मई"
+
+msgid "jun"
+msgstr "जून"
+
+msgid "jul"
+msgstr "जुलाई"
+
+msgid "aug"
+msgstr "अगस्त"
+
+msgid "sep"
+msgstr "सितम्बर"
+
+msgid "oct"
+msgstr "अक्टूबर"
+
+msgid "nov"
+msgstr "नवम्बर"
+
+msgid "dec"
+msgstr "दिसम्बर"
+
