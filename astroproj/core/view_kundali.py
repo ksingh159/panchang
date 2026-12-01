@@ -398,7 +398,7 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
     if not historical:
         try:
             from .interpret import sections
-            top10 = sections.top10(life["_reading"], life, concerns)
+            top10 = sections.top10(life["_reading"], life, concerns, getattr(kundali, "question", ""))
         except Exception:
             logger.exception("Top 10 answers failed for kundali %s", kundali.id)
     try:

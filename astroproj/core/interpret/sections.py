@@ -332,11 +332,16 @@ def _next_window(r, t, q, uses):
     return None
 
 
-def top10(r, life, concerns=()):
+def top10(r, life, concerns=(), question=""):
     """The ten answers that matter most: the customer's chosen concerns first (owner review 1 Dec 2026), then the
-    questions that matter at their age."""
+    questions that matter at their age. The concern of the question they typed goes first of all, so its answer
+    keeps its dates when another concern's answer falls in the same period (live check 1 Dec: "faisla kab?" lost
+    its timing to the career answer)."""
     from collections import Counter
-    from .concerns import CONCERN_QIDS, PER_CONCERN
+    from .concerns import CONCERN_QIDS, PER_CONCERN, match
+    asked = match(question, concerns) if question else None
+    if asked:
+        concerns = [asked] + [c for c in concerns or () if c != asked]
     by = {q.get("qid"): (t, q) for t in life["topics"] for q in t["qa"] if q.get("qid") and q.get("para")}
     age = r.age if r.age is not None else 30
     order = TOP_YOUNG if age < 40 else TOP_OLDER if age < SENIOR_FROM else TOP_SENIOR
@@ -390,6 +395,6 @@ def build(r, data, life, now, concerns=(), question=""):
     ``question`` are the customer's own (Kundali.concern_list(), Kundali.question)."""
     from .concerns import your_question
     teasers(r, life)
-    return {"top10": top10(r, life, concerns), "now": time_now(r, data),
+    return {"top10": top10(r, life, concerns, question), "now": time_now(r, data),
             "forecast": forecast(r, now.replace(tzinfo=None)), "remedies": remedies(r, life), "past": past(r),
             "question": your_question(life, question, concerns)}

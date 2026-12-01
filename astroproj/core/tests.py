@@ -4211,3 +4211,13 @@ class LifeDetailsFormAndReadingTests(TestCase):
         self.assertIn("no chart can foretell", rivals["qa"][0]["para"][0])
         k3 = self._post(concerns=["disputes"], question="Will I win the property case?")
         self.assertNotIn("dispute_close", k3.profile())
+        # the typed question's answers lead the Top 10 even when another ticked concern shares their dates
+        import pytz as _tz
+        live = self._post(birth_date="1982-03-21", birth_time="07:45", marital_status="married", has_children="yes",
+                          occupation="private_job", residence="metro", concerns=["career", "disputes"],
+                          dispute_type="property", question="केस का फैसला कब आएगा?")
+        n2 = _tz.timezone("Asia/Kolkata").localize(datetime(2026, 12, 1, 21))
+        life2 = kr.life_answers(live, kr.collect(live, n2), n2)
+        top = life2["sections"]["top10"]                       # the PDF's; the page uses the same call
+        self.assertEqual(top[0]["qid"], "rivals.case_when")
+        self.assertEqual(top[0]["q"][0], "When can the dispute be brought to a close?")

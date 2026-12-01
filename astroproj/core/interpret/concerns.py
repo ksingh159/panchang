@@ -137,8 +137,8 @@ DISPUTE_KIND_OF = {"property": "property", "married_life": "family", "family": "
 CLOSE_WORDS = ("khatam", "khatm", "khtm", "khtam", "khatma", "samapt", "nipat", "niptara", "nipta", "faisla",
                "faislaa", "fesla", "decide", "decision", "verdict", "judgement", "judgment", "end$", "ends$",
                "ending$", "over$", "finish", "close$", "closed$", "closure", "resolve", "resolution", "settle",
-               "kab tak", "how long", "sulajh", "suljh", "sulaj", "सुलझ", "छुटकारा", "खत्म", "ख़त्म", "खतम", "समाप्त", "निपट", "फैसला", "फ़ैसला",
-               "निर्णय", "कब तक", "अंत")
+               "kab tak", "how long", "sulajh", "suljh", "sulaj", "सुलझ", "छुटकारा", "खत्म", "ख़त्म", "खतम",
+               "समाप्त", "निपट", "फैसला", "फ़ैसला", "निर्णय", "कब तक", "अंत")
 
 
 def asks_close(question):
