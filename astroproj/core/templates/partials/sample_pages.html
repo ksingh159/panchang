@@ -1,0 +1,15 @@
+{% load static vp i18n %}{# Thumbnails of the public sample report (view_kundali.SAMPLE_PAGES); each opens the sample PDF at that page. #}
+{% if hindi %}{% static 'samples/kundali-report-sample-hi.pdf' as sample_pdf %}{% else %}{% static 'samples/kundali-report-sample.pdf' as sample_pdf %}{% endif %}
+<div class="kd-pages{% if dark %} on-dark{% endif %}">
+  <p class="kd-pages-h">{% translate "Look inside the report" %} <span>· {% translate "pages from a free sample for a demo profile" %}</span></p>
+  <div class="kd-pages-row">
+    {% for p in sample_pages %}
+    <a class="kd-page" href="{{ sample_pdf }}#page={% if hindi %}{{ p.hi.1 }}{% else %}{{ p.en.1 }}{% endif %}" target="_blank" rel="noopener">
+      <img src="{% if hindi %}{% static p.hi.0 %}{% else %}{% static p.en.0 %}{% endif %}" width="360" height="509" loading="lazy"
+           alt="{{ p.caption|pick }} ({% translate 'sample page' %})">
+      <span>{{ p.caption|pick }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  <a class="kd-pages-all" href="{{ sample_pdf }}" target="_blank" rel="noopener">{% translate "Open the full sample PDF" %} →</a>
+</div>

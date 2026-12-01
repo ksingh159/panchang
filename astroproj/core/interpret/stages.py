@@ -30,35 +30,54 @@ def stage(age):
 def branch(topic, age, profile=None):
     """The question branch for a topic, from age and the optional profile (blank values ignored)."""
     p = {k: v for k, v in (profile or {}).items() if v and v != "prefer_not"}
+    if topic == "foreign":                                 # not age-gated: only where the customer lives
+        return "abroad" if p.get("residence") == "abroad" else "default"
     t = config()["topics"].get(topic)
     if not t or age is None:
         return "default"
     if topic == "marriage":
         m = p.get("marital_status")
-        if m == "married":
+        if m in ("married", "remarried"):
             return "harmony"
-        if m in ("divorced", "widowed"):
-            return "companionship"
+        if m in ("engaged", "arranging"):                  # owner review 1 Dec 2026: the wedding is the question
+            return m
+        if m == "separated":                               # neither "harmony" nor "a new marriage" fits
+            return "separated"
+        if m in ("divorced", "widowed"):            # from 60, family harmony and companionship, not a new marriage
+            return "family_harmony" if age >= t["blank_family_harmony_from_age"] else "companionship"
         if m == "single":
             return "first_marriage_single" if age >= t["blank_first_marriage_below_age"] else "first_marriage"
         if age >= t["blank_family_harmony_from_age"]:      # final review 5: no marriage window at 60+ unasked
             return "family_harmony"
+        if age < 18:                                # a minor is not asked "if you are married ..."
+            return "first_marriage"
         return "first_marriage_if" if age < t["blank_first_marriage_below_age"] else "harmony_if"
     if topic == "children":
-        c = p.get("has_children")
+        c, m = p.get("has_children"), p.get("marital_status")
         if c != "no" and age >= t["grandchildren_from_age"]:      # final review 5: children and grandchildren
             return "grandchildren"
         if c == "yes":
             return "welfare"
         if c == "no":
-            return "having" if age <= t["having_up_to_age"] else "family"
+            if age > t["having_up_to_age"]:
+                return "family"
+            if m in ("single", "arranging", "engaged"):          # children are read as after the wedding
+                return "after_marriage"
+            if m in ("divorced", "widowed", "separated"):
+                return "after_remarriage"
+            return "having"
         return "having_if" if age <= t["blank_having_up_to_age"] else "welfare_if"
     if topic == "education":
-        if p.get("occupation") == "student" or age < t["studies_below_age"]:
+        occ = p.get("occupation")
+        if occ in ("student", "exam_prep") or age < 22:
             return "studies"
-        return "learning"
+        if occ and occ != "other":            # working, at home, farming or retired: learning, not "studies"
+            return "learning"
+        return "studies" if age < t["studies_below_age"] else "learning"
     if topic == "business":
-        return "manage" if age >= t["manage_from_age"] else "default"
+        if age >= t["manage_from_age"]:
+            return "manage"
+        return "owner" if p.get("occupation") == "business" else "default"     # already runs a business
     if topic == "rivals":
         return "default" if age < t["exams_below_age"] else "no_exams"
     if topic == "career":
@@ -67,9 +86,11 @@ def branch(topic, age, profile=None):
             return "legacy"
         if occ == "looking":
             return "job_search"
+        if occ == "exam_prep":
+            return "exam_prep"
         if occ == "student" or age < 18:
             return "first_job"
-        return "job"
+        return {"business": "own_business", "farming": "farming", "homemaker": "homemaker"}.get(occ, "job")
     return "default"
 
 

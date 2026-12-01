@@ -30,7 +30,7 @@ PRODUCTS = {
         "title_hi": "सम्पूर्ण कुण्डली रिपोर्ट (PDF)",
         "blurb": "All divisional charts D1 to D60, the transit chart, planet details, Vimshottari Mahadasha, "
                  "Antardasha and Pratyantar dasha, and dosha analysis with remedies, in a printed-book layout.",
-        "price": {"INR": 25000, "USD": 1000},
+        "price": {"INR": 50000, "USD": 2000},
         "login": True,
     },
     "aahaar_pdf": {

@@ -11,6 +11,7 @@ Classical basis, stated honestly:
                   the 5th and 9th that do not also rule the 6th, 8th or 12th), always with "consult before wearing"
     mantras       the planets' commonly used beej mantras (tradition)
 """
+import re
 from datetime import datetime, timedelta
 
 import swisseph as swe
@@ -301,7 +302,8 @@ TOP_SENIOR = ["dashas.md", "dashas.ad", "health.vitality", "health.care", "marri
               "property.inherit", "children.head", "yogas.main"]
 SENIOR_FROM = 65
 NOT_FROM_60 = {"rivals.exams", "career.exams", "education.when", "education.higher"}
-MAX_WINDOW_USES = 2          # final review 2: no window in more than two of the ten answers
+SPAN_RE = re.compile(r"[A-Z][a-z]{2} \d{4} to [A-Z][a-z]{2} \d{4}")
+MAX_WINDOW_USES = 1          # owner review 1 Dec: no date range printed twice in the Top 10 (was 2)
 HEALTH_NOTE = ("The same stretch also asks for extra rest, as the health answer explains",
                "स्वास्थ्य के उत्तर के अनुसार यही समय अधिक विश्राम भी माँगता है")
 
@@ -330,33 +332,44 @@ def _next_window(r, t, q, uses):
     return None
 
 
-def top10(r, life):
+def top10(r, life, concerns=()):
+    """The ten answers that matter most: the customer's chosen concerns first (owner review 1 Dec 2026), then the
+    questions that matter at their age."""
     from collections import Counter
+    from .concerns import CONCERN_QIDS, PER_CONCERN
     by = {q.get("qid"): (t, q) for t in life["topics"] for q in t["qa"] if q.get("qid") and q.get("para")}
     age = r.age if r.age is not None else 30
     order = TOP_YOUNG if age < 40 else TOP_OLDER if age < SENIOR_FROM else TOP_SENIOR
     banned = NOT_FROM_60 if age >= 60 else set()
     health = compose.health_keys(r)
-    uses, out = Counter(), []
-    for qid in order + [k for k in by if k not in order]:
+    uses, out, per, done, printed = Counter(), [], Counter(), set(), set()
+    # each chosen concern's questions first, most direct first, PER_CONCERN of them; then the age order
+    plan = [(qid, c) for c in concerns or () for qid in CONCERN_QIDS.get(c, [])]
+    plan += [(qid, None) for qid in list(order) + [k for k in by if k not in order]]
+    for qid, concern in plan:
         if len(out) >= 10:
             break
-        if qid not in by or qid in banned:
+        if qid not in by or qid in banned or qid in done or (concern and per[concern] >= PER_CONCERN):
             continue
         t, q = by[qid]
         para = q["para"]
         key = ((q.get("para_meta") or {}).get("window_keys") or [None])[0]
         if key and uses[key] >= MAX_WINDOW_USES:
-            alt = _next_window(r, t, q, uses)
-            if not alt:
-                continue                   # rather than print the same dates a third time, leave this one out
-            para, key = alt
+            continue          # owner review 1 Dec: leave it out rather than print the same dates again, or other
+                              # dates than the full answer in chapter 4 gives (the old next-window swap did that)
         first = [_unframe(compose.sentences(para[0])[0]), _unframe(compose.sentences(para[1])[0])]
+        spans = set(SPAN_RE.findall(first[0]))
+        if spans & printed:           # the same months already printed by another answer (e.g. the current period)
+            continue
+        printed |= spans
         if key and key in health and t["key"] != "health":
             first = [f"{first[0]} {_end(HEALTH_NOTE[0], 'en')}", f"{first[1]} {_end(HEALTH_NOTE[1], 'hi')}"]
         if key:
             uses[key] += 1
         out.append({"qid": qid, "topic": t["title"], "q": q["q"], "a": tuple(first), "window": key})
+        done.add(qid)
+        if concern:
+            per[concern] += 1
     return out
 
 
@@ -372,8 +385,11 @@ def teasers(r, life):
                        fill(pick(r, t["key"], "teaser", L("teaser"))[1], {"n": n, "planet": _pl(p, "hi")}))
 
 
-def build(r, data, life, now):
-    """All Phase 5 sections for the paid PDF, plus the page teasers (added to life["topics"])."""
+def build(r, data, life, now, concerns=(), question=""):
+    """All Phase 5 sections for the paid PDF, plus the page teasers (added to life["topics"]). ``concerns`` and
+    ``question`` are the customer's own (Kundali.concern_list(), Kundali.question)."""
+    from .concerns import your_question
     teasers(r, life)
-    return {"top10": top10(r, life), "now": time_now(r, data), "forecast": forecast(r, now.replace(tzinfo=None)),
-            "remedies": remedies(r, life), "past": past(r)}
+    return {"top10": top10(r, life, concerns), "now": time_now(r, data),
+            "forecast": forecast(r, now.replace(tzinfo=None)), "remedies": remedies(r, life), "past": past(r),
+            "question": your_question(life, question, concerns)}

@@ -189,38 +189,101 @@ class Kundali(models.Model):
 
     # Optional profile (engine upgrade phase 2). It only chooses which question branch and wording the reading
     # uses; it never changes a calculation. Blank or "prefer not to say" = the age-based default.
-    MARITAL_CHOICES = [('single', _('Single')), ('married', _('Married')),
-                       ('divorced', _('Divorced or separated')), ('widowed', _('Widowed')),
+    MARITAL_CHOICES = [('single', _('Single, never married')),
+                       ('arranging', _('Looking for a match / marriage being arranged')),
+                       ('engaged', _('Engaged')), ('married', _('Married')), ('remarried', _('Remarried')),
+                       ('separated', _('Separated')), ('divorced', _('Divorced')), ('widowed', _('Widowed')),
                        ('prefer_not', _('Prefer not to say'))]
+    # Not yet married: the form hides the children question and "no" is stored (owner, 1 Dec 2026).
+    UNMARRIED = ('single', 'arranging', 'engaged')
     CHILDREN_CHOICES = [('yes', _('Yes')), ('no', _('No')), ('prefer_not', _('Prefer not to say'))]
-    OCCUPATION_CHOICES = [('student', _('Student')), ('government_job', _('Government job')),
-                          ('private_job', _('Private job')), ('business', _('Business or self-employed')),
+    OCCUPATION_CHOICES = [('student', _('Student')), ('exam_prep', _('Preparing for government exams')),
+                          ('government_job', _('Government job')), ('private_job', _('Private job')),
+                          ('business', _('Business or self-employed')), ('farming', _('Farming or agriculture')),
                           ('homemaker', _('Homemaker')), ('looking', _('Looking for work')),
                           ('retired', _('Retired')), ('other', _('Other')), ('prefer_not', _('Prefer not to say'))]
+    RESIDENCE_CHOICES = [('metro', _('Metro city')), ('town', _('Town or smaller city')), ('village', _('Village')),
+                         ('abroad', _('Outside India')), ('prefer_not', _('Prefer not to say'))]
+    # What the customer most wants answered; up to MAX_CONCERNS lead the Top 10 and the report's first chapter.
+    CONCERN_CHOICES = [('marriage', _('Marriage: when, delay')), ('married_life', _('Married life and relationship')),
+                       ('children', _('Children')), ('career', _('Career growth and promotion')),
+                       ('job_change', _('Job change or a new job')), ('govt_job', _('Government job and exams')),
+                       ('business', _('Business')), ('money', _('Money and savings')),
+                       ('property', _('House, land or property')), ('health', _('Health')),
+                       ('abroad', _('Going or settling abroad')), ('education', _('Studies')),
+                       ('disputes', _('Court cases, disputes and rivals')), ('family', _('Family and parents'))]
+    # Asked only when "Court cases, disputes and rivals" is ticked (owner review 1 Dec 2026)
+    DISPUTE_CHOICES = [('property', _('Property, land or inheritance')), ('family', _('Family, marriage or divorce')),
+                       ('money', _('Money, business or a partner')), ('job', _('Job or a government matter')),
+                       ('other', _('Something else'))]
+    MAX_CONCERNS = 3
+    QUESTION_MAX = 200
     marital_status = models.CharField(max_length=12, choices=MARITAL_CHOICES, blank=True, default='')
     has_children = models.CharField(max_length=12, choices=CHILDREN_CHOICES, blank=True, default='')
     occupation = models.CharField(max_length=16, choices=OCCUPATION_CHOICES, blank=True, default='')
+    residence = models.CharField(max_length=10, choices=RESIDENCE_CHOICES, blank=True, default='')
+    dispute_type = models.CharField(max_length=10, choices=DISPUTE_CHOICES, blank=True, default='')
+    concerns = models.CharField(max_length=80, blank=True, default='')        # comma-separated CONCERN_CHOICES keys
+    question = models.CharField(max_length=200, blank=True, default='')       # the customer's own question
 
-    PROFILE_FIELDS = ('marital_status', 'has_children', 'occupation')
+    PROFILE_FIELDS = ('marital_status', 'has_children', 'occupation', 'residence', 'dispute_type')
+    SAVE_FIELDS = PROFILE_FIELDS + ('concerns', 'question')
 
     def profile(self):
         """{field: value} with blanks and 'prefer not to say' removed: what the reading may rely on."""
-        return {f: getattr(self, f) for f in self.PROFILE_FIELDS if getattr(self, f) not in ('', 'prefer_not')}
+        out = {f: getattr(self, f) for f in self.PROFILE_FIELDS if getattr(self, f) not in ('', 'prefer_not')}
+        if out.get('dispute_type') and self.question:
+            from .interpret.concerns import asks_close
+            if asks_close(self.question):
+                out['dispute_close'] = True       # "kab khatam hoga?": the timing answer speaks of an end
+        return out
+
+    def concern_list(self):
+        return [c for c in (self.concerns or '').split(',') if c in dict(self.CONCERN_CHOICES)][:self.MAX_CONCERNS]
 
     @classmethod
     def profile_form_context(cls, values=None):
-        """Context for templates/kundali/_profile_fields.html."""
+        """Context for templates/kundali/_profile_fields.html. ``values`` is a dict or a QueryDict."""
+        values = values or {}
+        getlist = getattr(values, "getlist", None)
+        concerns = getlist("concerns") if getlist else values.get("concerns", "")
+        if isinstance(concerns, str):
+            concerns = [c for c in concerns.split(",") if c]
         return {"profile_choices": {"marital_status": cls.MARITAL_CHOICES, "has_children": cls.CHILDREN_CHOICES,
-                                    "occupation": cls.OCCUPATION_CHOICES},
-                "profile_values": {f: (values or {}).get(f, "") for f in cls.PROFILE_FIELDS}}
+                                    "occupation": cls.OCCUPATION_CHOICES, "residence": cls.RESIDENCE_CHOICES,
+                                    "dispute_type": cls.DISPUTE_CHOICES, "concerns": cls.CONCERN_CHOICES},
+                "profile_values": {**{f: values.get(f, "") or "" for f in cls.PROFILE_FIELDS},
+                                   "concerns": list(concerns), "question": values.get("question", "") or ""},
+                "profile_unmarried": cls.UNMARRIED, "profile_max_concerns": cls.MAX_CONCERNS,
+                "profile_question_max": cls.QUESTION_MAX}
 
     def set_profile(self, data):
-        """Take the three optional answers from a form; unknown values are ignored (left blank)."""
+        """Take the optional answers from a form; unknown values are ignored (left blank). Not yet married means
+        no children (the form does not ask). Up to MAX_CONCERNS known concerns; the question is trimmed."""
+        import re
         allowed = {'marital_status': self.MARITAL_CHOICES, 'has_children': self.CHILDREN_CHOICES,
-                   'occupation': self.OCCUPATION_CHOICES}
+                   'occupation': self.OCCUPATION_CHOICES, 'residence': self.RESIDENCE_CHOICES,
+                   'dispute_type': self.DISPUTE_CHOICES}
         for field, choices in allowed.items():
             value = (data.get(field) or '').strip()
             setattr(self, field, value if value in dict(choices) else '')
+        if self.marital_status in self.UNMARRIED:
+            self.has_children = 'no'
+        getlist = getattr(data, "getlist", None)
+        raw = getlist("concerns") if getlist else data.get("concerns") or []
+        if isinstance(raw, str):
+            raw = raw.split(",")
+        known = dict(self.CONCERN_CHOICES)
+        picked = list(dict.fromkeys(c.strip() for c in raw if c.strip() in known))[:self.MAX_CONCERNS]
+        self.concerns = ",".join(picked)
+        q = re.sub(r"[\x00-\x1f\x7f]", " ", (data.get("question") or ""))
+        self.question = re.sub(r"\s+", " ", q).strip()[:self.QUESTION_MAX]
+        if not self.dispute_type and self.question:   # a question about a case: answer it as one
+            from .interpret.concerns import dispute_kind, match
+            if match(self.question, picked) == "disputes":
+                self.dispute_type = dispute_kind(self.question)
+        if "disputes" in picked and not self.dispute_type:
+            self.dispute_type = "other"           # the case questions are asked; the kind was not given
 
     # -------------------- Calculated fields --------------------
     planetary_positions = models.JSONField(default=dict)   # D1 planetary positions

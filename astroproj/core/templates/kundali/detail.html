@@ -256,77 +256,337 @@
     .planet-saturn { color:#808080 !important; }
     .planet-rahu { color:#000 !important; }
     .planet-ketu { color:var(--vp-maroon) !important; }
+
+    /* ===== Report look: cream paper, gold frame, serif chapter headings (as in the PDF) ===== */
+    .kd { --kd-gold:#C9963A; --kd-paper:#FFFCF5; --kd-line:#EADBBF; --kd-orange:#C2561A; color:var(--vp-ink); }
+    .kd h1, .kd h2, .kd-name, .kd-offer h2 { font-family: Georgia, 'Noto Serif', 'Noto Serif Devanagari', 'Times New Roman', serif; }
+    .kd-cover { position:relative; text-align:center; background:var(--kd-paper); border:2px solid var(--kd-gold);
+        outline:1px solid var(--kd-gold); outline-offset:-8px; border-radius:4px; padding:26px 18px 22px; margin:8px 0 22px; }
+    .kd-om { color:var(--kd-orange); font-size:13px; }
+    .kd-cover h1 { color:var(--vp-maroon); font-size:34px; margin:6px 0 2px; letter-spacing:.01em; }
+    .kd-rule { display:flex; justify-content:center; margin:10px 0 14px; }
+    .kd-rule span { width:150px; height:1px; background:var(--kd-gold); position:relative; }
+    .kd-rule span::after { content:""; position:absolute; left:50%; top:-4px; width:8px; height:8px; margin-left:-4px;
+        background:var(--kd-orange); transform:rotate(45deg); }
+    .kd-for { font-size:12px; color:#8a7560; }
+    .kd-name { font-size:24px; font-weight:bold; margin:2px 0 6px; }
+    .kd-birth { margin:0 0 14px; font-size:14px; }
+    .kd-facts { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:0 0 16px; }
+    .kd-facts div { background:#fff; border:1px solid var(--kd-line); border-radius:6px; padding:6px 12px; min-width:110px; }
+    .kd-facts dt { font-size:11px; color:#8a7560; text-transform:uppercase; letter-spacing:.04em; }
+    .kd-facts dd { margin:0; font-weight:bold; color:var(--vp-maroon); }
+    .kd-cta { display:flex; flex-wrap:wrap; gap:10px 16px; justify-content:center; align-items:center; }
+    .kd-btn { display:inline-block; background:var(--vp-maroon); color:#fff !important; padding:10px 18px; border-radius:6px;
+        font-weight:600; text-decoration:none; font-size:14px; }
+    .kd-btn:hover { background:var(--vp-saffron); color:var(--vp-ink) !important; }
+    .kd-btn.alt { background:transparent; color:var(--vp-maroon) !important; border:1px solid var(--vp-maroon); }
+    .kd-link { color:var(--vp-maroon); font-size:13px; font-weight:600; }
+
+    .kd-sec { background:var(--kd-paper); border:1px solid var(--kd-line); border-radius:4px; padding:20px 22px; margin:0 0 18px; }
+    .kd-num { color:var(--kd-orange); font-weight:bold; font-size:13px; letter-spacing:.05em; }
+    .kd-sec h2 { color:var(--vp-maroon); font-size:26px; margin:2px 0 14px; padding-bottom:8px; position:relative; }
+    .kd-sec h2::after { content:""; position:absolute; left:0; bottom:0; width:56px; height:3px; background:var(--kd-orange); border-radius:2px; }
+    .kd-lede { font-style:italic; color:#7a6650; margin:0 0 14px; line-height:1.55; }
+    .kd-small { font-size:12.5px; color:#7a6650; }
+    .kd-note { margin-top:10px; font-size:13px; }
+
+    .kd-chart-row { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:20px; align-items:start; }
+    .kd-chart { background:#fff; border:1px solid var(--kd-line); border-radius:4px; padding:8px; }
+    .kd-chart #kundaliSvg { width:100%; max-width:480px; margin:0 auto; background:#fff; }
+    .kd-tbl { width:100%; border-collapse:collapse; font-size:14px; background:#fff; }
+    .kd-tbl th { background:#F3E7D0; color:var(--vp-maroon); text-align:left; padding:8px 10px; font-weight:bold; }
+    .kd-tbl td { padding:7px 10px; border-bottom:1px solid #F0E6D2; }
+    .kd-tbl tr.current td { background:#fff4df; }
+    .kd-r { font-size:11px; color:#9c2b1f; font-weight:bold; }
+
+    .kd-vargas { margin-top:16px; padding:12px 14px; border:1px dashed var(--kd-gold); border-radius:6px; background:#fff; }
+    .kd-vargas p { margin:0 0 8px; }
+    .kd-chip { display:inline-block; margin:0 6px 6px 0; padding:3px 9px; border-radius:999px; background:#F3E7D0;
+        color:var(--vp-maroon); font-size:12px; font-weight:600; }
+
+    .kd-answers { margin:0; padding-left:22px; }
+    .kd-answers > li { margin-bottom:12px; }
+    .kd-answers > li > strong { color:var(--vp-maroon); }
+    .kd-answers p { margin:3px 0; }
+    .kd-locked-grid { margin-top:10px; border-top:1px solid var(--kd-line); }
+    .kd-locked-q { display:grid; grid-template-columns:minmax(220px, 1.1fr) 2fr auto; gap:6px 18px; align-items:center;
+        color:#5a4a3a; padding:10px 6px; border-bottom:1px solid var(--kd-line); }
+    .kd-locked-q strong { color:var(--vp-maroon); }
+    .kd-blur { display:block; height:8px; margin:7px 0 4px; border-radius:5px;
+        background:linear-gradient(90deg, #E7DCC8 0 70%, transparent 70%); }
+    .kd-lockword { font-size:12px; }
+    .kd-lq-head { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .kd-lq-head .pill { flex:none; font-size:11px; }
+    .kd-lq-body { font-size:13.5px; line-height:1.45; }
+    .kd-lq-hook { color:var(--vp-ink, #2b2118); }
+    .kd-lq-conf { font-size:12px; color:#7a6650; white-space:nowrap; }
+    .kd-locked-q .kd-lockword { color:var(--vp-maroon); white-space:nowrap; }
+    .kd-top10 { margin:0; padding-left:24px; }
+    .kd-top10 > li { margin:0 0 12px; }
+    .kd-top10 > li > strong { color:var(--vp-maroon); }
+    .kd-top10 p { margin:3px 0 0; }
+    .kd-masked { display:flex; align-items:center; gap:10px; flex-wrap:wrap; }
+    .kd-mask { display:inline-block; width:min(320px, 60%); height:10px; border-radius:6px; filter:blur(1.5px);
+        background:linear-gradient(90deg, #E2D4BC 0 30%, transparent 30% 34%, #E2D4BC 34% 62%, transparent 62% 66%, #E2D4BC 66%); }
+    .kd-masked .kd-lockword { color:var(--vp-maroon); }
+    .kd-pos-title { margin:0 0 6px; font-weight:600; color:var(--vp-maroon); font-size:14px; }
+    .kd-pos tr.kd-lagna td { background:#FBF3E4; }
+    .kd-pos tr.hl td { background:#FFF0D6; }
+    .kd-pos.no-nak .c-nak { display:none; }
+    .kd-pos-note { margin:6px 0 0; color:#7a6650; }
+    .kd-rows { border-top:1px solid var(--kd-line); }
+    .kd-row { border-bottom:1px solid var(--kd-line); }
+    .kd-row > summary { display:flex; align-items:center; gap:12px; padding:11px 6px; cursor:pointer; list-style:none; }
+    .kd-row > summary::-webkit-details-marker { display:none; }
+    .kd-row > summary:hover { background:#FFFAF0; }
+    .kd-row > summary::after { content:"+"; flex:none; width:18px; text-align:center; color:var(--vp-maroon); font-weight:bold; font-size:18px; }
+    .kd-row[open] > summary::after { content:"\2212"; }
+    .kd-row-name { font-weight:600; color:var(--vp-ink, #2b2118); }
+    .kd-row-kind { color:#7a6650; font-size:13px; }
+    .kd-row > summary .pill { margin-left:auto; font-size:11px; }
+    .kd-row.dosha .kd-row-name { color:#8B2A1A; }
+    .kd-row-body { margin:0; padding:2px 30px 14px 6px; display:grid; grid-template-columns:180px 1fr; gap:8px 18px; font-size:14px; line-height:1.5; }
+    .kd-row-body dt { color:var(--vp-maroon); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; padding-top:3px; }
+    .kd-row-body dd { margin:0; }
+    .kd-row-body ul { margin:0; padding-left:18px; }
+    .kd-yt td, .kd-ht-tbl td { vertical-align:middle; }
+    .kd-lockcell { color:#7a6650; font-size:13px; }
+    .kd-ht-tbl .kd-hn { width:24px; height:24px; font-size:12px; }
+    .kd-yq-text { margin:4px 0 8px; padding:10px 14px; border-left:3px solid var(--kd-orange); background:#fff;
+        font-family:Georgia, 'Noto Serif', 'Noto Serif Devanagari', serif; font-size:17px; color:var(--vp-ink, #2b2118); }
+    .kd-yq-a { margin:10px 0; } .kd-yq-a strong { color:var(--vp-maroon); } .kd-yq-a p { margin:3px 0 0; }
+    .kd-yq-lock { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin:10px 0 0; color:var(--vp-maroon); }
+    .kd-pages { margin:18px 0 4px; padding-top:14px; border-top:1px solid var(--kd-line); }
+    .kd-pages-h { margin:0 0 10px; font-weight:600; color:var(--vp-maroon); }
+    .kd-pages-h span { font-weight:400; font-size:13px; color:#7a6650; }
+    .kd-pages-row { display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
+    .kd-page { display:block; text-decoration:none; color:inherit; text-align:center; font-size:12.5px; }
+    .kd-page img { display:block; width:100%; height:auto; border:1px solid var(--kd-line); border-radius:3px;
+        box-shadow:0 2px 8px rgba(60,30,10,.12); transition:transform .15s; background:#fff; }
+    .kd-page:hover img { transform:translateY(-3px); }
+    .kd-page span { display:block; margin-top:6px; }
+    .kd-pages-all { display:inline-block; margin-top:10px; font-size:13px; color:var(--vp-maroon); }
+    .kd-pages.on-dark { border-top-color:rgba(255,255,255,.25); text-align:left; max-width:640px; margin:0 auto 18px; }
+    .kd-pages.on-dark .kd-pages-h, .kd-pages.on-dark .kd-pages-all, .kd-pages.on-dark .kd-page { color:#fff; }
+    .kd-pages.on-dark .kd-pages-h span { color:#F0DDBE; }
+    .kd-pages.on-dark .kd-page img { border-color:transparent; }
+    .kd-pages.on-dark .kd-pages-all { display:none; }
+    .kd-inline-cta { margin:10px 0 0; }
+
+    .kd-names { list-style:none; margin:0 0 14px; padding:0; display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; }
+    .kd-names li { display:flex; justify-content:space-between; align-items:center; gap:8px; background:#fff;
+        border:1px solid var(--kd-line); border-left:3px solid #3f8a55; border-radius:4px; padding:8px 10px; font-weight:600; }
+    .kd-names li.dosha { border-left-color:#b5432f; }
+
+    .kd-houses { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:8px; margin-bottom:14px; }
+    .kd-house { display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--kd-line); border-radius:4px; padding:8px 10px; }
+    .kd-hn { flex:none; width:26px; height:26px; border-radius:50%; background:var(--vp-maroon); color:#fff; display:grid;
+        place-items:center; font-size:12px; font-weight:bold; }
+    .kd-ht { flex:1; font-weight:600; font-size:14px; }
+
+    .kd-dasha-now { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:10px; margin-bottom:14px; }
+    .kd-dasha-now > div { background:#fff; border:1px solid var(--kd-line); border-top:3px solid var(--kd-gold); border-radius:4px; padding:10px 12px; }
+    .kd-dasha-now strong { display:block; font-size:19px; color:var(--vp-maroon); margin:2px 0; }
+
+    /* Locked chapter: decorative bars under a card. */
+    .kd-lock { position:relative; border-radius:6px; overflow:hidden; border:1px solid var(--kd-line); background:#fff; }
+    .kd-ghost { position:absolute; inset:0; padding:18px; filter:blur(2px); opacity:.75; overflow:hidden; }
+    .kd-ghost i { display:block; height:11px; margin:0 0 12px; border-radius:6px; background:#E9DFCC; }
+    .kd-ghost i.m { width:78%; } .kd-ghost i.s { width:52%; }
+    .kd-lock-card { position:relative; min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+        text-align:center; padding:26px 16px; background:linear-gradient(180deg, rgba(255,252,245,.55), rgba(255,252,245,.97) 45%); }
+    .kd-lock-ic { display:inline-flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:50%;
+        background:#F3E7D0; color:var(--vp-maroon); margin-bottom:4px; }
+    .kd-lock-ic .kd-ico-lock { width:18px; height:18px; margin:0; }
+    .kd-ico-lock { display:inline-block; width:11px; height:11px; margin:0 4px -1px 0; background:currentColor;
+        -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z'/%3E%3C/svg%3E") center/contain no-repeat;
+                mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z'/%3E%3C/svg%3E") center/contain no-repeat; }
+    .kd-saved { margin-top:8px; }
+    .kd-lock-card strong { color:var(--vp-maroon); font-size:16px; margin:4px 0; font-family:Georgia, 'Noto Serif', serif; }
+    .kd-lock-card p { margin:0 0 12px; font-size:13.5px; max-width:520px; line-height:1.5; }
+
+    .kd-offer { background:var(--vp-maroon); color:#fff; border-radius:6px; padding:22px; margin:0 0 22px; text-align:center;
+        border:2px solid var(--kd-gold); }
+    .kd-offer h2 { color:#fff; margin:0 0 4px; font-size:24px; }
+    .kd-offer .kd-small { color:#F0DDBE; }
+    .kd-offer ul { list-style:none; padding:0; margin:14px auto 16px; max-width:560px; text-align:left; }
+    .kd-offer li { padding:4px 0 4px 24px; position:relative; }
+    .kd-offer li::before { content:"✓"; position:absolute; left:0; color:var(--vp-gold); font-weight:bold; }
+    .kd-offer .kd-btn { background:var(--vp-gold); color:var(--vp-ink) !important; }
+    .kd-offer .kd-btn:hover { background:#fff; }
+    .kd-offer .kd-link { color:#fff; }
+
+    @media (max-width: 760px) {
+        .kd-chart-row { grid-template-columns:1fr; }
+        .kd-sec { padding:16px 14px; }
+        .kd-sec h2 { font-size:22px; }
+        .kd-cover h1 { font-size:28px; }
+        .kd-tbl { font-size:13px; }
+        .kd-tbl th, .kd-tbl td { padding:6px 7px; }
+        .kd-locked-grid { grid-template-columns:1fr 1fr; gap:6px; }
+        .kd-locked-q { padding:7px 8px; font-size:13px; }
+        .kd-locked-q .kd-blur { display:none; }
+        .kd-locked-q .kd-lockword { display:block; margin-top:2px; }
+        .kd-locked-q { grid-template-columns:1fr; gap:4px; }
+        .kd-row-body { grid-template-columns:1fr; gap:2px; padding-right:6px; }
+        .kd-row-body dd { margin-bottom:8px; }
+        .kd-row-kind { display:none; }
+        .c-hide-sm { display:none; }
+        .kd-pages-row { grid-template-columns:repeat(2, 1fr); }
+    }
 </style>
 {% endblock %}
 
 {% block content %}
-<div class="container">
-    <!-- Kundali Header -->
-    <div class="kundali-header">
-        <h1>🪐 {% translate "Kundali" %} - {{ kundali.name }}</h1>
-        <p>📅 {{ kundali.birth_date|date:"j F Y, H:i" }} · 📍 {{ kundali.birth_place }}</p>
-        <p>⭐ {% translate "Ascendant" %}: {{ kundali.ascendant.sign_sidereal|default:"Aries"|t }} <span class="hide-sm">({{ kundali.ascendant.degree_in_sign|floatformat:2 }}°)</span>{% if birth_masa %} · 🌙 {{ birth_masa|t }} {% translate "maas" %}, {{ birth_paksha|t }} {% translate "paksha" %}{% endif %}</p>
-    </div>
-
-    <aside class="kundali-buy">
-        <div>
-            <strong>📘 {% translate "Complete Kundali Report (PDF)" %} · {{ pdf_price }}</strong>
-            <span>{% translate "All charts D1 to D60, transit chart, planet details with images, Mahadasha, Antardasha and Pratyantar, yogas with the planets that form them, dosha analysis and remedies, in a printed-book layout. English or Hindi." %}</span>
+<div class="container kd">
+    <!-- Cover: the report's title page, in the page's colours -->
+    <header class="kd-cover">
+        <div class="kd-om">॥ श्री गणेशाय नमः ॥</div>
+        <h1>{% translate "Janma Kundali" %}</h1>
+        <div class="kd-rule" aria-hidden="true"><span></span></div>
+        <div class="kd-for">{% translate "Prepared for" %}</div>
+        <div class="kd-name">{{ kundali.name }}</div>
+        <p class="kd-birth">{{ kundali.birth_date|date:"j M Y · H:i" }} · {{ kundali.birth_place }}</p>
+        <dl class="kd-facts">
+            {% for f in birth_facts %}<div><dt>{{ f.label|pick }}</dt><dd>{{ f.value|pick }}</dd></div>{% endfor %}
+            {% if birth_masa %}<div><dt>{% translate "Birth month" %}</dt><dd>{{ birth_masa|t }}, {{ birth_paksha|t }}</dd></div>{% endif %}
+        </dl>
+        <div class="kd-cta">
+            {% if pdf_order %}
+                <a class="kd-btn" href="{% url 'order_status' pdf_order.token %}">{% translate "Download your PDF" %}</a>
+            {% else %}
+                <a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Get the Complete Kundali Report" %} · {{ pdf_price }}</a>
+                <a class="kd-link" href="{% if hindi %}{% static 'samples/kundali-report-sample-hi.pdf' %}{% else %}{% static 'samples/kundali-report-sample.pdf' %}{% endif %}" target="_blank" rel="noopener">{% translate "See a sample report" %}</a>
+                {% if pdf_can_change_currency %}<a class="kd-link" href="{% url 'buy_kundali_pdf' kundali.id %}?currency={{ pdf_other_currency }}">{% translate "Change currency" %}</a>{% endif %}
+            {% endif %}
         </div>
-        <div>
-            {% if pdf_order %}<a class="btn" href="{% url 'order_status' pdf_order.token %}">{% translate "Download your PDF" %}</a>
-            {% else %}<a class="btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Download PDF" %} · {{ pdf_price }}</a>{% endif %}
-            {% if pdf_can_change_currency %}<div class="muted" style="margin-top:4px;font-size:12px"><a href="{% url 'buy_kundali_pdf' kundali.id %}?currency={{ pdf_other_currency }}">{% translate "Change currency" %}</a></div>{% endif %}
-        </div>
-    </aside>
+    </header>
 
-    {% if chart_yogas.answers %}
-    <section class="answers">
-        <h2>🙏 {% translate "Your questions answered" %}</h2>
-        <p class="muted">{% translate "Short answers from your chart. The PDF report gives the full answer to every question, the probable timing, the reasons and the remedies." %}</p>
-        <div class="answer-grid">
-            {% for t in chart_yogas.answers %}
-            <div class="answer">
-                <strong>{{ t.title|pick }}</strong>
-                <p>{{ t.summary|pick }}</p>
-                {% if t.teaser %}<p class="muted teaser">{{ t.teaser|pick }}</p>{% endif %}
-                {% if t.why %}<details><summary>{% translate "Technical details" %}</summary>
-                    <ul>{% for w in t.why %}<li>{{ w|pick }}</li>{% endfor %}</ul>
-                    {% if t.reference %}<p class="muted">{% for r in t.reference %}{{ r|pick }} {% endfor %}</p>{% endif %}
-                </details>{% endif %}
+    {% if chart_yogas.question %}{% with yq=chart_yogas.question %}
+    <!-- The customer's own question (owner review 1 Dec 2026) -->
+    <section class="kd-sec kd-yq">
+        <h2>{% translate "Your question" %}</h2>
+        <blockquote class="kd-yq-text">&ldquo;{{ yq.text }}&rdquo;</blockquote>
+        {% if yq.title %}<p class="kd-small">{% translate "Read from" %}: <strong>{{ yq.title|pick }}</strong></p>{% endif %}
+        {% if unlocked %}
+            {% for item in yq.answers %}<div class="kd-yq-a"><strong>{{ item.q|pick }}</strong><p>{{ item.a|pick }}</p></div>
+            {% empty %}<p>{% translate "Your question did not point clearly to one area of life. The Top 10 Answers below cover your life as it is now, and every area is answered in full further down." %}</p>{% endfor %}
+        {% else %}
+            <p class="kd-yq-lock"><span class="kd-ico-lock" aria-hidden="true"></span>{% translate "Answered from your chart on the first page of your report." %}
+            <a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Get the answer" %} · {{ pdf_price }}</a></p>
+        {% endif %}
+    </section>
+    {% endwith %}{% endif %}
+
+    <!-- 01 Birth chart -->
+    <section class="kd-sec">
+        <div class="kd-num">01</div>
+        <h2>{% translate "Birth Chart" %}</h2>
+        <div class="kd-chart-row">
+            <div class="kd-chart">
+                {% if unlocked %}
+                <div class="chart-controls">
+                    <label for="chartType"><strong>{% translate "Chart Type" %}:</strong></label>
+                    <select id="chartType" data-change="changeChartType">
+                        {% for c in divisional_charts.keys %}<option value="{{ c }}">{{ c|upper }}</option>{% endfor %}
+                    </select>
+                </div>
+                {% endif %}
+                <svg id="kundaliSvg" viewBox="44 8 412 448"></svg>
             </div>
-            {% endfor %}
+            <div class="kd-planets">
+                <p class="kd-pos-title" id="posTitle">D1 · {% translate "Birth chart" %} {% translate "positions" %}</p>
+                <div class="tbl-wrap">
+                    <table class="kd-tbl kd-pos" id="posTable">
+                        <thead><tr><th>{% translate "Planet" %}</th><th>{% translate "Sign" %}</th><th>{% translate "Degree" %}</th><th>{% translate "House" %}</th><th class="c-nak">{% translate "Nakshatra" %}</th><th class="c-nak">{% translate "Pada" %}</th></tr></thead>
+                        <tbody id="posRows">
+                        {% if lagna_row %}{% with p=lagna_row %}
+                            <tr class="kd-lagna" data-key="Lagna"><td><strong>{{ p.planet|pick }}</strong></td>
+                                <td>{{ p.sign|pick }}</td><td>{{ p.degree|floatformat:2 }}°</td><td>{{ p.house }}</td><td class="c-nak">{{ p.nakshatra|pick }}</td><td class="c-nak">{{ p.pada|default:"" }}</td></tr>
+                        {% endwith %}{% endif %}
+                        {% for p in planet_rows %}
+                            <tr data-key="{{ p.key|capfirst }}" data-retro="{% if p.retro %}1{% endif %}"><td class="planet-{{ p.key }}"><strong>{{ p.planet|pick }}</strong>{% if p.retro %} <span class="kd-r" title="{% translate 'Retrograde' %}">{% translate "R" %}</span>{% endif %}</td>
+                                <td>{{ p.sign|pick }}</td><td>{{ p.degree|floatformat:2 }}°</td><td>{{ p.house }}</td><td class="c-nak">{{ p.nakshatra|pick }}</td><td class="c-nak">{{ p.pada|default:"" }}</td></tr>
+                        {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+                <p class="kd-small kd-pos-note" id="posNote" hidden></p>
+            </div>
         </div>
+        {% if not unlocked and locked_vargas %}
+        <div class="kd-vargas">
+            <p><strong>{% blocktranslate with n=locked_vargas|length %}{{ n }} more divisional charts are in the report{% endblocktranslate %}</strong></p>
+            <div>{% for v in locked_vargas %}<span class="kd-chip"><span class="kd-ico-lock" aria-hidden="true"></span>{{ v }}</span>{% endfor %}</div>
+            <p class="kd-small">{% translate "Navamsha (D9) for marriage, Dashamsha (D10) for career, Saptamsha (D7) for children and the rest, each read with your Lagna chart." %}</p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- 02 Top 10 answers -->
+    {% if chart_yogas.top10 %}
+    <section class="kd-sec">
+        <div class="kd-num">02</div>
+        <h2>{% translate "Your Top 10 Answers" %}</h2>
+        <p class="kd-lede">{% if unlocked %}{% translate "The ten answers that matter most at your stage of life, each in one sentence, as on the first page of your report." %}{% else %}{% translate "The ten questions your report answers first, chosen for your age. The answers, with their dates, are on the first page of your report." %}{% endif %}</p>
+        <ol class="kd-top10">
+            {% for x in chart_yogas.top10 %}
+            <li{% if not x.a %} class="locked"{% endif %}>
+                <strong>{{ x.q|pick }}</strong>
+                {% if x.a %}<p>{{ x.a|pick }}</p>
+                {% else %}<p class="kd-masked"><span class="kd-mask" aria-hidden="true"></span><span class="kd-lockword"><span class="kd-ico-lock" aria-hidden="true"></span>{% translate "Your answer is in the report" %}</span></p>{% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+        {% if not unlocked %}
+        <p class="kd-inline-cta"><a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "See all 10 answers" %} · {{ pdf_price }}</a></p>
+        {% include "partials/sample_pages.html" %}
+        {% endif %}
     </section>
     {% endif %}
 
-    <!-- Chart + Planet Info -->
-    <div class="chart-section">
-        <!-- Chart Container -->
-        <div class="chart-container">
-            <div class="chart-controls">
-                <label><strong>{% translate "Chart Type" %}:</strong></label>
-                <select id="chartType" data-change="changeChartType">
-                    {% for c in divisional_charts.keys %}
-                        <option value="{{ c }}">{{ c|upper }}</option>
-                    {% endfor %}
-                </select>
+    <!-- 03 Answers -->
+    {% if chart_yogas.answers %}
+    <section class="kd-sec">
+        <div class="kd-num">03</div>
+        <h2>{% translate "Your questions answered" %}</h2>
+        <p class="kd-lede">{% translate "Short answers from your chart. The report gives the full answer to every question, the probable timing, the reasons and the remedies." %}</p>
+        <ol class="kd-answers">
+            {% for t in chart_yogas.answers %}
+            <li>
+                <strong>{{ t.title|pick }}</strong>
+                <p>{{ t.summary|pick }}</p>
+                {% if t.teaser %}<p class="muted teaser">{{ t.teaser|pick }}</p>{% endif %}
+                {% if unlocked and t.why %}<details><summary>{% translate "Technical details" %}</summary>
+                    <ul>{% for w in t.why %}<li>{{ w|pick }}</li>{% endfor %}</ul>
+                    {% if t.reference %}<p class="muted">{% for r in t.reference %}{{ r|pick }} {% endfor %}</p>{% endif %}
+                </details>{% endif %}
+            </li>
+            {% endfor %}
+        </ol>
+        {% if chart_yogas.locked_questions %}
+        <div class="kd-locked-grid">
+            {% for q in chart_yogas.locked_questions %}
+            <div class="kd-locked-q">
+                <div class="kd-lq-head"><strong>{{ q.title|pick }}</strong>{% if q.verdict_label %}{% with h=q %}{% include "partials/kundali_house_pill.html" %}{% endwith %}{% endif %}</div>
+                <div class="kd-lq-body">{% if q.hook %}<span class="kd-lq-hook">{{ q.hook|pick }}</span>{% endif %}{% if q.confidence %} <span class="kd-lq-conf">{% translate "Confidence" %}: {{ q.confidence|pick }}</span>{% endif %}</div>
+                <span class="kd-lockword"><span class="kd-ico-lock" aria-hidden="true"></span>{% translate "When, why and the remedy: in the report" %}</span>
             </div>
-            <svg id="kundaliSvg" viewBox="44 8 412 448"></svg>
+            {% endfor %}
         </div>
+        {% endif %}
+        {% if chart_yogas.locked_questions %}
+        <p class="kd-inline-cta"><a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Read all the answers" %} · {{ pdf_price }}</a></p>
+        {% endif %}
+    </section>
+    {% endif %}
 
-        <!-- Planet Info -->
-        <div class="planet-info">
-            <h2>🪐 {% translate "Planetary Positions" %}</h2>
-            <div id="planetDetails">
-                <p>{% translate "Click on a planet in the chart to see details" %}</p>
-            </div>
-        </div>
-    </div>
-
-    <section class="planet-info yoga-box">
-        <h2>✨ {% translate "Yogas and Doshas in this chart" %}</h2>
+    <!-- 04 Yogas and doshas -->
+    <section class="kd-sec">
+        <div class="kd-num">04</div>
+        <h2>{% translate "Yogas and Doshas in this chart" %}</h2>
         {% if chart_yogas.yogas or chart_yogas.doshas %}
+        {% if unlocked %}
         <div class="yoga-caution">
             <strong>{% translate "Before you read the yogas" %}</strong>
             <p>{% translate "A yoga only means that some planets sit in a particular pattern in your birth chart. Its name, such as Raj Yoga or Dhana Yoga, is not a promise." %}</p>
@@ -334,104 +594,114 @@
             <ul><li>{% translate "Strength: how strong its planets are (own or exaltation sign, or weak, debilitated or combust)" %}</li><li>{% translate "Nature: whether those planets are benefic or malefic" %}</li><li>{% translate "Aspects: which other planets look at them" %}</li><li>{% translate "Timing: a yoga acts mainly in the Mahadasha or Antardasha of its planets, and can stay quiet for years outside them" %}</li></ul>
             <p>{% translate "So read every yoga below as a possibility to work with, not a result to wait for. Each yoga lists its planets' strength and the dashas when it is most active." %}</p>
         </div>
-        <p class="muted yoga-key">{% translate "How to read this: gentle planets (natural benefics) are Mercury, Jupiter and Venus; harsh planets (natural malefics) are the Sun, Mars, Saturn, Rahu and Ketu. A planet is strong in its own or exaltation sign and weak when debilitated or too close to the Sun (combust). A yoga or dosha acts mostly in the dashas of its planets. These are classical indications that raise or lower the chance of results, not certainties." %}</p>
         {% if chart_yogas.overview %}
         <div class="yoga-overview">
             <h3>{% translate "The chart as a whole" %}</h3>
             <ul class="yoga-facts">{% for line in chart_yogas.overview %}<li>{{ line|pick }}</li>{% endfor %}</ul>
         </div>
         {% endif %}
-        {% if chart_yogas.houses %}
-        <div class="yoga-overview">
-            <h3>{% translate "Your twelve houses" %}</h3>
-            <p class="muted">{% translate "Each house is read from its lord, the planets in it and aspecting it, and its natural significator, then checked in the divisional chart that rules that area of life (D9 for marriage, D10 for career, D7 for children and so on)." %}</p>
-        </div>
-        <div class="yoga-grid">
-            {% for h in chart_yogas.houses %}
-            <div class="yoga-item{% if h.verdict == 'care' %} dosha{% endif %}">
-                <strong>{{ h.house }}. {{ h.title|pick }}</strong>
-                {% if h.verdict == "strong" %}<span class="pill good">{{ h.verdict_label|pick }}</span>
-                {% elif h.verdict == "good" %}<span class="pill good">{{ h.verdict_label|pick }}</span>
-                {% elif h.verdict == "mixed" %}<span class="pill">{{ h.verdict_label|pick }}</span>
-                {% else %}<span class="pill bad">{{ h.verdict_label|pick }}</span>{% endif %}
-                <div class="muted">{{ h.sign|pick }} · {% translate "Lord" %}: {{ h.lord|pick }}{% if h.occupants %} · {% translate "Planets here" %}: {% for o in h.occupants %}{{ o|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}</div>
-                <p>{{ h.text|pick }}</p>
-                <div class="yoga-sub">{% translate "Divisional chart check" %}</div>
-                <div class="muted">{{ h.varga|pick }}</div>
-                {% if h.dashas %}<div class="yoga-sub">{% translate "Most active in" %}</div>
-                <div class="muted">{% for w in h.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
-        <div class="yoga-grid">
+        <div class="kd-rows">
             {% for y in chart_yogas.yogas %}
-            <div class="yoga-item">
-                <strong>{{ y.name|pick }}</strong>
-                {% if y.strength == "cancelled" %}<span class="pill">{% translate "Cancelled" %}</span>
-                {% elif not y.good %}<span class="pill bad">{% translate "Challenging" %}</span>
-                {% elif y.strength == "mixed" %}<span class="pill">{% translate "Mixed" %}</span>
-                {% elif y.strength == "weak" or y.strength == "partial" %}<span class="pill">{% translate "Partial" %}</span>
-                {% else %}<span class="pill good">{% translate "Yoga" %}</span>{% endif %}
-                <div class="yoga-sub">{% translate "In your chart" %}</div>
-                <ul class="yoga-facts">{% for r in y.reasons %}<li>{{ r|pick }}</li>{% endfor %}</ul>
-                <div class="yoga-sub">{% translate "What it can mean" %}</div>
-                <div class="muted">{{ y.meaning|pick }}</div>
-                {% if y.strength_notes %}<div class="yoga-sub">{% translate "Strength of the planets" %}</div>
-                <ul class="yoga-facts">{% for s in y.strength_notes %}<li>{{ s|pick }}</li>{% endfor %}</ul>{% endif %}
-                {% if y.dashas %}<div class="yoga-sub">{% translate "Most active in" %}</div>
-                <div class="muted">{% for w in y.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
-            </div>
+            <details class="kd-row">
+                <summary><span class="kd-row-name">{{ y.name|pick }}</span><span class="kd-row-kind">{% translate "Yoga" %}</span>{% include "partials/kundali_yoga_pill.html" %}</summary>
+                <dl class="kd-row-body">
+                    <dt>{% translate "In your chart" %}</dt><dd><ul>{% for r in y.reasons %}<li>{{ r|pick }}</li>{% endfor %}</ul></dd>
+                    <dt>{% translate "What it can mean" %}</dt><dd>{{ y.meaning|pick }}</dd>
+                    {% if y.strength_notes %}<dt>{% translate "Strength of the planets" %}</dt><dd><ul>{% for x in y.strength_notes %}<li>{{ x|pick }}</li>{% endfor %}</ul></dd>{% endif %}
+                    {% if y.dashas %}<dt>{% translate "Most active in" %}</dt><dd>{% for w in y.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+                </dl>
+            </details>
             {% endfor %}
             {% for d in chart_yogas.doshas %}
-            <div class="yoga-item dosha">
-                <strong>{{ d.name|pick }}</strong>
-                {% if d.status == "cancelled" %}<span class="pill">{% translate "Cancelled" %}</span>
-                {% elif d.status == "reduced" %}<span class="pill">{% translate "Mild" %}</span>
-                {% else %}<span class="pill bad">{% translate "Dosha" %}</span>{% endif %}
-                {% if d.facts %}<div class="yoga-sub">{% translate "In your chart" %}</div>
-                <ul class="yoga-facts">{% for r in d.facts %}<li>{{ r|pick }}</li>{% endfor %}</ul>{% endif %}
-                <div class="yoga-sub">{% translate "What it can mean" %}</div>
-                <div class="muted">{{ d.meaning|pick }}</div>
-                {% if d.dashas %}<div class="yoga-sub">{% translate "Most active in" %}</div>
-                <div class="muted">{% for w in d.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</div>{% endif %}
-                <div class="yoga-sub">{% translate "Remedy" %}</div>
-                <div class="muted">{% if d.status == "cancelled" %}{% translate "Cancelled in this chart, so no remedy is needed." %}{% else %}{% translate "Remedies (puja, mantra, daan and the right days for them) are given for this dosha in the PDF report." %}{% endif %}</div>
-            </div>
+            <details class="kd-row dosha">
+                <summary><span class="kd-row-name">{{ d.name|pick }}</span><span class="kd-row-kind">{% translate "Dosha" %}</span>{% include "partials/kundali_dosha_pill.html" %}</summary>
+                <dl class="kd-row-body">
+                    {% if d.facts %}<dt>{% translate "In your chart" %}</dt><dd><ul>{% for r in d.facts %}<li>{{ r|pick }}</li>{% endfor %}</ul></dd>{% endif %}
+                    <dt>{% translate "What it can mean" %}</dt><dd>{{ d.meaning|pick }}</dd>
+                    {% if d.dashas %}<dt>{% translate "Most active in" %}</dt><dd>{% for w in d.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+                    <dt>{% translate "Remedy" %}</dt><dd>{% if d.status == "cancelled" %}{% translate "Cancelled in this chart, so no remedy is needed." %}{% else %}{% translate "Remedies (puja, mantra, daan and the right days for them) are given for this dosha in the PDF report." %}{% endif %}</dd>
+                </dl>
+            </details>
             {% endfor %}
         </div>
+        {% else %}
+        <p class="kd-lede">{% translate "A yoga's name is not a promise: how much it gives depends on the strength of its planets and the dasha running. Both are worked out for you in the report." %}</p>
+        <div class="tbl-wrap">
+        <table class="kd-tbl kd-yt">
+            <thead><tr><th>{% translate "Yoga or dosha" %}</th><th>{% translate "Type" %}</th><th>{% translate "In your chart" %}</th><th class="c-hide-sm">{% translate "Planets, strength and timing" %}</th></tr></thead>
+            <tbody>
+            {% for y in chart_yogas.yogas %}<tr><td><strong>{{ y.name|pick }}</strong></td><td>{% translate "Yoga" %}</td><td>{% include "partials/kundali_yoga_pill.html" %}</td><td class="c-hide-sm kd-lockcell"><span class="kd-ico-lock" aria-hidden="true"></span>{% translate "In the report" %}</td></tr>{% endfor %}
+            {% for d in chart_yogas.doshas %}<tr><td><strong>{{ d.name|pick }}</strong></td><td>{% translate "Dosha" %}</td><td>{% include "partials/kundali_dosha_pill.html" %}</td><td class="c-hide-sm kd-lockcell"><span class="kd-ico-lock" aria-hidden="true"></span>{% translate "In the report" %}</td></tr>{% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% translate "Which planets form each yoga, how strong it is and when it acts" as lt %}
+        {% translate "For every yoga and dosha: the planets that form it, their strength, what it can mean for you, the Mahadasha and Antardasha when it is most active, and the remedies for each dosha (puja, mantra, daan and the right days)." as lx %}
+        {% include "partials/kundali_lock.html" with lock_title=lt lock_text=lx %}
+        {% endif %}
         {% else %}
         <p>{% translate "No classical yoga or dosha from our list is formed in this chart." %}</p>
         {% endif %}
     </section>
 
-    {% if shani_periods %}
-    <section class="planet-info yoga-box">
-        <h2>🪐 {% translate "Shani Sade Sati and Dhaiya over 100 years" %}</h2>
-        <p class="muted">{% translate "Counted from the Moon sign at birth. Sade Sati is Saturn's passage through the sign before the Moon, the Moon's own sign and the sign after it (about 7.5 years); Dhaiya is Saturn in the 4th or 8th sign from the Moon (about 2.5 years). These periods tend to bring more responsibility, pressure and slower results, so they are good times for steady work, health care and careful spending. Short retrograde exits are merged into one period." %}</p>
-        <div class="tbl-wrap">
-            <table class="tbl transit-tbl shani-tbl">
-                <thead><tr><th>{% translate "Period" %}</th><th>{% translate "From" %}</th><th>{% translate "To" %}</th><th>{% translate "Age" %}</th></tr></thead>
-                <tbody>
-                {% for p in shani_periods %}
-                    <tr class="{% if p.running %}current{% elif p.past %}past{% endif %}">
-                        <td><strong>{{ p.kind|pick }}</strong>{% if p.running %} <span class="pill high">{% translate "Running now" %}</span>{% endif %}
-                            {% if p.phases %}<br><span class="muted">{% for ph in p.phases %}{{ ph.name|pick }}: {{ ph.start|date:"M Y" }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}</td>
-                        <td>{{ p.start|date:"j M Y" }}</td>
-                        <td>{{ p.end|date:"j M Y" }}</td>
-                        <td>{{ p.start_age }}-{{ p.end_age }}</td>
-                    </tr>
-                {% endfor %}
-                </tbody>
-            </table>
+    <!-- 05 Houses -->
+    {% if chart_yogas.houses %}
+    <section class="kd-sec">
+        <div class="kd-num">05</div>
+        <h2>{% translate "Your twelve houses" %}</h2>
+        <p class="kd-lede">{% translate "Each house is read from its lord, the planets in it and aspecting it, and its natural significator, then checked in the divisional chart that rules that area of life (D9 for marriage, D10 for career, D7 for children and so on)." %}</p>
+        {% if unlocked %}
+        <div class="kd-rows">
+            {% for h in chart_yogas.houses %}
+            <details class="kd-row">
+                <summary><span class="kd-hn">{{ h.house }}</span><span class="kd-row-name">{{ h.title|pick }}</span><span class="kd-row-kind">{{ h.sign|pick }} · {% translate "Lord" %} {{ h.lord|pick }}</span>{% include "partials/kundali_house_pill.html" %}</summary>
+                <dl class="kd-row-body">
+                    {% if h.occupants %}<dt>{% translate "Planets here" %}</dt><dd>{% for o in h.occupants %}{{ o|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}</dd>{% endif %}
+                    <dt>{% translate "Reading" %}</dt><dd>{{ h.text|pick }}</dd>
+                    <dt>{% translate "Divisional chart check" %}</dt><dd>{{ h.varga|pick }}</dd>
+                    {% if h.dashas %}<dt>{% translate "Most active in" %}</dt><dd>{% for w in h.dashas %}{{ w|pick }}{% if not forloop.last %} · {% endif %}{% endfor %}</dd>{% endif %}
+                </dl>
+            </details>
+            {% endfor %}
         </div>
-        <p class="muted yoga-key" style="margin-top:8px">{% translate "The PDF report adds what each period is traditionally linked with and a preparation plan for your stage of life: money, work, health, family and good deeds." %}</p>
+        {% else %}
+        <div class="tbl-wrap">
+        <table class="kd-tbl kd-ht-tbl">
+            <thead><tr><th>#</th><th>{% translate "Area of life" %}</th><th>{% translate "Sign" %}</th><th class="c-hide-sm">{% translate "Lord" %}</th><th class="c-hide-sm">{% translate "Planets here" %}</th><th>{% translate "Verdict" %}</th></tr></thead>
+            <tbody>
+            {% for h in chart_yogas.houses %}
+            <tr><td><span class="kd-hn">{{ h.house }}</span></td><td><strong>{{ h.title|pick }}</strong></td><td>{{ h.sign|pick }}</td><td class="c-hide-sm">{{ h.lord|pick }}</td>
+                <td class="c-hide-sm">{% for o in h.occupants %}{{ o|pick }}{% if not forloop.last %}, {% endif %}{% empty %}<span class="muted">-</span>{% endfor %}</td>
+                <td>{% include "partials/kundali_house_pill.html" %}</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+        </div>
+        {% translate "What each house says about your life" as lt %}
+        {% translate "The reading of all twelve houses: their lords, the planets in them, the divisional chart check and the years when each one is most active." as lx %}
+        {% include "partials/kundali_lock.html" with lock_title=lt lock_text=lx %}
+        {% endif %}
     </section>
     {% endif %}
 
-    <div class="kundali-lower">
-        <section class="planet-info">
-            <h2>⏳ {% translate "Dasha Periods" %}</h2>
+    <!-- 06 Dasha -->
+    <section class="kd-sec">
+        <div class="kd-num">06</div>
+        <h2>{% translate "Dasha Periods" %}</h2>
+        {% if dasha_now.md %}
+        <div class="kd-dasha-now">
+            <div><span class="kd-small">{% translate "Mahadasha running now" %}</span>
+                <strong>{{ dasha_now.md.planet|t }}</strong>
+                <span class="kd-small">{{ dasha_now.md.start_date|date:"M Y" }} – {{ dasha_now.md.end_date|date:"M Y" }}</span></div>
+            {% if dasha_now.ad %}<div><span class="kd-small">{% translate "Antardasha running now" %}</span>
+                <strong>{{ dasha_now.ad.planet|t }}</strong>
+                <span class="kd-small">{% translate "Ends" %}: {{ dasha_now.ad.end_date|date:"M Y" }}</span></div>{% endif %}
+            {% if dasha_now.next %}<div><span class="kd-small">{% translate "Next Mahadasha" %}</span>
+                <strong>{{ dasha_now.next.planet|t }}</strong>
+                <span class="kd-small">{% translate "Starts" %}: {{ dasha_now.next.start_date|date:"M Y" }}</span></div>{% endif %}
+        </div>
+        {% endif %}
+        {% if unlocked %}
             {% for block in structured_dashas %}
                 <div class="mahadasha-card {% if block.mahadasha.is_current %}current{% endif %}">
                     <div class="mahadasha-header {% if block.mahadasha.is_current %}expanded{% endif %}" data-click="toggleDasha">
@@ -459,37 +729,94 @@
             {% empty %}
                 <p>{% translate "No dasha periods calculated." %}</p>
             {% endfor %}
-        </section>
+        {% else %}
+            {% translate "Your full dasha timeline" as lt %}
+            {% translate "Every Mahadasha, Antardasha and Pratyantar dasha of your life with exact dates, and what each period is likely to bring for work, money, health and family." as lx %}
+            {% include "partials/kundali_lock.html" with lock_title=lt lock_text=lx %}
+        {% endif %}
+    </section>
 
-        <section class="planet-info">
-            <h2>🌌 {% translate "Current Transits" %}</h2>
-            {% if current_transits.sade_sati %}<p class="pill high">{% translate current_transits.sade_sati %}</p>{% endif %}
-            <div class="tbl-wrap">
-                <table class="tbl transit-tbl">
-                    <thead><tr><th>{% translate "Planet" %}</th><th>{% translate "Sign" %}</th><th>{% translate "Nakshatra" %}</th><th>{% translate "From Lagna" %}</th><th>{% translate "From Moon" %}</th></tr></thead>
-                    <tbody>
-                    {% for t in current_transits.rows %}
-                        <tr>
-                            <td><strong>{% if hindi %}{{ t.hindi }}{% else %}{{ t.name }}{% endif %}</strong>{% if t.retrograde %} <span class="pill bad">{% translate "R" %}</span>{% endif %}{% if not hindi %}<br><span class="muted">{{ t.hindi }}</span>{% endif %}</td>
-                            <td>{{ t.sign|t }} {{ t.degree|floatformat:1 }}°{% if t.dignity %}<br><span class="muted">{% translate t.dignity %}</span>{% endif %}</td>
-                            <td>{{ t.nakshatra|t }} ({{ t.pada }})</td>
-                            <td>{{ t.house }}{% if t.house_kind %}<br><span class="muted">{% translate t.house_kind %}</span>{% endif %}</td>
-                            <td>{{ t.from_moon }}</td>
-                        </tr>
-                    {% empty %}
-                        <tr><td colspan="5">{% translate "Transit data is not available for this chart." %}</td></tr>
-                    {% endfor %}
-                    </tbody>
-                </table>
-            </div>
-            <p style="margin-top:10px"><a class="btn btn-primary" href="{% url 'transits' %}?kundali_id={{ kundali.id }}">{% translate "Open transit chart" %}</a></p>
-        </section>
-    </div>
+    <!-- 07 Sade Sati -->
+    {% if shani_periods %}
+    <section class="kd-sec">
+        <div class="kd-num">07</div>
+        <h2>{% translate "Shani Sade Sati and Dhaiya" %}</h2>
+        <p class="kd-lede">{% translate "Counted from the Moon sign at birth. Sade Sati is Saturn's passage through the sign before the Moon, the Moon's own sign and the sign after it (about 7.5 years); Dhaiya is Saturn in the 4th or 8th sign from the Moon (about 2.5 years)." %}</p>
+        <div class="tbl-wrap">
+            <table class="kd-tbl shani-tbl">
+                <thead><tr><th>{% translate "Period" %}</th><th>{% translate "From" %}</th><th>{% translate "To" %}</th><th>{% translate "Age" %}</th></tr></thead>
+                <tbody>
+                {% for p in shani_periods %}
+                    <tr class="{% if p.running %}current{% elif p.past %}past{% endif %}">
+                        <td><strong>{{ p.kind|pick }}</strong>{% if p.running %} <span class="pill high">{% translate "Running now" %}</span>{% elif not unlocked %} <span class="pill">{% translate "Next" %}</span>{% endif %}
+                            {% if p.phases %}<br><span class="muted">{% for ph in p.phases %}{{ ph.name|pick }}: {{ ph.start|date:"M Y" }}{% if not forloop.last %} · {% endif %}{% endfor %}</span>{% endif %}</td>
+                        <td>{{ p.start|date:"j M Y" }}</td>
+                        <td>{{ p.end|date:"j M Y" }}</td>
+                        <td>{{ p.start_age }}-{{ p.end_age }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if not unlocked and shani_more > 0 %}
+            {% translate "All your Sade Sati and Dhaiya periods over 100 years" as lt %}
+            {% translate "Every period with its phases and dates, what each one is traditionally linked with, and a preparation plan for your stage of life: money, work, health, family and good deeds." as lx %}
+            {% include "partials/kundali_lock.html" with lock_title=lt lock_text=lx %}
+        {% endif %}
+    </section>
+    {% endif %}
+
+    <!-- 08 Transits -->
+    <section class="kd-sec">
+        <div class="kd-num">08</div>
+        <h2>{% translate "Current Transits" %}</h2>
+        {% if current_transits.sade_sati %}<p class="pill high">{% translate current_transits.sade_sati %}</p>{% endif %}
+        <div class="tbl-wrap">
+            <table class="kd-tbl transit-tbl">
+                <thead><tr><th>{% translate "Planet" %}</th><th>{% translate "Sign" %}</th><th>{% translate "Nakshatra" %}</th><th>{% translate "From Lagna" %}</th><th>{% translate "From Moon" %}</th></tr></thead>
+                <tbody>
+                {% for t in current_transits.rows %}
+                    <tr>
+                        <td><strong>{% if hindi %}{{ t.hindi }}{% else %}{{ t.name }}{% endif %}</strong>{% if t.retrograde %} <span class="kd-r">{% translate "R" %}</span>{% endif %}</td>
+                        <td>{{ t.sign|t }} {{ t.degree|floatformat:1 }}°{% if t.dignity %}<br><span class="muted">{% translate t.dignity %}</span>{% endif %}</td>
+                        <td>{{ t.nakshatra|t }} ({{ t.pada }})</td>
+                        <td>{{ t.house }}{% if t.house_kind %}<br><span class="muted">{% translate t.house_kind %}</span>{% endif %}</td>
+                        <td>{{ t.from_moon }}</td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="5">{% translate "Transit data is not available for this chart." %}</td></tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top:10px"><a class="kd-btn alt" href="{% url 'transits' %}?kundali_id={{ kundali.id }}">{% translate "Open transit chart" %}</a></p>
+    </section>
+
+    {% if not unlocked %}
+    <!-- What the report adds -->
+    <section class="kd-offer">
+        <h2>{% translate "Your Complete Kundali Report" %}</h2>
+        <p class="kd-small">{% translate "A printed-book PDF of about 45 pages, made for your birth details. English or Hindi." %}</p>
+        <ul>
+            <li>{% translate "All divisional charts, D1 to D60" %}</li>
+            <li>{% translate "Full answers on marriage, career, money, health and studies, with timing" %}</li>
+            <li>{% translate "Every yoga and dosha with its strength, timing and remedies" %}</li>
+            <li>{% translate "The reading of all twelve houses" %}</li>
+            <li>{% translate "Mahadasha, Antardasha and Pratyantar dasha with dates" %}</li>
+            <li>{% translate "Sade Sati and Dhaiya over 100 years, with a preparation plan" %}</li>
+        </ul>
+        {% include "partials/sample_pages.html" with dark=True %}
+        <div class="kd-cta">
+            <a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Get the report" %} · {{ pdf_price }}</a>
+            <a class="kd-link" href="{% if hindi %}{% static 'samples/kundali-report-sample-hi.pdf' %}{% else %}{% static 'samples/kundali-report-sample.pdf' %}{% endif %}" target="_blank" rel="noopener">{% translate "See a sample report" %}</a>
+        </div>
+    </section>
+    {% endif %}
 
     <!-- Saved Kundali List Section -->
-    <div class="saved-kundali-section">
-        <h2 style="color:var(--vp-maroon); margin-top:0;">📚 {% translate "Your Saved Kundalis" %}</h2>
-        
+    <div class="kd-sec kd-saved">
+        <h2>{% translate "Your Saved Kundalis" %}</h2>
+
         {% if guest %}
             <p>{% translate "This kundali is kept in this browser for 30 days. Sign in with Google or email to save it to your account and open it from any device." %}
                <a href="{% url 'login' %}?next={{ request.get_full_path|urlencode }}" style="color:var(--vp-maroon);font-weight:600">{% translate "Sign in to save" %}</a></p>
@@ -512,7 +839,7 @@
         {% else %}
             <p>{% translate "No saved kundalis found." %} <a href="{% url 'create_kundali' %}" style="color:var(--vp-maroon);">{% translate "Create your first kundali" %}</a></p>
         {% endif %}
-        
+
         <div style="text-align:center; margin-top:20px;">
             <a href="{% url 'create_kundali' %}" class="btn btn-primary">➕ {% translate "Create New Kundali" %}</a>
         </div>
@@ -800,35 +1127,51 @@
         textNode(svg, C, 25, `${selectedChartType.toUpperCase()} ${KL.chart} - ${KL.asc}: ${sgn(ascendantSign)} ${Number(ascendantDegree).toFixed(2)}°`, 14, "#8B1A2B", true);
     }
 
-    // Show planet details
-    function showPlanetDetails(name, data, chartType, ascendantSign, ascendantDegree){
-        const div = document.getElementById('planetDetails');
-        div.innerHTML = `
-        <div style="background:#f0f8ff;padding:8px;border-radius:6px;border-left:4px solid #2196f3">
-            <h3 style="margin:0 0 4px 0;font-size:14px;">${pl(name)} - ${chartType.toUpperCase()} ${KL.chart}</h3>
-            <p style="margin:2px 0;font-size:12px;"><strong>${KL.zodiac_sign}:</strong> ${sgn(data.sign)}</p>
-            <p style="margin:2px 0;font-size:12px;"><strong>${KL.house}:</strong> ${data.house}</p>
-            <p style="margin:2px 0;font-size:12px;"><strong>${KL.degree}:</strong> ${Number(data.degree||0).toFixed(2)}°</p>
-            <p style="margin:2px 0;font-size:12px;"><strong>${KL.nakshatra}:</strong> ${nk(data.nakshatra)}</p>
-            <p style="margin:2px 0;font-size:10px;color:#666;"><strong>${KL.chart_asc}:</strong> ${sgn(ascendantSign)} ${Number(ascendantDegree).toFixed(2)}°</p>
-            <p style="margin:2px 0;font-size:10px;color:#666;"><em>${KL.note}</em></p>
-        </div>`;
-    }
-
-    // The planet whose details are shown; kept when the chart type changes so the panel follows the chart.
+    // The planet table beside the chart follows the chart type. D1 rows come from the server (with Lagna,
+    // nakshatra and pada); for a divisional chart the rows are rebuilt from its sign, degree and house.
+    const posRows = document.getElementById('posRows');
+    const d1RowsHtml = posRows ? posRows.innerHTML : '';
+    const ORDER = ["Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu"];
     let selectedPlanet = null;
-    function refreshDetails(chartType) {
-        const { planets, ascendantSign, ascendantDegree } = getPlanetPositions(chartType);
-        const name = (selectedPlanet && planets[selectedPlanet]) ? selectedPlanet : Object.keys(planets)[0];
-        if (name) {
-            selectedPlanet = name;
-            showPlanetDetails(name, planets[name], chartType, ascendantSign, ascendantDegree);
-        }
+    function esc(t) { return String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c])); }
+    function highlightRow(name) {
+        if (!posRows) return;
+        posRows.querySelectorAll('tr').forEach(tr => tr.classList.toggle('hl', tr.dataset.key === name));
     }
+    function showPlanetDetails(name) { selectedPlanet = name; highlightRow(name); }
+    function refreshDetails(chartType) {
+        if (!posRows) return;
+        const table = document.getElementById('posTable'), title = document.getElementById('posTitle'),
+              note = document.getElementById('posNote');
+        if (chartType === 'd1') {
+            posRows.innerHTML = d1RowsHtml;
+            table.classList.remove('no-nak');
+            if (title) title.textContent = `D1 · ${KL.birth_chart} ${KL.positions}`;
+            if (note) note.hidden = true;
+        } else {
+            const { planets, ascendantSign, ascendantDegree } = getPlanetPositions(chartType);
+            let html = `<tr class="kd-lagna" data-key="Lagna"><td><strong>${esc(KL.lagna)}</strong></td><td>${esc(sgn(ascendantSign))}</td>` +
+                       `<td>${Number(ascendantDegree || 0).toFixed(2)}°</td><td>1</td><td class="c-nak"></td><td class="c-nak"></td></tr>`;
+            ORDER.forEach(n => {
+                const p = planets[n];
+                if (!p) return;
+                const r = d1Retro[n] ? ` <span class="kd-r">${esc(KL.retro)}</span>` : '';
+                html += `<tr data-key="${n}"><td class="planet-${n.toLowerCase()}"><strong>${esc(pl(n))}</strong>${r}</td><td>${esc(sgn(p.sign))}</td>` +
+                        `<td>${Number(p.degree || 0).toFixed(2)}°</td><td>${p.house}</td><td class="c-nak"></td><td class="c-nak"></td></tr>`;
+            });
+            posRows.innerHTML = html;
+            table.classList.add('no-nak');
+            if (title) title.textContent = `${chartType.toUpperCase()} ${KL.chart} · ${KL.positions}`;
+            if (note) { note.textContent = KL.varga_note; note.hidden = false; }
+        }
+        if (selectedPlanet) highlightRow(selectedPlanet);
+    }
+    let d1Retro = {};
+    if (posRows) posRows.querySelectorAll('tr[data-retro="1"]').forEach(tr => { d1Retro[tr.dataset.key] = true; });
 
     // Change chart type
     function changeChartType(){
-        const type = document.getElementById('chartType').value;
+        const sel = document.getElementById('chartType'); const type = sel ? sel.value : 'd1';
         drawKundaliSVG(type);
         refreshDetails(type);
     }

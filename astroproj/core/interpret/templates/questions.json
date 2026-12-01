@@ -115,6 +115,81 @@
         "keep regular calls and visits with the family going",
         "परिवार से नियमित बातचीत और मिलना-जुलना बनाए रखें"
       ]
+    },
+    "window@arranging": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports finding the right match and the wedding runs from {w1}",
+        "सही रिश्ता मिलने और विवाह के लिए सबसे अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "meet families and decide in that stretch, and match charts in Kundali Milan",
+        "उस समय परिवारों से मिलें और निर्णय लें, तथा कुण्डली मिलान अवश्य करें"
+      ]
+    },
+    "none@arranging": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of marriage strongly, so the right match matters more than the timing",
+        "कोई आने वाली दशा विवाह के ग्रहों को प्रबलता से नहीं जोड़ती, अतः समय से अधिक सही रिश्ता महत्वपूर्ण है"
+      ],
+      "do": [
+        "judge each proposal on its merits and match charts carefully",
+        "हर रिश्ते को उसके गुणों पर परखें और कुण्डली मिलान ध्यान से करें"
+      ]
+    },
+    "window@engaged": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that most supports married life in its early years runs from {w1}",
+        "दाम्पत्य जीवन के शुरुआती वर्षों के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "fix the wedding date itself with a muhurat, and plan the first home together",
+        "विवाह की तिथि मुहूर्त से तय करें, और पहले घर की योजना साथ मिलकर बनाएँ"
+      ]
+    },
+    "none@engaged": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period stands out for married life, so the habits you build in the first years matter most",
+        "कोई आने वाली दशा दाम्पत्य जीवन के लिए विशेष नहीं है, अतः पहले वर्षों में बनी आदतें सबसे महत्वपूर्ण हैं"
+      ],
+      "do": [
+        "fix the wedding date with a muhurat and keep talking openly about money and family",
+        "विवाह की तिथि मुहूर्त से तय करें और धन व परिवार पर खुलकर बात करते रहें"
+      ]
+    },
+    "window@separated": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period from {w1} supports calm talks and a settled decision, whether that is coming back together or moving on in peace",
+        "{w1} की अवधि शान्त बातचीत और स्पष्ट निर्णय के अनुकूल है, चाहे वह फिर साथ आना हो या शान्ति से आगे बढ़ना"
+      ],
+      "do": [
+        "talk with the help of an elder or a counsellor you both trust, and avoid deciding in anger",
+        "दोनों के विश्वसनीय किसी बड़े या परामर्शदाता की सहायता से बात करें, और क्रोध में निर्णय न लें"
+      ]
+    },
+    "none@separated": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period stands out for this, so the outcome rests on calm talks rather than on timing",
+        "आने वाली कोई दशा इसके लिए विशेष नहीं है, अतः परिणाम समय से अधिक शान्त बातचीत पर निर्भर है"
+      ],
+      "do": [
+        "take advice from someone you both trust and give the decision time",
+        "दोनों के विश्वसनीय व्यक्ति की सलाह लें और निर्णय को समय दें"
+      ]
     }
   },
   "marriage.pace": {
@@ -227,6 +302,66 @@
         "give the closest relationships time and gentle attention",
         "सबसे निकट सम्बन्धों को समय और कोमल ध्यान दें"
       ]
+    },
+    "care@harmony": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "married life asks for patience and effort in your chart",
+        "आपकी कुण्डली में दाम्पत्य जीवन धैर्य और प्रयास माँगता है"
+      ],
+      "do": [
+        "make time for a calm talk every week, and seek a counsellor early if a quarrel repeats",
+        "हर सप्ताह शान्त बातचीत का समय रखें, और कोई झगड़ा बार-बार हो तो जल्दी परामर्श लें"
+      ]
+    },
+    "mixed@harmony": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "married life shows mixed indications, good in parts and testing in parts",
+        "दाम्पत्य जीवन में मिश्रित संकेत हैं, कुछ भाग अच्छे और कुछ परीक्षा वाले"
+      ],
+      "do": [
+        "talk through money and family duties early, before they become arguments",
+        "धन और पारिवारिक दायित्वों पर समय रहते बात करें, इससे पहले कि वे विवाद बनें"
+      ]
+    },
+    "care@separated": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the marriage asks for patience and effort in your chart, which is never a fixed outcome",
+        "आपकी कुण्डली में विवाह धैर्य और प्रयास माँगता है, जो कभी तय परिणाम नहीं"
+      ],
+      "do": [
+        "keep the talks calm and respectful, whatever you decide",
+        "जो भी निर्णय हो, बातचीत शान्त और सम्मानपूर्ण रखें"
+      ]
+    },
+    "mixed@separated": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the marriage shows mixed indications, good in parts and testing in parts",
+        "विवाह में मिश्रित संकेत हैं, कुछ भाग अच्छे और कुछ परीक्षा वाले"
+      ],
+      "do": [
+        "name the one or two issues that matter most and talk about those first",
+        "सबसे महत्वपूर्ण एक-दो विषय पहचानें और पहले उन्हीं पर बात करें"
+      ]
+    },
+    "good+@separated": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 7th house shows {label} for the marriage, so a calm way through is open",
+        "आपका सप्तम भाव विवाह के लिए {label} दिखाता है, अतः शान्त रास्ता खुला है"
+      ],
+      "do": [
+        "give the talks time and keep elders informed",
+        "बातचीत को समय दें और बड़ों को जानकारी में रखें"
+      ]
     }
   },
   "marriage.partner": {
@@ -248,6 +383,78 @@
       "do": [
         "read this as a tendency, and let the person you meet speak for themselves",
         "इसे प्रवृत्ति मानें, और जिनसे मिलें उन्हें स्वयं अपनी पहचान बताने दें"
+      ],
+      "do_60": [
+        "read this as a description of the people you are closest to, never as a rule",
+        "इसे अपने सबसे निकट लोगों के स्वभाव का संकेत मानें, कभी नियम नहीं"
+      ]
+    },
+    "any@harmony": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, the 7th house in {sign} describes a partner who is {nature}",
+        "परम्परा में {sign} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {nature} हों"
+      ],
+      "why": [
+        "it is the sign on your 7th house, {sign}, and any planet in it that colour the partner's nature",
+        "आपके सप्तम भाव की राशि, {sign}, और उसमें बैठे ग्रह ही जीवनसाथी के स्वभाव को रंग देते हैं"
+      ],
+      "life": [
+        "day to day, such a partner responds best to respect for their own way of doing things, and {lord}, ruling your 7th house from your {lord_house}, adds its own colour",
+        "रोज़मर्रा में ऐसा जीवनसाथी अपने तरीके के सम्मान से सबसे अच्छा जुड़ता है, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} भी अपना रंग जोड़ते हैं"
+      ],
+      "do": [
+        "read it as a tendency; your partner is their own person",
+        "इसे केवल प्रवृत्ति समझें; आपके जीवनसाथी अपने आप में एक व्यक्ति हैं"
+      ],
+      "do_60": [
+        "read this as a description of the people you are closest to, never as a rule",
+        "इसे अपने सबसे निकट लोगों के स्वभाव का संकेत मानें, कभी नियम नहीं"
+      ]
+    },
+    "any@separated": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, the 7th house in {sign} describes a partner who is {nature}",
+        "परम्परा में {sign} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {nature} हों"
+      ],
+      "why": [
+        "it is the sign on your 7th house, {sign}, and any planet in it that colour the partner's nature",
+        "आपके सप्तम भाव की राशि, {sign}, और उसमें बैठे ग्रह ही जीवनसाथी के स्वभाव को रंग देते हैं"
+      ],
+      "life": [
+        "day to day, such a partner responds best to respect for their own way of doing things, and {lord}, ruling your 7th house from your {lord_house}, adds its own colour",
+        "रोज़मर्रा में ऐसा जीवनसाथी अपने तरीके के सम्मान से सबसे अच्छा जुड़ता है, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} भी अपना रंग जोड़ते हैं"
+      ],
+      "do": [
+        "read it as a tendency; your partner is their own person",
+        "इसे केवल प्रवृत्ति समझें; आपके जीवनसाथी अपने आप में एक व्यक्ति हैं"
+      ],
+      "do_60": [
+        "read this as a description of the people you are closest to, never as a rule",
+        "इसे अपने सबसे निकट लोगों के स्वभाव का संकेत मानें, कभी नियम नहीं"
+      ]
+    },
+    "any@engaged": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "by tradition, the 7th house in {sign} describes a partner who is {nature}",
+        "परम्परा में {sign} राशि का सप्तम भाव ऐसे जीवनसाथी का संकेत देता है जो {nature} हों"
+      ],
+      "why": [
+        "it is the sign on your 7th house, {sign}, and any planet in it that colour the partner's nature",
+        "आपके सप्तम भाव की राशि, {sign}, और उसमें बैठे ग्रह ही जीवनसाथी के स्वभाव को रंग देते हैं"
+      ],
+      "life": [
+        "day to day, such a partner responds best to respect for their own way of doing things, and {lord}, ruling your 7th house from your {lord_house}, adds its own colour",
+        "रोज़मर्रा में ऐसा जीवनसाथी अपने तरीके के सम्मान से सबसे अच्छा जुड़ता है, और {lord_house} में बैठे आपके सप्तम भाव के स्वामी {lord} भी अपना रंग जोड़ते हैं"
+      ],
+      "do": [
+        "read it as a tendency; your partner is their own person",
+        "इसे केवल प्रवृत्ति समझें; आपके जीवनसाथी अपने आप में एक व्यक्ति हैं"
       ],
       "do_60": [
         "read this as a description of the people you are closest to, never as a rule",
@@ -369,6 +576,198 @@
         "The dosha comes from where Mars falls ({mangal_from}), so matching with the partner's chart matters",
         "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), अतः जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
       ]
+    },
+    "none@harmony": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is not present in your chart",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, आपकी कुण्डली में नहीं है"
+      ],
+      "do": [
+        "nothing needs doing here",
+        "इसमें कुछ करने की आवश्यकता नहीं"
+      ],
+      "why": [
+        "Mars, in your {mars_house}, sits in none of the houses the rule checks",
+        "आपके {mars_house} में बैठे मंगल नियम द्वारा जाँचे जाने वाले किसी भाव में नहीं हैं"
+      ]
+    },
+    "cancelled@harmony": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present but cancelled by a classical exception",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है पर शास्त्रीय अपवाद (परिहार) से भंग है"
+      ],
+      "do": [
+        "nothing needs correcting; a cancelled dosha needs no remedy",
+        "कुछ सुधारने की आवश्यकता नहीं; भंग दोष को उपाय की आवश्यकता नहीं"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and it is cancelled, so it needs no special worry",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और यह भंग है, अतः इसकी विशेष चिन्ता की आवश्यकता नहीं"
+      ]
+    },
+    "low@harmony": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present only in a reduced form",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, केवल न्यून रूप में है"
+      ],
+      "do": [
+        "if you wish, the traditional care is a simple Hanuman puja on Tuesdays",
+        "चाहें तो पारम्परिक उपाय मंगलवार को साधारण हनुमान पूजा है"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and only in a reduced form, so it matters less than a full one",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और केवल न्यून रूप में, अतः यह पूर्ण दोष से कम महत्वपूर्ण है"
+      ]
+    },
+    "present@harmony": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है"
+      ],
+      "do": [
+        "keep anger out of quarrels; the traditional remedy is in the remedies chapter",
+        "झगड़ों में क्रोध से बचें; पारम्परिक उपाय उपाय-अध्याय में है"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), so matching with the partner's chart matters",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), अतः जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
+      ]
+    },
+    "none@separated": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is not present in your chart",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, आपकी कुण्डली में नहीं है"
+      ],
+      "do": [
+        "nothing needs doing here",
+        "इसमें कुछ करने की आवश्यकता नहीं"
+      ],
+      "why": [
+        "Mars, in your {mars_house}, sits in none of the houses the rule checks",
+        "आपके {mars_house} में बैठे मंगल नियम द्वारा जाँचे जाने वाले किसी भाव में नहीं हैं"
+      ]
+    },
+    "cancelled@separated": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present but cancelled by a classical exception",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है पर शास्त्रीय अपवाद (परिहार) से भंग है"
+      ],
+      "do": [
+        "nothing needs correcting; a cancelled dosha needs no remedy",
+        "कुछ सुधारने की आवश्यकता नहीं; भंग दोष को उपाय की आवश्यकता नहीं"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and it is cancelled, so it needs no special worry",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और यह भंग है, अतः इसकी विशेष चिन्ता की आवश्यकता नहीं"
+      ]
+    },
+    "low@separated": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present only in a reduced form",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, केवल न्यून रूप में है"
+      ],
+      "do": [
+        "if you wish, the traditional care is a simple Hanuman puja on Tuesdays",
+        "चाहें तो पारम्परिक उपाय मंगलवार को साधारण हनुमान पूजा है"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and only in a reduced form, so it matters less than a full one",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और केवल न्यून रूप में, अतः यह पूर्ण दोष से कम महत्वपूर्ण है"
+      ]
+    },
+    "present@separated": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है"
+      ],
+      "do": [
+        "keep anger out of quarrels; the traditional remedy is in the remedies chapter",
+        "झगड़ों में क्रोध से बचें; पारम्परिक उपाय उपाय-अध्याय में है"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), so matching with the partner's chart matters",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), अतः जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
+      ]
+    },
+    "none@engaged": {
+      "f": "no",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is not present in your chart",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, आपकी कुण्डली में नहीं है"
+      ],
+      "do": [
+        "nothing to match for Mars; still match both charts in Kundali Milan before the wedding",
+        "मंगल के लिए कुछ मिलाना नहीं; फिर भी विवाह से पहले कुण्डली मिलान करें"
+      ],
+      "why": [
+        "Mars, in your {mars_house}, sits in none of the houses the rule checks",
+        "आपके {mars_house} में बैठे मंगल नियम द्वारा जाँचे जाने वाले किसी भाव में नहीं हैं"
+      ]
+    },
+    "cancelled@engaged": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present but cancelled by a classical exception",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है पर शास्त्रीय अपवाद (परिहार) से भंग है"
+      ],
+      "do": [
+        "mention the cancellation when the two charts are matched",
+        "दोनों कुण्डलियों के मिलान में भंग होने का उल्लेख करें"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and it is cancelled, so it needs no special worry",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और यह भंग है, अतः इसकी विशेष चिन्ता की आवश्यकता नहीं"
+      ]
+    },
+    "low@engaged": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present only in a reduced form",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, केवल न्यून रूप में है"
+      ],
+      "do": [
+        "match it with your partner's chart in Kundali Milan before the wedding",
+        "विवाह से पहले कुण्डली मिलान में जीवनसाथी की कुण्डली से मिलाएँ"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), and only in a reduced form, so it matters less than a full one",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), और केवल न्यून रूप में, अतः यह पूर्ण दोष से कम महत्वपूर्ण है"
+      ]
+    },
+    "present@engaged": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "Mangal Dosha, Mars placed where it can heat up married life, is present",
+        "मंगल दोष, यानी मंगल का दाम्पत्य में गर्मी लाने वाली जगह होना, है"
+      ],
+      "do": [
+        "match it with your partner's chart in Kundali Milan before the wedding",
+        "विवाह से पहले कुण्डली मिलान में जीवनसाथी की कुण्डली से मिलाएँ"
+      ],
+      "why": [
+        "The dosha comes from where Mars falls ({mangal_from}), so matching with the partner's chart matters",
+        "यह दोष मंगल की स्थिति से बनता है ({mangal_from}), अतः जीवनसाथी की कुण्डली से मिलान महत्वपूर्ण है"
+      ]
     }
   },
   "career.fields": {
@@ -447,6 +846,106 @@
       "do": [
         "grow your skills a little every year",
         "हर वर्ष अपने कौशल थोड़े बढ़ाते रहें"
+      ]
+    },
+    "window@exam_prep": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports selection in a government exam or job runs from {w1}",
+        "सरकारी परीक्षा या नौकरी में चयन के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "plan your main attempts for that stretch and prepare a year ahead",
+        "अपने मुख्य प्रयास उस समय के लिए रखें और एक वर्ष पहले से तैयारी करें"
+      ]
+    },
+    "none@exam_prep": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the career planets strongly, so steady preparation counts most",
+        "कोई आने वाली दशा करियर के ग्रहों को प्रबलता से नहीं जोड़ती, अतः निरन्तर तैयारी सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "keep a fixed daily study plan and attempt every eligible exam",
+        "रोज़ की पढ़ाई की निश्चित योजना रखें और हर योग्य परीक्षा दें"
+      ]
+    },
+    "window@own_business": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports growing your work or business runs from {w1}",
+        "आपके काम या व्यवसाय को बढ़ाने के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "plan any expansion, new product or new market for that stretch",
+        "किसी भी विस्तार, नए उत्पाद या नए बाज़ार की योजना उस समय के लिए रखें"
+      ]
+    },
+    "none@own_business": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of work strongly, so steady management counts most",
+        "कोई आने वाली दशा काम के ग्रहों को प्रबलता से नहीं जोड़ती, अतः निरन्तर प्रबन्धन सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "grow step by step and keep a cash reserve",
+        "धीरे-धीरे बढ़ें और नकद भण्डार रखें"
+      ]
+    },
+    "window@farming": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports your farm work and the income from it runs from {w1}",
+        "खेती और उससे होने वाली आय के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "plan new land, equipment or crops for that stretch",
+        "नई ज़मीन, उपकरण या फसल की योजना उस समय के लिए रखें"
+      ]
+    },
+    "none@farming": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of work strongly, so careful planning of each season counts most",
+        "कोई आने वाली दशा काम के ग्रहों को प्रबलता से नहीं जोड़ती, अतः हर मौसम की सावधान योजना सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "keep some savings aside for a weak season",
+        "कमज़ोर मौसम के लिए कुछ बचत अलग रखें"
+      ]
+    },
+    "window@homemaker": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports learning a new skill, starting your own work or returning to work runs from {w1}",
+        "नया कौशल सीखने, अपना काम शुरू करने या फिर से काम पर लौटने के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "start with a small course or a small home-based venture in that stretch",
+        "उस समय किसी छोटे पाठ्यक्रम या घर से चलने वाले छोटे काम से शुरुआत करें"
+      ]
+    },
+    "none@homemaker": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of work strongly, so begin whenever you feel ready",
+        "कोई आने वाली दशा काम के ग्रहों को प्रबलता से नहीं जोड़ती, अतः जब तैयार हों तब शुरू करें"
+      ],
+      "do": [
+        "build one skill a little every year",
+        "हर वर्ष एक कौशल थोड़ा बढ़ाएँ"
       ]
     }
   },
@@ -720,6 +1219,54 @@
       "do": [
         "keep risk small and decide after a trial year",
         "जोखिम कम रखें और एक वर्ष के परीक्षण के बाद निर्णय लें"
+      ]
+    },
+    "both@owner": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your chart supports business, and also the steady habits of a job, so a stable, well-run business suits you",
+        "आपकी कुण्डली व्यवसाय और नौकरी जैसी स्थिर आदतों, दोनों का साथ देती है, अतः स्थिर और सुव्यवस्थित व्यवसाय आपके अनुकूल है"
+      ],
+      "do": [
+        "keep business and home accounts separate, with a six-month reserve",
+        "व्यवसाय और घर का हिसाब अलग रखें, और छह महीने का भण्डार रखें"
+      ]
+    },
+    "own@owner": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "business suits you better than a job, so the path you are on fits your chart",
+        "नौकरी से अधिक व्यवसाय आपके अनुकूल है, अतः आपका चुना मार्ग कुण्डली से मेल खाता है"
+      ],
+      "do": [
+        "grow step by step and keep a reserve for six months",
+        "धीरे-धीरे बढ़ें और छह महीने का भण्डार रखें"
+      ]
+    },
+    "job@owner": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your chart favours steady, regular income more than risk, so a stable business with regular customers suits you best",
+        "आपकी कुण्डली जोखिम से अधिक स्थिर, नियमित आय के अनुकूल है, अतः नियमित ग्राहकों वाला स्थिर व्यवसाय आपके लिए सबसे उपयुक्त है"
+      ],
+      "do": [
+        "avoid large borrowed bets, and let a reliable partner handle the risky side",
+        "बड़े उधार वाले जोखिम से बचें, और जोखिम वाला भाग किसी विश्वसनीय साझेदार को सँभालने दें"
+      ]
+    },
+    "neither_clear@owner": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "business and a job are evenly matched in your chart, so how you run the business decides more than the chart",
+        "आपकी कुण्डली में व्यवसाय और नौकरी बराबर हैं, अतः कुण्डली से अधिक यह मायने रखता है कि आप व्यवसाय कैसे चलाते हैं"
+      ],
+      "do": [
+        "keep risk small and review the business once a year",
+        "जोखिम कम रखें और वर्ष में एक बार व्यवसाय की समीक्षा करें"
       ]
     }
   },
@@ -1534,8 +2081,8 @@
       "f": "plain",
       "pol": "+",
       "a": [
-        "your 5th house and Jupiter show {label} for your children and the younger family",
-        "आपका पंचम भाव और गुरु आपकी सन्तान और परिवार की नई पीढ़ी के लिए {label} दिखाते हैं"
+        "your 5th house and Jupiter show {label} for your bond with the younger generation in your family",
+        "आपका पंचम भाव और गुरु परिवार की नई पीढ़ी से आपके सम्बन्ध के लिए {label} दिखाते हैं"
       ],
       "do": [
         "share your experience with them when they ask for it",
@@ -1546,8 +2093,8 @@
       "f": "plain",
       "pol": "-",
       "a": [
-        "matters around your children and the younger family show mixed indications",
-        "आपकी सन्तान और परिवार की नई पीढ़ी से जुड़े विषयों में मिश्रित संकेत हैं"
+        "your bond with the younger generation in your family shows mixed indications",
+        "परिवार की नई पीढ़ी से आपके सम्बन्ध में मिश्रित संकेत हैं"
       ],
       "do": [
         "stay close and patient, and let them come to you with their plans",
@@ -1558,12 +2105,84 @@
       "f": "plain",
       "pol": "-",
       "a": [
-        "ties with your children and the younger family ask for patience and gentle effort",
-        "आपकी सन्तान और परिवार की नई पीढ़ी से सम्बन्ध धैर्य और कोमल प्रयास माँगते हैं"
+        "your bond with the younger generation in your family asks for patience and gentle effort",
+        "परिवार की नई पीढ़ी से आपका सम्बन्ध धैर्य और कोमल प्रयास माँगता है"
       ],
       "do": [
         "keep in touch regularly and give support without pressure",
         "नियमित सम्पर्क रखें और बिना दबाव के सहारा दें"
+      ]
+    },
+    "good+@after_marriage": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for children",
+        "आपका पंचम भाव और गुरु सन्तान के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "keep your own health in good order for the years ahead",
+        "आने वाले वर्षों के लिए अपना स्वास्थ्य अच्छा रखें"
+      ]
+    },
+    "mixed@after_marriage": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children show mixed indications, which is never a fixed outcome",
+        "सन्तान से जुड़े विषयों में मिश्रित संकेत हैं, जो कभी तय परिणाम नहीं"
+      ],
+      "do": [
+        "keep your own health in good order and, for any health question, see a doctor early",
+        "अपना स्वास्थ्य अच्छा रखें और किसी स्वास्थ्य प्रश्न पर जल्दी चिकित्सक से मिलें"
+      ]
+    },
+    "care@after_marriage": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children ask for patience and effort, which is never a fixed outcome",
+        "सन्तान से जुड़े विषय धैर्य और प्रयास माँगते हैं, जो कभी तय परिणाम नहीं"
+      ],
+      "do": [
+        "plan calmly and take good medical guidance when the time comes",
+        "शान्ति से योजना बनाएँ और समय आने पर अच्छी चिकित्सकीय सलाह लें"
+      ]
+    },
+    "good+@after_remarriage": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "your 5th house and Jupiter show {label} for children",
+        "आपका पंचम भाव और गुरु सन्तान के लिए {label} दिखाते हैं"
+      ],
+      "do": [
+        "keep your own health in good order for the years ahead",
+        "आने वाले वर्षों के लिए अपना स्वास्थ्य अच्छा रखें"
+      ]
+    },
+    "mixed@after_remarriage": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children show mixed indications, which is never a fixed outcome",
+        "सन्तान से जुड़े विषयों में मिश्रित संकेत हैं, जो कभी तय परिणाम नहीं"
+      ],
+      "do": [
+        "keep your own health in good order and, for any health question, see a doctor early",
+        "अपना स्वास्थ्य अच्छा रखें और किसी स्वास्थ्य प्रश्न पर जल्दी चिकित्सक से मिलें"
+      ]
+    },
+    "care@after_remarriage": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "matters around children ask for patience and effort, which is never a fixed outcome",
+        "सन्तान से जुड़े विषय धैर्य और प्रयास माँगते हैं, जो कभी तय परिणाम नहीं"
+      ],
+      "do": [
+        "plan calmly and take good medical guidance when the time comes",
+        "शान्ति से योजना बनाएँ और समय आने पर अच्छी चिकित्सकीय सलाह लें"
       ]
     }
   },
@@ -1704,6 +2323,56 @@
       "do": [
         "keep family visits and calls regular",
         "परिवार से मिलना और बातचीत नियमित रखें"
+      ]
+    },
+    "window@after_marriage": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "after marriage, the favourable period for children runs from {w1}",
+        "विवाह के बाद सन्तान के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan health check-ups for both partners after the wedding",
+        "विवाह के बाद दोनों जीवनसाथियों की स्वास्थ्य जाँच की योजना रखें"
+      ]
+    },
+    "none@after_marriage": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so after marriage, plan when you both feel ready",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः विवाह के बाद जब दोनों तैयार हों तब योजना बनाएँ"
+      ],
+      "do": [
+        "keep your own health in good order",
+        "अपना स्वास्थ्य अच्छा बनाए रखें"
+      ]
+    },
+    "window@after_remarriage": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "if you marry again, the favourable period for children runs from {w1}",
+        "यदि पुनः विवाह हो, तो सन्तान के लिए अनुकूल अवधि {w1} है"
+      ],
+      "do": [
+        "plan health check-ups for both partners when the time comes",
+        "समय आने पर दोनों जीवनसाथियों की स्वास्थ्य जाँच की योजना रखें"
+      ]
+    },
+    "none@after_remarriage": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of children strongly, so plan when you feel ready",
+        "कोई आने वाली दशा सन्तान के ग्रहों को प्रबलता से नहीं जोड़ती, अतः तैयार होने पर योजना बनाएँ"
+      ],
+      "do": [
+        "keep your own health in good order",
+        "अपना स्वास्थ्य अच्छा बनाए रखें"
       ]
     }
   },
@@ -2111,6 +2780,30 @@
         "plan trips at an easy pace, with your papers and medicines ready",
         "यात्राएँ आराम की गति से रखें, कागज़ और दवाइयाँ तैयार रखें"
       ]
+    },
+    "yes@abroad": {
+      "f": "yes",
+      "pol": "+",
+      "a": [
+        "the chart supports living and working away from your birthplace",
+        "कुण्डली जन्मस्थान से दूर रहने और काम करने का साथ देती है"
+      ],
+      "do": [
+        "keep your papers and residency status in order",
+        "अपने कागज़ात और निवास-स्थिति व्यवस्थित रखें"
+      ]
+    },
+    "no@abroad": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the chart keeps strong ties with your homeland",
+        "कुण्डली मातृभूमि से गहरे सम्बन्ध रखती है"
+      ],
+      "do": [
+        "visit home and keep close family ties",
+        "घर आते-जाते रहें और परिवार से निकट सम्बन्ध रखें"
+      ]
     }
   },
   "foreign.work": {
@@ -2230,6 +2923,54 @@
       "do_60": [
         "for long stays abroad, keep visas, medical cover and family contacts in order",
         "विदेश में लम्बे प्रवास के लिए वीज़ा, स्वास्थ्य बीमा और पारिवारिक सम्पर्क व्यवस्थित रखें"
+      ]
+    },
+    "settlement@abroad": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to a long stay or settling where you are",
+        "कुण्डली जहाँ आप हैं वहीं लम्बे निवास या बसने की ओर झुकती है"
+      ],
+      "do": [
+        "plan residency or citizenship paperwork early",
+        "निवास या नागरिकता के कागज़ात की योजना जल्दी बनाएँ"
+      ]
+    },
+    "work@abroad": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart leans to a long stay where you are, through your work",
+        "कुण्डली अपने काम के माध्यम से वहीं लम्बे निवास की ओर झुकती है"
+      ],
+      "do": [
+        "keep a base at home as well",
+        "घर पर भी एक आधार बनाए रखें"
+      ]
+    },
+    "travel@abroad": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the chart leans to returning to your home country in time, or keeping a home base there",
+        "कुण्डली समय के साथ स्वदेश लौटने, या वहाँ घर बनाए रखने की ओर झुकती है"
+      ],
+      "do": [
+        "keep property and ties at home in good order",
+        "घर पर सम्पत्ति और सम्बन्ध व्यवस्थित रखें"
+      ]
+    },
+    "none@abroad": {
+      "f": "plain",
+      "pol": "0",
+      "a": [
+        "the chart leans to returning to your home country in time, or keeping a home base there",
+        "कुण्डली समय के साथ स्वदेश लौटने, या वहाँ घर बनाए रखने की ओर झुकती है"
+      ],
+      "do": [
+        "keep property and ties at home in good order",
+        "घर पर सम्पत्ति और सम्बन्ध व्यवस्थित रखें"
       ]
     }
   },
@@ -2677,6 +3418,19 @@
         "move only when the new offer is clearly better",
         "केवल तब बदलें जब नया प्रस्ताव स्पष्ट रूप से बेहतर हो"
       ]
+    },
+    "same": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the same stretch as your next career step, {w1}, is also the one that best supports a new job or a change",
+        "आपके करियर के अगले कदम वाली अवधि, {w1}, ही नई नौकरी या बदलाव के लिए भी सबसे सहायक है"
+      ],
+      "do": [
+        "use it for one well-planned move rather than two hurried ones",
+        "उसमें दो जल्दबाज़ी वाले बदलावों के बजाय एक सोचा-समझा कदम उठाएँ"
+      ]
     }
   },
   "career.exams": {
@@ -2702,6 +3456,352 @@
       "do": [
         "prepare steadily and attempt when you are ready",
         "निरन्तर तैयारी करें और तैयार होने पर प्रयास करें"
+      ]
+    }
+  },
+  "property.when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports buying property runs from {w1}",
+        "सम्पत्ति खरीदने के लिए सबसे सहायक अवधि {w1} है"
+      ],
+      "do": [
+        "check the papers and arrange the loan a few months before",
+        "कुछ महीने पहले कागज़ जाँचें और ऋण की व्यवस्था करें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period links the planets of property strongly, so buy when the price and the papers are right",
+        "कोई आने वाली दशा सम्पत्ति के ग्रहों को प्रबलता से नहीं जोड़ती, अतः तब खरीदें जब मूल्य और कागज़ सही हों"
+      ],
+      "do": [
+        "save steadily for the down payment",
+        "अग्रिम भुगतान के लिए नियमित बचत करें"
+      ]
+    }
+  },
+  "wealth.when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "your finances improve most from {w1}",
+        "आपकी आर्थिक स्थिति सबसे अधिक {w1} में सुधरती है"
+      ],
+      "do": [
+        "in that stretch, clear old debts first and save a fixed share of income",
+        "उस समय पहले पुराने कर्ज़ चुकाएँ और आय का एक निश्चित भाग बचाएँ"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming dasha period stands out for money, so steady saving matters most",
+        "धन के लिए कोई आने वाली दशा विशेष नहीं, अतः निरन्तर बचत सबसे महत्वपूर्ण है"
+      ],
+      "do": [
+        "save a fixed share of every income",
+        "हर आय का एक निश्चित भाग बचाएँ"
+      ]
+    }
+  },
+  "rivals.case_when": {
+    "window": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period that best supports a favourable turn in the matter runs from {w1}, though no chart can foretell a court's decision",
+        "मामले में अनुकूल मोड़ के लिए सबसे सहायक अवधि {w1} है, यद्यपि कोई कुण्डली न्यायालय के निर्णय का पूर्वानुमान नहीं कर सकती"
+      ],
+      "do": [
+        "keep your papers ready for that stretch and decide every step with your lawyer",
+        "उस समय के लिए अपने कागज़ तैयार रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for the matter, so steady preparation counts more than timing",
+        "कोई आने वाली अवधि इस मामले के लिए विशेष नहीं, अतः समय से अधिक निरन्तर तैयारी महत्वपूर्ण है"
+      ],
+      "do": [
+        "keep every paper and date in order and decide every step with your lawyer",
+        "हर कागज़ और तारीख व्यवस्थित रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "close": {
+      "f": "plain",
+      "pol": "L",
+      "when": true,
+      "a": [
+        "the period most supportive for bringing the matter to a close, through a settlement, a compromise or a decision, runs from {w1}, though no chart can foretell what a court will decide",
+        "समझौते, सुलह या निर्णय से मामले को समाप्ति तक लाने के लिए सबसे सहायक अवधि {w1} है, यद्यपि कोई कुण्डली यह नहीं बता सकती कि न्यायालय क्या तय करेगा"
+      ],
+      "do": [
+        "use that stretch to push for a resolution, and ask your lawyer about mediation, a compromise or an early hearing during that time",
+        "उस समय में समाधान के लिए ज़ोर दें, और अपने वकील से उसी दौरान मध्यस्थता, सुलह या जल्दी सुनवाई के बारे में पूछें"
+      ]
+    },
+    "close_none": {
+      "f": "plain",
+      "pol": "L",
+      "a": [
+        "no coming period stands out for closing the matter, so it is likely to move at the court's own pace and steady preparation counts more than timing",
+        "मामले के निपटारे के लिए कोई आने वाली अवधि विशेष नहीं, अतः यह न्यायालय की अपनी गति से चलने की सम्भावना है और समय से अधिक निरन्तर तैयारी महत्वपूर्ण है"
+      ],
+      "do": [
+        "keep every paper and date in order, and ask your lawyer whether mediation or a compromise could shorten it",
+        "हर कागज़ और तारीख व्यवस्थित रखें, और अपने वकील से पूछें कि क्या मध्यस्थता या सुलह से यह छोटा हो सकता है"
+      ]
+    }
+  },
+  "rivals.settle": {
+    "fight": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the chart gives you strength against opponents, so pursuing the matter with good preparation is supported",
+        "कुण्डली विरोधियों पर बल देती है, अतः अच्छी तैयारी से मामला आगे बढ़ाना अनुकूल है"
+      ],
+      "do": [
+        "stay calm and factual in every hearing and decide every step with your lawyer",
+        "हर सुनवाई में शान्त और तथ्यपरक रहें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "settle": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "agreements are better supported than a long fight, so a fair settlement is the stronger road",
+        "लम्बे संघर्ष से अधिक समझौते को सहारा है, अतः उचित समझौता बेहतर मार्ग है"
+      ],
+      "do": [
+        "keep the door to talks open, through a mediator if needed, and decide every step with your lawyer",
+        "आवश्यक हो तो मध्यस्थ के माध्यम से बातचीत का रास्ता खुला रखें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "both": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "you are in a position of strength, which also makes a fair settlement possible on good terms",
+        "आप शक्ति की स्थिति में हैं, जिससे अच्छी शर्तों पर उचित समझौता भी सम्भव है"
+      ],
+      "do": [
+        "use that strength to settle well rather than to prolong the fight, and decide every step with your lawyer",
+        "उस शक्ति का उपयोग लड़ाई लम्बी करने के बजाय अच्छा समझौता करने में करें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "careful": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "neither a fight nor an agreement is strongly supported, so keep the matter small and try mediation through elders first",
+        "न संघर्ष और न समझौता प्रबल रूप से समर्थित है, अतः मामले को छोटा रखें और पहले बड़ों के माध्यम से मध्यस्थता का प्रयास करें"
+      ],
+      "do": [
+        "avoid new fronts or harsh words, and decide every step with your lawyer",
+        "नए मोर्चे या कठोर शब्दों से बचें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    }
+  },
+  "rivals.case_area.property": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the area of {case_area} shows {label} in your chart, which favours a fair outcome with steady effort",
+        "आपकी कुण्डली में {case_area} के क्षेत्र में {label} है, जो निरन्तर प्रयास से उचित परिणाम के अनुकूल है"
+      ],
+      "do": [
+        "keep your records complete and decide every step with your lawyer",
+        "अपने अभिलेख पूरे रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} shows {label}, so expect some delay and keep every paper in order",
+        "{case_area} के क्षेत्र में {label} हैं, अतः कुछ विलम्ब की अपेक्षा रखें और हर कागज़ व्यवस्थित रखें"
+      ],
+      "do": [
+        "do not let a hearing pass without preparation, and decide every step with your lawyer",
+        "कोई भी सुनवाई बिना तैयारी के न जाने दें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} asks for patience and effort, so prefer a settlement where it is fair and avoid escalating",
+        "{case_area} का क्षेत्र धैर्य और प्रयास माँगता है, अतः जहाँ उचित हो समझौते को प्राथमिकता दें और विवाद बढ़ाने से बचें"
+      ],
+      "do": [
+        "keep things calm and decide every step with an experienced lawyer",
+        "माहौल शान्त रखें और हर कदम किसी अनुभवी वकील की सलाह से तय करें"
+      ]
+    }
+  },
+  "rivals.case_area.family": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the area of {case_area} shows {label} in your chart, which favours a fair outcome with steady effort",
+        "आपकी कुण्डली में {case_area} के क्षेत्र में {label} है, जो निरन्तर प्रयास से उचित परिणाम के अनुकूल है"
+      ],
+      "do": [
+        "keep your records complete and decide every step with your lawyer",
+        "अपने अभिलेख पूरे रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} shows {label}, so expect some delay and keep every paper in order",
+        "{case_area} के क्षेत्र में {label} हैं, अतः कुछ विलम्ब की अपेक्षा रखें और हर कागज़ व्यवस्थित रखें"
+      ],
+      "do": [
+        "do not let a hearing pass without preparation, and decide every step with your lawyer",
+        "कोई भी सुनवाई बिना तैयारी के न जाने दें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} asks for patience and effort, so prefer a settlement where it is fair and avoid escalating",
+        "{case_area} का क्षेत्र धैर्य और प्रयास माँगता है, अतः जहाँ उचित हो समझौते को प्राथमिकता दें और विवाद बढ़ाने से बचें"
+      ],
+      "do": [
+        "keep things calm and decide every step with an experienced lawyer",
+        "माहौल शान्त रखें और हर कदम किसी अनुभवी वकील की सलाह से तय करें"
+      ]
+    }
+  },
+  "rivals.case_area.money": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the area of {case_area} shows {label} in your chart, which favours a fair outcome with steady effort",
+        "आपकी कुण्डली में {case_area} के क्षेत्र में {label} है, जो निरन्तर प्रयास से उचित परिणाम के अनुकूल है"
+      ],
+      "do": [
+        "keep your records complete and decide every step with your lawyer",
+        "अपने अभिलेख पूरे रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} shows {label}, so expect some delay and keep every paper in order",
+        "{case_area} के क्षेत्र में {label} हैं, अतः कुछ विलम्ब की अपेक्षा रखें और हर कागज़ व्यवस्थित रखें"
+      ],
+      "do": [
+        "do not let a hearing pass without preparation, and decide every step with your lawyer",
+        "कोई भी सुनवाई बिना तैयारी के न जाने दें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} asks for patience and effort, so prefer a settlement where it is fair and avoid escalating",
+        "{case_area} का क्षेत्र धैर्य और प्रयास माँगता है, अतः जहाँ उचित हो समझौते को प्राथमिकता दें और विवाद बढ़ाने से बचें"
+      ],
+      "do": [
+        "keep things calm and decide every step with an experienced lawyer",
+        "माहौल शान्त रखें और हर कदम किसी अनुभवी वकील की सलाह से तय करें"
+      ]
+    }
+  },
+  "rivals.case_area.job": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the area of {case_area} shows {label} in your chart, which favours a fair outcome with steady effort",
+        "आपकी कुण्डली में {case_area} के क्षेत्र में {label} है, जो निरन्तर प्रयास से उचित परिणाम के अनुकूल है"
+      ],
+      "do": [
+        "keep your records complete and decide every step with your lawyer",
+        "अपने अभिलेख पूरे रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} shows {label}, so expect some delay and keep every paper in order",
+        "{case_area} के क्षेत्र में {label} हैं, अतः कुछ विलम्ब की अपेक्षा रखें और हर कागज़ व्यवस्थित रखें"
+      ],
+      "do": [
+        "do not let a hearing pass without preparation, and decide every step with your lawyer",
+        "कोई भी सुनवाई बिना तैयारी के न जाने दें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} asks for patience and effort, so prefer a settlement where it is fair and avoid escalating",
+        "{case_area} का क्षेत्र धैर्य और प्रयास माँगता है, अतः जहाँ उचित हो समझौते को प्राथमिकता दें और विवाद बढ़ाने से बचें"
+      ],
+      "do": [
+        "keep things calm and decide every step with an experienced lawyer",
+        "माहौल शान्त रखें और हर कदम किसी अनुभवी वकील की सलाह से तय करें"
+      ]
+    }
+  },
+  "rivals.case_area.other": {
+    "good+": {
+      "f": "plain",
+      "pol": "+",
+      "a": [
+        "the area of {case_area} shows {label} in your chart, which favours a fair outcome with steady effort",
+        "आपकी कुण्डली में {case_area} के क्षेत्र में {label} है, जो निरन्तर प्रयास से उचित परिणाम के अनुकूल है"
+      ],
+      "do": [
+        "keep your records complete and decide every step with your lawyer",
+        "अपने अभिलेख पूरे रखें और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "mixed": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} shows {label}, so expect some delay and keep every paper in order",
+        "{case_area} के क्षेत्र में {label} हैं, अतः कुछ विलम्ब की अपेक्षा रखें और हर कागज़ व्यवस्थित रखें"
+      ],
+      "do": [
+        "do not let a hearing pass without preparation, and decide every step with your lawyer",
+        "कोई भी सुनवाई बिना तैयारी के न जाने दें, और हर कदम अपने वकील की सलाह से तय करें"
+      ]
+    },
+    "care": {
+      "f": "plain",
+      "pol": "-",
+      "a": [
+        "the area of {case_area} asks for patience and effort, so prefer a settlement where it is fair and avoid escalating",
+        "{case_area} का क्षेत्र धैर्य और प्रयास माँगता है, अतः जहाँ उचित हो समझौते को प्राथमिकता दें और विवाद बढ़ाने से बचें"
+      ],
+      "do": [
+        "keep things calm and decide every step with an experienced lawyer",
+        "माहौल शान्त रखें और हर कदम किसी अनुभवी वकील की सलाह से तय करें"
       ]
     }
   }

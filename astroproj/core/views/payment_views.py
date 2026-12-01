@@ -95,7 +95,7 @@ def _checkout(request, product, kundali=None, params=None):
     ctx.update({"kundali": kundali, "params": params or {}})
     if kundali:
         ctx.update(Kundali.profile_form_context(request.POST if request.method == "POST" else
-                                               {f: getattr(kundali, f) for f in Kundali.PROFILE_FIELDS}))
+                                               {f: getattr(kundali, f) for f in Kundali.SAVE_FIELDS}))
     user = request.user if request.user.is_authenticated else None
     if request.method == "GET":
         ctx["form"] = {"name": (kundali.name if kundali else "") or (user.get_full_name() if user else ""),
@@ -118,7 +118,7 @@ def _checkout(request, product, kundali=None, params=None):
         return render(request, "payments/checkout.html", ctx, status=400)
     if kundali:                                   # optional profile: wording of the reading only
         kundali.set_profile(request.POST)
-        kundali.save(update_fields=list(Kundali.PROFILE_FIELDS))
+        kundali.save(update_fields=list(Kundali.SAVE_FIELDS))
     purchase = Purchase.objects.create(
         product=product, user=user, session_key=_session_key(request), kundali=kundali, params=params or {},
         language=form["lang"] if form["lang"] in ("en", "hi") else "en",

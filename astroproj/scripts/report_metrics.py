@@ -50,8 +50,8 @@ os.environ.setdefault("DJANGO_SETTINGS_MODULE", "astroproj.settings")
 
 # (topic, branch) -> sensible age range at the start of a window; None branch = any branch of that topic
 SENSIBLE = {
-    ("marriage", "first_marriage"): (18, 45), ("marriage", "first_marriage_if"): (18, 45),
-    ("marriage", "first_marriage_single"): (18, 70),
+    ("marriage", "first_marriage"): (21, 45), ("marriage", "first_marriage_if"): (21, 45),
+    ("marriage", "first_marriage_single"): (21, 70),
     ("children", "having"): (22, 42), ("children", "having_if"): (22, 42),
     ("education", "studies"): (0, 30),
     ("career", "job"): (18, 65), ("career", "first_job"): (18, 65), ("career", "job_search"): (18, 65),

@@ -4036,3 +4036,379 @@ msgstr "वैकल्पिक। इससे पठन को आपके �
 
 msgid "By"
 msgstr "लेखक:"
+
+msgid "A printed-book PDF of about 45 pages, made for your birth details. English or Hindi."
+msgstr "लगभग 45 पृष्ठों की पुस्तक जैसी PDF, आपके जन्म विवरण से बनी। हिन्दी या अंग्रेज़ी में।"
+
+msgid "A yoga's name is not a promise: how much it gives depends on the strength of its planets and the dasha running. Both are worked out for you in the report."
+msgstr "योग का नाम कोई वचन नहीं है: वह कितना फल देगा, यह उसके ग्रहों के बल और चल रही दशा पर निर्भर है। रिपोर्ट में ये दोनों आपके लिए निकाले गए हैं।"
+
+msgid "All divisional charts, D1 to D60"
+msgstr "सभी वर्ग कुण्डलियाँ, D1 से D60 तक"
+
+msgid "All your Sade Sati and Dhaiya periods over 100 years"
+msgstr "100 वर्षों में आपकी सभी साढ़े साती और ढैया"
+
+msgid "Antardasha running now"
+msgstr "अभी चल रही अन्तर्दशा"
+
+msgid "Birth Chart"
+msgstr "जन्म कुण्डली"
+
+msgid "Birth month"
+msgstr "जन्म मास"
+
+msgid "Counted from the Moon sign at birth. Sade Sati is Saturn's passage through the sign before the Moon, the Moon's own sign and the sign after it (about 7.5 years); Dhaiya is Saturn in the 4th or 8th sign from the Moon (about 2.5 years)."
+msgstr "जन्म की चन्द्र राशि से गिनी जाती है। साढ़े साती में शनि चन्द्र से पहली राशि, चन्द्र की राशि और उसके बाद की राशि से गुज़रता है (लगभग 7.5 वर्ष); ढैया में शनि चन्द्र से चौथी या आठवीं राशि में रहता है (लगभग 2.5 वर्ष)।"
+
+msgid "Every Mahadasha, Antardasha and Pratyantar dasha of your life with exact dates, and what each period is likely to bring for work, money, health and family."
+msgstr "आपके जीवन की हर महादशा, अन्तर्दशा और प्रत्यन्तर दशा सटीक तिथियों के साथ, और हर अवधि काम, धन, स्वास्थ्य और परिवार के लिए क्या ला सकती है।"
+
+msgid "Every period with its phases and dates, what each one is traditionally linked with, and a preparation plan for your stage of life: money, work, health, family and good deeds."
+msgstr "हर अवधि अपने चरणों और तिथियों के साथ, परम्परा में वह किससे जुड़ी मानी जाती है, और आपके जीवन के चरण के लिए तैयारी की योजना: धन, काम, स्वास्थ्य, परिवार और सत्कर्म।"
+
+msgid "Every yoga and dosha with its strength, timing and remedies"
+msgstr "हर योग और दोष उसके बल, समय और उपायों के साथ"
+
+msgid "For every yoga and dosha: the planets that form it, their strength, what it can mean for you, the Mahadasha and Antardasha when it is most active, and the remedies for each dosha (puja, mantra, daan and the right days)."
+msgstr "हर योग और दोष के लिए: उसे बनाने वाले ग्रह, उनका बल, आपके लिए उसका सम्भावित अर्थ, वह किस महादशा और अन्तर्दशा में सबसे सक्रिय है, और हर दोष के उपाय (पूजा, मन्त्र, दान और सही दिन)।"
+
+msgid "Full answers on marriage, career, money, health and studies, with timing"
+msgstr "विवाह, करियर, धन, स्वास्थ्य और पढ़ाई पर पूरे उत्तर, समय के साथ"
+
+msgid "Get the Complete Kundali Report"
+msgstr "सम्पूर्ण कुण्डली रिपोर्ट लें"
+
+msgid "Get the report"
+msgstr "रिपोर्ट लें"
+
+msgid "In the report"
+msgstr "रिपोर्ट में"
+
+msgid "Mahadasha running now"
+msgstr "अभी चल रही महादशा"
+
+msgid "Mahadasha, Antardasha and Pratyantar dasha with dates"
+msgstr "महादशा, अन्तर्दशा और प्रत्यन्तर दशा तिथियों के साथ"
+
+msgid "Navamsha (D9) for marriage, Dashamsha (D10) for career, Saptamsha (D7) for children and the rest, each read with your Lagna chart."
+msgstr "विवाह के लिए नवांश (D9), करियर के लिए दशमांश (D10), संतान के लिए सप्तांश (D7) और शेष सभी, हर एक आपकी लग्न कुण्डली के साथ पढ़ी गई।"
+
+msgid "Next"
+msgstr "अगली"
+
+msgid "Next Mahadasha"
+msgstr "अगली महादशा"
+
+msgid "Prepared for"
+msgstr "जातक"
+
+msgid "Read all the answers"
+msgstr "सभी उत्तर पढ़ें"
+
+msgid "Retrograde"
+msgstr "वक्री"
+
+msgid "Sade Sati and Dhaiya over 100 years, with a preparation plan"
+msgstr "100 वर्षों की साढ़े साती और ढैया, तैयारी की योजना के साथ"
+
+msgid "See a sample report"
+msgstr "नमूना रिपोर्ट देखें"
+
+msgid "Shani Sade Sati and Dhaiya"
+msgstr "शनि की साढ़े साती और ढैया"
+
+msgid "Short answers from your chart. The report gives the full answer to every question, the probable timing, the reasons and the remedies."
+msgstr "आपकी कुण्डली से संक्षिप्त उत्तर। रिपोर्ट में हर प्रश्न का पूरा उत्तर, सम्भावित समय, कारण और उपाय दिए गए हैं।"
+
+msgid "The reading of all twelve houses"
+msgstr "सभी बारह भावों का विश्लेषण"
+
+msgid "The reading of all twelve houses: their lords, the planets in them, the divisional chart check and the years when each one is most active."
+msgstr "सभी बारह भावों का विश्लेषण: उनके स्वामी, उनमें बैठे ग्रह, वर्ग कुण्डली से जाँच और वे वर्ष जब हर भाव सबसे सक्रिय रहता है।"
+
+msgid "Unlock in the full report"
+msgstr "पूरी रिपोर्ट में खोलें"
+
+msgid "What each house says about your life"
+msgstr "हर भाव आपके जीवन के बारे में क्या कहता है"
+
+msgid "Which planets form each yoga, how strong it is and when it acts"
+msgstr "हर योग किन ग्रहों से बनता है, कितना बलवान है और कब फल देता है"
+
+msgid "Your Complete Kundali Report"
+msgstr "आपकी सम्पूर्ण कुण्डली रिपोर्ट"
+
+msgid "Your full dasha timeline"
+msgstr "आपकी पूरी दशा समय-रेखा"
+
+msgid "Starts"
+msgstr "आरम्भ"
+
+msgid "%(n)s more divisional charts are in the report"
+msgstr "%(n)s और वर्ग कुण्डलियाँ रिपोर्ट में हैं"
+
+#: core/templates/kundali/detail.html
+msgid "Your Top 10 Answers"
+msgstr "आपके 10 प्रमुख उत्तर"
+
+#: core/templates/kundali/detail.html
+msgid "The ten answers that matter most at your stage of life, each in one sentence, as on the first page of your report."
+msgstr "आपके जीवन के इस चरण में सबसे महत्वपूर्ण दस उत्तर, हर एक एक वाक्य में, जैसे आपकी रिपोर्ट के पहले पृष्ठ पर हैं।"
+
+#: core/templates/kundali/detail.html
+msgid "The ten questions your report answers first, chosen for your age. The answers, with their dates, are on the first page of your report."
+msgstr "वे दस प्रश्न जिनका उत्तर आपकी रिपोर्ट सबसे पहले देती है, आपकी आयु के अनुसार चुने हुए। उत्तर, उनकी तिथियों सहित, आपकी रिपोर्ट के पहले पृष्ठ पर हैं।"
+
+#: core/templates/kundali/detail.html
+msgid "Your answer is in the report"
+msgstr "आपका उत्तर रिपोर्ट में है"
+
+#: core/templates/kundali/detail.html
+msgid "See all 10 answers"
+msgstr "सभी 10 उत्तर देखें"
+
+#: core/templates/kundali/detail.html
+msgid "Confidence"
+msgstr "विश्वसनीयता"
+
+#: core/templates/kundali/detail.html
+msgid "When, why and the remedy: in the report"
+msgstr "कब, क्यों और उपाय: रिपोर्ट में"
+
+#: core/templates/kundali/detail.html
+msgid "Look inside the report"
+msgstr "रिपोर्ट के अंदर देखें"
+
+#: core/templates/kundali/detail.html
+msgid "pages from a free sample for a demo profile"
+msgstr "एक डेमो प्रोफ़ाइल की मुफ़्त नमूना रिपोर्ट के पृष्ठ"
+
+#: core/templates/kundali/detail.html
+msgid "sample page"
+msgstr "नमूना पृष्ठ"
+
+#: core/templates/kundali/detail.html
+msgid "Open the full sample PDF"
+msgstr "पूरा नमूना PDF खोलें"
+
+#: core/templates/kundali/detail.html
+msgid "Birth chart"
+msgstr "जन्म कुण्डली"
+
+#: core/templates/kundali/detail.html
+msgid "positions"
+msgstr "ग्रह स्थिति"
+
+#: core/templates/kundali/detail.html
+msgid "Sign, degree and house in this divisional chart. Nakshatra and pada are read from the D1 birth chart."
+msgstr "इस वर्ग कुण्डली में राशि, अंश और भाव। नक्षत्र और चरण D1 जन्म कुण्डली से लिए जाते हैं।"
+
+#: core/templates/kundali/detail.html
+msgid "Yoga or dosha"
+msgstr "योग या दोष"
+
+#: core/templates/kundali/detail.html
+msgid "Type"
+msgstr "प्रकार"
+
+#: core/templates/kundali/detail.html
+msgid "Planets, strength and timing"
+msgstr "ग्रह, बल और समय"
+
+#: core/templates/kundali/detail.html
+msgid "Area of life"
+msgstr "जीवन क्षेत्र"
+
+#: core/templates/kundali/detail.html
+msgid "Verdict"
+msgstr "निष्कर्ष"
+
+#: core/templates/kundali/detail.html
+msgid "Reading"
+msgstr "फल"
+
+#: core/templates/kundali/detail.html
+msgid "Strong"
+msgstr "प्रबल"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Single, never married"
+msgstr "अविवाहित"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Looking for a match / marriage being arranged"
+msgstr "रिश्ता देख रहे हैं / विवाह तय हो रहा है"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Engaged"
+msgstr "सगाई हो चुकी है"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Remarried"
+msgstr "पुनर्विवाहित"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Separated"
+msgstr "अलग रह रहे हैं"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Divorced"
+msgstr "तलाकशुदा"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Preparing for government exams"
+msgstr "सरकारी परीक्षाओं की तैयारी"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Farming or agriculture"
+msgstr "खेती या कृषि"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Metro city"
+msgstr "महानगर"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Town or smaller city"
+msgstr "कस्बा या छोटा शहर"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Village"
+msgstr "गाँव"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Outside India"
+msgstr "भारत से बाहर"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Marriage: when, delay"
+msgstr "विवाह: कब, विलम्ब"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Married life and relationship"
+msgstr "दाम्पत्य जीवन और सम्बन्ध"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Career growth and promotion"
+msgstr "करियर में उन्नति और पदोन्नति"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Job change or a new job"
+msgstr "नौकरी बदलना या नई नौकरी"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Government job and exams"
+msgstr "सरकारी नौकरी और परीक्षाएँ"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Business"
+msgstr "व्यापार"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Money and savings"
+msgstr "धन और बचत"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "House, land or property"
+msgstr "घर, ज़मीन या सम्पत्ति"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Health"
+msgstr "स्वास्थ्य"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Going or settling abroad"
+msgstr "विदेश जाना या बसना"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Studies"
+msgstr "पढ़ाई"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Court cases, disputes and rivals"
+msgstr "कोर्ट-कचहरी, विवाद और विरोधी"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Family and parents"
+msgstr "परिवार और माता-पिता"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "These answers choose which questions your reading answers and how it words them. They never change the chart itself."
+msgstr "ये उत्तर तय करते हैं कि आपका फल किन प्रश्नों का उत्तर दे और कैसे शब्दों में। ये कुण्डली को कभी नहीं बदलते।"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Work"
+msgstr "काम"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Where you live"
+msgstr "आप कहाँ रहते हैं"
+
+#: core/templates/kundali/_profile_fields.html
+#, python-format
+msgid "What matters most to you now? Pick up to %(n)s"
+msgstr "अभी आपके लिए सबसे महत्वपूर्ण क्या है? अधिकतम %(n)s चुनें"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Your report answers these first and in the most depth."
+msgstr "आपकी रिपोर्ट इनका उत्तर सबसे पहले और सबसे विस्तार से देती है।"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Your question (optional)"
+msgstr "आपका प्रश्न (वैकल्पिक)"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "e.g. When will I get a government job?"
+msgstr "जैसे: मेरी सरकारी नौकरी कब लगेगी?"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "In one line, in English or Hindi. Your report answers it on its first page, from your chart."
+msgstr "एक पंक्ति में, हिन्दी या अंग्रेज़ी में। आपकी रिपोर्ट अपने पहले पृष्ठ पर आपकी कुण्डली से इसका उत्तर देती है।"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Your question"
+msgstr "आपका प्रश्न"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Read from"
+msgstr "किस क्षेत्र से"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Your question did not point clearly to one area of life. The Top 10 Answers below cover your life as it is now, and every area is answered in full further down."
+msgstr "आपका प्रश्न किसी एक जीवन-क्षेत्र की ओर स्पष्ट संकेत नहीं करता। नीचे के 10 प्रमुख उत्तर आपके वर्तमान जीवन को, और आगे हर क्षेत्र को पूरा बताते हैं।"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Answered from your chart on the first page of your report."
+msgstr "आपकी रिपोर्ट के पहले पृष्ठ पर आपकी कुण्डली से इसका उत्तर है।"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Get the answer"
+msgstr "उत्तर पाएँ"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Property, land or inheritance"
+msgstr "सम्पत्ति, ज़मीन या विरासत"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Family, marriage or divorce"
+msgstr "परिवार, विवाह या तलाक"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Money, business or a partner"
+msgstr "धन, व्यापार या साझेदार"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Job or a government matter"
+msgstr "नौकरी या सरकारी मामला"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Something else"
+msgstr "कुछ और"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "What is the dispute about?"
+msgstr "विवाद किस बारे में है?"
+
+#: core/templates/kundali/_profile_fields.html
+msgid "Your report then answers when the matter is better supported, whether to settle, and what your chart says about it. It never predicts a court's decision."
+msgstr "तब आपकी रिपोर्ट बताती है कि मामले को कब अधिक सहारा है, समझौता करें या नहीं, और आपकी कुण्डली इसके बारे में क्या कहती है। यह कभी न्यायालय के निर्णय का फलकथन नहीं करती।"

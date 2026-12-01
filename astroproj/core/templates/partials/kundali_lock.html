@@ -1,0 +1,10 @@
+{% load i18n %}{# A locked chapter on the free kundali page. The grey bars are decoration: the locked text is not in the page. #}
+<div class="kd-lock">
+  <div class="kd-ghost" aria-hidden="true"><i></i><i class="m"></i><i></i><i class="s"></i><i></i><i class="m"></i></div>
+  <div class="kd-lock-card">
+    <span class="kd-lock-ic" aria-hidden="true"><span class="kd-ico-lock" aria-hidden="true"></span></span>
+    <strong>{{ lock_title }}</strong>
+    <p>{{ lock_text }}</p>
+    <a class="kd-btn" href="{% url 'buy_kundali_pdf' kundali.id %}">{% translate "Unlock in the full report" %} · {{ pdf_price }}</a>
+  </div>
+</div>

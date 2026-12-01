@@ -1,0 +1,1 @@
+{% load vp %}{% if h.verdict == "strong" or h.verdict == "good" %}<span class="pill good">{{ h.verdict_label|pick }}</span>{% elif h.verdict == "mixed" %}<span class="pill">{{ h.verdict_label|pick }}</span>{% else %}<span class="pill bad">{{ h.verdict_label|pick }}</span>{% endif %}

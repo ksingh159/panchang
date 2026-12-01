@@ -153,7 +153,7 @@ def generate_kundali(request):
             )
             
             kundali.set_profile(request.POST)          # optional; wording only, never the calculation
-            kundali.save(update_fields=list(Kundali.PROFILE_FIELDS))
+            kundali.save(update_fields=list(Kundali.SAVE_FIELDS))
 
             # Save dashas to DashaPeriod model for better querying
             save_dashas_to_database(kundali, kundali_data.get('structured_dashas', []))
@@ -279,6 +279,8 @@ def chart_labels():
         "nakshatras": {en: i18n.pick((en, h), lang) for en, h in i18n.NAKSHATRAS},
         "asc": _("Asc"), "chart": _("Chart"), "zodiac_sign": _("Zodiac Sign"), "house": _("House"), "degree": _("Degree"),
         "nakshatra": _("Nakshatra"), "chart_asc": _("Chart Ascendant"), "in": _("in"), "no_data": _("No data for this chart"),
+        "lagna": _("Lagna"), "retro": _("R"), "positions": _("positions"), "birth_chart": _("Birth chart"),
+        "varga_note": _("Sign, degree and house in this divisional chart. Nakshatra and pada are read from the D1 birth chart."),
         "note": _("Planet placement based on zodiac sign derived from ascendant"), "signs_order": signs,
     }
 
@@ -365,13 +367,14 @@ def chart_yogas_doshas(kundali, structured_dashas=()):
     asc_lon = (kundali.ascendant or {}).get("asc_sidereal")
     houses = kundali_houses.houses(signs, lons, asc, float(asc_lon) if asc_lon is not None else None,
                                    lambda planets: _dasha_windows(planets, structured_dashas))
+    life = _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses, structured_dashas)
     return {"yogas": yogas, "doshas": doshas, "overview": ky.overview(signs, lons, asc, yogas, retro=retro), "houses": houses,
-            "answers": _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses,
-                                    structured_dashas)}
+            "answers": life["topics"], "top10": life["top10"], "question": life.get("question")}
 
 
 def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses, structured_dashas):
-    """The customer questions for the page: one-line answers with their reasons (the full answers are in the PDF)."""
+    """The customer questions for the page: one-line answers with their reasons (the full answers are in the PDF),
+    and the report's Top 10 Answers, as {"topics": [...], "top10": [...]}."""
     from .utils import life_questions
     from .utils.geo import localize_birth
     from .pdf.kundali_report import historical_level, lagna_shift
@@ -380,15 +383,30 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
         names = [(d["name"][0] + (" (reduced)" if d["status"] == "reduced" else ""),
                   d["name"][1] + (" (न्यून)" if d["status"] == "reduced" else ""))
                  for d in doshas if d["status"] != "cancelled"]
-        return life_questions.build(
+        historical = historical_level(birth, datetime.now(birth.tzinfo))
+        life = life_questions.build(
             signs=signs, lons=lons, asc=asc, asc_lon=float(asc_lon) if asc_lon is not None else None, retro=retro,
             dashas=structured_dashas, birth=birth, kind=kundali.kundali_type, mangal=mangal, yogas=yogas,
-            houses=houses, dosha_names=names, historical=historical_level(birth, datetime.now(birth.tzinfo)),
+            houses=houses, dosha_names=names, historical=historical,
             profile=kundali.profile(), asc_shift=lagna_shift(kundali),
-        )["topics"]
+        )
     except Exception:
         logger.exception("Life answers failed for kundali %s", kundali.id)
-        return []
+        return {"topics": [], "top10": [], "question": None}
+    top10, asked = [], None
+    concerns = kundali.concern_list() if hasattr(kundali, "concern_list") else []
+    if not historical:
+        try:
+            from .interpret import sections
+            top10 = sections.top10(life["_reading"], life, concerns)
+        except Exception:
+            logger.exception("Top 10 answers failed for kundali %s", kundali.id)
+    try:
+        from .interpret.concerns import your_question
+        asked = your_question(life, getattr(kundali, "question", ""), concerns)
+    except Exception:
+        logger.exception("Your question failed for kundali %s", kundali.id)
+    return {"topics": life["topics"], "top10": top10, "question": asked}
 
 
 def shani_periods(kundali):
@@ -435,15 +453,196 @@ def kundali_detail(request, kundali_id):
     from .utils import payments
     currency = payments.detect_currency(request)
     other = "USD" if currency == "INR" else "INR"
+    pdf_order = Purchase.objects.filter(kundali=kundali, user=request.user, product="kundali_pdf",
+                                        status="paid").first() if request.user.is_authenticated else None
+    # The free page shows the chart and a taste of each chapter; the full readings are the paid report's.
+    # Buyers (and staff) see everything here too. Locked text is never sent, not merely blurred.
+    unlocked = bool(pdf_order) or request.user.is_staff
     context.update({
         "pdf_price": payments.format_price("kundali_pdf", currency),
         "pdf_other_currency": other, "pdf_other_price": payments.format_price("kundali_pdf", other),
         "pdf_can_change_currency": not payments.currency_from_country(request),
-        "pdf_order": Purchase.objects.filter(kundali=kundali, user=request.user, product="kundali_pdf",
-                                             status="paid").first() if request.user.is_authenticated else None,
+        "pdf_order": pdf_order, "unlocked": unlocked,
         "guest": not request.user.is_authenticated,
+        "birth_facts": _birth_facts(kundali),
+        "planet_rows": _planet_rows(kundali),
+        "lagna_row": _lagna_row(kundali),
+        "dasha_now": _dasha_now(structured_dashas),
+        "sample_pages": SAMPLE_PAGES,
     })
+    if not unlocked:
+        context.update(_free_view(context))
     return render(request, 'kundali/detail.html', context)
+
+
+# Pages of the public sample report shown as thumbnails next to the buy buttons: (image, page) per language.
+# Rebuild static/samples/pages/*.webp when scripts/build_public_sample.py rebuilds the sample PDFs.
+SAMPLE_PAGES = [
+    {"caption": ("Your Top 10 Answers", "आपके 10 प्रमुख उत्तर"),
+     "en": ("samples/pages/en-top10.webp", 3), "hi": ("samples/pages/hi-top10.webp", 3)},
+    {"caption": ("Every planet, explained", "हर ग्रह की स्थिति"),
+     "en": ("samples/pages/en-planets.webp", 25), "hi": ("samples/pages/hi-planets.webp", 22)},
+    {"caption": ("Your dasha timeline", "आपकी दशा समयरेखा"),
+     "en": ("samples/pages/en-dasha.webp", 31), "hi": ("samples/pages/hi-dasha.webp", 28)},
+    {"caption": ("All 16 divisional charts", "सभी 16 वर्ग कुण्डलियाँ"),
+     "en": ("samples/pages/en-vargas.webp", 41), "hi": ("samples/pages/hi-vargas.webp", 38)},
+]
+
+
+FREE_ANSWERS = 2      # answers shown in full on the free page; the rest show their verdict only
+
+
+def _locked_question(t):
+    """A locked answer on the free page: its title, the verdict (pill and the summary's first sentence) and the
+    confidence. Timing, reasons and remedies stay in the report: a first sentence with a digit (a date or an age)
+    is left out."""
+    from .utils.kundali_houses import VERDICT
+    j = t.get("judgement") or {}
+    out = {"title": t["title"], "verdict": j.get("label"), "verdict_label": VERDICT.get(j.get("label")),
+           "confidence": j.get("confidence_words"), "hook": None}
+    summary = t.get("summary") or ("", "")
+    first = (summary[0].split(". ")[0].rstrip(".") + ".", summary[1].split("।")[0].rstrip("।") + "।")
+    if first[0].strip(".") and not any(c.isdigit() for c in first[0] + first[1]) and "Confidence" not in first[0]:
+        out["hook"] = first
+    return out
+
+
+FREE_TOP10 = 2        # Top 10 answers shown on the free page; the others show their question only
+
+
+def _free_top10(top10, free_topics):
+    """The report's Top 10 questions. Up to FREE_TOP10 answers from a topic already answered on the free page are
+    kept; the rest are dropped here, so they never reach the HTML."""
+    keys, shown, out = {t.get("key") for t in free_topics}, 0, []
+    for x in top10:
+        free = shown < FREE_TOP10 and (x.get("qid") or "").split(".")[0] in keys
+        shown += free
+        out.append({"q": x["q"], "a": x["a"] if free else None})
+    return out
+
+
+def _free_view(ctx):
+    """Trim the context to what the free page shows, so nothing locked reaches the HTML or the chart JSON."""
+    yogas = ctx["chart_yogas"] or {}
+    answers = list(yogas.get("answers") or [])
+    shani = ctx["shani_periods"] or []
+    shani_now = [p for p in shani if p.get("running")] or [p for p in shani if not p.get("past")][:1]
+    vargas = [c for c in ctx["divisional_charts"] if c != "d1"]
+    return {
+        "chart_yogas": {
+            "answers": answers[:FREE_ANSWERS],
+            "locked_questions": [_locked_question(t) for t in answers[FREE_ANSWERS:]],
+            "top10": _free_top10(yogas.get("top10") or [], answers[:FREE_ANSWERS]),
+            "question": ({k: v for k, v in yogas["question"].items() if k != "answers"} | {"answers": []}
+                         if yogas.get("question") else None),         # the answer itself is the report's
+            "yogas": [{"name": y["name"], "strength": y.get("strength"), "good": y.get("good")}
+                      for y in yogas.get("yogas") or []],
+            "doshas": [{"name": d["name"], "status": d.get("status")} for d in yogas.get("doshas") or []],
+            "houses": [{"house": h["house"], "title": h["title"], "verdict": h["verdict"],
+                        "verdict_label": h["verdict_label"], "sign": h.get("sign"), "lord": h.get("lord"),
+                        "occupants": h.get("occupants") or []} for h in yogas.get("houses") or []],
+        },
+        "shani_periods": shani_now, "shani_more": len(shani) - len(shani_now),
+        "locked_vargas": [c.upper() for c in vargas],
+        "chart_json": {**ctx["chart_json"], "divisional_charts": {"d1": ctx["divisional_charts"].get("d1", {})},
+                       "divisional_asc": {}},
+        "structured_dashas": [],
+    }
+
+
+def _birth_facts(kundali):
+    """Lagna, Rashi and Nakshatra for the cover band, as (label, value) pairs of (English, Hindi)."""
+    from .pdf import i18n
+    moon = (kundali.planetary_positions or {}).get("Moon") or {}
+    out = []
+    lagna = (kundali.ascendant or {}).get("sign_sidereal")
+    if lagna in transit_info.SIGNS:
+        out.append((("Lagna", "लग्न"), i18n.sign(transit_info.SIGNS.index(lagna), "en"),
+                    i18n.sign(transit_info.SIGNS.index(lagna), "hi")))
+    if moon.get("sign") in transit_info.SIGNS:
+        i = transit_info.SIGNS.index(moon["sign"])
+        out.append((("Rashi (Moon sign)", "राशि (चन्द्र राशि)"), i18n.sign(i, "en"), i18n.sign(i, "hi")))
+    if moon.get("nakshatra"):
+        hi = dict(i18n.NAKSHATRAS).get(moon["nakshatra"], moon["nakshatra"])
+        out.append((("Nakshatra", "नक्षत्र"), moon["nakshatra"], hi))
+    return [{"label": lab, "value": (en, hi)} for lab, en, hi in out]
+
+
+PLANET_ORDER = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu")
+
+
+NAK_SPAN, PADA_SPAN = 360 / 27, 360 / 108
+
+
+def _pada(lon):
+    """Nakshatra pada (1-4) of a sidereal longitude, or None."""
+    try:
+        return int((float(lon) % NAK_SPAN) // PADA_SPAN) + 1
+    except (TypeError, ValueError):
+        return None
+
+
+def _lagna_row(kundali):
+    """The Lagna as the first row of the planet table: sign, degree, nakshatra and pada."""
+    from .pdf import i18n
+    asc = kundali.ascendant or {}
+    sign = asc.get("sign_sidereal")
+    if sign not in transit_info.SIGNS:
+        return None
+    si = transit_info.SIGNS.index(sign)
+    lon = asc.get("asc_sidereal")
+    if lon is None:
+        lon = si * 30 + float(asc.get("degree_in_sign") or 0)
+    nak = i18n.NAKSHATRAS[int((float(lon) % 360) // NAK_SPAN) % 27][0]
+    return {"planet": ("Lagna", "लग्न"), "key": "lagna", "sign": (i18n.sign(si, "en"), i18n.sign(si, "hi")),
+            "degree": float(lon) % 30, "house": 1, "nakshatra": (nak, dict(i18n.NAKSHATRAS).get(nak, nak)),
+            "pada": _pada(lon), "retro": False}
+
+
+def _planet_rows(kundali):
+    """D1 positions for the free table: planet, sign, degree, house from the Lagna, nakshatra."""
+    from .pdf import i18n
+    pos = kundali.planetary_positions or {}
+    lagna = (kundali.ascendant or {}).get("sign_sidereal")
+    if lagna not in transit_info.SIGNS:
+        return []
+    li = transit_info.SIGNS.index(lagna)
+    try:
+        from .pdf.kundali_report import retro_planets
+        retro = retro_planets(kundali)
+    except Exception:
+        retro = set()
+    rows = []
+    for name in PLANET_ORDER:
+        p = pos.get(name) or {}
+        if p.get("sign") not in transit_info.SIGNS:
+            continue
+        si = transit_info.SIGNS.index(p["sign"])
+        nak = p.get("nakshatra") or ""
+        lon = p.get("longitude_sidereal")
+        rows.append({
+            "pada": _pada(lon),
+            "planet": (i18n.planet(name, "en"), i18n.planet(name, "hi")), "key": name.lower(),
+            "sign": (i18n.sign(si, "en"), i18n.sign(si, "hi")),
+            "degree": p.get("degree_in_sign", p.get("degree")), "house": (si - li) % 12 + 1,
+            "nakshatra": (nak, dict(i18n.NAKSHATRAS).get(nak, nak)), "retro": name in retro,
+        })
+    return rows
+
+
+def _dasha_now(structured_dashas):
+    """The Mahadasha and Antardasha running now, and the next Mahadasha."""
+    out = {}
+    blocks = list(structured_dashas or [])
+    for i, block in enumerate(blocks):
+        md = block.get("mahadasha") or {}
+        if md.get("is_current"):
+            out["md"] = md
+            out["ad"] = next((a for a in block.get("antardashas") or [] if a.get("is_current")), None)
+            if i + 1 < len(blocks):
+                out["next"] = blocks[i + 1].get("mahadasha")
+            break
+    return out
 
 def _birth_month(request, kundali):
     """Lunar month and paksha at birth, told in the viewer's month system (Purnimanta or Amanta)."""

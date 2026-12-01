@@ -488,7 +488,9 @@ def life_answers(k, data, now, gate=True):
     r = life.pop("_reading", None)
     if r is not None and not data.get("historical"):
         from ..interpret import sections            # phase 5: Top 10, time now, 12 months, remedies, the past
-        life["sections"] = sections.build(r, data, life, now)
+        life["sections"] = sections.build(r, data, life, now,
+                                          concerns=k.concern_list() if hasattr(k, "concern_list") else (),
+                                          question=getattr(k, "question", "") or "")
     return life
 
 
@@ -622,7 +624,13 @@ SECTION_WORDS = {
     "en": {"top10": "Your Top 10 Answers", "now": "Your Time Right Now and the Next 12 Months",
            "past": "Your Past, Read from the Chart", "remedies": "Your Personal Remedies",
            "top10_intro": "The ten answers that matter most at your stage of life, each in one sentence. The full "
-                          "answer, with its reasons, timing and remedy, is in chapter 4.",
+                          "answer, with its reasons, timing and remedy, is in chapter {answers}.",
+           "question": "Your Question", "question_intro": "The question you asked when you ordered this report, "
+                       "answered from your chart. The same answers, with the rest of that area of life, are in "
+                       "chapter {answers}.",
+           "asked": "You asked", "read_from": "Read from", "no_match": "Your question did not point clearly to "
+                    "one area of life, so it is not answered here on its own. The Top 10 Answers on the next page "
+                    "cover your life as it is now, and chapter {answers} answers every area in full.",
            "now_intro": "Where you stand in the planetary periods today, and what each of the coming twelve months "
                         "looks like. Each month's verdict (favourable, mixed or a month for care) comes from the "
                         "transits counted from your Moon sign (the commonly taught Gochara rule) together with the "
@@ -639,7 +647,12 @@ SECTION_WORDS = {
     "hi": {"top10": "आपके 10 प्रमुख उत्तर", "now": "आपका वर्तमान समय और आने वाले 12 महीने",
            "past": "आपका अतीत, कुण्डली से", "remedies": "आपके व्यक्तिगत उपाय",
            "top10_intro": "आपके जीवन के इस चरण में सबसे महत्वपूर्ण दस उत्तर, हर एक एक वाक्य में। कारण, समय और उपाय सहित "
-                          "पूरा उत्तर अध्याय 4 में है।",
+                          "पूरा उत्तर अध्याय {answers} में है।",
+           "question": "आपका प्रश्न", "question_intro": "यह रिपोर्ट मँगाते समय पूछा गया आपका प्रश्न, आपकी कुण्डली से "
+                       "उत्तर सहित। यही उत्तर, उस जीवन-क्षेत्र के बाकी उत्तरों के साथ, अध्याय {answers} में हैं।",
+           "asked": "आपने पूछा", "read_from": "किस क्षेत्र से", "no_match": "आपका प्रश्न किसी एक जीवन-क्षेत्र की ओर "
+                    "स्पष्ट संकेत नहीं करता, अतः उसका अलग उत्तर यहाँ नहीं है। अगले पृष्ठ के 10 प्रमुख उत्तर आपके वर्तमान "
+                    "जीवन को, और अध्याय {answers} हर क्षेत्र को पूरा बताते हैं।",
            "now_intro": "आज आप ग्रह-दशाओं में कहाँ हैं, और आने वाला हर महीना कैसा दिखता है। हर महीने का फल (अनुकूल, मिश्रित "
                         "या सावधानी का) आपकी चन्द्र राशि से गिने गए गोचर (प्रचलित गोचर नियम) और उस महीने की उप-अवधि से "
                         "आता है। जिस क्षेत्र पर ध्यान है, वह उस महीने सूर्य का भाव है, लग्न से गिना गया।",
@@ -654,10 +667,28 @@ SECTION_WORDS = {
 }
 
 
-def _chapter_top10(pdf, data, lang, number):
+def _chapter_question(pdf, data, lang, number, answers_ch):
+    """The customer's own question, first (owner review 1 Dec 2026): the engine's full answers for the area of life
+    it points to (core/interpret/concerns.py)."""
+    q = (data["life"].get("sections") or {}).get("question")
+    W = SECTION_WORDS[lang]
+    pdf.chapter(number, W["question"], W["question_intro"].format(answers=answers_ch))
+    pdf.callout(W["asked"], f"\u201c{q['text']}\u201d", color=MAROON)
+    if not q["answers"]:
+        _para(pdf, lang, W["no_match"].format(answers=answers_ch), size=10, align="L")
+        return
+    if q.get("title"):
+        _para(pdf, lang, f"{W['read_from']}: {i18n.pick(q['title'], lang)}", size=9.4, style="I", align="L")
+    for item in q["answers"]:
+        pdf.need(18)
+        _para(pdf, lang, i18n.pick(item["q"], lang), size=10.5, style="B", color=MAROON, align="L")
+        _para(pdf, lang, i18n.pick(item["a"], lang), size=10, align="L")
+
+
+def _chapter_top10(pdf, data, lang, number, answers_ch=4):
     sec = data["life"].get("sections") or {}
     W = SECTION_WORDS[lang]
-    pdf.chapter(number, W["top10"], W["top10_intro"])
+    pdf.chapter(number, W["top10"], W["top10_intro"].format(answers=answers_ch))
     for n, item in enumerate(sec.get("top10") or [], 1):
         pdf.need(16)
         _para(pdf, lang, f"{n}. " + i18n.pick(item["q"], lang), size=10.5, style="B", color=MAROON, align="L")
@@ -1344,8 +1375,13 @@ def build(k, *, lang, licensee, email, order_ref, now=None):
     pdf.contents_page()
     sections = data["life"].get("sections")
     n = 1
+    asked = bool(sections and sections.get("question"))
+    answers_ch = 4 + asked                          # chapter of "Your Questions Answered" (see the order below)
+    if asked:                                       # owner review 1 Dec 2026: the customer's own question first
+        _chapter_question(pdf, data, lang, number=n, answers_ch=answers_ch)
+        n += 1
     if sections:                                    # phase 5: the ten answers that matter most, first
-        _chapter_top10(pdf, data, lang, number=n)
+        _chapter_top10(pdf, data, lang, number=n, answers_ch=answers_ch)
         n += 1
     _chapter_birth(pdf, k, data, lang, number=n)
     if data["historical"]:

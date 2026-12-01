@@ -351,7 +351,7 @@ class CurrencyTests(TestCase):
         self.assertEqual(detect_currency(self._req(HTTP_CF_IPCOUNTRY="US")), "USD")
         self.assertEqual(detect_currency(self._req(cookies={"va_tz": "Asia%2FKolkata"})), "INR")
         self.assertEqual(detect_currency(self._req(cookies={"va_tz": "America%2FNew_York"})), "USD")
-        self.assertEqual((format_price("kundali_pdf", "INR"), format_price("kundali_pdf", "USD")), ("₹250", "$10"))
+        self.assertEqual((format_price("kundali_pdf", "INR"), format_price("kundali_pdf", "USD")), ("₹500", "$20"))
         self.assertEqual((format_price("aahaar_pdf", "INR"), format_price("aahaar_pdf", "USD")), ("₹100", "$5"))
 
     def test_country_header_decides_and_cannot_be_switched(self):
@@ -495,12 +495,12 @@ class PaymentFlowTests(TestCase):
         self.client.force_login(other)
         self.assertEqual(self.client.get(f"/pay/kundali/{k.id}/").status_code, 404)
         self.client.force_login(owner)
-        self.assertContains(self.client.get(f"/pay/kundali/{k.id}/?currency=INR"), "₹250")
+        self.assertContains(self.client.get(f"/pay/kundali/{k.id}/?currency=INR"), "₹500")
         self.client.post(f"/pay/kundali/{k.id}/", {"name": "Test Native", "email": "owner@example.com", "lang": "hi",
                                                    "gateway": "dev"})
         from core.models import Purchase
         p = Purchase.objects.get()
-        self.assertEqual((p.amount, p.kundali_id, p.language), (25000, k.id, "hi"))
+        self.assertEqual((p.amount, p.kundali_id, p.language), (50000, k.id, "hi"))
         pdf = self.client.get(f"/pay/order/{p.token}/download/")
         self.assertTrue(pdf.content.startswith(b"%PDF"))
         self.client.force_login(other)
@@ -2386,7 +2386,7 @@ class LifeQuestionsTests(TestCase):
         url = self._make()
         r = self.client.get(url)
         self.assertContains(r, "Your questions answered")
-        self.assertContains(r, "Technical details")
+        self.assertNotContains(r, "Technical details")       # buyers' and staff's page only (decisions 74)
         r = self.client.get("/hi" + url)
         self.assertContains(r, "आपके प्रश्नों के उत्तर")
         from core.models import Kundali
@@ -2525,7 +2525,7 @@ class LifeStageGateTests(TestCase):
         "45": ("1981-06-30", "21:40", 18.5204, 73.8567, "bride",
                {"marital_status": "divorced", "has_children": "", "occupation": "business"}),
     }
-    SENSIBLE = {("marriage", "first_marriage"): (18, 45), ("marriage", "first_marriage_if"): (18, 45),
+    SENSIBLE = {("marriage", "first_marriage"): (21, 45), ("marriage", "first_marriage_if"): (21, 45),
                 ("children", "having"): (22, 42), ("children", "having_if"): (22, 42),
                 ("education", "studies"): (0, 30), ("career", "first_job"): (18, 65), ("career", "job"): (18, 65)}
 
@@ -2558,7 +2558,7 @@ class LifeStageGateTests(TestCase):
         t25, _ = self._topics("25")
         self.assertEqual(t25["marriage"]["branch"], "first_marriage")
         self.assertTrue(t25["marriage"]["windows"])                         # marriage at 25: kept
-        self.assertTrue(all(18 <= w["age_start"] <= 45 for w in t25["marriage"]["windows"]))
+        self.assertTrue(all(21 <= w["age_start"] <= 45 for w in t25["marriage"]["windows"]))
         self.assertIn("about age", t25["marriage"]["qa"][0]["a"][0])
         t33, _ = self._topics("33")
         self.assertEqual((t33["children"]["branch"], t33["marriage"]["branch"]), ("having", "harmony"))
@@ -2611,7 +2611,7 @@ class LifeStageGateTests(TestCase):
     def test_profile_fields_on_both_forms_with_validation(self):
         from core.models import Kundali
         r = self.client.get("/kundali/create")
-        self.assertContains(r, "Optional. Helps us tailor the reading to your stage of life.")
+        self.assertContains(r, "These answers choose which questions your reading answers and how it words them.")
         self.assertContains(r, 'value="prefer_not"')
         _, k = self._topics("25", profile={"marital_status": "prefer_not", "occupation": "astronaut"})
         self.assertEqual((k.marital_status, k.occupation), ("prefer_not", ""))     # unknown value ignored
@@ -2621,7 +2621,7 @@ class LifeStageGateTests(TestCase):
         self.client.force_login(owner)
         with override_settings(DEBUG=True):            # the test gateway is offered only in development
             r = self.client.get(f"/pay/kundali/{k.id}/")
-            self.assertContains(r, "Optional. Helps us tailor the reading to your stage of life.")
+            self.assertContains(r, "These answers choose which questions your reading answers and how it words them.")
             self.client.post(f"/pay/kundali/{k.id}/", {"name": "Buyer", "email": "buyer@example.com", "lang": "en",
                                                        "gateway": "dev", "marital_status": "married",
                                                        "has_children": "yes", "occupation": "government_job"})
@@ -3231,7 +3231,8 @@ class ReportSectionsTests(TestCase):
         page = self.client.get(res["Location"])
         self.assertContains(page, 'class="muted teaser"')
         html = page.content.decode()
-        self.assertNotIn("Your Top 10 Answers", html)
+        self.assertIn("Your Top 10 Answers", html)            # the questions, most answers locked (decisions 75)
+        self.assertIn("Your answer is in the report", html)
         self.assertNotIn("The next 12 months", html)
         self.assertNotIn("Mantra (108 times", html)
         self.assertNotIn("main planetary period", html)       # no paragraph text on the free page
@@ -3913,3 +3914,300 @@ class SamplePdfAndGocharTeaserTests(TestCase):
         self.assertContains(res, "kt-head")
         self.assertNotContains(res, "kt-wheel")
         self.assertContains(self.client.get("/register/?next=/transits/"), "kt-wheel")
+
+
+class FreeKundaliPageTests(TestCase):
+    """The free kundali page shows the chart and a taste of each chapter in the report's look; the full readings
+    are locked (not sent at all). A buyer of that kundali's report sees everything on the page."""
+
+    def setUp(self):
+        self.user = User.objects.create_user("free1", "f@example.com", "x-pass-12345")
+        self.k = _kundali(self.user)
+        self.client.force_login(self.user)
+
+    def _chart_json(self, html):
+        import json
+        m = re.search(r'id="chart-json"[^>]*>(.*?)</script>', html, re.S)
+        return json.loads(m.group(1))
+
+    def test_free_page_locks_the_report_chapters(self):
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        html = res.content.decode()
+        self.assertFalse(res.context["unlocked"])
+        self.assertContains(res, "Janma Kundali")
+        self.assertContains(res, 'class="kd-lock-card"')
+        self.assertContains(res, "Unlock in the full report · ₹500")
+        self.assertContains(res, "samples/kundali-report-sample.pdf")
+        for hidden in ("mahadasha-card", "Strength of the planets", "Divisional chart check", "Technical details"):
+            self.assertNotIn(hidden, html.split('<div class="container kd">', 1)[1])
+        self.assertEqual(list(self._chart_json(html)["divisional_charts"]), ["d1"])   # vargas not in the page data
+        self.assertEqual(len(res.context["planet_rows"]), 9)
+        self.assertLessEqual(len(res.context["chart_yogas"]["answers"]), 2)
+        self.assertIn("md", res.context["dasha_now"])
+        hi = self.client.get(f"/hi/kundali/{self.k.id}/")
+        self.assertContains(hi, "पूरी रिपोर्ट में खोलें")
+
+    def test_buyer_sees_everything(self):
+        from core.models import Purchase
+        Purchase.objects.create(product="kundali_pdf", user=self.user, kundali=self.k, currency="INR", amount=50000,
+                                gateway="razorpay", status="paid", buyer_name="F", buyer_email="f@example.com")
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        html = res.content.decode()
+        self.assertTrue(res.context["unlocked"])
+        self.assertContains(res, "mahadasha-card")
+        self.assertContains(res, "Download your PDF")
+        self.assertNotContains(res, 'class="kd-lock-card"')
+        self.assertIn("d9", self._chart_json(html)["divisional_charts"])
+
+    def test_top10_preview_sends_only_the_free_answers(self):
+        from core.view_kundali import FREE_TOP10, chart_yogas_doshas, get_structured_dashas, _running_periods
+        full = chart_yogas_doshas(self.k, _running_periods(get_structured_dashas(self.k)))["top10"]
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        html = res.content.decode().split('<div class="container kd">', 1)[1]
+        top = res.context["chart_yogas"]["top10"]
+        self.assertEqual([x["q"] for x in top], [x["q"] for x in full])
+        shown = [x for x in top if x["a"]]
+        self.assertLessEqual(len(shown), FREE_TOP10)
+        self.assertContains(res, "Your answer is in the report")
+        for x, f in zip(top, full):
+            if not x["a"] and f["a"][0] not in " ".join(y["a"][0] for y in shown):
+                self.assertNotIn(f["a"][0], html)            # a locked answer is not in the page at all
+
+    def test_locked_questions_show_a_verdict_without_timing(self):
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        locked = res.context["chart_yogas"]["locked_questions"]
+        self.assertTrue(locked)
+        for q in locked:
+            self.assertTrue(q["title"])
+            if q["hook"]:
+                self.assertFalse(any(c.isdigit() for c in q["hook"][0] + q["hook"][1]))
+        self.assertTrue(any(q["verdict_label"] for q in locked))
+        self.assertContains(res, "When, why and the remedy: in the report")
+
+    def test_sample_pages_link_into_the_sample_pdf(self):
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        self.assertContains(res, "samples/pages/en-top10.webp")
+        self.assertContains(res, "kundali-report-sample.pdf#page=3")
+        hi = self.client.get(f"/hi/kundali/{self.k.id}/")
+        self.assertContains(hi, "samples/pages/hi-top10.webp")
+        self.assertContains(hi, "kundali-report-sample-hi.pdf#page=3")
+
+    def test_planet_table_has_lagna_and_pada(self):
+        from core.view_kundali import _pada
+        self.assertEqual(_pada(118.697), 4)          # Ashlesha 4
+        self.assertEqual(_pada(316.22), 3)           # Shatabhisha 3
+        self.assertEqual(_pada(0.1), 1)
+        self.assertIsNone(_pada(None))
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        self.assertEqual(res.context["lagna_row"]["house"], 1)
+        self.assertTrue(all(1 <= r["pada"] <= 4 for r in res.context["planet_rows"]))
+        self.assertContains(res, 'id="posRows"')
+        self.assertNotContains(res, 'id="planetDetails"')
+
+    def test_age_span_never_repeats_one_age(self):
+        from core.utils.life_questions import _age_span
+        self.assertEqual(_age_span(35, 35), "35")
+        self.assertEqual(_age_span(35, 37), "35-37")
+
+    def test_buyer_sees_all_top10_answers(self):
+        from core.models import Purchase
+        Purchase.objects.create(product="kundali_pdf", user=self.user, kundali=self.k, currency="INR", amount=50000,
+                                gateway="razorpay", status="paid", buyer_name="F", buyer_email="f@example.com")
+        res = self.client.get(f"/kundali/{self.k.id}/")
+        self.assertTrue(all(x["a"] for x in res.context["chart_yogas"]["top10"]))
+        self.assertNotContains(res, "Your answer is in the report")
+        self.assertNotContains(res, "Look inside the report")
+
+
+class WindowReadabilityTests(TestCase):
+    """Owner review 1 Dec 2026: the dated windows must read as useful advice: no best window of a few months, the
+    children window not a copy of the marriage window, the job-change window not a copy of the career step, no date
+    range printed twice in the Top 10, and a first-marriage window in the usual age band when the chart has one.
+    Made-up birth data only."""
+    NATIVES = [("1998-03-11 06:40", 25.3176, 82.9739, "groom"), ("1991-07-02 21:15", 28.6139, 77.2090, "bride"),
+               ("1988-08-21 12:59", 26.8467, 80.9462, "groom"), ("2004-08-25 03:30", 19.0760, 72.8777, "bride"),
+               ("1996-12-19 04:29", 22.5726, 88.3639, "groom"), ("2002-01-30 15:05", 12.9716, 77.5946, "bride")]
+
+    def _life(self, when, lat, lon, kind, **profile):
+        import pytz
+        from core.kundali_calculator import KundaliCalculator
+        from core.models import Kundali
+        from core.pdf import kundali_report as kr
+        from core.view_kundali import save_dashas_to_database
+        tz = pytz.timezone("Asia/Kolkata")
+        dt = tz.localize(datetime.strptime(when, "%Y-%m-%d %H:%M"))
+        d = KundaliCalculator(dt, lat, lon, 5.5).calculate_all_data()
+        k = Kundali.objects.create(name="W", birth_date=dt.replace(tzinfo=None), birth_place="X", birth_lat=lat,
+                                   birth_lon=lon, birth_timezone="Asia/Kolkata", kundali_type=kind,
+                                   planetary_positions=d["d1_chart"], divisional_charts=d["divisional_charts"],
+                                   houses=d["houses"], ascendant=d["ascendant"], dashas=d["structured_dashas"],
+                                   **profile)
+        save_dashas_to_database(k, d["structured_dashas"])
+        now = tz.localize(datetime(2026, 12, 1, 12))
+        return kr.life_answers(k, kr.collect(k, now), now), dt.replace(tzinfo=None)
+
+    def test_windows_read_well(self):
+        from collections import Counter
+        from core.utils.life_questions import MIN_WINDOW_MONTHS
+        span = re.compile(r"[A-Z][a-z]{2} \d{4} to [A-Z][a-z]{2} \d{4}")
+        short = total = 0
+        for native in self.NATIVES:
+            life, birth = self._life(*native)
+            t = {x["key"]: x for x in life["topics"]}
+            for x in life["topics"]:
+                if x.get("windows"):
+                    total += 1
+                    w = x["windows"][0]
+                    short += (datetime.fromisoformat(str(w["end"])[:19]) -
+                              datetime.fromisoformat(str(w["start"])[:19])).days < 30.44 * MIN_WINDOW_MONTHS
+            m, c = t["marriage"].get("windows") or [], t["children"].get("windows") or []
+            if m and c:
+                self.assertNotEqual((str(m[0]["start"])[:7], str(m[0]["end"])[:7]),
+                                    (str(c[0]["start"])[:7], str(c[0]["end"])[:7]), native)
+            jq = next(q for q in t["career"]["qa"] if q.get("qid") == "career.jobs")
+            jobs, step = jq["facts"].get("windows") or [], t["career"].get("windows") or []
+            if jobs and step and jq["state"] != "same":       # "same" says so in words (decisions 79)
+                self.assertNotEqual((str(jobs[0]["start"])[:7], str(jobs[0]["end"])[:7]),
+                                    (str(step[0]["start"])[:7], str(step[0]["end"])[:7]), native)
+            seen = Counter(s for item in life["sections"]["top10"] for s in set(span.findall(item["a"][0])))
+            self.assertLessEqual(max(seen.values(), default=0), 1, native)
+        self.assertLessEqual(short, total * 0.1)           # was about 11%; now a few, where nothing longer exists
+
+    def test_age_rule_for_a_first_marriage(self):
+        from core.utils.life_questions import MARRIAGE_USUAL_UNTIL
+        life, birth = self._life("2004-08-25 03:30", 19.0760, 72.8777, "bride")    # 22 on the report date
+        m = next(x for x in life["topics"] if x["key"] == "marriage")
+        self.assertTrue(m["branch"].startswith("first_marriage"))
+        age = (datetime.fromisoformat(str(m["windows"][0]["start"])[:19]) - birth).days / 365.25
+        self.assertLessEqual(age, MARRIAGE_USUAL_UNTIL)
+
+    def test_at_45_single_or_divorced(self):
+        span = re.compile(r"[A-Z][a-z]{2} \d{4} to [A-Z][a-z]{2} \d{4}")
+        for profile, m_branch, c_branch in (({"marital_status": "single", "has_children": "no"}, "first_marriage_single", "family"),
+                                            ({"marital_status": "divorced", "has_children": "yes"}, "companionship", "welfare"),
+                                            ({"marital_status": "divorced", "has_children": "no"}, "companionship", "family")):
+            life, _ = self._life("1981-06-30 21:40", 18.5204, 73.8567, "bride", **profile)
+            t = {x["key"]: x for x in life["topics"]}
+            self.assertEqual((t["marriage"]["branch"], t["children"]["branch"]), (m_branch, c_branch))
+            self.assertFalse(any(q["q"][0].startswith("Early, timely") for q in t["marriage"]["qa"]))
+            if c_branch == "family":                       # said no children: never "your children"
+                text = " ".join((q.get("para") or q["a"])[0] for q in t["children"]["qa"])
+                self.assertNotIn("your children", text)
+            body = " ".join((q.get("para") or q["a"])[0] for x in life["topics"] for q in x["qa"])
+            for item in life["sections"]["top10"]:         # the Top 10 never prints dates the full answer lacks
+                for d in span.findall(item["a"][0]):
+                    self.assertIn(d, body, (profile, item["q"][0]))
+
+
+class LifeDetailsFormAndReadingTests(TestCase):
+    """Owner review 1 Dec 2026: detailed marital status, work and where the customer lives; up to three concerns
+    and one question that lead the reading. Not yet married hides (and stores "no" for) the children question.
+    Made-up birth data only."""
+
+    def _post(self, **extra):
+        data = {"name": "Form Test", "birth_date": "1998-03-11", "birth_time": "06:40", "lat": "25.3176",
+                "lon": "82.9739", "timezone": "Asia/Kolkata", "kundali_type": "groom", **extra}
+        self.assertEqual(self.client.post("/kundali/generate", data).status_code, 302)
+        from core.models import Kundali
+        return Kundali.objects.order_by("-id").first()
+
+    def test_form_shows_the_new_fields(self):
+        page = self.client.get("/kundali/create").content.decode()
+        for needle in ('name="residence"', 'name="concerns"', 'name="question"', 'value="arranging"',
+                       'value="exam_prep"', 'value="farming"', 'id="pfChildrenRow"'):
+            self.assertIn(needle, page)
+
+    def test_not_married_stores_no_children_and_concerns_are_capped(self):
+        k = self._post(marital_status="single", has_children="yes", occupation="exam_prep", residence="village",
+                       concerns=["govt_job", "marriage", "money", "health"], question="  Meri sarkari \t naukri kab lagegi? ")
+        self.assertEqual(k.has_children, "no")
+        self.assertEqual(k.concern_list(), ["govt_job", "marriage", "money"])
+        self.assertEqual(k.question, "Meri sarkari naukri kab lagegi?")
+        k2 = self._post(marital_status="married", has_children="yes", concerns=["nonsense"])
+        self.assertEqual((k2.has_children, k2.concerns), ("yes", ""))
+
+    def test_question_matching(self):
+        from core.interpret.concerns import match
+        cases = {"When will I get married?": "marriage", "Meri shaadi kab hogi?": "marriage",
+                 "मेरी सरकारी नौकरी कब लगेगी?": "govt_job", "Will I settle in Canada?": "abroad",
+                 "Is my husband supportive?": "married_life", "Zameen kab milegi?": "property",
+                 "When will my financial problems end?": "money", "Kya court case jeetunga?": "disputes",
+                 "What is my purpose in life?": None}
+        for q, want in cases.items():
+            self.assertEqual(match(q), want, q)
+
+    def test_branches_for_the_new_situations(self):
+        from core.interpret.stages import branch
+        self.assertEqual(branch("marriage", 27, {"marital_status": "arranging"}), "arranging")
+        self.assertEqual(branch("marriage", 29, {"marital_status": "engaged"}), "engaged")
+        self.assertEqual(branch("marriage", 42, {"marital_status": "separated"}), "separated")
+        self.assertEqual(branch("marriage", 40, {"marital_status": "remarried"}), "harmony")
+        self.assertEqual(branch("marriage", 67, {"marital_status": "widowed"}), "family_harmony")
+        self.assertEqual(branch("marriage", 16, {}), "first_marriage")
+        self.assertEqual(branch("children", 26, {"marital_status": "single", "has_children": "no"}), "after_marriage")
+        self.assertEqual(branch("children", 38, {"marital_status": "divorced", "has_children": "no"}),
+                         "after_remarriage")
+        self.assertEqual(branch("children", 44, {"marital_status": "married", "has_children": "no"}), "family")
+        self.assertEqual(branch("career", 24, {"occupation": "exam_prep"}), "exam_prep")
+        self.assertEqual(branch("career", 45, {"occupation": "farming"}), "farming")
+        self.assertEqual(branch("business", 45, {"occupation": "business"}), "owner")
+        self.assertEqual(branch("foreign", 40, {"residence": "abroad"}), "abroad")
+        self.assertEqual(branch("education", 27, {"occupation": "private_job"}), "learning")
+
+    def test_reading_follows_the_profile_concerns_and_question(self):
+        import pytz
+        from core.pdf import kundali_report as kr
+        k = self._post(marital_status="arranging", occupation="exam_prep", residence="abroad",
+                       concerns=["govt_job", "marriage"], question="मेरी सरकारी नौकरी कब लगेगी?")
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 12, 1, 12))
+        life = kr.life_answers(k, kr.collect(k, now), now)
+        t = {x["key"]: x for x in life["topics"]}
+        qs = [q["q"][0] for x in life["topics"] for q in x["qa"]]
+        self.assertEqual(t["marriage"]["branch"], "arranging")
+        self.assertFalse(any(q.startswith(("Love or arranged", "When might a job change", "Work abroad?",
+                                           "Is foreign travel indicated?")) for q in qs))
+        self.assertTrue(any(q.startswith("After marriage, when") for q in qs))
+        top = life["sections"]["top10"]
+        self.assertTrue(top[0]["qid"].startswith(("career.", "rivals.")))     # the first concern leads
+        yq = life["sections"]["question"]
+        self.assertEqual(yq["concern"], "govt_job")
+        self.assertTrue(yq["answers"])
+        pdf = kr.build(k, lang="en", licensee="T", email="t@example.com", order_ref="T", now=now)
+        self.assertGreater(len(pdf), 50000)
+        page = self.client.get(f"/kundali/{k.id}/").content.decode()
+        self.assertIn("मेरी सरकारी नौकरी कब लगेगी?", page)
+        self.assertIn("Answered from your chart on the first page of your report.", page)
+
+    def test_disputes_are_answered_as_a_case_never_as_a_promise(self):
+        import pytz
+        from core.interpret.concerns import dispute_kind
+        from core.pdf import kundali_report as kr
+        self.assertEqual(dispute_kind("Zameen ka case kab khatam hoga?"), "property")
+        self.assertEqual(dispute_kind("Divorce case and maintenance kab tak?"), "family")
+        self.assertIn('name="dispute_type"', self.client.get("/kundali/create").content.decode())
+        k = self._post(marital_status="married", occupation="farming", residence="village",
+                       question="Zameen ka case kab khatam hoga?")
+        self.assertEqual(k.dispute_type, "property")                 # inferred from the question
+        k2 = self._post(concerns=["disputes"])
+        self.assertEqual(k2.dispute_type, "other")                   # ticked without a kind
+        now = pytz.timezone("Asia/Kolkata").localize(datetime(2026, 12, 1, 12))
+        life = kr.life_answers(k, kr.collect(k, now), now)
+        rivals = next(t for t in life["topics"] if t["key"] == "rivals")
+        qids = [q.get("qid") for q in rivals["qa"]]
+        self.assertEqual(qids[:3], ["rivals.case_when", "rivals.settle", "rivals.case_area.property"])
+        text = " ".join(q["para"][0] for q in rivals["qa"][:3])
+        self.assertIn("lawyer", text)
+        self.assertNotRegex(text, r"(?i)you will win|will win (the|your) case|certain to win")
+        self.assertEqual(life["sections"]["question"]["concern"], "disputes")
+        self.assertTrue(any("court will decide" in c[0] for c in rivals["caveats"]))
+        # "kab khatam hoga?" asks when it ends: the timing answer speaks of a close, still without a verdict
+        from core.interpret.concerns import asks_close
+        self.assertTrue(asks_close("केस का फैसला कब आएगा?") and asks_close("When will my divorce case end?")
+                        and asks_close("मेरा कोर्ट केस कब सुलझेगा?") and asks_close("Case kab suljhega"))
+        self.assertFalse(asks_close("Will I win the property case?") or asks_close("Is the land mine?"))
+        self.assertTrue(k.profile().get("dispute_close"))
+        self.assertEqual(rivals["qa"][0]["q"][0], "When can the dispute be brought to a close?")
+        self.assertIn("close", rivals["qa"][0]["para"][0])
+        self.assertIn("no chart can foretell", rivals["qa"][0]["para"][0])
+        k3 = self._post(concerns=["disputes"], question="Will I win the property case?")
+        self.assertNotIn("dispute_close", k3.profile())

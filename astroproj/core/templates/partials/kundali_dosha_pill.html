@@ -1,0 +1,1 @@
+{% load i18n %}{% if d.status == "cancelled" %}<span class="pill">{% translate "Cancelled" %}</span>{% elif d.status == "reduced" %}<span class="pill">{% translate "Mild" %}</span>{% else %}<span class="pill bad">{% translate "Dosha" %}</span>{% endif %}

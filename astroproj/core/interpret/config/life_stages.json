@@ -1,5 +1,5 @@
 {
-  "_about": "Life-stage gate for the kundali reading (docs/engine-upgrade-plan.md, phase 2). For each topic, the branch decides which question is asked and the age range (at the start of a dasha window) in which a window is relevant. Windows starting earlier are clipped to the lower age; windows starting later are dropped. Blank or 'prefer not to say' profile answers use the age-based default, and the wording then stays conditional ('if you are married...'). Final review (Nov 2026): from 60 with no marital status the marriage topic reads as family harmony and companionship (no 'supports marriage' window), and children as children's and grandchildren's progress unless the customer said they have none; competitive exams are dropped from 60; from 70 business reads as managing what you have built.",
+  "_about": "Life-stage gate for the kundali reading (docs/engine-upgrade-plan.md, phase 2). For each topic, the branch decides which question is asked and the age range (at the start of a dasha window) in which a window is relevant. Windows starting earlier are clipped to the lower age; windows starting later are dropped. Blank or 'prefer not to say' profile answers use the age-based default, and the wording then stays conditional ('if you are married...'). Final review (Nov 2026): from 60 with no marital status the marriage topic reads as family harmony and companionship (no 'supports marriage' window), and children as children's and grandchildren's progress unless the customer said they have none; competitive exams are dropped from 60; from 70 business reads as managing what you have built. Owner review (1 Dec 2026): engaged or being arranged reads as the wedding, separated as its own branch; with no children, a customer not yet married (or divorced, separated, widowed) reads children as after the (re)marriage; having children is asked up to 42, the end of its window range; work branches for government-exam preparation, own business, farming and homemakers.",
   "stages": [
     {"key": "under_18", "below": 18},
     {"key": "18_35", "below": 35},
@@ -13,17 +13,20 @@
       "blank_first_marriage_below_age": 40,
       "blank_family_harmony_from_age": 60,
       "branches": {
-        "first_marriage":        {"window_age": [18, 45]},
-        "first_marriage_single": {"window_age": [18, 70]},
-        "first_marriage_if":     {"window_age": [18, 45]},
+        "first_marriage":        {"window_age": [21, 45]},
+        "first_marriage_single": {"window_age": [21, 70]},
+        "first_marriage_if":     {"window_age": [21, 45]},
         "harmony":               {"window_age": [18, 85]},
         "harmony_if":            {"window_age": [18, 85]},
         "companionship":         {"window_age": [18, 80]},
-        "family_harmony":        {"window_age": [18, 85]}
+        "family_harmony":        {"window_age": [18, 85]},
+        "arranging":             {"window_age": [18, 85]},
+        "engaged":               {"window_age": [18, 85]},
+        "separated":             {"window_age": [18, 85]}
       }
     },
     "children": {
-      "having_up_to_age": 45,
+      "having_up_to_age": 42,
       "blank_having_up_to_age": 42,
       "grandchildren_from_age": 60,
       "branches": {
@@ -32,14 +35,17 @@
         "welfare":    {"window_age": [22, 85]},
         "welfare_if": {"window_age": [22, 85]},
         "family":     {"window_age": [18, 85]},
-        "grandchildren": {"window_age": [18, 85]}
+        "grandchildren": {"window_age": [18, 85]},
+        "after_marriage":   {"window_age": [22, 42]},
+        "after_remarriage": {"window_age": [22, 42]}
       }
     },
     "business": {
       "manage_from_age": 70,
       "branches": {
         "default": {"window_age": [18, 85]},
-        "manage":  {"window_age": [18, 85]}
+        "manage":  {"window_age": [18, 85]},
+        "owner":   {"window_age": [18, 85]}
       }
     },
     "rivals": {
@@ -62,7 +68,11 @@
         "first_job":  {"window_age": [18, 65]},
         "job":        {"window_age": [18, 65]},
         "job_search": {"window_age": [18, 65]},
-        "legacy":     {"window_age": [60, 85]}
+        "legacy":     {"window_age": [60, 85]},
+        "exam_prep":  {"window_age": [18, 45]},
+        "own_business": {"window_age": [18, 75]},
+        "farming":    {"window_age": [18, 80]},
+        "homemaker":  {"window_age": [18, 75]}
       }
     }
   }

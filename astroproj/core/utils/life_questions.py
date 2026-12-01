@@ -163,7 +163,8 @@ class Reading:
         return planet_strength(self.ch, p)[1][0 if lang == "en" else 1] if p in SEVEN else _pl(p, lang)
 
     # --- timing
-    def periods(self, primary, secondary=(), min_age=None, limit=2, horizon=25, topic=None, house=None):
+    def periods(self, primary, secondary=(), min_age=None, limit=2, horizon=25, topic=None, house=None, avoid=(),
+                after=None, by_age=None):
         """The coming Antardashas that carry the topic, best first: at most ``limit`` (never more than 2: the best
         sub-period and one backup). Eligibility is unchanged from phase 2 (``primary`` house lords 2 points,
         ``secondary`` occupants and karakas 1 point; a period needs 2 points with the Antardasha lord taking part).
@@ -175,7 +176,16 @@ class Reading:
 
         With ``topic`` the life-stage gate (core/interpret/stages.py) keeps only windows that fit the native's age
         and profile branch; the ungated choice is kept in ``self.windows[topic]["raw"]`` so report_metrics can
-        check that no relevant window was dropped."""
+        check that no relevant window was dropped.
+
+        Readability rules (owner review, 1 Dec 2026), ahead of everything else in the ranking: a window that has
+        less than MIN_WINDOW_MONTHS left (a short sub-period, or one that is nearly over) yields to a longer one;
+        then a window listed in ``avoid`` (a related topic's best window: marriage's for children, the career
+        step's for a job change) or starting before ``after`` (children before the marriage window, while the
+        reading is still "if not yet married") yields to any other qualifying window, and is not moved back to
+        first place for being nearer. With ``by_age`` a window starting after that age yields to one starting
+        before it (a first marriage: the usual age band before a sub-period 15 years away). They only reorder: if
+        every window is short, avoided or late, the best of them is still printed."""
         from ..interpret.judge import strength_value
         limit = min(limit, 2)
         prim, sec = set(primary), set(secondary) - set(primary)
@@ -199,21 +209,40 @@ class Reading:
                 link = 1 if house and p in SEVEN + ("Rahu", "Ketu") and (self.house_of(p) == house or
                                                                          p in self.aspecting(house)) else 0
                 st = strength_value(self, p) if p in SEVEN else 0.0
+                if (e - max(s, self.now)).days < 30.44 * MIN_PRINT_MONTHS:
+                    continue           # owner review 1 Dec 2026: two months left of a sub-period is not advice
                 cands.append({"md": md.get("planet"), "ads": [p], "start": max(s, self.now), "end": e,
                               "score": score, "pts_ad": pts(p), "link": link, "strength": st,
                               "key": (md.get("planet"), p, s.date().isoformat())})
 
         use = self._best_use
 
+        avoid_keys = {w["key"] if isinstance(w, dict) else w for w in avoid or ()}
+
         def rank(w):
             st = -w["strength"] if topic == "health" else w["strength"]
             shared = use[w["key"]] if topic != "health" else 0
-            return (-w["pts_ad"], -w["score"], 0 if w["start"] <= soon else 1, -w["link"], shared, -st, w["start"])
+            short = 1 if (w["end"] - w["start"]).days < 30.44 * MIN_WINDOW_MONTHS else 0
+            repeat, early = held_back(w)
+            late = 1 if by_age and self.birth and (w["start"] - self.birth).days / 365.25 > by_age else 0
+            key = [short]
+            if avoid_keys or after:        # a related topic's window yields even to a less strongly carried one
+                key += [repeat, early]
+            if by_age:
+                key.append(late)
+            return tuple(key) + (-w["pts_ad"], -w["score"], 0 if w["start"] <= soon else 1, -w["link"], shared, -st,
+                                 w["start"])
+
+        def held_back(w):
+            return (1 if w["key"] in avoid_keys else 0), (1 if after and w["start"] < after else 0)
 
         def select(found):
             """The best two by rank, then the nearer one first unless the later one is clearly stronger (its own
             lord, or the two lords together, score higher): then it stays first, marked "later_stronger"."""
             top = [dict(w) for w in sorted(found, key=rank)[:limit]]
+            if (len(top) == 2 and top[1]["start"] < top[0]["start"] and
+                    (any(held_back(top[1])) or (top[1]["end"] - top[1]["start"]).days < 30.44 * MIN_WINDOW_MONTHS)):
+                top = top[:1]          # a nearer window ranked second only for a readability rule is not offered
             if len(top) == 2 and top[1]["start"] < top[0]["start"]:
                 a, b = top
                 if (a["pts_ad"], a["score"]) > (b["pts_ad"], b["score"]):
@@ -282,6 +311,13 @@ class Reading:
                 return d
             d += timedelta(days=30)
         return None
+
+
+PACE_QUESTION_BELOW_AGE = 35   # from this age an unmarried native is not asked "early, timely or delayed?"
+MIN_PRINT_MONTHS = 3       # a window with less than this left is never printed
+NEAR_YEARS = 10            # a "when" for work prefers a window starting within this many years
+MARRIAGE_USUAL_UNTIL = 34  # a first-marriage window after this age (or 4 years from now) yields to an earlier one
+MIN_WINDOW_MONTHS = 6     # a best window shorter than this reads as noise ("Dec 2026 to Feb 2027")
 
 
 def _prep_swe():
@@ -527,7 +563,11 @@ def marriage(r):
               "early": pair("at a comfortable, possibly early age", "सहज, सम्भवतः कम आयु में"),
               "timely": pair("at the usual age", "सामान्य आयु में")}[pace]
     # timing: lords of 7 and 2 (family), Venus, occupants of 7; from age 20
-    windows = r.periods([lord7, r.lord(2)], karakas + occ7, min_age=20, topic="marriage")
+    mbr = r.branch("marriage")
+    first_time = mbr.startswith("first_marriage") or mbr == "arranging"
+    by_age = (max(MARRIAGE_USUAL_UNTIL, (r.age or 0) + 4) if first_time else
+              (r.age or 0) + 5 if mbr == "engaged" else (r.age or 0) + NEAR_YEARS)   # owner review 1 Dec 2026
+    windows = r.periods([lord7, r.lord(2)], karakas + occ7, min_age=20, topic="marriage", by_age=by_age)
     dt_note = None
     if windows:
         for w in windows:
@@ -575,11 +615,12 @@ def marriage(r):
     first = windows[0] if windows else None
     br = r.branch("marriage")
     first_like = br.startswith("first_marriage")
+    coming = first_like or br in ("arranging", "engaged")        # a first marriage still ahead
     ages = None
     if first and r.birth:
         ages = (int((first["start"] - r.birth).days / 365.25), int((first["end"] - r.birth).days / 365.25))
-    age_en = f" (about age {ages[0]}-{ages[1]})" if ages and first_like and r.age < 40 else ""
-    age_hi = f" (लगभग {ages[0]}-{ages[1]} वर्ष की आयु)" if ages and first_like and r.age < 40 else ""
+    age_en = f" (about age {_age_span(*ages)})" if ages and coming and r.age < 40 else ""
+    age_hi = f" (लगभग {_age_span(*ages)} वर्ष की आयु)" if ages and coming and r.age < 40 else ""
     pt_en = (r.period_text(first, "en") + age_en) if first else ""
     pt_hi = (r.period_text(first, "hi") + age_hi) if first else ""
     none_en = "No coming dasha period links these planets strongly; it depends more on your own choices and effort."
@@ -616,11 +657,28 @@ def marriage(r):
                            f"in {pt_en}. Take your time; the right decision is the one you feel at peace with.",
                            f"कुण्डली एक स्नेहपूर्ण साथ, या आप चाहें तो नए विवाह के अनुकूल है, विशेषकर {pt_hi} में। "
                            f"समय लें; सही निर्णय वही है जिससे आपको शान्ति मिले।")),
+        # owner review 1 Dec 2026: the match being looked for, an engagement, a separation
+        "arranging": (("When is the match and the wedding best supported?",
+                       "रिश्ता तय होने और विवाह के लिए अनुकूल समय कब है?"),
+                      (f"The period that best supports finding the right match and the wedding is {pt_en}.",
+                       f"सही रिश्ता मिलने और विवाह के लिए सबसे अनुकूल अवधि {pt_hi} है।")),
+        "engaged": (("Which period supports the first years of married life?",
+                     "दाम्पत्य जीवन के पहले वर्षों के लिए कौन-सी अवधि सहायक है?"),
+                    (f"The period that most supports married life in its early years is {pt_en}. The wedding date "
+                     f"itself is best fixed with a muhurat.",
+                     f"दाम्पत्य जीवन के शुरुआती वर्षों के लिए सबसे सहायक अवधि {pt_hi} है। विवाह की तिथि मुहूर्त से तय "
+                     f"करना उत्तम है।")),
+        "separated": (("Which periods support healing or a settled decision?",
+                       "सुलह या स्पष्ट निर्णय के लिए कौन-सी अवधि सहायक है?"),
+                      (f"The period {pt_en} supports calm talks and a settled decision, whether that is coming back "
+                       f"together or moving on in peace.",
+                       f"{pt_hi} की अवधि शान्त बातचीत और स्पष्ट निर्णय के अनुकूल है, चाहे वह फिर साथ आना हो या शान्ति "
+                       f"से आगे बढ़ना।")),
     }[br]
     when_a = when[1] if first else (none_en, none_hi)
     qa = [_qa(when[0][0], when[0][1], when_a[0] + (" " + dt_note[0] if dt_note else ""),
               when_a[1] + (" " + dt_note[1] if dt_note else ""))]
-    if first_like:
+    if first_like and (r.age is None or r.age < PACE_QUESTION_BELOW_AGE):   # "early or at the usual age?" is moot later
         cond_en = "If you are not yet married: " if br == "first_marriage_if" else ""
         cond_hi = "यदि अभी विवाह नहीं हुआ है: " if br == "first_marriage_if" else ""
         qa.append(_qa("Early, timely or delayed?", "जल्दी, समय पर या देर से?",
@@ -631,6 +689,10 @@ def marriage(r):
                       (f" विलम्ब के कारण: {_and([d[1] for d in delay], 'hi')}।" if delay else "")))
     life_q = (("What does the chart say about a future partnership?", "भावी साझेदारी के बारे में क्या संकेत हैं?")
               if br == "companionship" else
+              ("What does the chart say about the marriage?", "विवाह के बारे में कुण्डली क्या कहती है?")
+              if br == "separated" else
+              ("What does the chart say about the coming marriage?", "आने वाले विवाह के बारे में क्या संकेत हैं?")
+              if br in ("arranging", "engaged") else
               ("What does the chart say about companionship and family harmony?",
                "साथ और पारिवारिक सामंजस्य के बारे में क्या संकेत हैं?") if br == "family_harmony" else
               ("What does the chart say about married life?", "दाम्पत्य जीवन के बारे में क्या संकेत हैं?"))
@@ -653,12 +715,15 @@ def marriage(r):
             + (f" उपपद से दूसरे स्थान में क्रूर ग्रह ({_pls(ul_harsh, 'hi')}) विवाह में अधिक धैर्य और सावधानी माँगते हैं; "
                f"यह अलगाव का फलकथन नहीं है।" if ul_harsh else "")),
     ]
-    if br != "family_harmony":         # chart matching is for a coming marriage, not asked of 60+ unless they say so
+    if br not in ("family_harmony", "separated"):   # matching is for a marriage to come; not at 60+ or in a separation
         qa.append(_qa("Mangal Dosha and matching", "मंगल दोष और मिलान", mangal_line[0] + " For a partner's chart, use "
                       "Kundali Milan on this site.", mangal_line[1] + " जीवनसाथी की कुण्डली के लिए इस साइट का कुण्डली मिलान देखें।"))
     best_dt = next((w["dt"] for w in windows if w.get("dt")), None)
-    if first_like or br == "companionship":                 # phase 5: three questions people ask before marrying
-        qa += _marriage_extra(r)
+    if first_like or br in ("companionship", "arranging"):   # phase 5: three questions people ask before marrying
+        extra = _marriage_extra(r)
+        if br == "arranging":                                # the family is already arranging it
+            extra = [q for q in extra if not q["q"][0].startswith("Love or arranged")]
+        qa += extra
     _tag(qa, {
         when[0][0]: ("marriage.when", "window" if first else "none", {"dt": best_dt}),
         "Early, timely": ("marriage.pace", pace, {"delay": pair(_and([d[0] for d in delay], "en"),
@@ -701,12 +766,21 @@ def marriage(r):
         "companionship": pair(f"Companionship and partnership: {words[0]}." + (f" A supportive period: {span_en}."
                                                                                 if first else ""),
                               f"साथ और साझेदारी: {words[1]}।" + (f" सहायक अवधि: {span_hi}।" if first else "")),
+        "arranging": pair(f"Marriage: {words[0]}." + (f" Best period for the match and the wedding: {span_en}." if first
+                                                      else ""),
+                          f"विवाह: {words[1]}।" + (f" रिश्ते और विवाह के लिए सबसे अनुकूल अवधि: {span_hi}।" if first else "")),
+        "engaged": pair(f"Marriage: {words[0]}." + (f" A supportive period for the early years: {span_en}." if first
+                                                    else ""),
+                        f"विवाह: {words[1]}।" + (f" शुरुआती वर्षों के लिए सहायक अवधि: {span_hi}।" if first else "")),
+        "separated": pair(f"Marriage: {words[0]}." + (f" A period for calm talks and a settled decision: {span_en}."
+                                                      if first else ""),
+                          f"विवाह: {words[1]}।" + (f" शान्त बातचीत और स्पष्ट निर्णय की अवधि: {span_hi}।" if first else "")),
     }[br]
     caveats = [pair("A probable period is when the planets support it; the actual date depends on your own "
                     "decisions and circumstances.",
                     "सम्भावित अवधि वह समय है जब ग्रह अनुकूल होते हैं; वास्तविक तिथि आपके निर्णय और परिस्थितियों पर "
                     "निर्भर है।")]
-    if br == "companionship":
+    if br in ("companionship", "separated"):
         caveats.append(pair("This reading looks ahead only; it does not judge the past or anyone in it.",
                             "यह पठन केवल आगे देखता है; यह अतीत या उसमें किसी व्यक्ति का मूल्यांकन नहीं करता।"))
     basis = [TRAD, pair("Timing: Vimshottari dasha of the 7th and 2nd lords and Venus; the Jupiter-Saturn 'double "
@@ -742,17 +816,25 @@ CAREER = {
 
 def _career_extra(r, br, l10, occ10):
     from ..interpret import stages
-    raw = r.periods([l10, r.lord(6)], occ10 + ["Saturn", "Mercury"], house=10)
+    raw = r.periods([l10, r.lord(6)], occ10 + ["Saturn", "Mercury"], house=10, horizon=12,
+                    avoid=(r.windows.get("career") or {}).get("kept") or ())   # a job change 25 years away is not advice
     jobs = stages.gate("career", br, raw, r.birth) if r.gate else raw        # best first, at most two
     out = []
     span = lambda w, lang: f"{_when(w['start'], lang)} - {_when(w['end'], lang)}"
+    no_employer = br in ("own_business", "farming", "homemaker", "exam_prep", "first_job")
     out.append(_qa("When might a job change or a new job come?", "नौकरी में बदलाव या नई नौकरी कब?",
                    ("Periods that support a new job or a change: " + "; ".join(span(w, "en") for w in jobs) + ".")
                    if jobs else "No coming period links the planets of work strongly; change when you are ready.",
                    ("नई नौकरी या बदलाव के लिए सहायक अवधियाँ: " + "; ".join(span(w, "hi") for w in jobs) + "।")
                    if jobs else "कोई आने वाली अवधि काम के ग्रहों को प्रबलता से नहीं जोड़ती; तैयार होने पर बदलाव करें।"))
-    out[-1].update(qid="career.jobs", state="window" if jobs else "none", facts={"windows": jobs})
-    young = r.age is not None and r.age <= 33 or (r.profile or {}).get("occupation") in ("student", "looking")
+    step = ((r.windows.get("career") or {}).get("kept") or [None])[0]
+    same = bool(jobs and step and jobs[0]["key"] == step["key"])    # no other period: say so, don't repeat it blindly
+    out[-1].update(qid="career.jobs", state="same" if same else "window" if jobs else "none", facts={"windows": jobs})
+    if no_employer:                   # owner review 1 Dec 2026: no "job change" for business, farm, home, exam prep
+        out.pop()
+    occ = (r.profile or {}).get("occupation")
+    young = r.age is not None and occ != "government_job" and (                 # already in government service
+        r.age <= 33 or (r.age < 45 and occ in ("student", "looking", "exam_prep")))   # exam age limits
     if young:
         ys = exam_years(r)
         ytxt = pair(_and([str(y) for y in ys], "en"), _and([str(y) for y in ys], "hi"))
@@ -810,7 +892,14 @@ def career(r):
     abroad = r.touches(r.lord(12), 10) or r.house_of(l10) in (9, 12) or r.house_of("Rahu") in (10, 12)
     score = r.hscore(10) + r.strength(l10)[0]
     lvl, words = r.judge("career")["label"], r.judge("career")["words"]   # judgement layer
-    windows = r.periods([l10, r.lord(11)], occ10 + ["Sun", "Mercury", "Jupiter", "Saturn"], topic="career")   # karakas of the 10th
+    cbr = r.branch("career")
+    near = (None if cbr == "legacy" or r.age is None else
+            max(26, r.age + 6) if cbr == "first_job" else r.age + NEAR_YEARS)   # owner review 1 Dec 2026
+    if cbr == "exam_prep":      # selection: the same planets as the exam years (exam_years)
+        windows = r.periods([l10, r.lord(6)], occ10 + ["Sun", "Jupiter"], topic="career", by_age=near)
+    else:
+        windows = r.periods([l10, r.lord(11)], occ10 + ["Sun", "Mercury", "Jupiter", "Saturn"], topic="career",
+                            by_age=near)   # karakas of the 10th
     qa = [
         _qa("Which career fields suit me?", "कौन-से करियर क्षेत्र उपयुक्त हैं?",
             f"Fields of {_and([_pl(p, 'en') for p in fields], 'en')}: " + "; ".join(CAREER[p][0] for p in fields if p in CAREER) + ".",
@@ -842,8 +931,8 @@ def career(r):
     br = r.branch("career")
     first = windows[0] if windows else None
     ages = (int((first["start"] - r.birth).days / 365.25), int((first["end"] - r.birth).days / 365.25))         if first and r.birth else None
-    pt_en = (r.period_text(first, "en") + (f" (about age {ages[0]}-{ages[1]})" if ages and r.age < 40 else ""))         if first else ""
-    pt_hi = (r.period_text(first, "hi") + (f" (लगभग {ages[0]}-{ages[1]} वर्ष की आयु)" if ages and r.age < 40 else ""))         if first else ""
+    pt_en = (r.period_text(first, "en") + (f" (about age {_age_span(*ages)})" if ages and r.age < 40 else ""))         if first else ""
+    pt_hi = (r.period_text(first, "hi") + (f" (लगभग {_age_span(*ages)} वर्ष की आयु)" if ages and r.age < 40 else ""))         if first else ""
     none = pair("No coming dasha period links the career planets strongly; steady effort counts most.",
                 "कोई आने वाली दशा करियर के ग्रहों को प्रबलता से नहीं जोड़ती; निरन्तर प्रयास सबसे महत्वपूर्ण है।")
     if br == "legacy":
@@ -861,6 +950,12 @@ def career(r):
         qa.insert(2, _qa("Which periods favour recognition or new projects?", "सम्मान या नए कार्यों के लिए अनुकूल अवधि?",
                          *(pair(f"{pt_en}.", f"{pt_hi}।") if first else none)))
     else:
+        drop = {"own_business": ("Government or private job?", "Job or independent work?"),
+                "farming": ("Government or private job?", "Job or independent work?", "Which career fields suit me?",
+                            "Promotion, leadership, authority?"),
+                "homemaker": ("Government or private job?", "Promotion, leadership, authority?"),
+                "exam_prep": ("Promotion, leadership, authority?",)}.get(br, ())
+        qa = [q for q in qa if q["q"][0] not in drop]
         when = {"first_job": (("When might the first job come?", "पहली नौकरी कब मिल सकती है?"),
                               pair(f"The period that best supports starting work is {pt_en}.",
                                    f"काम शुरू करने के लिए सबसे सहायक अवधि {pt_hi} है।")),
@@ -869,10 +964,32 @@ def career(r):
                                     f"काम मिलने के लिए सबसे सहायक अवधि {pt_hi} है; उस समय व्यापक रूप से आवेदन करें।")),
                 "job": (("When is the next career step supported?", "करियर का अगला कदम कब अनुकूल है?"),
                         pair(f"The period that best supports a career step is {pt_en}.",
-                             f"करियर के अगले कदम के लिए सहायक अवधि {pt_hi} है।"))}[br]
+                             f"करियर के अगले कदम के लिए सहायक अवधि {pt_hi} है।")),
+                # owner review 1 Dec 2026: the work the customer actually does
+                "exam_prep": (("When is selection in a government exam or job most supported?",
+                               "सरकारी परीक्षा या नौकरी में चयन के लिए सबसे अनुकूल समय कब है?"),
+                              pair(f"The period that best supports selection is {pt_en}; plan your main attempts "
+                                   f"around it.", f"चयन के लिए सबसे सहायक अवधि {pt_hi} है; अपने मुख्य प्रयास उसी के "
+                                   f"आसपास रखें।")),
+                "own_business": (("When is the next step in your work or business supported?",
+                                  "आपके काम या व्यवसाय के अगले कदम के लिए अनुकूल समय कब है?"),
+                                 pair(f"The period that best supports growing your work or business is {pt_en}.",
+                                      f"आपके काम या व्यवसाय को बढ़ाने के लिए सबसे सहायक अवधि {pt_hi} है।")),
+                "farming": (("Which periods support your farm work and income?",
+                             "खेती और उससे आय के लिए कौन-सी अवधि सहायक है?"),
+                            pair(f"The period that best supports your farm work and the income from it is {pt_en}.",
+                                 f"खेती और उससे होने वाली आय के लिए सबसे सहायक अवधि {pt_hi} है।")),
+                "homemaker": (("When is a new skill or your own work best supported?",
+                               "नया कौशल या अपना काम शुरू करने के लिए अनुकूल समय कब है?"),
+                              pair(f"The period that best supports learning a new skill, starting your own work or "
+                                   f"returning to work is {pt_en}.",
+                                   f"नया कौशल सीखने, अपना काम शुरू करने या फिर से काम पर लौटने के लिए सबसे सहायक "
+                                   f"अवधि {pt_hi} है।"))}[br]
         qa.insert(1, _qa(when[0][0], when[0][1], *(when[1] if first else none)))
     if br != "legacy":                                        # phase 5: job timing and exam years
         qa += _career_extra(r, br, l10, occ10)
+    if (r.profile or {}).get("residence") == "abroad":       # already abroad: "work abroad?" is not a question
+        qa = [q for q in qa if q["q"][0] != "Work abroad?"]
     yn = lambda b: "yes" if b else "no"
     leader_names = pair(_and([y['name'][0] for y in leader[:3]], 'en'), _and([y['name'][1] for y in leader[:3]], 'hi'))
     lead1 = {"yoga1": leader[0]["name"] if leader else None, "n_more": max(0, len(leader) - 1)}
@@ -882,6 +999,10 @@ def career(r):
         "When might the first job": ("career.when", "window" if first else "none", {}),
         "When is finding work": ("career.when", "window" if first else "none", {}),
         "When is the next career step": ("career.when", "window" if first else "none", {}),
+        "When is selection in a government": ("career.when", "window" if first else "none", {}),
+        "When is the next step in your work": ("career.when", "window" if first else "none", {}),
+        "Which periods support your farm": ("career.when", "window" if first else "none", {}),
+        "When is a new skill": ("career.when", "window" if first else "none", {}),
         "Which periods favour recognition": ("career.legacy_when", "window" if first else "none", {}),
         "Recognition and legacy": ("career.legacy", yn(leader), {"yogas": leader_names, **lead1}),
         "Government or private": ("career.sector", sector, {}),
@@ -900,6 +1021,9 @@ def career(r):
         why.append(pair(r.houses[9]["varga"][0], r.houses[9]["varga"][1]))
     summary = (pair(f"Work and legacy: {words[0]}; strengths in the fields of {_pls(fields[:2], 'en')}.",
                     f"कार्य और विरासत: {words[1]}; {_pls(fields[:2], 'hi')} के क्षेत्रों में शक्ति।") if br == "legacy" else
+               pair(f"Work: {words[0]}.", f"कार्य: {words[1]}।") if br in ("farming",) else
+               pair(f"Work: {words[0]}; suited fields of {_pls(fields[:2], 'en')}.",
+                    f"कार्य: {words[1]}; {_pls(fields[:2], 'hi')} के क्षेत्र अनुकूल।") if br in ("own_business", "homemaker") else
                pair(f"Career: {words[0]}; suited fields of {_pls(fields[:2], 'en')}; {sector_t[0]}.",
                     f"करियर: {words[1]}; {_pls(fields[:2], 'hi')} के क्षेत्र अनुकूल; {sector_t[1]}।"))
     caveats = [pair("Fields are traditional significations; your training and interest decide the actual job.",
@@ -922,7 +1046,8 @@ def business(r):
     _, par_w = level(partner)
     fields = [p for p in dict.fromkeys([r.lord(7), r.lord(10)] + r.occupants(7) + r.occupants(10)) if p in CAREER][:3]
     loss = [h for h in (2, 11) if r.lord(h) and r.house_of(r.lord(h)) in (8, 12)]
-    windows = r.periods([r.lord(7), r.lord(10), r.lord(11)], ["Mercury"] + r.occupants(7) + r.occupants(11), topic="business")
+    windows = r.periods([r.lord(7), r.lord(10), r.lord(11)], ["Mercury"] + r.occupants(7) + r.occupants(11), topic="business",
+                        by_age=(r.age + NEAR_YEARS + 2) if r.age is not None and r.age < 70 else None)
     qa = [
         _qa("Is business suitable, or is a job better?", "व्यापार उपयुक्त है या नौकरी बेहतर?",
             f"Business aptitude shows {apt_w[0]}; chances of business gains show {suc_w[0]}. "
@@ -945,6 +1070,12 @@ def business(r):
             ("सहायक अवधियाँ: " + "; ".join(r.period_text(w, "hi") for w in windows) + "।") if windows else
             "कोई आने वाली अवधि व्यापार के ग्रहों को प्रबलता से नहीं जोड़ती; तैयारी और योजना पक्की होने पर आरम्भ करें।"),
     ]
+    if r.branch("business") == "owner":        # owner review 1 Dec 2026: they already run one
+        for q in qa:
+            if q["q"][0].startswith("Is business suitable"):
+                q["q"] = ("How well does business suit you?", "व्यवसाय आपके लिए कितना उपयुक्त है?")
+            elif q["q"][0].startswith("When is it good to start"):
+                q["q"] = ("When is it good to expand your business?", "व्यवसाय बढ़ाने का अच्छा समय कब है?")
     if r.branch("business") == "manage":
         qa = [q for q in qa if not q["q"][0].startswith(("Is business suitable", "When is it good to start"))]
         qa.append(_qa("When is it best to consolidate or hand over what you have built?",
@@ -958,6 +1089,8 @@ def business(r):
     _tag(qa, {
         "When is it best to consolidate": ("business.when", "window" if windows else "none", {}),
         "Is business suitable": ("business.suit", r.job_vs_business()["verdict"], {}),
+        "How well does business": ("business.suit", r.job_vs_business()["verdict"], {}),
+        "When is it good to expand": ("business.when", "window" if windows else "none", {}),
         "Which kinds of business": ("business.kinds", "any", {"fields": pair(CAREER[fields[0]][0], CAREER[fields[0]][1])
                                                               if fields else pair("trade", "व्यापार")}),
         "Is partnership": ("business.partner", level(partner)[0], {}),
@@ -985,13 +1118,19 @@ def wealth(r):
     many = len([p for p in occ11 if p != "Ketu"]) >= 2 or r.sign_of_house(11) % 3 == 2
     sudden = r.touches(r.lord(8), 11) or "Rahu" in occ11 or r.house_of(r.lord(11)) == 8
     spend = r.house_of(r.lord(2)) == 12 or r.house_of(r.lord(11)) == 12 or r.hscore(12) <= -2
-    windows = r.periods([r.lord(2), r.lord(11)], ["Jupiter"] + occ11 + r.occupants(2), topic="wealth")
+    windows = r.periods([r.lord(2), r.lord(11)], ["Jupiter"] + occ11 + r.occupants(2), topic="wealth",
+                        by_age=(r.age + NEAR_YEARS) if r.age is not None else None)
     qa = [
         _qa("Will wealth accumulate?", "क्या धन संचय होगा?",
             f"Savings and income show {words[0]}." + (f" The chart has {_and([y['name'][0] for y in dhana], 'en')}, "
                                                       f"which raises the chance of building wealth." if dhana else ""),
             f"बचत और आय में {words[1]}।" + (f" कुण्डली में {_and([y['name'][1] for y in dhana], 'hi')} है, जो धन "
                                           f"संचय की सम्भावना बढ़ाता है।" if dhana else "")),
+        _qa("When do your finances improve most?", "आर्थिक स्थिति सबसे अधिक कब सुधरती है?",
+            *(pair(f"Finances improve most in {r.period_text(windows[0], 'en')}.",
+                   f"आर्थिक स्थिति सबसे अधिक {r.period_text(windows[0], 'hi')} में सुधरती है।") if windows else
+              pair("No coming period stands out for money; steady saving matters most.",
+                   "धन के लिए कोई आने वाली अवधि विशेष नहीं; निरन्तर बचत सबसे महत्वपूर्ण है।"))),
         _qa("Regular income?", "नियमित आय?", f"The 11th house (income) shows {level(r.hscore(11))[1][0]}.",
             f"एकादश भाव (आय) में {level(r.hscore(11))[1][1]}।"),
         _qa("Several sources of income?", "आय के कई स्रोत?",
@@ -1012,6 +1151,7 @@ def wealth(r):
         "Will wealth": ("wealth.accum", lvl, {"dhana": pair(_and([y['name'][0] for y in dhana], 'en'),
                                                           _and([y['name'][1] for y in dhana], 'hi')) if dhana else None}),
         "Regular income": ("wealth.income", level(r.hscore(11))[0], {}),
+        "When do your finances": ("wealth.when", "window" if windows else "none", {}),
         "Several sources": ("wealth.sources", "yes" if many else "no", {}),
         "Sudden gains": ("wealth.sudden", "yes" if sudden else "no", {}),
         "Expenses and": ("wealth.spend", "yes" if spend else "no", {}),
@@ -1068,6 +1208,9 @@ def rivals(r):
     ]
     if r.branch("rivals") == "no_exams":
         qa = [q for q in qa if not q["q"][0].startswith("Competitive examinations")]
+    case = _case_answers(r, win)                 # owner review 1 Dec 2026: someone facing a dispute now
+    if case:
+        qa = case + qa
     _tag(qa, {
         "Can I overcome": ("rivals.overcome", "yes" if win >= 2 else "no", {}),
         "Strong opposition": ("rivals.opposition", "yes" if strong_opp else "no", {}),
@@ -1082,11 +1225,90 @@ def rivals(r):
                    "शत्रु और बाधाएँ: " + ("विजय की अच्छी क्षमता।" if win >= 2 else "तैयारी से नियन्त्रण योग्य।"))
     caveats = [pair("Ordinary competition is not the same as serious disputes; nothing here predicts danger.",
                     "सामान्य प्रतिस्पर्धा गम्भीर विवाद नहीं है; यहाँ कुछ भी खतरे का फलकथन नहीं है।")]
+    if case:
+        caveats.append(CASE_CAVEAT)
     return topic("rivals", pair("Rivals, competition and disputes", "शत्रु, प्रतियोगिता एवं विवाद"), summary, qa, why,
                  caveats, "tradition", _timing_lines(r, windows, note=pair(
                      "These are periods when competition is more active; with preparation they also bring wins.",
                      "इन अवधियों में प्रतिस्पर्धा अधिक सक्रिय रहती है; तैयारी से इनमें विजय भी मिलती है।")),
                  [TRAD, LEVELS_NOTE])
+
+
+# ---- a dispute the customer is facing now (owner review 1 Dec 2026). Never a prediction of a court's decision.
+CASE_HOUSES = {"property": (4, 8), "family": (7, 2), "money": (2, 11), "job": (10, 6), "other": (6,)}
+CASE_KIND = {"property": pair("property, land or inheritance", "सम्पत्ति, ज़मीन या विरासत"),
+             "family": pair("family or marriage", "परिवार या विवाह"),
+             "money": pair("money or business", "धन या व्यापार"),
+             "job": pair("work or government", "नौकरी या सरकारी"),
+             "other": pair("", "")}
+CASE_CAVEAT = pair("Nothing here predicts what a court will decide. The chart shows when effort is better supported; "
+                   "the case itself is decided by facts, papers and your lawyer's advice.",
+                   "यहाँ कुछ भी न्यायालय के निर्णय का फलकथन नहीं है। कुण्डली बताती है कि कब प्रयास को अधिक सहारा है; मुकदमा "
+                   "तथ्यों, कागज़ों और आपके वकील की सलाह से तय होता है।")
+
+
+def _case_answers(r, win):
+    """Three answers for a customer who ticked "court cases and disputes" (Kundali.dispute_type): when the matter
+    is better supported, settle or pursue, and what the chart says about the area the dispute is about.
+    Victory over opponents is read, as commonly taught, from the lords of the 11th (gains, success) and the 1st (the
+    self), the 3rd (courage) and Mars, and harsh planets in the upachaya houses; the 7th house is the other party
+    and agreements; the dispute's own area is the house it is about (CASE_HOUSES)."""
+    kind = (r.profile or {}).get("dispute_type")
+    if not kind:
+        return []
+    from ..interpret.judge import LABEL_WORDS
+    harsh_up = [p for p in NINE if p in HARSH and r.house_of(p) in (3, 6, 11)]
+    windows = r.periods([r.lord(11), r.lord(1)], ["Mars", r.lord(3)] + harsh_up, horizon=10,
+                        by_age=(r.age + 6) if r.age is not None else None)
+    first = windows[0] if windows else None
+    agree = r.hscore(7)
+    settle = ("both" if win >= 2 and agree > 0 else "fight" if win >= 2 else "settle" if agree > 0 else "careful")
+    houses = CASE_HOUSES.get(kind, (6,))
+    score = sum(r.hscore(h) for h in houses) / len(houses)
+    label = "strong" if score >= 2 else "good" if score >= 1 else "mixed" if score > -1 else "care"
+    noun = CASE_KIND.get(kind, CASE_KIND["other"])
+    area = pair(f"this {noun[0]} dispute" if noun[0] else "this dispute",
+                f"यह {noun[1]} विवाद" if noun[1] else "यह विवाद")
+    close = bool((r.profile or {}).get("dispute_close"))     # the customer asked when it will end
+    when_q = (("When can the dispute be brought to a close?", "विवाद का निपटारा कब हो सकता है?") if close else
+              ("When is the dispute most likely to turn in your favour?", "विवाद कब आपके पक्ष में जाने की अधिक सम्भावना है?"))
+    if close:
+        when_a = (pair(f"The period most supportive for bringing the matter to a close, through a settlement, a "
+                       f"compromise or a decision, is {r.period_text(first, 'en')}.",
+                       f"समझौते, सुलह या निर्णय से मामले को समाप्ति तक लाने के लिए सबसे सहायक अवधि "
+                       f"{r.period_text(first, 'hi')} है।") if first else
+                  pair("No coming period stands out for closing the matter, so it is likely to move at the court's "
+                       "own pace.", "मामले के निपटारे के लिए कोई आने वाली अवधि विशेष नहीं, अतः यह न्यायालय की अपनी गति से "
+                       "चलने की सम्भावना है।"))
+    else:
+        when_a = (pair(f"The period that best supports a favourable turn is {r.period_text(first, 'en')}.",
+                       f"अनुकूल मोड़ के लिए सबसे सहायक अवधि {r.period_text(first, 'hi')} है।") if first else
+                  pair("No coming period stands out, so steady preparation matters more than timing.",
+                       "कोई आने वाली अवधि विशेष नहीं, अतः समय से अधिक निरन्तर तैयारी महत्वपूर्ण है।"))
+    qa = [
+        _qa(*when_q, *when_a),
+        _qa("Settle or fight on?", "समझौता करें या लड़ाई जारी रखें?",
+            *{"fight": pair("The chart gives you strength against opponents, so pursuing the matter with good "
+                            "preparation is supported.", "कुण्डली विरोधियों पर बल देती है, अतः अच्छी तैयारी से मामला आगे "
+                            "बढ़ाना अनुकूल है।"),
+              "settle": pair("Agreements are better supported than a long fight, so a fair settlement is the "
+                             "stronger road.", "लम्बे संघर्ष से अधिक समझौते को सहारा है, अतः उचित समझौता बेहतर मार्ग है।"),
+              "both": pair("You are in a position of strength, which also makes a fair settlement possible on good "
+                           "terms.", "आप शक्ति की स्थिति में हैं, जिससे अच्छी शर्तों पर उचित समझौता भी सम्भव है।"),
+              "careful": pair("Neither a fight nor an agreement is strongly supported, so keep the matter small and "
+                              "try mediation through elders first.", "न संघर्ष और न समझौता प्रबल रूप से समर्थित है, अतः "
+                              "मामले को छोटा रखें और पहले बड़ों के माध्यम से मध्यस्थता का प्रयास करें।")}[settle]),
+        _qa("What does the chart say about this dispute?", "इस विवाद के बारे में कुण्डली क्या कहती है?",
+            f"The area of {area[0]} shows {LABEL_WORDS[label][0]}.", f"{area[1]} के क्षेत्र में "
+                                                                     f"{LABEL_WORDS[label][1]} है।"),
+    ]
+    _tag(qa, {
+        when_q[0]: ("rivals.case_when", ("close" if close else "window") if first else
+                    ("close_none" if close else "none"), {"windows": windows}),
+        "Settle or fight": ("rivals.settle", settle, {}),
+        "What does the chart say about this dispute": (f"rivals.case_area.{kind}", label, {"case_area": area}),
+    })
+    return qa
 
 
 # ================================================================= F. Property
@@ -1097,10 +1319,21 @@ def property_(r):
     inherit = r.touches(l4, 8) or r.touches(r.lord(8), 4) or r.house_of(l4) == 9
     dispute = any(p in r.occupants(4) for p in ("Mars", "Saturn", "Rahu")) or r.house_of(l4) == 6
     vehicles = r.strength("Venus")[0] >= 1 or r.touches("Venus", 4)
-    windows = r.periods([l4], ["Moon", "Mars", "Venus"] + r.occupants(4), topic="property")   # karakas of the 4th
+    windows = r.periods([l4], ["Moon", "Mars", "Venus"] + r.occupants(4), topic="property",
+                        by_age=(r.age + NEAR_YEARS) if r.age is not None else None)   # karakas of the 4th
     qa = [
-        _qa("Is owning a house indicated?", "क्या अपना घर बनने का संकेत है?",
+        _qa(*(("Is owning a house or land indicated?", "क्या अपना घर या ज़मीन होने का संकेत है?")
+              if (r.profile or {}).get("residence") == "village" else
+              ("Is owning a house indicated?", "क्या अपना घर बनने का संकेत है?")),
             f"Owning property shows {words[0]}.", f"सम्पत्ति के स्वामित्व में {words[1]}।"),
+        *([_qa(*(("When is buying a house or land best supported?", "घर या ज़मीन खरीदने के लिए अनुकूल समय कब है?")
+                 if (r.profile or {}).get("residence") == "village" else
+                 ("When is buying a home best supported?", "घर खरीदने के लिए अनुकूल समय कब है?")),
+               *(pair(f"The period that best supports buying property is {r.period_text(windows[0], 'en')}.",
+                      f"सम्पत्ति खरीदने के लिए सबसे सहायक अवधि {r.period_text(windows[0], 'hi')} है।") if windows else
+                 pair("No coming period links the planets of property strongly.",
+                      "कोई आने वाली अवधि सम्पत्ति के ग्रहों को प्रबलता से नहीं जोड़ती।")))]
+          if r.age is None or r.age < 65 else []),             # owner review 1 Dec 2026: "when?" is the question
         _qa("Inherited property?", "पैतृक सम्पत्ति?",
             "There is a link between the 4th house and the 8th or 9th, which raises the chance of family or inherited "
             "property." if inherit else "No strong sign of inherited property; property comes mainly from your own "
@@ -1116,6 +1349,7 @@ def property_(r):
     ]
     _tag(qa, {
         "Is owning a house": ("property.own", lvl, {}),
+        "When is buying": ("property.when", "window" if windows else "none", {}),
         "Inherited property": ("property.inherit", "yes" if inherit else "no", {}),
         "Property disputes": ("property.disputes", "yes" if dispute else "no", {}),
         "Vehicles and": ("property.vehicles", "yes" if vehicles else "no", {}),
@@ -1132,24 +1366,59 @@ def property_(r):
 
 
 # ================================================================= G. Children and family
+def _later_part(r, w, carriers):
+    """Children's best window when it is the very sub-period that is marriage's best window (no other one carries
+    children): its later part, from the first Pratyantar dasha in its second half whose lord carries children (the
+    5th lord, Jupiter or a 5th-house planet), else from its midpoint, to its end. Kept at least MIN_WINDOW_MONTHS
+    long. Marked "after_marriage" so the window reads as following the marriage period, not repeating it."""
+    from ..pdf.kundali_report import _pratyantar
+    md = next((b for b in r.dashas if (b.get("mahadasha") or {}).get("planet") == w["md"] and any(
+        a.get("planet") == w["ads"][0] and a.get("start_date") and a["start_date"].date().isoformat() == w["key"][2]
+        for a in b.get("antardashas") or [])), None)
+    ad = next((a for a in (md or {}).get("antardashas") or [] if a.get("planet") == w["ads"][0] and
+               a["start_date"].date().isoformat() == w["key"][2]), None)
+    mid = w["start"] + (w["end"] - w["start"]) / 2
+    start = mid
+    if ad:
+        pds = [p for p in _pratyantar(ad) if p["planet"] in carriers and p["start_date"] >= mid]
+        if pds:
+            start = pds[0]["start_date"]
+    start = min(start, w["end"] - timedelta(days=30.44 * MIN_WINDOW_MONTHS))
+    if start <= w["start"]:          # too short to split: the same window, which the Top 10 will not print twice
+        return w
+    return dict(w, start=start, after_marriage=True, key=w["key"] + ("later",))
+
+
 def children(r):
     l5 = r.lord(5)
     score = r.hscore(5) + r.strength("Jupiter")[0]
     lvl, words = r.judge("children")["label"], r.judge("children")["words"]   # judgement layer
     slow = [p for p in r.occupants(5) if p in ("Saturn", "Rahu", "Ketu")] + \
            (["lord"] if r.house_of(l5) in DUSTHANA else [])
-    windows = r.periods([l5], ["Jupiter"] + r.occupants(5), min_age=21, topic="children")
+    m = (r.windows.get("marriage") or {})
+    m_best = (m.get("kept") or [None])[0]
+    unmarried = ((m.get("branch") or "").startswith("first_marriage") or m.get("branch") in ("arranging", "engaged")
+                 or r.branch("children") == "after_remarriage")       # children follow the (new) marriage window
+    m_age = (m_best["start"] - r.birth).days / 365.25 if m_best and r.birth else None
+    near = (max(34, (m_age if unmarried and m_age else r.age or 0) + 6)
+            if r.branch("children") in ("having", "having_if", "after_marriage", "after_remarriage") else
+            (r.age or 0) + NEAR_YEARS)          # a parent: their children's progress in the next ten years
+    windows = r.periods([l5], ["Jupiter"] + r.occupants(5), min_age=21, topic="children", by_age=near,
+                        avoid=[m_best] if m_best else (), after=m_best["start"] if m_best and unmarried else None)
+    if (windows and m_best and unmarried and windows[0]["key"] == m_best["key"] and
+            r.branch("children") in ("having", "having_if", "after_marriage", "after_remarriage")):
+        windows[0] = _later_part(r, windows[0], [l5, "Jupiter"] + r.occupants(5))
     family = level(r.hscore(2))[1]
     mother, father = level(r.hscore(4) + r.strength("Moon")[0])[1], level(r.hscore(9) + r.strength("Sun")[0])[1]
     duties = r.house_of("Saturn") in (2, 4) or r.lord(10) == r.lord(4)
     br = r.branch("children")
     first = windows[0] if windows else None
-    having = br.startswith("having")
+    having = br.startswith("having") or br.startswith("after_")
     ages = None
     if first and r.birth and having and r.age < 40:
         ages = (int((first["start"] - r.birth).days / 365.25), int((first["end"] - r.birth).days / 365.25))
-    pt_en = (r.period_text(first, "en") + (f" (about age {ages[0]}-{ages[1]})" if ages else "")) if first else ""
-    pt_hi = (r.period_text(first, "hi") + (f" (लगभग {ages[0]}-{ages[1]} वर्ष की आयु)" if ages else "")) if first else ""
+    pt_en = (r.period_text(first, "en") + (f" (about age {_age_span(*ages)})" if ages else "")) if first else ""
+    pt_hi = (r.period_text(first, "hi") + (f" (लगभग {_age_span(*ages)} वर्ष की आयु)" if ages else "")) if first else ""
     none = pair("No coming dasha period links these planets strongly.", "कोई आने वाली दशा इन ग्रहों को प्रबलता से नहीं जोड़ती।")
     when = {
         "having": (("When is the time favourable for children?", "सन्तान के लिए अनुकूल समय कब है?"),
@@ -1157,6 +1426,15 @@ def children(r):
         "having_if": (("When is the time favourable for children?", "सन्तान के लिए अनुकूल समय कब है?"),
                       pair(f"If you are planning a family, the favourable period is {pt_en}.",
                            f"यदि आप परिवार बढ़ाने की योजना बना रहे हैं, तो अनुकूल अवधि {pt_hi} है।")),
+        # owner review 1 Dec 2026: children are read as after the wedding (or a new marriage), never before it
+        "after_marriage": (("After marriage, when is the time favourable for children?",
+                            "विवाह के बाद सन्तान के लिए अनुकूल समय कब है?"),
+                           pair(f"After marriage, the favourable period for children is {pt_en}.",
+                                f"विवाह के बाद सन्तान के लिए अनुकूल अवधि {pt_hi} है।")),
+        "after_remarriage": (("If you marry again, when is the time favourable for children?",
+                              "यदि पुनः विवाह हो, तो सन्तान के लिए अनुकूल समय कब है?"),
+                             pair(f"If you marry again, the favourable period for children is {pt_en}.",
+                                  f"यदि पुनः विवाह हो, तो सन्तान के लिए अनुकूल अवधि {pt_hi} है।")),
         "welfare": (("Which periods favour your children's progress?", "कौन-सी अवधि आपकी सन्तान की उन्नति के लिए अनुकूल है?"),
                     pair(f"Periods good for your children's progress and your bond with them: {pt_en}.",
                          f"आपकी सन्तान की उन्नति और उनसे आपके सम्बन्ध के लिए अच्छी अवधि: {pt_hi}।")),
@@ -1176,14 +1454,18 @@ def children(r):
     head_q = (("What does the chart say about your children?", "आपकी सन्तान के बारे में क्या संकेत हैं?")
               if br == "welfare" else
               ("What does the chart say about your children and grandchildren?",
-               "आपकी सन्तान और नाती-पोतों के बारे में क्या संकेत हैं?") if br == "grandchildren" else ("What does the chart say about children?", "सन्तान के बारे में क्या संकेत हैं?"))
+               "आपकी सन्तान और नाती-पोतों के बारे में क्या संकेत हैं?") if br == "grandchildren" else
+              ("What does the chart say about the younger family?", "परिवार की नई पीढ़ी के बारे में क्या संकेत हैं?")
+              if br == "family" else ("What does the chart say about children?", "सन्तान के बारे में क्या संकेत हैं?"))
     qa = [
         _qa(head_q[0], head_q[1], f"The 5th house and Jupiter show {words[0]}.", f"पंचम भाव और गुरु में {words[1]} है।"),
         _qa(when[0][0], when[0][1], *(when[1] if first else none)),
     ]
     if having:
-        cond_en = "If you are planning a family: s" if br == "having_if" else "S"
-        cond_hi = "यदि आप परिवार की योजना बना रहे हैं: " if br == "having_if" else ""
+        cond_en = {"having_if": "If you are planning a family: s", "after_marriage": "After marriage: s",
+                   "after_remarriage": "If you marry again: s"}.get(br, "S")
+        cond_hi = {"having_if": "यदि आप परिवार की योजना बना रहे हैं: ", "after_marriage": "विवाह के बाद: ",
+                   "after_remarriage": "यदि पुनः विवाह हो: "}.get(br, "")
         qa.append(_qa("Any delay?", "क्या विलम्ब?",
                       f"{cond_en}ome patience may be needed (" + _and([("the 5th lord in a hidden house" if s == "lord"
                                                                        else f"{_pl(s, 'en')} in the 5th")
@@ -1236,7 +1518,8 @@ def education(r):
     kinds_en = [k for k, ok in (("technical", tech), ("professional (commerce, law, management)", prof),
                                 ("academic", acad)) if ok]
     kinds_hi = [k for k, ok in (("तकनीकी", tech), ("व्यावसायिक (वाणिज्य, कानून, प्रबन्धन)", prof), ("शैक्षणिक", acad)) if ok]
-    windows = r.periods([r.lord(4), r.lord(5)], ["Mercury", "Jupiter"], limit=2, topic="education")
+    windows = r.periods([r.lord(4), r.lord(5)], ["Mercury", "Jupiter"], limit=2, topic="education",
+                        by_age=max(22, r.age + 5) if r.age is not None and r.branch("education") == "studies" else None)
     br = r.branch("education")
     first = windows[0] if windows else None
     qa = [
@@ -1259,11 +1542,9 @@ def education(r):
             "Higher studies are possible with steady effort.", "उच्च शिक्षा अनुकूल है।" if higher else
             "निरन्तर प्रयास से उच्च शिक्षा सम्भव।"),
         _qa("When are studies best supported?", "पढ़ाई के लिए सबसे अनुकूल समय कब?",
-            (f"{r.period_text(first, 'en')} (about age {int((first['start'] - r.birth).days / 365.25)}-"
-             f"{int((first['end'] - r.birth).days / 365.25)})." if first and r.birth else
+            (f"{r.period_text(first, 'en')} (about age {_age_span(int((first['start'] - r.birth).days / 365.25), int((first['end'] - r.birth).days / 365.25))})." if first and r.birth else
              "No coming period stands out; steady study counts most."),
-            (f"{r.period_text(first, 'hi')} (लगभग {int((first['start'] - r.birth).days / 365.25)}-"
-             f"{int((first['end'] - r.birth).days / 365.25)} वर्ष की आयु)।" if first and r.birth else
+            (f"{r.period_text(first, 'hi')} (लगभग {_age_span(int((first['start'] - r.birth).days / 365.25), int((first['end'] - r.birth).days / 365.25))} वर्ष की आयु)।" if first and r.birth else
              "कोई आने वाली अवधि विशेष नहीं; निरन्तर अध्ययन सबसे महत्वपूर्ण है।")),
         _qa("Breaks in education?", "पढ़ाई में रुकावट?",
             f"{_pls(breaks, 'en')} in the 4th or 5th house can bring a break or change of subject; it can be made up."
@@ -1308,6 +1589,8 @@ def foreign(r):
               "work": pair("work abroad or with foreign links", "विदेश में या विदेशी सम्बन्धों से काम"),
               "travel": pair("travel abroad rather than settling", "बसने के बजाय विदेश यात्रा"),
               "none": pair("life mainly in your own country", "जीवन मुख्यतः अपने देश में")}[kind]
+    if r.branch("foreign") == "abroad":       # owner review 1 Dec 2026: the customer already lives outside India
+        return _foreign_abroad(r, travel, work, settle, kind, windows)
     qa = [
         _qa("Is foreign travel indicated?", "क्या विदेश यात्रा का संकेत है?",
             "Yes." if travel or work or settle else "Not strongly; trips are possible but not a theme of the chart.",
@@ -1330,6 +1613,33 @@ def foreign(r):
                             "और काम तय करते हैं।")], "tradition", _timing_lines(r, windows), [TRAD])
 
 
+def _foreign_abroad(r, travel, work, settle, kind, windows):
+    """Foreign topic for a customer living outside India: staying and settling there, or a return home."""
+    stay = kind in ("settlement", "work")
+    qa = [
+        _qa("Does the chart support your life abroad?", "क्या कुण्डली विदेश में आपके जीवन का साथ देती है?",
+            "Yes, the chart supports living and working away from your birthplace." if (travel or work or settle) else
+            "Only partly: the chart keeps strong ties with your homeland, so stay connected with it.",
+            "हाँ, कुण्डली जन्मस्थान से दूर रहने और काम करने का साथ देती है।" if (travel or work or settle) else
+            "आंशिक रूप से: कुण्डली मातृभूमि से गहरे सम्बन्ध रखती है, अतः उससे जुड़े रहें।"),
+        _qa("Settling where you are, or returning home?", "जहाँ हैं वहीं बसना, या घर लौटना?",
+            "The chart leans to a long stay or settling where you are." if stay else
+            "The chart leans to returning to your home country in time, or keeping a home base there.",
+            "कुण्डली जहाँ आप हैं वहीं लम्बे निवास या बसने की ओर झुकती है।" if stay else
+            "कुण्डली समय के साथ स्वदेश लौटने, या वहाँ एक घर बनाए रखने की ओर झुकती है।"),
+    ]
+    _tag(qa, {"Does the chart support your life": ("foreign.travel", "yes" if (travel or work or settle) else "no", {}),
+              "Settling where you are": ("foreign.settle", kind, {})})
+    why = [_house_line(r, 12), _house_line(r, 9), _house_line(r, 4)]
+    summary = (pair("Life abroad: the chart leans to settling where you are.", "विदेश में जीवन: कुण्डली वहीं बसने की ओर "
+                    "झुकती है।") if stay else
+               pair("Life abroad: the chart keeps strong ties with home, with a return in time.",
+                    "विदेश में जीवन: कुण्डली स्वदेश से गहरे सम्बन्ध और समय के साथ वापसी की ओर झुकती है।"))
+    return topic("foreign", pair("Foreign travel and settlement", "विदेश यात्रा एवं विदेश में निवास"), summary, qa,
+                 why, [pair("Visa rules, family and work decide the actual move.", "वास्तविक प्रवास वीज़ा नियम, परिवार "
+                            "और काम तय करते हैं।")], "tradition", _timing_lines(r, windows), [TRAD])
+
+
 # ================================================================= J. Health
 SIGN_DOSHA = ["pitta", "vata", "mixed", "kapha", "pitta", "vata", "mixed", "kapha", "pitta", "vata", "mixed", "kapha"]
 DOSHA_WORDS = {"pitta": pair("warm (pitta) constitution: active, sharp, needs to avoid overheating and anger",
@@ -1345,7 +1655,8 @@ def health(r):
     l1 = r.lord(1)
     score = r.hscore(1) + r.strength(l1)[0] + r.strength("Sun")[0] + r.strength("Moon")[0]
     lvl, words = r.judge("health")["label"], r.judge("health")["words"]   # judgement layer
-    windows = r.periods([r.lord(6), r.lord(8)], r.occupants(6) + r.occupants(8), limit=2, topic="health")
+    windows = r.periods([r.lord(6), r.lord(8)], r.occupants(6) + r.occupants(8), limit=2, topic="health",
+                        by_age=(r.age + NEAR_YEARS) if r.age is not None else None)     # care in the coming years
     qa = [
         _qa("General constitution?", "सामान्य प्रकृति?",
             f"Traditionally ({_sg(r.asc, 'en')} Lagna): {DOSHA_WORDS[SIGN_DOSHA[r.asc]][0]}.",
@@ -1672,7 +1983,8 @@ def _attach_judgements(r, topics):
         if j["varga_note"]:
             en, hi = f"{en} {j['varga_note'][0]}", f"{hi} {j['varga_note'][1]}"
         for x in t["reconciliations"]:
-            if x["pair"] != "job_vs_business" or (key == "career" and r.branch("career") != "legacy"):
+            if x["pair"] != "job_vs_business" or (key == "career" and
+                                                   r.branch("career") in ("job", "job_search", "first_job")):
                 en, hi = f"{en} {x['text'][0]}", f"{hi} {x['text'][1]}"
         t["summary"] = (f"{en} Confidence: {j['confidence_words'][0]}.",
                         f"{hi} विश्वसनीयता: {j['confidence_words'][1]}।")
@@ -1687,6 +1999,11 @@ def _window_record(r, w):
 
 
 # ================================================================= everything
+def _age_span(a1, a2):
+    """An age range for the answers: "35" when both ends fall in the same year of age, else "35-37"."""
+    return f"{a1}" if a1 == a2 else f"{a1}-{a2}"
+
+
 def build(**ctx):
     """{"topics": [...], "personality": [...]} for one chart. ``ctx`` as in Reading(); ``dosha_names`` lists the
     active doshas as (en, hi) for the yoga/dosha summary; ``historical`` drops timing and the dasha topic."""

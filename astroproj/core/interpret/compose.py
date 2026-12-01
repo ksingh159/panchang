@@ -138,6 +138,11 @@ FOCUS = {
     "marriage.love": ["house:5", "d1_7th", "venus"], "marriage.spouse_work": ["house:4", "house:7"],
     "marriage.direction": ["house:7"], "career.jobs": ["d1_10th", "lord10_strength"],
     "career.exams": ["sun", "harsh_in_6th", "d1_10th"],
+    "property.when": ["d1_4th", "lord4_strength"], "wealth.when": ["d1_2nd", "d1_11th"],    # owner review 1 Dec
+    "rivals.case_when": ["house:11", "mars"], "rivals.settle": ["house:7", "house:6"],
+    "rivals.case_area.property": ["house:4", "house:8"], "rivals.case_area.family": ["house:7", "house:2"],
+    "rivals.case_area.money": ["house:2", "house:11"], "rivals.case_area.job": ["house:10", "house:6"],
+    "rivals.case_area.other": ["house:6"],
 }
 JUDGED_AS = {"marriage": "marriage", "career": "career", "business": "business", "wealth": "wealth",
              "rivals": "rivals", "property": "property", "children": "children", "education": "education",
@@ -303,11 +308,13 @@ def _house_helpers(r, h, positive):
             if positive:
                 kind = ("your rising sign" if lh == 1 else f"a pillar house, your {_ord(lh)}" if lh in (4, 7, 10) else
                         f"a house of fortune, your {_ord(lh)}" if lh in (5, 9) else
-                        f"a house of gains, your {_ord(lh)}" if lh in (2, 11) else
+                        f"a house of wealth, your {_ord(lh)}" if lh == 2 else
+                        f"a house of gains, your {_ord(lh)}" if lh == 11 else
                         f"another difficult house, your {_ord(lh)}, which cancels much of the trouble")
                 kind_hi = ("आपके लग्न में" if lh == 1 else f"केन्द्र भाव, आपके {HI_ORD[lh]} में" if lh in (4, 7, 10) else
                            f"भाग्य के भाव, आपके {HI_ORD[lh]} में" if lh in (5, 9) else
-                           f"लाभ के भाव, आपके {HI_ORD[lh]} में" if lh in (2, 11) else
+                           f"धन के भाव, आपके {HI_ORD[lh]} में" if lh == 2 else
+                           f"लाभ के भाव, आपके {HI_ORD[lh]} में" if lh == 11 else
                            f"दूसरे कठिन भाव, आपके {HI_ORD[lh]} में, जिससे कष्ट बहुत कट जाता है")
                 return (f"its ruler {L[0]} sits in {kind}", f"इसके स्वामी {L[1]} {kind_hi} बैठे हैं")
             kind = {6: "your 6th house of obstacles", 8: "your 8th house of sudden change",
@@ -450,14 +457,16 @@ def _focus_items(r, qid, topic):
     """Candidate (key, contribution, clause, planet) for this question: its focus list first, then the topic."""
     rows = {f["key"]: f for f in _rows(r, topic)}
     out = []
-    for item in FOCUS.get(qid, []) + [k for k in rows]:
+    own = qid.startswith("rivals.case_area.")             # a dispute is read from its own houses only
+    for item in FOCUS.get(qid, []) + ([] if own else [k for k in rows]):
         if any(o["key"] == item for o in out):
             continue
         if item.startswith("house:"):
             h = int(item.split(":")[1])
             if not r.houses:
                 continue
-            v = max(-1.0, min(1.0, r.houses[h - 1]["parts"]["d1"] / 4))
+            score = r.hscore(h) if own else r.houses[h - 1]["parts"]["d1"]   # own: the score that set the label
+            v = max(-1.0, min(1.0, score / 4))
             c = house_clause(r, h, v)
             if c:
                 out.append({"key": item, "contribution": round(v, 2), "clause": c, "planet": r.lord(h)})
@@ -494,11 +503,13 @@ def _window_text(w, lang, r, with_ages=True):
     ages = ""
     if with_ages and r.birth and r.age is not None and r.age < 40:
         a1, a2 = int((w["start"] - r.birth).days / 365.25), int((w["end"] - r.birth).days / 365.25)
-        ages = f" (about age {a1}-{a2})" if lang == "en" else f" (लगभग {a1}-{a2} वर्ष की आयु)"
+        span = f"{a1}" if a1 == a2 else f"{a1}-{a2}"         # "about age 35", never "35-35"
+        ages = f" (about age {span})" if lang == "en" else f" (लगभग {span} वर्ष की आयु)"
     md = _pl(w["md"], lang)
     if lang == "en":
         span = f"{_month(w['start'], 'en')} to {_month(w['end'], 'en')}{ages}"
-        dasha = f"the {ad} sub-period{'s' if many else ''} of your {md} Mahadasha (main planetary period)"
+        md_bare = md[4:] if md.startswith("the ") else md          # "your Sun Mahadasha", not "your the Sun"
+        dasha = f"the {ad} sub-period{'s' if many else ''} of your {md_bare} Mahadasha (main planetary period)"
     else:
         span = f"{_month(w['start'], 'hi')} से {_month(w['end'], 'hi')} तक{ages}"
         dasha = f"आपकी {md} महादशा (मुख्य ग्रह-काल) में {ad} की उप-{'अवधियाँ' if many else 'अवधि'}"
@@ -1152,7 +1163,36 @@ def compose_all(r, topics, historical=False):
                 if q.get("para"):
                     pa = list(q["para"]); pa[i] = shorten_houses(pa[i], lang, seen); q["para"] = tuple(pa)
         _lengthen_short(r, t, used)
+        for q in t["qa"]:
+            if q.get("para"):
+                q["para"] = (tidy_en(q["para"][0]), q["para"][1])
+            if q.get("para") and q.get("qid") in CASE_7TH_QIDS:
+                q["para"] = _case_7th(q["para"])
+        if t.get("opening"):
+            t["opening"] = (tidy_en(t["opening"][0]), t["opening"][1])
     return topics
+
+
+# In a dispute the 7th house is read as agreements and open opponents, not as marriage (except a family case).
+CASE_7TH_QIDS = {"rivals.case_when", "rivals.settle"}
+CASE_7TH = (("house of marriage and partnership", "house of agreements and open opponents"),
+            ("विवाह और साझेदारी के सप्तम", "समझौतों और प्रत्यक्ष विरोधियों के सप्तम"),
+            ("विवाह और साझेदारी का सप्तम", "समझौतों और प्रत्यक्ष विरोधियों का सप्तम"))
+
+
+def _case_7th(para):
+    en, hi = para
+    for old, new in CASE_7TH:
+        en, hi = en.replace(old, new), hi.replace(old, new)
+    return en, hi
+
+
+def tidy_en(text):
+    """'the the Sun period', 'your the Moon period' -> 'the Sun period', 'your Moon period' (planet names carry
+    their own article, so a frame's article doubled it). Owner review 1 Dec 2026."""
+    text = re.sub(r"\b([Yy]our) the (Sun|Moon)\b", r"\1 \2", text)
+    text = re.sub(r"\bhouse house\b", "house", text)
+    return re.sub(r"\b([Tt]he) the (Sun|Moon)\b", r"\1 \2", text)
 
 
 def _lengthen_short(r, t, used):

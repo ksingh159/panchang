@@ -286,3 +286,99 @@ be reversed quickly.
 72. **Gochar login backdrop is the transit wheel.** Logged-out visitors sent from `/transits/` to login or
     register now see `static/landing/transit.webp` (the home page's wheel) blurred behind the form; links
     from kundali pages keep the blurred kundali teaser.
+73. **Kundali report price doubled: ₹500 / $20** (was ₹250 / $10), owner's request 30 Nov. Set only in
+    `core/utils/payments.py`; the Aahaar guide stays ₹100 / $5.
+74. **Free kundali page now looks like the report and locks its chapters.** Owner: the free page gave away
+    nearly everything the PDF sells and looked like "sticky notes on a wall". The page now has the report's
+    cover (gold frame, serif "Janma Kundali", Lagna / Rashi / Nakshatra / birth month) and numbered chapters.
+    Free: D1 chart, D1 planet table, 2 of the life answers, yoga/dosha names with a status pill, the 12 house
+    verdicts, the running Mahadasha/Antardasha and the next Mahadasha, the running or next Sade Sati/Dhaiya,
+    today's transits. Locked (shown as a lock card with the price): the other 16 vargas, the remaining
+    answers, why each yoga forms / its strength / timing / remedies, the house readings, the full dasha
+    timeline, the 100-year Shani table. Locked text is removed in the view (`view_kundali._free_view`), not
+    hidden with CSS, and the chart JSON carries D1 only. Buyers of that kundali's report, and staff, see the
+    full page. Tests: `FreeKundaliPageTests`.
+75. **Free kundali page sells with the visitor's own chart (owner, 1 Dec).** Three additions, all on the free page
+    only: (a) a "Your Top 10 Answers" chapter with the report's own ten questions (`interpret.sections.top10`);
+    `FREE_TOP10` = 2 answers from the free topics are shown, the other answers are removed in
+    `view_kundali._free_top10`, not hidden. (b) Each locked answer card shows its verdict pill (the house pills'
+    words), the summary's first sentence and the confidence; a first sentence containing a digit is dropped so no
+    date or age leaks (`_locked_question`). (c) "Look inside the report": four page thumbnails of the public
+    sample (`static/samples/pages/{en,hi}-*.webp`, 360 px), each opening the sample PDF at that page, under the
+    Top 10 and in the offer box. Re-render the thumbnails when the sample PDF is rebuilt (page numbers in
+    `view_kundali.SAMPLE_PAGES`). Chapters after 01 renumbered. Tests: `FreeKundaliPageTests`.
+\r\n76. **Kundali page, second pass (owner, 1 Dec).** The planet table follows the chart-type menu: D1 rows come from
+    the server with a Lagna row and the nakshatra pada; a divisional chart rebuilds the rows (sign, degree, house)
+    in the page script and hides nakshatra/pada, which are D1 values (`varga.position` keeps the natal nakshatra).
+    The "Sun - D1 Chart" detail card is gone; clicking a planet in the chart highlights its row. Yogas/doshas and
+    the twelve houses are tables on the free page and expandable rows (`details.kd-row`) for buyers, instead of
+    card grids; the locked answers are rows too. The full-strength yoga pill reads "Strong" (was "Yoga"). Age
+    ranges read "about age 35", never "35-35" (`life_questions._age_span`, `compose._window_text`).
+\r\n77. **Readable timing windows (owner, 1 Dec).** The owner saw a best marriage period of three months (Dec 2026 -
+    Feb 2027) and the same months again for children, and one window for both the career step and a job change.
+    `Reading.periods` now ranks, ahead of the old order: a window with under `MIN_WINDOW_MONTHS` (6) left yields to
+    a longer one; with `avoid` / `after` a related topic's window (marriage's for children, the career step's for a
+    job change) or a children window before the marriage window (while still "if not yet married") yields to any
+    other qualifying window; with `by_age` a first-marriage window after `MARRIAGE_USUAL_UNTIL` (34, or 4 years from
+    now if later) yields to an earlier one. When children have no window but marriage's, they get its later part
+    (from the first children-carrying Pratyantar in its second half; `_later_part`). The Top 10 prints a date range
+    once (`MAX_WINDOW_USES` 2 -> 1). These only reorder qualifying windows; eligibility is unchanged.
+    `scripts/window_audit.py` (150 made-up natives aged 20-45, report date 1 Dec 2026), before -> after:
+    best windows under 6 months 162 -> 24 of 1462; children = marriage window 22 -> 2 of 123; job change = career
+    step 48 -> 0 of 150; repeated Top 10 date ranges 78 -> 1; young (<32) unmarried with a first-marriage window
+    after 36: 32 -> 9 of 68. `report_metrics.py`: unchanged except Top 10 reuse 2 -> 1; calibration dev set
+    identical. Two page tests updated for decisions 74/75 (Technical details and the Top 10 on the free page).
+\r\n78. **45 and single, divorced, with or without children (owner, 1 Dec).** Checked with the engine: single at 45 asks
+    "When is marriage likely?" (window up to age 70); divorced asks about companionship or a new marriage; a child
+    gives "your children's progress"; "no children" after 45 gives the family branch. Fixed: an unmarried native of
+    `PACE_QUESTION_BELOW_AGE` (35) or more is no longer asked "Early, timely or delayed?" (it answered "at the usual
+    age" at 45); the family branch (said no children) speaks of "the younger generation in your family", never
+    "your children" (`questions.json` children.head @family, and its question); the Top 10 leaves out an answer
+    whose window it has already printed instead of swapping in another window (it printed dates the full answer in
+    chapter 4 did not give). Sample PDFs rebuilt (the studies answer left the Top 10 for that reason).
+\r\n79. **Life details and the customer's own questions (owner, 1 Dec).** The owner: at ₹500 a reading must never
+    contradict the life the customer told us about, and asking a single person about children "felt weird".
+    The birth-details and checkout forms (`kundali/_profile_fields.html`) now ask: detailed marital status (single,
+    match being arranged, engaged, married, remarried, separated, divorced, widowed), work (adds preparing for
+    government exams and farming), where they live (metro, town, village, outside India), up to three concerns
+    and one optional question. Children are asked only once married or after: the form hides the question and
+    `Kundali.set_profile` stores "no" for single / arranging / engaged. Migration 0025. All of it chooses
+    questions, wording and order only; no calculation changes.
+    Engine (`stages.branch`, `life_questions`, `questions.json`): marriage branches arranging, engaged, separated;
+    divorced or widowed from 60 read as family harmony; a minor is never asked "if you are married"; a first
+    marriage window starts at 21. Children after_marriage / after_remarriage (never before the marriage window;
+    asked up to 42, the end of the window range). Career exam_prep (selection window from the exam-year planets),
+    own_business, farming, homemaker; no job-change question for those, students or 65+; no exam question for
+    those already in government service. Business "owner" wording. Abroad residents get "settling where you
+    are, or returning home". Village: "house or land". New timing answers: property.when, wealth.when. Married
+    and engaged customers no longer get partner-finding advice (marriage.life / mangal / partner variants).
+    Windows: never one with under 3 months left; work, money, property, married life, children's progress and
+    health prefer the next ten years; a first job the usual age; studies near; a nearer window demoted by a
+    readability rule is dropped, not shown second. Job change = career step is said in words ("the same stretch").
+    Concerns (`core/interpret/concerns.py`): each chosen concern's two most direct answers lead the Top 10. The
+    question is matched by English / Hindi / Hinglish keywords and answered as the report's chapter 1 ("Your
+    Question") from the engine's own answers; the kundali page shows it with the answer locked. Fixed on the way:
+    "your the Sun Mahadasha", "the the Sun", "house house" (`compose.tidy_en`).
+    Checks: `scripts/life_matrix_audit.py` (made-up natives aged 16-80, every status, work, residence, concern and
+    sample questions in three languages; rules written independently of the engine): 600 + 300 readings, 0
+    failures, PDFs built in both languages. `report_metrics.py` unchanged apart from the marriage age floor 21.
+    Tests: `LifeDetailsFormAndReadingTests`; two older tests updated for the new form text and window rule.
+\r\n80. **Court cases and disputes (owner, 1 Dec).** Ticking "Court cases, disputes and rivals" shows "What is the
+    dispute about?" (property/land/inheritance, family/marriage/divorce, money/business/partner, job/government,
+    something else; `Kundali.dispute_type`, migration 0026). A question about a case ("Zameen ka case kab khatam
+    hoga?") sets it from its words (`concerns.dispute_kind`). The rivals topic then opens with three answers
+    (`life_questions._case_answers`): when the matter is better supported (dasha of the 11th and 1st lords, the
+    3rd lord, Mars and harsh planets in the upachayas, as commonly taught; next ten years, never in the past);
+    settle or pursue (capacity against opponents vs the 7th house of agreements: fight / settle / both / careful);
+    and what the chart says about the dispute's own area (houses per kind, `CASE_HOUSES`; the reason is read from
+    those houses). Every answer ends "decide every step with your lawyer"; the topic carries "Nothing here
+    predicts what a court will decide". The matrix audit now also checks that no reading promises an outcome.
+    Kept at three concerns (owner asked about more): a fourth and fifth would take the Top 10 slots that carry the
+    current dasha and health for everyone.
+    Browser check (1 Dec): in dispute answers the 7th house is named as agreements and open opponents
+    (except the family case's own houses); the dispute-area answer cites only that dispute's houses, scored
+    the way its label was; the 2nd house is "a house of wealth", no longer "a house of gains".
+    Owner, 1 Dec: a question asking when the case ends ("kab khatam hoga", "faisla kab", "kab suljhega", "when
+    will it end"; concerns.asks_close -> profile dispute_close) is answered "When can the dispute be brought to a
+    close?": the same window, worded as the period most supportive for a close by settlement, compromise or
+    decision, with what to ask the lawyer for in it; still never what or when a court will decide.

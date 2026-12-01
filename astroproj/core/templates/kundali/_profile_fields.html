@@ -1,20 +1,88 @@
-{% load i18n %}{# Optional profile: chooses the reading's wording for the stage of life; never changes a calculation. #}
-<fieldset class="profile-fields">
+{% load i18n %}{# Optional life details. They choose the questions, wording and order of the reading; they never change a calculation. Children are asked only once married (or after): "not yet married" stores "no". #}
+<style>
+.profile-fields { border:1px solid #EADBC0; border-radius:8px; padding:14px 16px 12px; margin:18px 0 16px; background:#FFFCF5; }
+.profile-fields legend { padding:0 8px; font-weight:600; color:var(--vp-maroon, #8B1A2B); font-size:14px; }
+.profile-fields label.pf { display:block; margin:0 0 12px; font-weight:600; color:var(--vp-maroon, #8B1A2B); font-size:14px; }
+.profile-fields select, .profile-fields input[type=text] { display:block; width:100%; margin-top:5px; }
+.profile-fields small { display:block; color:#6b5b4b; font-weight:400; }
+.profile-fields .pf-h { margin:14px 0 4px; font-weight:600; color:var(--vp-maroon, #8B1A2B); font-size:14px; }
+.profile-fields .pf-concerns { display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:4px 14px; margin:6px 0 4px; }
+.profile-fields .pf-concerns label { display:flex; gap:8px; align-items:flex-start; justify-content:flex-start; text-align:left;
+    width:auto; margin:0; padding:3px 0; font-weight:400; font-size:14px; color:#3C281E; cursor:pointer; }
+.profile-fields .pf-concerns input[type=checkbox] { width:16px !important; height:16px; min-width:16px; flex:none; margin:2px 0 0 !important;
+    padding:0 !important; accent-color:var(--vp-maroon, #8B1A2B); }
+.profile-fields .pf-count { font-size:12px; color:#6b5b4b; }
+.profile-fields [hidden] { display:none !important; }
+</style>
+<fieldset class="profile-fields" id="profileFields" data-unmarried="{{ profile_unmarried|join:',' }}" data-max="{{ profile_max_concerns }}">
     <legend>{% translate "About you (optional)" %}</legend>
-    <label>{% translate "Marital status" %}
-        <select name="marital_status">
+    <small style="margin:0 0 10px">{% translate "These answers choose which questions your reading answers and how it words them. They never change the chart itself." %}</small>
+    <label class="pf">{% translate "Marital status" %}
+        <select name="marital_status" id="pfMarital">
             <option value="">-</option>
             {% for value, label in profile_choices.marital_status %}<option value="{{ value }}" {% if profile_values.marital_status == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select></label>
-    <label>{% translate "Children" %}
-        <select name="has_children">
+    <label class="pf" id="pfChildrenRow">{% translate "Children" %}
+        <select name="has_children" id="pfChildren">
             <option value="">-</option>
             {% for value, label in profile_choices.has_children %}<option value="{{ value }}" {% if profile_values.has_children == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select></label>
-    <label>{% translate "Occupation" %}
+    <label class="pf">{% translate "Work" %}
         <select name="occupation">
             <option value="">-</option>
             {% for value, label in profile_choices.occupation %}<option value="{{ value }}" {% if profile_values.occupation == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
         </select></label>
-    <small class="muted">{% translate "Optional. Helps us tailor the reading to your stage of life." %}</small>
+    <label class="pf">{% translate "Where you live" %}
+        <select name="residence">
+            <option value="">-</option>
+            {% for value, label in profile_choices.residence %}<option value="{{ value }}" {% if profile_values.residence == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select></label>
+
+    <p class="pf-h">{% blocktranslate with n=profile_max_concerns %}What matters most to you now? Pick up to {{ n }}{% endblocktranslate %}</p>
+    <small>{% translate "Your report answers these first and in the most depth." %}</small>
+    <div class="pf-concerns" id="pfConcerns">
+        {% for value, label in profile_choices.concerns %}
+        <label><input type="checkbox" name="concerns" value="{{ value }}" {% if value in profile_values.concerns %}checked{% endif %}> {{ label }}</label>
+        {% endfor %}
+    </div>
+    <p class="pf-count" id="pfCount" aria-live="polite"></p>
+    <label class="pf" id="pfDisputeRow">{% translate "What is the dispute about?" %}
+        <select name="dispute_type">
+            <option value="">-</option>
+            {% for value, label in profile_choices.dispute_type %}<option value="{{ value }}" {% if profile_values.dispute_type == value %}selected{% endif %}>{{ label }}</option>{% endfor %}
+        </select>
+        <small>{% translate "Your report then answers when the matter is better supported, whether to settle, and what your chart says about it. It never predicts a court's decision." %}</small>
+    </label>
+
+    <label class="pf" style="margin-top:10px">{% translate "Your question (optional)" %}
+        <input type="text" name="question" maxlength="{{ profile_question_max }}" value="{{ profile_values.question }}"
+               placeholder="{% translate 'e.g. When will I get a government job?' %}" autocomplete="off">
+        <small>{% translate "In one line, in English or Hindi. Your report answers it on its first page, from your chart." %}</small>
+    </label>
 </fieldset>
+<script nonce="{{ csp_nonce }}">
+(function () {
+    var box = document.getElementById('profileFields');
+    if (!box) return;
+    var unmarried = (box.getAttribute('data-unmarried') || '').split(','), max = +box.getAttribute('data-max') || 3;
+    var marital = document.getElementById('pfMarital'), row = document.getElementById('pfChildrenRow'),
+        children = document.getElementById('pfChildren'), count = document.getElementById('pfCount');
+    function syncChildren() {          // not yet married: no children question (stored as "no" on the server)
+        var hide = unmarried.indexOf(marital.value) !== -1;
+        row.hidden = hide;
+        if (hide) children.value = '';
+    }
+    var disputeRow = document.getElementById('pfDisputeRow');
+    function syncConcerns() {
+        var boxes = box.querySelectorAll('#pfConcerns input'), n = 0, dispute = false;
+        boxes.forEach(function (b) { if (b.checked) { n++; if (b.value === 'disputes') dispute = true; } });
+        boxes.forEach(function (b) { b.disabled = !b.checked && n >= max; });
+        count.textContent = n ? (n + ' / ' + max) : '';
+        disputeRow.hidden = !dispute;           // asked only when court cases and disputes is ticked
+        if (!dispute) disputeRow.querySelector('select').value = '';
+    }
+    marital.addEventListener('change', syncChildren);
+    box.addEventListener('change', function (e) { if (e.target.name === 'concerns') syncConcerns(); });
+    syncChildren(); syncConcerns();
+})();
+</script>
