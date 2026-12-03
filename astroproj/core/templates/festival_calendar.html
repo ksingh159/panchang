@@ -5,6 +5,7 @@
 {% block meta_description %}{% blocktranslate trimmed %}Hindu festivals and vrat dates {{ year }} by Kashi (Varanasi) rules: Diwali, Holi, Navratri, Ekadashi, Pradosh, Purnima, Amavasya, Sankranti with tithi timings and rules.{% endblocktranslate %}{% endblock %}
 {% block og_title %}{% blocktranslate trimmed %}Hindu Festival Calendar {{ year }} (Kashi Rules){% endblocktranslate %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'festival_year' year %}{% endblock %}
+{% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"ItemList","name":"Hindu festivals {{ year }}","itemListElement":[
@@ -27,8 +28,8 @@
   {% endblocktranslate %}{% endwith %}</p>
 
   <div class="nav-row">
-    <a class="btn alt" href="{% url 'festival_year' previous_year %}">← {{ previous_year }}</a>
-    <a class="btn alt" href="{% url 'festival_year' next_year %}">{{ next_year }} →</a>
+    <a class="btn alt" href="{% url 'festival_year' previous_year %}"{% if not previous_year|indexable_year %} rel="nofollow"{% endif %}>← {{ previous_year }}</a>
+    <a class="btn alt" href="{% url 'festival_year' next_year %}"{% if not next_year|indexable_year %} rel="nofollow"{% endif %}>{{ next_year }} →</a>
     <a class="btn alt" href="{% url 'hindu_calendar' %}">{% if hindi %}हिन्दू कैलेंडर (महीना){% else %}Hindu calendar (month view){% endif %}</a>
     <form method="get" class="form-inline" style="margin-left:auto">
       <select name="category" data-change="submit" aria-label="{% translate 'Filter by category' %}">

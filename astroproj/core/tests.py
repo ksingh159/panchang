@@ -4221,3 +4221,38 @@ class LifeDetailsFormAndReadingTests(TestCase):
         top = life2["sections"]["top10"]                       # the PDF's; the page uses the same call
         self.assertEqual(top[0]["qid"], "rivals.case_when")
         self.assertEqual(top[0]["q"][0], "When can the dispute be brought to a close?")
+
+
+class IndexWindowTests(TestCase):
+    """Year pages outside the indexed window say noindex; past festival pages point to the next date (utils/seo_years.py)."""
+
+    def setUp(self):
+        from unittest import mock
+        from core.views import seo_views
+        p1 = mock.patch("core.utils.seo_years.this_year", return_value=2026)
+        p2 = mock.patch.object(seo_views, "_today", return_value=date(2026, 12, 3))
+        p1.start(); p2.start()
+        self.addCleanup(p1.stop); self.addCleanup(p2.stop)
+
+    def test_window(self):
+        from core.utils.seo_years import indexable
+        self.assertEqual([indexable(y, 2026) for y in (2023, 2024, 2036, 2037)], [False, True, True, False])
+
+    def test_robots_meta(self):
+        self.assertContains(self.client.get("/festivals/2017/holi/"), 'content="noindex, follow"')
+        self.assertContains(self.client.get("/festivals/2060/diwali/"), 'content="noindex, follow"')
+        self.assertNotContains(self.client.get("/festivals/2027/holi/"), "noindex")
+        self.assertContains(self.client.get("/festivals/2017/"), 'content="noindex, follow"')
+        self.assertContains(self.client.get("/shubh-muhurat/vivah/2050/"), 'content="noindex, follow"')
+
+    def test_past_page_points_to_next_date(self):
+        res = self.client.get("/festivals/2024/dhanteras/")
+        self.assertEqual(res.context["upcoming"][0], 2027)
+        self.assertContains(res, 'href="/festivals/2027/dhanteras/"')
+        self.assertEqual(res.context["other_years"][0][0], 2027)
+        hi = self.client.get("/hi/festivals/2024/dhanteras/").content.decode()
+        self.assertIn("की अगली तिथि", hi)
+        # an upcoming festival gets no banner, and no link out of the window
+        res = self.client.get("/festivals/2027/holi/")
+        self.assertIsNone(res.context["upcoming"])
+        self.assertTrue(all(y <= 2036 for y, _ in res.context["other_years"]))

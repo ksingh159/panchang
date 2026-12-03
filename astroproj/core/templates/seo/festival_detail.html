@@ -6,6 +6,7 @@
 {% block og_title %}{{ festival.name|fest }} {{ year }}: {{ festival.date|date:"j F Y" }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'festival_detail' year slug %}{% endblock %}
+{% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -26,6 +27,11 @@
 <div class="pg">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'festival_year' year %}">{% translate "Festivals" %} {{ year }}</a> › {{ festival.name|fest }}</div>
   <h1>{{ festival.name|fest }} {{ year }}</h1>
+  {% if upcoming %}{% with ny=upcoming.0 nf=upcoming.1 %}
+  <a class="card next-date" style="display:block;text-decoration:none;border-left:4px solid #16a34a" href="{% url 'festival_detail' ny slug %}">
+    {% if hindi %}📅 {{ nf.name|fest }} की अगली तिथि: <strong>{{ nf.date|date:"l, j F Y" }}</strong> — {{ ny }} का मुहूर्त और पूजा का समय देखें ›
+    {% else %}📅 Next {{ nf.name|fest }}: <strong>{{ nf.date|date:"l, j F Y" }}</strong> — see the {{ ny }} date, muhurat and puja timings ›{% endif %}
+  </a>{% endwith %}{% endif %}
   {% for c in carried %}
   <p class="card">{% with name=c.name|fest start=c.date|date:"j F Y" end=c.ends_at|date:"l, j F Y, H:i \I\S\T"|default:c.end_date %}{% blocktranslate trimmed %}{{ name }} that began on {{ start }} is still running as {{ year }} opens; it ends on <strong>{{ end }}</strong>.{% endblocktranslate %}{% endwith %}
     <a href="{% url 'festival_detail' c.date.year slug %}">{% translate "Details" %} ›</a></p>

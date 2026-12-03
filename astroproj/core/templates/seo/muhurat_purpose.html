@@ -4,6 +4,7 @@
 {% block title %}{% translate rule.title %} {% translate "Muhurat" %} {{ year }} - {% translate "Shubh Dates &amp; Time" %}{% if city %} ({{ city }}){% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% translate rule.title as title %}{% translate rule.items as items %}{% blocktranslate trimmed %}{{ count }} shubh muhurat dates for {{ title }} in {{ year }} ({{ items }}) with exact timings, nakshatra and special yogas, avoiding Rahu Kaal, Bhadra and Kharmas.{% endblocktranslate %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'muhurat_purpose' purpose year %}{% endblock %}
+{% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
 {% block extra_js %}<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>{% endblock %}
 
 {% block content %}
@@ -13,8 +14,8 @@
   <p class="lede">{% translate rule.items as items %}{% blocktranslate trimmed %}{{ count }} auspicious dates in {{ year }} for {{ items }}.{% endblocktranslate %} {% translate rule.why %}</p>
 
   <div class="nav-row">
-    <a class="btn alt" href="{% url 'muhurat_purpose' purpose year|add:-1 %}">← {{ year|add:-1 }}</a>
-    <a class="btn alt" href="{% url 'muhurat_purpose' purpose year|add:1 %}">{{ year|add:1 }} →</a>
+    <a class="btn alt" href="{% url 'muhurat_purpose' purpose year|add:-1 %}"{% if not year|add:-1|indexable_year %} rel="nofollow"{% endif %}>← {{ year|add:-1 }}</a>
+    <a class="btn alt" href="{% url 'muhurat_purpose' purpose year|add:1 %}"{% if not year|add:1|indexable_year %} rel="nofollow"{% endif %}>{{ year|add:1 }} →</a>
     {% if user.is_authenticated %}
       {% if personal %}<a class="btn alt" href="?">{% translate "Show general dates" %}</a>{% else %}<a class="btn" href="?personal=1">{% translate "Filter by my Tarabalam &amp; Chandrabalam" %}</a>{% endif %}
     {% endif %}

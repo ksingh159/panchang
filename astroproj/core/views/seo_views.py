@@ -164,13 +164,24 @@ def festival_detail(request, year, slug):
         if any(e["slug"] == slug for e in fc.get_pilgrimage_windows_for_year(year)):
             return HttpResponsePermanentRedirect(reverse("festival_year", args=[year]))
         raise Http404("Festival not found")
-    other_years = []
+    from ..utils.seo_years import indexable
+    first = rows[0]
+    # A past date (Dhanteras 2024, or this year's once it is over) is not what the searcher wants: point them to
+    # the next one at the top of the page, and link it first among the other years.
+    today = _today("Asia/Kolkata")
+    upcoming = None
+    if (rows[-1].get("end_date") or rows[-1]["date"]) < today:
+        for y in (today.year, today.year + 1):
+            nxt = next((f for f in fc.get_festival_by_slug(slug, y) if f["date"] >= today), None)
+            if nxt:
+                upcoming = (y, nxt)
+                break
+    other_years = [upcoming] if upcoming and upcoming[0] != year else []
     for y in (year - 1, year + 1, year + 2):
-        if YEAR_MIN <= y <= YEAR_MAX:
+        if YEAR_MIN <= y <= YEAR_MAX and indexable(y) and all(y != o[0] for o in other_years):
             r = fc.get_festival_by_slug(slug, y)
             if r:
                 other_years.append((y, r[0]))
-    first = rows[0]
     from ..utils import prefs
     system = prefs.month_system(request)
     for f in rows:
@@ -196,7 +207,7 @@ def festival_detail(request, year, slug):
     muhurat_links = [(p, mu.PURPOSES[p]) for p in (about or {}).get("muhurat", [])]
     return render(request, "seo/festival_detail.html", {
         "year": year, "slug": slug, "rows": rows, "festival": first,
-        "other_years": other_years, "related": related, "varanasi": fc.VARANASI,
+        "other_years": other_years, "upcoming": upcoming, "related": related, "varanasi": fc.VARANASI,
         "puja": puja, "city": city, "timezone": tz, "month_label": month_label,
         "carried": carried, "about": about, "muhurat_links": muhurat_links, "kumbh_snans": kumbh_snans,
     })

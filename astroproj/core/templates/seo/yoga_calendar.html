@@ -4,6 +4,7 @@
 {% block title %}{% translate name %} {{ year }} {% translate "Dates &amp; Timings" %}{% if city %} ({{ city }}){% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% translate name as yname %}{% blocktranslate trimmed with n=windows|length %}All {{ n }} {{ yname }} dates in {{ year }} with exact start and end time.{% endblocktranslate %} {% translate meaning %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'yoga_calendar' yoga year %}{% endblock %}
+{% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
 {% block extra_js %}<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>{% endblock %}
 
 {% block content %}
@@ -12,8 +13,8 @@
   <h1>{% translate name %} {{ year }}</h1>
   <p class="lede">{% translate meaning %} {% blocktranslate trimmed with n=windows|length %}{{ n }} occurrences in {{ year }}.{% endblocktranslate %}</p>
   <div class="nav-row">
-    <a class="btn alt" href="{% url 'yoga_calendar' yoga year|add:-1 %}">← {{ year|add:-1 }}</a>
-    <a class="btn alt" href="{% url 'yoga_calendar' yoga year|add:1 %}">{{ year|add:1 }} →</a>
+    <a class="btn alt" href="{% url 'yoga_calendar' yoga year|add:-1 %}"{% if not year|add:-1|indexable_year %} rel="nofollow"{% endif %}>← {{ year|add:-1 }}</a>
+    <a class="btn alt" href="{% url 'yoga_calendar' yoga year|add:1 %}"{% if not year|add:1|indexable_year %} rel="nofollow"{% endif %}>{{ year|add:1 }} →</a>
   </div>
   {% include 'partials/location_bar.html' %}
 

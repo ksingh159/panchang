@@ -13,6 +13,13 @@ from ..utils.constants import DISHA_SHOOL_REMEDY_HI
 
 register = template.Library()
 
+
+@register.filter
+def indexable_year(year):
+    """{% if year|indexable_year %}: whether a year-based page is inside the indexed window (utils/seo_years.py)."""
+    from ..utils.seo_years import indexable
+    return indexable(year)
+
 # Spellings the calculators use that the PDF tables do not cover
 EXTRA_HI = {
     "Mesh": "मेष", "Mesha": "मेष", "Vrishabh": "वृषभ", "Vrishabha": "वृषभ", "Mithun": "मिथुन", "Mithuna": "मिथुन",

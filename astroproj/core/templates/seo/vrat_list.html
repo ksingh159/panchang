@@ -5,6 +5,7 @@
 {% block title %}{% if hindi %}{{ name }} {{ year }}: सभी तिथियाँ, समय{% if is_ekadashi %} और पारण{% endif %} - {{ name }} कब है{% else %}{{ name }} {{ year }} Dates: Full List with Timings{% if is_ekadashi %} and Parana{% endif %}{% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% if hindi %}{{ year }} की सभी {{ name }} तिथियाँ: {{ count }}, तिथि शुरू और समाप्त होने का समय{% if is_ekadashi %}, पारण का समय{% endif %}{% if kind == 'sankashti-chaturthi' %}, चन्द्रोदय{% endif %}। {% if next %}अगली: {{ next.name|fest }}, {{ next.date_label }}।{% endif %}{% else %}All {{ name }} dates in {{ year }}: {{ count }}, with tithi start and end times{% if is_ekadashi %} and parana time{% endif %}{% if kind == 'sankashti-chaturthi' %} and moonrise{% endif %}. {% if next %}Next: {{ next.name }}, {{ next.date_label }}.{% endif %}{% endif %}{% endblock %}
 {% block og_title %}{{ h1 }}{% endblock %}
+{% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
