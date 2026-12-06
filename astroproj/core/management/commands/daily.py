@@ -6,8 +6,27 @@ then does the housekeeping.
 Expired order PDFs are not purged here: they live on the web service's volume, which a cron service cannot see.
 The web service purges them itself once a day (core/utils/pdf_store.py, DailyHousekeepingMiddleware).
 """
+from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
+
+
+def purge_expired_cache():
+    """Delete expired rows from the database cache table; returns how many (0 when the cache is not DatabaseCache).
+
+    Django removes expired rows only while culling inside a request, which settings.py now keeps from happening."""
+    conf = settings.CACHES.get("default", {})
+    if not conf.get("BACKEND", "").endswith("DatabaseCache"):
+        return 0
+    from django.core.cache import cache
+    from django.db import connections, router
+    from django.utils import timezone
+    conn = connections[router.db_for_write(cache.cache_model_class)]
+    table = conn.ops.quote_name(conf["LOCATION"])
+    now = timezone.now().replace(microsecond=0)      # compared exactly as DatabaseCache._cull does
+    with conn.cursor() as cursor:
+        cursor.execute(f"DELETE FROM {table} WHERE expires < %s", [conn.ops.adapt_datetimefield_value(now)])
+        return cursor.rowcount
 
 
 class Command(BaseCommand):
@@ -25,6 +44,10 @@ class Command(BaseCommand):
         except Exception as e:                 # never stop the housekeeping below
             self.stderr.write(f"Morning notification failed: {e}")
         call_command("clearsessions")
+        try:
+            self.stdout.write(f"Expired cache rows deleted: {purge_expired_cache()}")
+        except Exception as e:                 # never stop the housekeeping below
+            self.stderr.write(f"Cache purge failed: {e}")
         from core.view_kundali import purge_guest_kundalis
         self.stdout.write(f"Guest kundalis older than 30 days deleted: {purge_guest_kundalis()}")
         # Cached globe data lasts 90 days and the cache can cull entries, and the year window moves every

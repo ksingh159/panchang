@@ -257,7 +257,10 @@ CACHES = {
 }
 if CACHES['default']['BACKEND'].endswith('DatabaseCache'):
     # The default of 300 entries would make every rate-limit key push a cached panchang or muhurat out.
-    CACHES['default']['OPTIONS'] = {'MAX_ENTRIES': 200000, 'CULL_FREQUENCY': 4}
+    # The limit is set far above what the table reaches so Django's in-request cull (a COUNT plus tens of thousands
+    # of DELETEs) never runs: two workers culling at once deadlocked Postgres on 6 Dec 2026. Expired rows are
+    # deleted instead by the nightly `manage.py daily` (purge_expired_cache).
+    CACHES['default']['OPTIONS'] = {'MAX_ENTRIES': 5_000_000, 'CULL_FREQUENCY': 4}
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

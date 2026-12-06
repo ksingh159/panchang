@@ -676,12 +676,21 @@ def _merge(windows, min_minutes=5):
 def _cached(name, fn, *key):
     """Share location-level results between all visitors (Django cache; ~1 km grid)."""
     from django.core.cache import cache
+    from django.db import DatabaseError
     parts = [str(round(k, 2)) if isinstance(k, float) else str(k) for k in key]
     ck = "muhurat:" + name + ":" + ":".join(parts).replace(" ", "_")
-    hit = cache.get(ck)
+    try:
+        hit = cache.get(ck)
+    except DatabaseError:
+        hit = None
     if hit is None:
         hit = fn()
-        cache.set(ck, hit, 60 * 60 * 24 * 7)
+        try:
+            cache.set(ck, hit, 60 * 60 * 24 * 7)
+        except DatabaseError:
+            # 6 Dec 2026: two workers culling django_cache at once deadlocked and /shubh-muhurat/ answered 500.
+            # A cache write that fails costs a recompute next time, never the page.
+            pass
     return hit
 
 
