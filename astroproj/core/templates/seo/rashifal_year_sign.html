@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/rashifal/<year>/<sign>/ - core/views/gochar_views.py rashifal_year_sign(); reading from core/utils/gochar_year.py (every text an English/Hindi pair).{% endcomment %}
+
+{% block title %}{% if hindi %}{{ name }} राशिफल {{ year }}: वार्षिक राशिफल, शनि, गुरु, राहु-केतु और महीनेवार फल{% else %}{{ name }} Rashifal {{ year }} ({{ r.western }} Yearly Horoscope): Shani, Guru, Rahu-Ketu, Month by Month{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% with o=r.overview.0 %}{% if hindi %}{{ name }} राशिफल {{ year }}: {{ o.1 }} काम, धन, परिवार, स्वास्थ्य, साढ़े साती और {{ year }} के हर महीने का फल, ग्रहों की वास्तविक स्थिति से।{% else %}{{ name }} rashifal {{ year }}: {{ o.0 }} Work, money, family, health, Sade Sati and every month of {{ year }}, worked out from the real positions of the grahas.{% endif %}{% endwith %}{% endblock %}
+{% block og_title %}{% if hindi %}{{ name }} राशिफल {{ year }}{% else %}{{ name }} Rashifal {{ year }}{% endif %}{% endblock %}
+{% block robots %}{% if indexed %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}राशिफल {{ year }}{% else %}Rashifal {{ year }}{% endif %}","item":"{{ SITE_URL }}{% url 'rashifal_year' year %}"},
+ {"@type":"ListItem","position":3,"name":"{{ name }}"}]}
+</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"{% if hindi %}{{ name }} राशिफल {{ year }}{% else %}{{ name }} Rashifal {{ year }}{% endif %}","inLanguage":"{% if hindi %}hi{% else %}en{% endif %}","reviewedBy":{"@type":"Person","name":"Navneet Mishra"},"publisher":{"@type":"Organization","name":"{{ SITE_NAME }}","url":"{{ SITE_URL }}/"},"citation":"Phaladeepika, ch. 26 (Gochara phala)"}
+</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"{% if hindi %}{{ name }} राशि के लिए {{ year }} कैसा रहेगा?{% else %}How will {{ year }} be for {{ name }} rashi?{% endif %}","acceptedAnswer":{"@type":"Answer","text":"{% for o in r.overview|slice:':3' %}{{ o|pick|escapejs }} {% endfor %}"}},
+ {"@type":"Question","name":"{% if hindi %}क्या {{ year }} में {{ name }} पर साढ़े साती है?{% else %}Is there Sade Sati for {{ name }} in {{ year }}?{% endif %}","acceptedAnswer":{"@type":"Answer","text":"{{ r.sade_line|pick|escapejs }}"}},
+ {"@type":"Question","name":"{% if hindi %}{{ year }} में {{ name }} के लिए सबसे अच्छे महीने कौन से हैं?{% else %}Which are the best months of {{ year }} for {{ name }}?{% endif %}","acceptedAnswer":{"@type":"Answer","text":"{% for m in r.best_months %}{{ m.name|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}."}}]}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'rashifal_year' year %}">{% if hindi %}राशिफल {{ year }}{% else %}Rashifal {{ year }}{% endif %}</a> › {{ name }}</div>
+
+  <div class="rf-hero">
+    <span class="rf-sym big">{{ r.symbol }}</span>
+    <div>
+      <h1>{% if hindi %}{{ name }} राशिफल {{ year }}{% else %}{{ name }} Rashifal {{ year }}{% endif %}</h1>
+      <div class="muted">{% if hindi %}वार्षिक राशिफल · चन्द्र राशि {{ name }}{% else %}Yearly horoscope · Moon sign {{ name }} ({{ r.western }}){% endif %}</div>
+      <span class="pill gy-tone {{ r.tone }}">{{ tone_label|pick }}</span>
+    </div>
+  </div>
+  {% include 'partials/reviewed_by.html' %}
+
+  <div class="card gy-overview">
+    {% for o in r.overview %}<p>{{ o|pick }}</p>{% endfor %}
+  </div>
+
+  <div class="rf-jump" aria-label="{% if hindi %}अन्य राशियाँ{% else %}Other rashis{% endif %}">
+    {% for s in signs %}<a href="{% url 'rashifal_year_sign' year s.slug %}"{% if s.slug == r.slug %} class="on" aria-current="page"{% endif %}><span class="sym">{{ s.symbol }}</span>{{ s.name|pick }}</a>{% endfor %}
+  </div>
+
+  <h2>{% if hindi %}{{ year }} एक नज़र में{% else %}{{ year }} at a glance{% endif %}</h2>
+  <div class="gy-glance">
+    {% for a in r.life %}<a href="#{{ a.key }}" class="gy-chip {{ a.level }}">{{ a.icon }} {{ a.name|pick }} <b>{{ a.level_label|pick }}</b></a>{% endfor %}
+  </div>
+
+  <h2>{% if hindi %}{{ year }} में जीवन के हर क्षेत्र का फल{% else %}Your {{ year }}, area by area{% endif %}</h2>
+  {% for a in r.life %}
+  <section class="card gy-area {{ a.level }}" id="{{ a.key }}">
+    <h3>{{ a.icon }} {% if hindi %}{{ a.name.1 }} राशिफल {{ year }}{% else %}{{ name }} {{ a.name.0|lower }} {{ year }}{% endif %} <span class="pill {% if a.level == 'good' %}good{% elif a.level == 'care' %}bad{% endif %}">{{ a.level_label|pick }}</span></h3>
+    {% for para in a.paras %}<p{% if forloop.last %} class="gy-tip"{% endif %}>{% if forloop.last %}<strong>{% if hindi %}सुझाव:{% else %}What to do:{% endif %}</strong> {% endif %}{{ para|pick }}</p>{% endfor %}
+  </section>
+  {% if forloop.counter == 4 %}{% include 'partials/ad_slot.html' %}{% endif %}
+  {% endfor %}
+
+  {% for sec in r.sections %}
+  <h2 id="{{ sec.page }}-{{ sec.planet|lower }}">{% if hindi %}{{ year }} में {{ sec.name.1 }}{% else %}{{ sec.name.0 }} in {{ year }}{% endif %}</h2>
+  {% for row in sec.rows %}
+  <div class="card gy-row {% if row.good %}good{% else %}care{% endif %}">
+    <h3>{{ row.label|pick }} <span class="pill {% if row.good %}good{% else %}bad{% endif %}">{{ row.short|pick }}</span></h3>
+    {% for l in row.lines %}<p>{{ l|pick }}</p>{% endfor %}
+  </div>
+  {% endfor %}
+  <p class="gy-more"><a href="{% url 'gochar_planet' sec.page year %}">{% if hindi %}{{ sec.name.1 }} का गोचर {{ year }}: तिथियाँ और सभी राशियाँ ›{% else %}{{ sec.name.0 }} gochar {{ year }}: dates and all rashis ›{% endif %}</a></p>
+  {% if forloop.first %}{% include 'partials/ad_slot.html' %}{% endif %}
+  {% endfor %}
+
+  <h2 id="months">{% if hindi %}{{ year }} महीनेवार{% else %}{{ year }} month by month{% endif %}</h2>
+  <p class="muted">{% if hindi %}हर महीने की रेटिंग उस महीने सूर्य, मंगल, बुध, शुक्र और धीमे ग्रहों की स्थिति से है (चन्द्रमा हर ढाई दिन में बदलते हैं, इसलिए उन्हें दैनिक राशिफल में देखें)।{% else %}Each month is rated from the Sun, Mars, Mercury, Venus and the slow grahas over that month (the Moon changes sign every two and a half days, so it belongs to the daily rashifal).{% endif %}</p>
+  <div class="gy-months">
+    {% for m in r.months %}
+    <div class="card gy-month">
+      <div class="gy-mh"><strong>{{ m.name|pick }}</strong><span class="rf-stars" aria-label="{{ m.stars }}/5">{% for _ in max_stars %}{% if forloop.counter <= m.stars %}★{% else %}<span class="off">☆</span>{% endif %}{% endfor %}</span></div>
+      <ul>{% for l in m.lines %}<li>{{ l|pick }}</li>{% endfor %}</ul>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="card gy-best">
+    <p><strong>{% if hindi %}सबसे अच्छे महीने:{% else %}Best months:{% endif %}</strong> {% for m in r.best_months %}{{ m.name|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+    {% if r.care_months %}<p><strong>{% if hindi %}अधिक धैर्य वाले महीने:{% else %}Months to go gently:{% endif %}</strong> {% for m in r.care_months %}{{ m.name|pick }}{% if not forloop.last %}, {% endif %}{% endfor %}</p>{% endif %}
+  </div>
+
+  <h2 id="karma">{% if hindi %}{{ year }} का कर्म-सुधार: {{ r.karma.pname.1 }} के लिए{% else %}Karma rectifier for {{ year }}: {{ r.karma.pname.0 }}{% endif %}</h2>
+  <div class="card gy-karma">
+    <h3>{{ r.karma.title|pick }}</h3>
+    <p>{{ r.karma.intro|pick }}</p>
+    <ol>{% for x in r.karma.actions %}<li>{{ x|pick }}</li>{% endfor %}</ol>
+    <p class="muted">{{ r.karma.note|pick }}</p>
+  </div>
+
+  {% if r.remedies %}
+  <h2>{% if hindi %}{{ year }} के उपाय{% else %}Remedies for {{ year }}{% endif %}</h2>
+  <ul class="rf-list">{% for x in r.remedies %}<li>{{ x|pick }}</li>{% endfor %}</ul>
+  <p class="muted">{{ r.remedy_note|pick }}</p>
+  {% endif %}
+
+  <div class="card cta-k">
+    <strong>{% if hindi %}यह आपकी चन्द्र राशि का सामान्य फल है{% else %}This is the general reading for your Moon sign{% endif %}</strong>
+    <p>{% if hindi %}आपकी अपनी कुण्डली, आपकी दशा और लग्न के साथ, बताती है कि {{ year }} में ये गोचर आपके लिए ठीक-ठीक कैसे काम करेंगे: विवाह, करियर और धन का समय, आपकी अपनी साढ़े साती की तिथियाँ और उपाय।{% else %}Your own kundali, with your dasha and lagna, shows how these transits work for you in {{ year }}: the timing of marriage, career and money, your own Sade Sati dates and remedies.{% endif %}</p>
+    <div class="nav-row"><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी निःशुल्क कुण्डली बनाएँ{% else %}Make your free kundali{% endif %}</a>
+      <a class="btn alt" href="{% url 'sade_sati' %}?rashi={{ r.slug }}">{% if hindi %}{{ name }} की साढ़े साती तिथियाँ{% else %}{{ name }} Sade Sati dates{% endif %}</a></div>
+  </div>
+
+  <div class="nav-row">{% include 'partials/share.html' with text=name %}</div>
+
+  <h2>{% if hindi %}यह राशिफल कैसे बना{% else %}How this rashifal is worked out{% endif %}</h2>
+  <p class="muted gy-how">{% if hindi %}गुरु, शनि, राहु और केतु की {{ year }} की हर राशि-यात्रा स्विस एफ़ेमेरिस से निकाली गई है और {{ name }} से गिने भाव के अनुसार शास्त्रीय गोचर नियमों (फलदीपिका) से पढ़ी गई है। पूरी विधि, नियम और स्रोत:{% else %}Every sign change of Guru, Shani, Rahu and Ketu in {{ year }} is computed with the Swiss Ephemeris and read by its house from {{ name }} with the classical gochar rules (Phaladeepika). The full method, rules and sources:{% endif %} <a href="{% url 'rashifal_method' %}">{% if hindi %}हमारी विधि ›{% else %}our method ›{% endif %}</a></p>
+
+  <div class="nav-row">
+    <a class="btn alt" href="{% url 'rashifal_sign' r.slug %}">{% if hindi %}आज का {{ name }} राशिफल{% else %}{{ name }} rashifal today{% endif %}</a>
+    {% for y in years %}{% if y != year %}<a class="btn alt" href="{% url 'rashifal_year_sign' y r.slug %}">{{ name }} {{ y }}</a>{% endif %}{% endfor %}
+    <a class="btn alt" href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a>
+  </div>
+</div>
+{% endblock %}

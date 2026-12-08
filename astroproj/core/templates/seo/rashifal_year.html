@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/rashifal/<year>/ - core/views/gochar_views.py rashifal_year(); readings from core/utils/gochar_year.py.{% endcomment %}
+
+{% block title %}{% if hindi %}राशिफल {{ year }}: सभी 12 राशियों का वार्षिक राशिफल, शनि, गुरु और राहु-केतु{% else %}Rashifal {{ year }}: Yearly Horoscope for All 12 Rashis, Shani, Guru and Rahu-Ketu{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}राशिफल {{ year }}: मेष से मीन तक हर राशि का वार्षिक फल, ग्रहों की वास्तविक स्थिति से। शनि की साढ़े साती और ढैया, गुरु और राहु-केतु का गोचर, और {{ year }} के हर महीने की रेटिंग।{% else %}Rashifal {{ year }}: the year ahead for every rashi from Mesh to Meen, worked out from where the grahas really are. Shani's Sade Sati and Dhaiya, Guru and Rahu-Ketu gochar, and a rating for every month of {{ year }}.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}राशिफल {{ year }}{% else %}Rashifal {{ year }}{% endif %}{% endblock %}
+{% block robots %}{% if indexed %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}राशिफल {{ year }}{% else %}Rashifal {{ year }}{% endif %}"}]}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'rashifal' %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %}</a> › {{ year }}</div>
+  <h1>{% if hindi %}राशिफल {{ year }}: वार्षिक राशिफल{% else %}Rashifal {{ year }}: Yearly Horoscope{% endif %}</h1>
+  {% include 'partials/reviewed_by.html' %}
+  <p class="lede">{% if hindi %}{{ year }} में हर राशि के लिए क्या है, गुरु, शनि, राहु और केतु की वास्तविक यात्रा से निकाला गया। इसे अपनी चन्द्र राशि (जन्म राशि) के लिए पढ़ें। हर राशि के पेज पर काम, धन, परिवार, स्वास्थ्य, साढ़े साती और महीनेवार फल है।{% else %}What {{ year }} holds for each rashi, worked out from the real movements of Guru, Shani, Rahu and Ketu. Read it for your Moon sign (janma rashi). Each rashi's page has work, money, family, health, Sade Sati and a month-by-month guide.{% endif %}</p>
+
+  <div class="card">
+    <strong>{% if hindi %}{{ year }} के बड़े गोचर{% else %}The big transits of {{ year }}{% endif %}</strong>
+    <ul class="rf-list">
+      <li><a href="{% url 'gochar_planet' 'shani' year %}">{% if hindi %}शनि गोचर {{ year }}{% else %}Shani gochar {{ year }}{% endif %}</a></li>
+      <li><a href="{% url 'gochar_planet' 'guru' year %}">{% if hindi %}गुरु गोचर {{ year }}{% else %}Guru gochar {{ year }}{% endif %}</a></li>
+      <li><a href="{% url 'gochar_planet' 'rahu-ketu' year %}">{% if hindi %}राहु केतु गोचर {{ year }}{% else %}Rahu Ketu gochar {{ year }}{% endif %}</a></li>
+      <li><a href="{% url 'sade_sati' %}">{% if hindi %}साढ़े साती चेकर{% else %}Sade Sati checker{% endif %}</a></li>
+    </ul>
+  </div>
+
+  <div class="rf-grid">
+    {% for r in readings %}
+    <div class="rf-card" id="{{ r.slug }}">
+      <div class="rf-head"><span class="rf-sym">{{ r.symbol }}</span>
+        <div><h2><a href="{% url 'rashifal_year_sign' year r.slug %}">{{ r.name|pick }} {{ year }}</a></h2>
+          <div class="muted">{% if not hindi %}{{ r.western }} · {% endif %}{% for k, v in tone_label.items %}{% if k == r.tone %}{{ v|pick }}{% endif %}{% endfor %}</div></div></div>
+      <p class="rf-short">{{ r.overview.1|pick }}</p>
+      <p class="rf-short muted">{{ r.sade_line|pick }}</p>
+      <a class="rf-more" href="{% url 'rashifal_year_sign' year r.slug %}">{% if hindi %}पूरा {{ r.name.1 }} राशिफल {{ year }} ›{% else %}Full {{ r.name.0 }} rashifal {{ year }} ›{% endif %}</a>
+    </div>
+    {% if forloop.counter == 4 %}{% include 'partials/ad_slot.html' %}{% endif %}
+    {% endfor %}
+  </div>
+
+  <div class="card cta-k gy-cta">
+    <p>{% if hindi %}अपनी जन्म राशि पता नहीं? अपनी निःशुल्क कुण्डली बनाएँ: इसमें आपकी राशि, नक्षत्र और आपकी अपनी साढ़े साती की तिथियाँ हैं।{% else %}Not sure of your Moon sign? Make your free kundali: it shows your rashi, nakshatra and your own Sade Sati dates.{% endif %}</p>
+    <a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}निःशुल्क कुण्डली{% else %}Free kundali{% endif %}</a>
+  </div>
+  <div class="nav-row">
+    <a class="btn alt" href="{% url 'rashifal' %}">{% if hindi %}आज का राशिफल{% else %}Today's rashifal{% endif %}</a>
+    {% for y in years %}{% if y != year %}<a class="btn alt" href="{% url 'rashifal_year' y %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %} {{ y }}</a>{% endif %}{% endfor %}
+  </div>
+</div>
+{% endblock %}

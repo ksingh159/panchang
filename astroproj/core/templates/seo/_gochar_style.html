@@ -1,0 +1,46 @@
+<style nonce="{{ csp_nonce }}">
+  /* Yearly rashifal, gochar and Sade Sati pages (core/views/gochar_views.py); builds on _rashifal_style.html */
+  .gy .gy-overview p { margin:0 0 8px; line-height:1.65; }
+  .gy .gy-overview p:first-child { font-weight:700; color:var(--vp-maroon); font-size:17px; }
+  .gy .gy-tone { margin-top:6px; }
+  .gy .gy-tone.strong, .gy .gy-tone.good { background:#e6f4e8; color:#22663a; }
+  .gy .gy-tone.demanding { background:#fdf0dc; color:#7a4b00; }
+  .gy .gy-row { border-left:5px solid #e0a800; }
+  .gy .gy-row.good { border-left-color:#2e8b57; }
+  .gy .gy-row.care { border-left-color:#c97a2b; }
+  .gy .gy-row h3 .pill { margin-left:6px; vertical-align:2px; }
+  .gy .gy-row p { margin:0 0 6px; line-height:1.6; }
+  .gy .gy-more { margin:4px 0 0; font-weight:600; }
+  .gy .gy-months { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); }
+  .gy .gy-month { margin:0; }
+  .gy .gy-mh { display:flex; justify-content:space-between; align-items:baseline; }
+  .gy .gy-month ul { margin:6px 0 0; padding-left:18px; line-height:1.55; font-size:14px; }
+  .gy .gy-best p { margin:4px 0; }
+  .gy .gy-how { line-height:1.6; }
+  .gy .gy-good { color:#22663a; font-weight:600; }
+  .gy .gy-care { color:#9c4a00; font-weight:600; }
+  .gy .tbl td .muted { display:block; }
+  .gy .gy-form { display:flex; flex-wrap:wrap; gap:10px 14px; align-items:flex-end; }
+  .gy .gy-form label { display:flex; flex-direction:column; gap:4px; font-size:13px; font-weight:600; color:#444; }
+  .gy .gy-form input, .gy .gy-form select { padding:8px 10px; border:1px solid #d9c3a0; border-radius:6px; font-size:15px; }
+  .gy .gy-or { align-self:center; color:#666; font-size:13px; }
+  .gy .gy-now { display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); }
+  .gy .gy-now .card { margin:0; }
+  .gy .gy-now .sign { font-size:18px; font-weight:700; color:var(--vp-maroon); }
+  .gy .gy-status { font-size:17px; }
+  .gy .gy-cta { margin-top:16px; }
+  .gy-byline { font-size:13px; color:#5a4a3a; margin:6px 0 14px; }
+  .gy .gy-glance { display:flex; flex-wrap:wrap; gap:8px; }
+  .gy .gy-chip { display:inline-block; padding:6px 10px; border-radius:16px; background:#f6efe3; color:#333; font-size:14px; text-decoration:none; border:1px solid #e6d6bb; }
+  .gy .gy-chip b { font-weight:600; margin-left:4px; }
+  .gy .gy-chip.good { background:#e9f5ec; border-color:#bfe0c8; }
+  .gy .gy-chip.care { background:#fdf1e2; border-color:#f0d3ad; }
+  .gy .gy-area { border-left:5px solid #e0a800; }
+  .gy .gy-area.good { border-left-color:#2e8b57; }
+  .gy .gy-area.care { border-left-color:#c97a2b; }
+  .gy .gy-area p { margin:0 0 7px; line-height:1.65; }
+  .gy .gy-tip { background:#faf6ee; padding:6px 8px; border-radius:6px; }
+  .gy .gy-karma { border:1px solid #e3c98f; background:#fffaf0; }
+  .gy .gy-karma ol { margin:6px 0 8px; padding-left:20px; line-height:1.65; }
+  .gy .tbl tr.now td { background:#fff4dc; }
+</style>

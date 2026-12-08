@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/gochar/ - core/views/gochar_views.py gochar_hub(); positions from core/utils/gochar_year.py now_positions().{% endcomment %}
+
+{% block title %}{% if hindi %}ग्रह गोचर {{ this_year }}: शनि, गुरु, राहु और केतु अभी कहाँ हैं और कब बदलेंगे{% else %}Grah Gochar {{ this_year }}: Where Shani, Guru, Rahu and Ketu Are Now and When They Move{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}अभी शनि, गुरु, राहु और केतु किस राशि में हैं, कब से और कब तक। हर वर्ष का शनि, गुरु और राहु-केतु गोचर, सभी 12 राशियों पर फल के साथ।{% else %}Which sign Shani, Guru, Rahu and Ketu are in right now, since when and until when. Each year's Shani, Guru and Rahu-Ketu gochar, with the effect on all 12 rashis.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}ग्रह गोचर{% else %}Grah Gochar{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}"}]}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</div>
+  <h1>{% if hindi %}ग्रह गोचर: धीमे ग्रह अभी कहाँ हैं{% else %}Grah Gochar: where the slow grahas are now{% endif %}</h1>
+  {% include 'partials/reviewed_by.html' %}
+  <p class="lede">{% if hindi %}गुरु, शनि, राहु और केतु लम्बे समय तक एक राशि में रहते हैं, इसलिए वर्ष का स्वर यही तय करते हैं। तिथियाँ स्विस एफ़ेमेरिस से, लाहिरी अयनांश और मध्यम राहु के साथ।{% else %}Guru, Shani, Rahu and Ketu stay in a sign for a long time, so they set the tone of the year. Dates from the Swiss Ephemeris, with the Lahiri ayanamsa and mean Rahu.{% endif %}</p>
+
+  <div class="gy-now">
+    {% for p in now %}
+    <div class="card">
+      <div class="muted">{{ p.name|pick }}{% if p.retro %} · {% if hindi %}वक्री{% else %}retrograde{% endif %}{% endif %}</div>
+      <div class="sign">{{ p.sign|pick }}</div>
+      <div class="muted">{% if hindi %}{{ p.since|date:"j M Y" }} से {{ p.until|date:"j M Y" }} तक{% else %}{{ p.since|date:"j M Y" }} to {{ p.until|date:"j M Y" }}{% endif %}</div>
+      <a href="{% url 'gochar_planet' p.page this_year %}">{% if hindi %}पूरा गोचर ›{% else %}Full gochar ›{% endif %}</a>
+    </div>
+    {% endfor %}
+  </div>
+
+  {% for slug, name in pages %}
+  <h2>{% if hindi %}{{ name.1 }} गोचर{% else %}{{ name.0 }} gochar{% endif %}</h2>
+  <div class="nav-row">{% for y in years %}<a class="btn{% if y != this_year %} alt{% endif %}" href="{% url 'gochar_planet' slug y %}">{% if hindi %}{{ name.1 }}{% else %}{{ name.0 }}{% endif %} {{ y }}</a>{% endfor %}</div>
+  {% endfor %}
+
+  <h2>{% if hindi %}अपनी राशि का वर्ष{% else %}Your rashi's year{% endif %}</h2>
+  <div class="nav-row">{% for y in years %}{% if y >= this_year %}<a class="btn alt" href="{% url 'rashifal_year' y %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %} {{ y }}</a>{% endif %}{% endfor %}
+    <a class="btn alt" href="{% url 'sade_sati' %}">{% if hindi %}साढ़े साती चेकर{% else %}Sade Sati checker{% endif %}</a></div>
+  {% include 'partials/ad_slot.html' %}
+</div>
+{% endblock %}

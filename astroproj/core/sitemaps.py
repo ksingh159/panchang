@@ -106,6 +106,28 @@ class RashifalSitemap(BilingualSitemap):
         return rashifal.stamp_for(d) or ap.IST.localize(datetime.combine(d, time(0, 0)))
 
 
+class GocharSitemap(BilingualSitemap):
+    """Yearly rashifal (this year and next, each rashi), the gochar pages (last year to two ahead), hub and Sade Sati."""
+    changefreq = "monthly"
+    priority = 0.8
+
+    def items(self):
+        from core.utils import gochar_year as gy
+        from core.utils import rashifal
+        y = timezone.now().year
+        out = [("gochar_hub", ()), ("sade_sati", ()), ("rashifal_method", ())]
+        for yr in (y, y + 1):
+            out.append(("rashifal_year", (yr,)))
+            out += [("rashifal_year_sign", (yr, s)) for s in rashifal.SLUGS]
+        for yr in range(y - 1, y + 3):
+            if gy.YEAR_MIN <= yr <= gy.YEAR_MAX:
+                out += [("gochar_planet", (p, yr)) for p in gy.PAGES]
+        return out
+
+    def location(self, item):
+        return reverse(item[0], args=item[1])
+
+
 class VratSitemap(BilingualSitemap):
     changefreq = "monthly"
     priority = 0.8
@@ -227,6 +249,7 @@ SITEMAPS = {
     "vrat": VratSitemap,
     "hindu-calendar": HinduCalendarSitemap,
     "rashifal": RashifalSitemap,
+    "gochar": GocharSitemap,
     "static": StaticSitemap,
     "panchang": DailyPanchangSitemap,
     "festival-years": FestivalYearSitemap,

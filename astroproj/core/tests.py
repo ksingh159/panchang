@@ -4256,3 +4256,134 @@ class IndexWindowTests(TestCase):
         res = self.client.get("/festivals/2027/holi/")
         self.assertIsNone(res.context["upcoming"])
         self.assertTrue(all(y <= 2036 for y, _ in res.context["other_years"]))
+
+
+class GocharYearTests(TestCase):
+    """Rashifal 2027, the gochar pages and the Sade Sati checker (core/utils/gochar_year.py), owner's request 8 Dec 2026.
+    The dates are checked against what independent panchangs published (PanchangBodh, Astroyogi, Jagannatha Hora,
+    Drik Panchang), and the Sade Sati picture against published 2027 Sade Sati tables."""
+
+    def test_2027_transit_dates_match_published_panchangs(self):
+        from core.utils import gochar_year as gy
+        days = lambda p, y: [(e["kind"], e["at"].date().isoformat()) for e in gy.events(p, y)]
+        self.assertIn(("ingress", "2026-12-05"), days("Rahu", 2026))          # mean node, 22:32 IST
+        rahu = gy.events("Rahu", 2026)[-1]["at"]
+        self.assertEqual((rahu.hour, rahu.minute // 10), (22, 3))
+        self.assertEqual([d for k, d in days("Jupiter", 2027) if k == "ingress"], ["2027-01-25", "2027-06-26", "2027-11-26"])
+        sat = days("Saturn", 2027)
+        self.assertEqual([d for k, d in sat if k == "ingress"], ["2027-06-03", "2027-10-20"])
+        self.assertIn(("retro", "2027-08-09"), sat)
+        self.assertIn(("direct", "2027-12-24"), sat)
+        self.assertEqual(gy.stays("Rahu", 2027)[0]["end"].date().isoformat(), "2028-06-24")
+        self.assertEqual(gy.stays("Saturn", 2027)[-1]["end"].date().isoformat(), "2028-02-23")
+
+    def test_sade_sati_2027_matches_published_tables(self):
+        from core.utils import gochar_year as gy
+        g = gy.gochar("shani", 2027)          # stays: Pisces (to 3 Jun), Aries (to 20 Oct), Pisces
+        sade = {r["slug"]: r["sade"] for r in g["rashis"]}
+        self.assertEqual(sade["mesh"], ["sade", "sade", "sade"])              # rising, peak, rising
+        self.assertEqual(sade["vrishabh"], [None, "sade", None])              # begins 3 Jun, pauses 20 Oct
+        self.assertEqual(sade["kumbh"], ["sade", None, "sade"])               # a break 3 Jun to 20 Oct
+        self.assertEqual(sade["meen"], ["sade", "sade", "sade"])
+        self.assertEqual(sade["simha"], ["ashtama", None, "ashtama"])
+        self.assertEqual(sade["dhanu"], ["kantak", None, "kantak"])
+        self.assertEqual(sade["makar"], [None, "kantak", None])
+        self.assertEqual(sade["kanya"], [None, "ashtama", None])
+        self.assertEqual(sade["tula"], [])
+
+    def test_every_reading_is_complete_bilingual_and_never_frightening(self):
+        import re
+        from core.utils import gochar_year as gy
+        fear = re.compile(r"\b(death|die|dies|accident|disaster|ruin|curse|danger)\b|मृत्यु|मौत|दुर्घटना|विनाश|श्राप", re.I)
+        # owner, 8 Dec 2026: nothing that urges conflict with other people
+        fight = re.compile(r"\b(enem(y|ies)|defeat|destroy|crush|revenge|rivals?|victory|win over)\b|शत्रु|दुश्मन|"
+                           r"(?<![\u0900-\u097f])(विरोधी|विजय|बदला|हराना)(?![\u0900-\u097f])", re.I)
+        for year in (2026, 2027, 2028):
+            for r in gy.all_readings(year):
+                texts = list(r["overview"]) + [r["sade_line"]] + r["remedies"]
+                texts += [l for s in r["sections"] for row in s["rows"] for l in row["lines"]]
+                texts += [a["text"] for a in r["areas"]] + [a["reason"] for a in r["areas"] if a["reason"]]
+                texts += [l for m in r["months"] for l in m["lines"]]
+                texts += [p for a in r["life"] for p in a["paras"]] + [r["karma"]["intro"]] + r["karma"]["actions"]
+                for en, hi in texts:
+                    self.assertTrue(en.strip() and hi.strip(), (year, r["slug"]))
+                    self.assertRegex(hi, "[\u0900-\u097f]")
+                    self.assertNotRegex(hi, "[A-Za-z]{3,}", (year, r["slug"], hi))
+                    self.assertFalse(fear.search(en) or fear.search(hi), (year, r["slug"], en))
+                    self.assertFalse(fight.search(en) or fight.search(hi), (year, r["slug"], en))
+                self.assertEqual(len(r["months"]), 12)
+                self.assertTrue(all(2 <= m["stars"] <= 5 for m in r["months"]))
+                # the overview's "biggest support" and "main thing to manage" agree with the graha rows
+                for s in r["sections"]:
+                    for row in s["rows"]:
+                        self.assertEqual(row["good"], row["house"] in gy.GOOD[s["planet"]])
+                # the area level agrees with its reason
+                for a in r["areas"]:
+                    if a["reason"] and a["level"] == "care":
+                        self.assertTrue(a["reason"][0].startswith("The main load"))
+                    if a["reason"] and a["level"] == "good":
+                        self.assertTrue(a["reason"][0].startswith("Most support"))
+
+    def test_sade_sati_line_agrees_with_the_lifetime_calculation(self):
+        from datetime import date
+        from core.utils import gochar_year as gy
+        for rashi in range(12):
+            r = gy.year_reading(rashi, 2027)
+            periods = gy.sade_sati_periods(rashi)
+            in_2027 = [p for p in periods if p["start"] <= date(2027, 12, 31) and p["end"] >= date(2027, 1, 1)]
+            self.assertEqual(bool(in_2027), not r["sade_line"][0].startswith("There is no"), r["slug"])
+
+    def test_pages_and_checker(self):
+        for url in ("/rashifal/2027/", "/rashifal/2027/mesh/", "/hi/rashifal/2027/meen/", "/gochar/",
+                    "/gochar/shani/2027/", "/gochar/guru/2027/", "/hi/gochar/rahu-ketu/2027/", "/sade-sati/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        for url in ("/rashifal/2040/", "/rashifal/2027/abc/", "/gochar/mars/2027/"):
+            self.assertEqual(self.client.get(url).status_code, 404, url)
+        self.assertEqual(self.client.get("/rashifal/mesh/").status_code, 200)       # the daily page still resolves
+        res = self.client.get("/sade-sati/?rashi=vrishabh")
+        self.assertContains(res, "noindex")
+        self.assertEqual(res.context["moon"]["slug"], "vrishabh")
+        # 15 May 1990, 06:00 IST: Moon at 267.6 deg sidereal, Dhanu (checked by hand: full moon was 9 May 1990)
+        res = self.client.get("/sade-sati/?dob=1990-05-15&tob=06:00")
+        self.assertEqual(res.context["moon"]["slug"], "dhanu")
+        self.assertTrue(res.context["periods"][0]["start_age"] >= 0)
+        self.assertContains(self.client.get("/sade-sati/?dob=bad"), "valid birth date")
+        self.assertIn("/sade-sati/?", self.client.get("/robots.txt").content.decode())
+        sm = self.client.get("/sitemap-gochar.xml").content.decode()
+        self.assertIn("/rashifal/2027/kumbh/", sm)
+        self.assertIn("/gochar/rahu-ketu/2027/", sm)
+
+    def test_eight_life_areas_karma_and_length(self):
+        import re
+        from core.utils import gochar_year as gy
+        for rashi in range(12):
+            r = gy.year_reading(rashi, 2027)
+            self.assertEqual([a["key"] for a in r["life"]],
+                             ["career", "money", "love", "marriage", "education", "property", "travel", "health"])
+            for a in r["life"]:
+                self.assertIn(a["level"], ("good", "mixed", "care"))
+                self.assertGreaterEqual(len(a["paras"]), 4)            # level, houses/aspects, months, what to do
+            self.assertIn(r["karma"]["planet"], gy.SLOW)
+            self.assertEqual(len(r["karma"]["actions"]), 3)
+        mesh = gy.year_reading(0, 2027)
+        self.assertEqual(mesh["karma"]["planet"], "Saturn")          # Sade Sati year: Shani needs the most help
+        # the page is a full reading (owner: at least 1800-2000 words)
+        html = self.client.get("/rashifal/2027/mesh/").content.decode()
+        body = html[html.index('<div class="pg rf gy">'):html.index("site-footer") if "site-footer" in html else None]
+        body = re.sub(r"(?s)<(script|style).*?</\1>", " ", body)
+        words = len(re.sub(r"<[^>]+>", " ", body).split())
+        self.assertGreaterEqual(words, 1800, words)
+        self.assertContains(self.client.get("/rashifal/2027/mesh/"), "Navneet Mishra")
+        self.assertContains(self.client.get("/hi/rashifal/2027/mesh/"), "नवनीत मिश्रा")
+
+    def test_method_page_shows_the_rules_the_code_uses(self):
+        from core.utils import rashifal as rf
+        res = self.client.get("/rashifal/method/")
+        self.assertEqual(res.status_code, 200)
+        jup = next(r for r in res.context["rows"] if r["name"][0].startswith("Guru"))
+        self.assertEqual(jup["good"], ", ".join(str(h) for h in sorted(rf.GOOD["Jupiter"])))
+        self.assertIn("5–4", jup["vedha"])
+        self.assertContains(res, "Phaladeepika")
+        self.assertContains(res, "Navneet Mishra")
+        self.assertEqual(self.client.get("/hi/rashifal/method/").status_code, 200)
+        self.assertContains(self.client.get("/rashifal/mesh/"), "Navneet Mishra")      # the daily page carries it too

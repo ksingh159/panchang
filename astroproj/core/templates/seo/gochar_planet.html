@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/gochar/<shani|guru|rahu-ketu>/<year>/ - core/views/gochar_views.py gochar_planet(); data from core/utils/gochar_year.py gochar().{% endcomment %}
+
+{% block title %}{% with s=g.stays.0 %}{% if hindi %}{{ title.1 }} {{ year }}: {% if is_nodes %}राहु {{ s.sign.1 }} में, केतु {{ s.ketu_sign.1 }} में{% else %}{% for st in g.stays %}{{ st.sign.1 }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}, तिथियाँ और सभी 12 राशियों पर प्रभाव{% else %}{{ title.0 }} {{ year }}: {% if is_nodes %}Rahu in {{ s.sign.0 }}, Ketu in {{ s.ketu_sign.0 }}{% else %}{% for st in g.stays %}{{ st.sign.0 }}{% if not forloop.last %}, {% endif %}{% endfor %}{% endif %}, Dates and Effects on All 12 Rashis{% endif %}{% endwith %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}{{ title.1 }} {{ year }}: राशि परिवर्तन की सटीक तिथियाँ और समय (लाहिरी अयनांश), वक्री और मार्गी, और मेष से मीन तक हर राशि पर फल{% if is_shani %}, साढ़े साती और ढैया{% endif %}।{% else %}{{ title.0 }} {{ year }}: exact sign-change dates and times (Lahiri ayanamsa), retrograde and direct dates, and the effect on every rashi from Mesh to Meen{% if is_shani %}, with Sade Sati and Dhaiya{% endif %}.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}{{ title.1 }} {{ year }}{% else %}{{ title.0 }} {{ year }}{% endif %}{% endblock %}
+{% block robots %}{% if indexed %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}","item":"{{ SITE_URL }}{% url 'gochar_hub' %}"},
+ {"@type":"ListItem","position":3,"name":"{% if hindi %}{{ title.1 }}{% else %}{{ title.0 }}{% endif %} {{ year }}"}]}
+</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"{% if hindi %}{{ year }} में {{ g.names.0.1 }} कब राशि बदलते हैं?{% else %}When does {{ g.names.0.0 }} change sign in {{ year }}?{% endif %}","acceptedAnswer":{"@type":"Answer","text":"{% for s in g.stays %}{% if hindi %}{{ s.sign.1 }}: {{ s.start|date:'j M Y' }} से {% if s.end %}{{ s.end|date:'j M Y' }} तक{% endif %}{% else %}{{ s.sign.0 }}: {{ s.start|date:'j M Y' }}{% if s.end %} to {{ s.end|date:'j M Y' }}{% endif %}{% endif %}. {% endfor %}"}}{% if is_shani %},
+ {"@type":"Question","name":"{% if hindi %}{{ year }} में किन राशियों पर साढ़े साती है?{% else %}Which rashis have Sade Sati in {{ year }}?{% endif %}","acceptedAnswer":{"@type":"Answer","text":"{% for r in g.rashis %}{% if 'sade' in r.sade %}{{ r.name|pick }} {% endif %}{% endfor %}"}}{% endif %}]}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a> › {% if hindi %}{{ title.1 }}{% else %}{{ title.0 }}{% endif %} {{ year }}</div>
+  <h1>{% if hindi %}{{ title.1 }} {{ year }}{% else %}{{ title.0 }} {{ year }}{% endif %}</h1>
+  {% include 'partials/reviewed_by.html' %}
+  <p class="lede">{% if is_nodes %}{% if hindi %}राहु और केतु सदा एक-दूसरे के ठीक सामने रहते हैं और लगभग 18 महीने एक राशि में रहते हैं। नीचे उनकी तिथियाँ, और हर चन्द्र राशि पर उनका फल है।{% else %}Rahu and Ketu always sit exactly opposite each other and spend about 18 months in a sign. Below are their dates, and what they mean for each Moon sign.{% endif %}{% elif is_shani %}{% if hindi %}शनि लगभग ढाई वर्ष एक राशि में रहते हैं; उनका राशि बदलना साढ़े साती और ढैया को बदलता है। नीचे {{ year }} की तिथियाँ और हर चन्द्र राशि पर फल है।{% else %}Shani spends about two and a half years in a sign, and each change moves Sade Sati and Dhaiya from one rashi to the next. Below are the {{ year }} dates and the effect on every Moon sign.{% endif %}{% else %}{% if hindi %}गुरु लगभग एक वर्ष एक राशि में रहते हैं और गोचर में सबसे बड़े शुभ ग्रह हैं। नीचे {{ year }} की तिथियाँ और हर चन्द्र राशि पर फल है।{% else %}Guru spends about a year in a sign and is the great benefic of gochar. Below are the {{ year }} dates and the effect on every Moon sign.{% endif %}{% endif %}</p>
+
+  <h2>{% if hindi %}तिथियाँ{% else %}Dates{% endif %}</h2>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>{% if is_nodes %}{% if hindi %}राहु / केतु{% else %}Rahu / Ketu{% endif %}{% else %}{% if hindi %}राशि{% else %}Sign{% endif %}{% endif %}</th><th>{% if hindi %}से{% else %}From{% endif %}</th><th>{% if hindi %}तक{% else %}Until{% endif %}</th></tr>
+    {% for s in g.stays %}
+    <tr><td><strong>{% if is_nodes %}{% if hindi %}राहु {{ s.sign.1 }}, केतु {{ s.ketu_sign.1 }}{% else %}Rahu in {{ s.sign.0 }}, Ketu in {{ s.ketu_sign.0 }}{% endif %}{% else %}{{ s.sign|pick }}{% endif %}</strong>{% if s.note %}<span class="muted">{{ s.note|pick }}</span>{% endif %}</td>
+      <td>{{ s.start|date:"j M Y" }}{% if s.start.year == year %}, {{ s.start|time:"H:i" }}{% endif %}</td><td>{% if s.end %}{{ s.end|date:"j M Y" }}{% if s.end.year == year %}, {{ s.end|time:"H:i" }}{% endif %}{% endif %}</td></tr>
+    {% endfor %}
+  </table></div>
+  {% if g.stations %}<p class="muted">{% for e in g.stations %}{% if hindi %}{{ e.at|date:"j M Y" }}: {{ e.sign.1 }} में {% if e.kind == 'retro' %}वक्री{% else %}मार्गी{% endif %}{% else %}{{ e.at|date:"j M Y" }}: turns {% if e.kind == 'retro' %}retrograde{% else %}direct{% endif %} in {{ e.sign.0 }}{% endif %}{% if not forloop.last %} · {% endif %}{% endfor %}</p>{% endif %}
+  <p class="muted">{% if hindi %}समय भारतीय मानक समय (IST) में, लाहिरी (चित्रपक्ष) अयनांश से, स्विस एफ़ेमेरिस द्वारा। अलग पंचांगों में समय एक घण्टे तक आगे-पीछे हो सकता है; तिथि वही रहती है।{% else %}Times in IST, Lahiri (Chitrapaksha) ayanamsa, Swiss Ephemeris. Different panchangs can differ by up to an hour in the time; the date is the same.{% endif %}{% if is_nodes %} {% if hindi %}ये तिथियाँ मध्यम राहु की हैं, जो अधिकतर पंचांग छापते हैं।{% else %}These are mean-node dates, as most panchangs print them.{% endif %}{% for t in g.true_dates %} {% if hindi %}सत्य (true) राहु {{ t.sign.1 }} में {{ t.at|date:"j M Y" }} को आते हैं।{% else %}The true node enters {{ t.sign.0 }} on {{ t.at|date:"j M Y" }}.{% endif %}{% endfor %}{% endif %}</p>
+
+  <h2>{% if hindi %}हर राशि पर फल{% else %}Effect on each rashi{% endif %}</h2>
+  <p class="muted">{% if hindi %}अपनी चन्द्र राशि (जन्म राशि) देखें। भाव आपकी राशि से गिना गया है।{% else %}Find your Moon sign (janma rashi). The house is counted from your rashi.{% endif %}</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>{% if hindi %}राशि{% else %}Rashi{% endif %}</th>
+      {% for s in g.main_stays %}<th>{% if is_nodes %}{% if hindi %}राहु {{ s.sign.1 }} / केतु {{ s.ketu_sign.1 }}{% else %}Rahu in {{ s.sign.0 }} / Ketu in {{ s.ketu_sign.0 }}{% endif %}{% else %}{{ s.sign|pick }}{{ s.when|pick }}{% endif %}</th>{% endfor %}
+      {% if is_shani %}<th>{% if hindi %}साढ़े साती / ढैया{% else %}Sade Sati / Dhaiya{% endif %}</th>{% endif %}</tr>
+    {% for r in g.rashis %}
+    <tr><td><a href="{% url 'rashifal_year_sign' year r.slug %}"><strong>{{ r.symbol }} {{ r.name|pick }}</strong></a>{% if not hindi %}<span class="muted">{{ r.western }}</span>{% endif %}</td>
+      {% if is_nodes %}<td>{% for c in r.cells %}<div class="{% if c.good %}gy-good{% else %}gy-care{% endif %}">{% if hindi %}{{ c.planet|t }} {{ c.n.1 }} भाव में{% else %}{{ c.planet }} in {{ c.n.0 }}{% endif %}: {{ c.short|pick }}</div>{% endfor %}</td>
+      {% else %}{% for c in r.cells %}<td><span class="{% if c.good %}gy-good{% else %}gy-care{% endif %}">{% if hindi %}{{ c.n.1 }} भाव{% else %}{{ c.n.0 }} house{% endif %}</span><span class="muted">{{ c.short|pick }}</span></td>{% endfor %}{% endif %}
+      {% if is_shani %}<td>{% if not r.sade %}–{% endif %}{% for k in r.sade %}{% if k == 'sade' %}{% if hindi %}साढ़े साती{% else %}Sade Sati{% endif %}{% elif k == 'kantak' %}{% if hindi %}कण्टक शनि (ढैया){% else %}Kantak Shani (Dhaiya){% endif %}{% elif k == 'ashtama' %}{% if hindi %}अष्टम शनि (ढैया){% else %}Ashtama Shani (Dhaiya){% endif %}{% else %}–{% endif %}{% if not forloop.last %} → {% endif %}{% endfor %}</td>{% endif %}
+    </tr>
+    {% endfor %}
+  </table></div>
+  {% if is_shani %}<p><a class="btn" href="{% url 'sade_sati' %}">{% if hindi %}अपनी साढ़े साती जाँचें{% else %}Check your Sade Sati{% endif %}</a></p>{% endif %}
+  {% include 'partials/ad_slot.html' %}
+
+  <h2>{% if hindi %}हर भाव में क्या होता है{% else %}What each house brings{% endif %}</h2>
+  {% for r in g.rashis %}
+  <div class="card gy-row">
+    <h3><a href="{% url 'rashifal_year_sign' year r.slug %}">{{ r.symbol }} {{ r.name|pick }}</a></h3>
+    {% for c in r.unique %}<p><strong class="{% if c.good %}gy-good{% else %}gy-care{% endif %}">{% if hindi %}{{ c.planet|t }}, {{ c.n.1 }} भाव{% else %}{{ c.planet }}, {{ c.n.0 }} house{% endif %}:</strong> {{ c.text|pick }}</p>{% endfor %}
+  </div>
+  {% endfor %}
+
+  <h2>{% if hindi %}उपाय{% else %}Remedies{% endif %}</h2>
+  <ul class="rf-list">{% for x in g.remedies %}<li>{{ x|pick }}</li>{% endfor %}</ul>
+  <p class="muted">{{ g.remedy_note|pick }}</p>
+
+  <div class="card cta-k">
+    <p>{% if hindi %}गोचर चन्द्र राशि से पढ़ा जाता है, पर फल आपकी दशा पर भी निर्भर है। आपकी कुण्डली दोनों को एक साथ पढ़ती है।{% else %}Gochar is read from the Moon sign, but how it works out also depends on your dasha. Your kundali reads both together.{% endif %}</p>
+    <a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}निःशुल्क कुण्डली बनाएँ{% else %}Make your free kundali{% endif %}</a>
+  </div>
+  <div class="nav-row">
+    {% for y in years %}{% if y != year %}<a class="btn alt" href="{% url 'gochar_planet' planet y %}">{% if hindi %}{{ title.1 }}{% else %}{{ title.0 }}{% endif %} {{ y }}</a>{% endif %}{% endfor %}
+    <a class="btn alt" href="{% url 'rashifal_year' year %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %} {{ year }}</a>
+    <a class="btn alt" href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a>
+  </div>
+</div>
+{% endblock %}

@@ -672,7 +672,7 @@ ROBOTS_PUBLIC_EXCEPTIONS = ["/kundali/create", "/hi/kundali/create"]
 # Search Console, 1 Dec 2026: "Alternate page with proper canonical tag" for /contact/?kind=..&from=<every page> (the
 # footer links) and /shubh-muhurat/?date=<any day to 2200> (the day buttons and festival pages). Each is canonical to
 # the bare page already; Google need not crawl the query versions. The bare pages stay open ("?" is the prefix).
-ROBOTS_QUERY_ONLY = ["/contact/?", "/shubh-muhurat/?", "/aahaar/?"]
+ROBOTS_QUERY_ONLY = ["/contact/?", "/shubh-muhurat/?", "/aahaar/?", "/sade-sati/?"]
 ROBOTS_PRIVATE += ROBOTS_QUERY_ONLY + ["/hi" + p for p in ROBOTS_QUERY_ONLY]
 
 # Owner's rule (2026-11-18): AI assistants may open pages when a person asks them to (ChatGPT, Claude), but their

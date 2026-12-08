@@ -31,6 +31,7 @@
       <div class="rf-stars" aria-label="{{ T.rating|pick }} {{ r.rating }}/5">{% for _ in "12345" %}{% if forloop.counter <= r.rating %}★{% else %}<span class="off">☆</span>{% endif %}{% endfor %}</div>
     </div>
   </div>
+  {% include 'partials/reviewed_by.html' %}
   <p class="rf-headline big">{{ r.say.headline }}</p>
   <p class="muted">🌙 {{ r.moon_line|pick }}</p>
 
@@ -69,7 +70,8 @@
   {% include 'partials/ad_slot.html' %}
 
   <h2>{{ T.longer_h|pick }}</h2>
-  <div class="card">{% for line in r.longer %}<p>🪐 {{ line|pick }}</p>{% endfor %}<p><a href="{% url 'aaj_ka_panchang' %}#shani">{% if hindi %}साढ़े साती और ढैया की तिथियाँ ›{% else %}Sade Sati and Dhaiya dates ›{% endif %}</a></p></div>
+  <div class="card">{% for line in r.longer %}<p>🪐 {{ line|pick }}</p>{% endfor %}<p><a href="{% url 'aaj_ka_panchang' %}#shani">{% if hindi %}साढ़े साती और ढैया की तिथियाँ ›{% else %}Sade Sati and Dhaiya dates ›{% endif %}</a></p>
+    <p><a href="{% url 'rashifal_year_sign' d.year r.slug %}">{% if hindi %}{{ name }} राशिफल {{ d.year }}: पूरा वर्ष ›{% else %}{{ name }} rashifal {{ d.year }}: the whole year ›{% endif %}</a>{% if d.month == 12 %} · <a href="{% url 'rashifal_year_sign' d.year|add:1 r.slug %}">{% if hindi %}{{ name }} राशिफल {{ d.year|add:1 }} ›{% else %}{{ name }} rashifal {{ d.year|add:1 }} ›{% endif %}</a>{% endif %}</p></div>
 
   {% if data.sky_notes %}
   <h2>{{ T.sky_h|pick }}</h2>

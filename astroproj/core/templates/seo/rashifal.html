@@ -23,11 +23,13 @@
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {{ T.h1|pick }}</div>
   <h1>{{ T.h1|pick }} · {{ d_label }}, {% if hindi %}{{ weekday_hi }}{% else %}{{ d|date:"l" }}{% endif %}</h1>
   <p><span class="rf-stamp">{{ T.updated|pick }}: <time datetime="{{ computed_at|date:'c' }}">{{ stamp_label }} IST</time></span></p>
+  {% include 'partials/reviewed_by.html' %}
   <p class="lede">{{ T.lede|pick }}</p>
 
   <nav class="rf-jump" aria-label="{% if hindi %}राशि चुनें{% else %}Choose rashi{% endif %}">
     {% for r in signs %}<a href="#{{ r.slug }}"><span class="sym">{{ r.symbol }}</span>{{ r.name|pick }}</a>{% endfor %}
   </nav>
+  <p class="nav-row"><a class="btn alt" href="{% url 'rashifal_year' d.year %}">{% if hindi %}राशिफल {{ d.year }}: पूरा वर्ष{% else %}Rashifal {{ d.year }}: the year{% endif %}</a>{% if d.month >= 11 %}<a class="btn" href="{% url 'rashifal_year' d.year|add:1 %}">{% if hindi %}राशिफल {{ d.year|add:1 }}{% else %}Rashifal {{ d.year|add:1 }}{% endif %}</a>{% endif %}<a class="btn alt" href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a></p>
 
   <div class="card rf-day">
     <strong>{{ T.today_good|pick }}:</strong> {{ data.nature_text|pick }}

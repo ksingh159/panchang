@@ -25,6 +25,13 @@ urlpatterns = [
     path('aaj-ki-hora/', views.hora, name='hora'),
     path('aaj-ki-hora/<slug:city>/', views.hora, name='hora_city'),
     path('rashifal/', views.rashifal, name='rashifal'),
+    # yearly rashifal, gochar and Sade Sati (core/views/gochar_views.py); the year routes come before <slug:sign>
+    path('rashifal/method/', views.rashifal_method, name='rashifal_method'),
+    path('rashifal/<int:year>/', views.rashifal_year, name='rashifal_year'),
+    path('rashifal/<int:year>/<slug:sign>/', views.rashifal_year_sign, name='rashifal_year_sign'),
+    path('gochar/', views.gochar_hub, name='gochar_hub'),
+    path('gochar/<slug:planet>/<int:year>/', views.gochar_planet, name='gochar_planet'),
+    path('sade-sati/', views.sade_sati, name='sade_sati'),
     path('rashifal/<slug:sign>/', views.rashifal_sign, name='rashifal_sign'),
     path('vrat/', views.vrat_hub, name='vrat_hub'),
     path('vrat/<slug:kind>/<int:year>/', views.vrat_list, name='vrat_list'),

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/rashifal/method/ - core/views/gochar_views.py rashifal_method(). Rule tables come from core/utils/rashifal.py.{% endcomment %}
+
+{% block title %}{% if hindi %}हमारा राशिफल कैसे बनता है: विधि, शास्त्रीय नियम और स्रोत{% else %}How Our Rashifal Is Worked Out: Method, Classical Rules and Sources{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}वाराणसी पंचांग का दैनिक और वार्षिक राशिफल कैसे बनता है: स्विस एफ़ेमेरिस से ग्रह-स्थिति, फलदीपिका के गोचर नियम, वेध, साढ़े साती, और लिखने के हमारे नियम।{% else %}How Varanasi Panchang's daily and yearly rashifal is made: planet positions from the Swiss Ephemeris, the gochar rules of Phaladeepika, vedha, Sade Sati, and our writing rules.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}हमारी राशिफल विधि{% else %}Our rashifal method{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"{% if hindi %}हमारा राशिफल कैसे बनता है{% else %}How our rashifal is worked out{% endif %}","inLanguage":"{% if hindi %}hi{% else %}en{% endif %}","reviewedBy":{"@type":"Person","name":"Navneet Mishra"},"publisher":{"@type":"Organization","name":"{{ SITE_NAME }}","url":"{{ SITE_URL }}/"}}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'rashifal' %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %}</a> › {% if hindi %}विधि{% else %}Method{% endif %}</div>
+  <h1>{% if hindi %}हमारा राशिफल कैसे बनता है{% else %}How our rashifal is worked out{% endif %}</h1>
+  {% include 'partials/reviewed_by.html' %}
+
+  <p class="lede">{% if hindi %}हमारा राशिफल किसी एक व्यक्ति के अनुमान पर नहीं, ग्रहों की वास्तविक स्थिति पर बना है। हर दिन, हर महीने और हर वर्ष का फल एक ही विधि से निकलता है, और वह विधि यहाँ पूरी लिखी है ताकि आप स्वयं जाँच सकें।{% else %}Our rashifal is built on where the grahas actually are, not on one person's impression. The day, the month and the year all come from the same method, and the method is written out here in full so that you can check it yourself.{% endif %}</p>
+
+  <h2>{% if hindi %}1. ग्रह कहाँ हैं{% else %}1. Where the grahas are{% endif %}</h2>
+  <p>{% if hindi %}हर ग्रह की स्थिति स्विस एफ़ेमेरिस से निकाली जाती है, जो नासा-जेपीएल के आँकड़ों पर आधारित खगोलीय गणना है। राशियाँ निरयण (sidereal) हैं, लाहिरी (चित्रपक्ष) अयनांश के साथ, जो भारत सरकार के राष्ट्रीय पंचांग में प्रयुक्त होता है। राहु-केतु की वार्षिक तिथियाँ मध्यम राहु से हैं, जैसा अधिकतर छपे पंचांग देते हैं; गोचर पेज पर सत्य राहु की तिथि भी साथ दी है। सभी समय भारतीय मानक समय (IST) में हैं।{% else %}Every position is computed with the Swiss Ephemeris, an astronomical calculation built on NASA-JPL data. Signs are sidereal (nirayana), with the Lahiri (Chitrapaksha) ayanamsa used by the Government of India's national calendar. Yearly Rahu-Ketu dates use the mean node, as most printed panchangs do; the gochar pages also give the true-node date. All times are Indian Standard Time.{% endif %}</p>
+  <p>{% if hindi %}हम अपनी तिथियाँ प्रकाशित पंचांगों से मिलाते हैं। उदाहरण के लिए, 5 दिसम्बर 2026 रात 10:32 पर राहु का मकर में आना, 3 जून 2027 को शनि का मेष में आना और 25 जनवरी 2027 को गुरु का कर्क में आना, सब स्वतन्त्र पंचांगों से मिलते हैं, और यह जाँच हमारे स्वचालित परीक्षणों में स्थायी रूप से रखी गई है।{% else %}We check our dates against published panchangs. For example, Rahu entering Capricorn at 10:32 pm on 5 December 2026, Shani entering Aries on 3 June 2027 and Guru entering Cancer on 25 January 2027 all agree with independent panchangs, and that check is kept permanently in our automated tests.{% endif %}</p>
+
+  <h2>{% if hindi %}2. आपकी चन्द्र राशि से गिनती{% else %}2. Counting from your Moon sign{% endif %}</h2>
+  <p>{% if hindi %}राशिफल चन्द्र राशि (जन्म राशि) के लिए है, क्योंकि भारतीय परम्परा में गोचर का फल चन्द्रमा से देखा जाता है। हर ग्रह जिस राशि में है, उसे आपकी राशि से गिनकर भाव निकाला जाता है: आपकी अपनी राशि पहला भाव है, अगली दूसरा, और इसी तरह बारह तक। हर भाव जीवन के एक क्षेत्र का है, जैसे चौथा घर और सम्पत्ति का, सातवाँ विवाह का, दसवाँ काम का।{% else %}The rashifal is for the Moon sign (janma rashi), because in the Indian tradition gochar is read from the Moon. Each graha's sign is counted from yours to give a house: your own sign is the 1st, the next is the 2nd, and so on to the 12th. Each house belongs to an area of life, such as the 4th for home and property, the 7th for marriage and the 10th for work.{% endif %}</p>
+
+  <h2>{% if hindi %}3. शास्त्रीय गोचर नियम{% else %}3. The classical gochar rules{% endif %}</h2>
+  <p>{% if hindi %}कौन-सा ग्रह किस भाव में शुभ है, यह मन्त्रेश्वर की फलदीपिका के गोचर-फल अध्याय (अध्याय 26) से लिया गया है। एक शुभ भाव तब रुक जाता है जब कोई दूसरा ग्रह उसके "वेध" भाव में हो; सूर्य-शनि और चन्द्र-बुध के बीच वेध नहीं होता। यह तालिका सीधे हमारे गणना-कोड से बनती है:{% else %}Which graha is favourable in which house comes from the gochara-phala chapter of Mantreswara's Phaladeepika (chapter 26). A favourable house is held back when another graha sits in its "vedha" house; there is no vedha between the Sun and Saturn, or between the Moon and Mercury. This table is generated straight from our calculation code:{% endif %}</p>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>{% if hindi %}ग्रह{% else %}Graha{% endif %}</th><th>{% if hindi %}शुभ भाव (चन्द्र राशि से){% else %}Favourable houses (from the Moon sign){% endif %}</th><th>{% if hindi %}वेध (शुभ भाव–वेध भाव){% else %}Vedha (favourable house–vedha house){% endif %}</th></tr>
+    {% for r in rows %}<tr><td><strong>{{ r.name|pick }}</strong></td><td>{{ r.good }}</td><td>{{ r.vedha }}</td></tr>{% endfor %}
+  </table></div>
+  <p>{% if hindi %}उच्च का ग्रह अपना फल अधिक बल से देता है और नीच का कम स्थिरता से; अपनी राशि का ग्रह स्थिर रहता है। वार्षिक राशिफल में गुरु की पाँचवीं, सातवीं और नौवीं दृष्टि, और शनि की तीसरी, सातवीं और दसवीं दृष्टि (पाराशरी विशेष दृष्टियाँ) भी देखी जाती हैं। वार्षिक वेध केवल गुरु और शनि से लिया जाता है, क्योंकि शास्त्रीय वेध तालिका सात ग्रहों की है।{% else %}An exalted graha gives its results with more strength and a debilitated one with less steadiness; a graha in its own sign is steady. The yearly rashifal also reads Guru's 5th, 7th and 9th aspects and Shani's 3rd, 7th and 10th aspects (the Parashari special aspects). For the year, vedha is taken only from Guru and Shani, because the classical vedha table names the seven grahas.{% endif %}</p>
+
+  <h2>{% if hindi %}4. साढ़े साती और ढैया{% else %}4. Sade Sati and Dhaiya{% endif %}</h2>
+  <p>{% if hindi %}साढ़े साती तब है जब शनि आपकी राशि से बारहवें, पहले और दूसरे भाव से गुज़रते हैं, लगभग साढ़े सात वर्ष; इसके तीन चरण आरोही, शिखर और अवरोही कहलाते हैं। ढैया तब है जब शनि चौथे (कण्टक शनि) या आठवें (अष्टम शनि) भाव में हों, लगभग ढाई वर्ष। हम हर चरण की शुरुआत और अन्त की तिथि शनि की वास्तविक गति से निकालते हैं, वक्री होकर लौटने सहित।{% else %}Sade Sati is Shani's passage through the 12th, 1st and 2nd houses from your sign, about seven and a half years, in three phases: rising, peak and setting. Dhaiya is Shani in the 4th (Kantak Shani) or 8th (Ashtama Shani), about two and a half years. We work out the start and end of every phase from Shani's actual motion, including its retrograde returns.{% endif %} <a href="{% url 'sade_sati' %}">{% if hindi %}साढ़े साती चेकर ›{% else %}Sade Sati checker ›{% endif %}</a></p>
+
+  <h2>{% if hindi %}5. दिन, महीना और वर्ष{% else %}5. The day, the month and the year{% endif %}</h2>
+  <p>{% if hindi %}दैनिक राशिफल में नौ ग्रहों का फल उनके महत्व के अनुसार जोड़ा जाता है, जिसमें चन्द्रमा का हिस्सा सबसे बड़ा है क्योंकि वह हर ढाई दिन में राशि बदलते हैं। मासिक रेटिंग वही गणना है पर चन्द्रमा के बिना, पूरे महीने के औसत पर। वार्षिक फल गुरु, शनि, राहु और केतु की पूरे वर्ष की यात्रा से बनता है, और जीवन का हर क्षेत्र (करियर, धन, प्रेम, विवाह, शिक्षा, सम्पत्ति, यात्रा, स्वास्थ्य) अपने भावों, उन पर दृष्टियों और अपने कारक ग्रह के अच्छे महीनों से पढ़ा जाता है।{% else %}The daily rashifal adds up the result of all nine grahas by their weight, with the Moon's share the largest because it changes sign every two and a half days. The monthly rating is the same calculation without the Moon, averaged over the month. The yearly reading comes from the year-long movement of Guru, Shani, Rahu and Ketu, and each area of life (career, money, love, marriage, education, property, travel, health) is read from its own houses, the aspects on them, and the months when its karaka graha is well placed.{% endif %}</p>
+  <p>{% if hindi %}शास्त्रीय गोचर में अशुभ भाव शुभ भावों से अधिक हैं (शनि, राहु और केतु बारह में से केवल तीन भावों में शुभ हैं), इसलिए कच्चा जोड़ प्रायः नकारात्मक झुकता है। इसलिए हमारे लेबल 2020 से 2035 तक हर राशि के हर वर्ष पर संतुलित किए गए हैं: "बहुत सहायक" लगभग पाँच में से एक वर्ष में आता है, और "धैर्य माँगता" भी लगभग पाँच में से एक में।{% else %}Classical gochar has more unfavourable houses than favourable ones (Shani, Rahu and Ketu help from only three of twelve), so a raw total leans negative. Our labels are therefore balanced over every rashi and every year from 2020 to 2035: "very supportive" comes in about one year in five, and "asks for patience" in about one in five as well.{% endif %}</p>
+
+  <h2>{% if hindi %}6. कर्म-सुधार और उपाय{% else %}6. Karma rectifiers and remedies{% endif %}</h2>
+  <p>{% if hindi %}हम भाग्यशाली रंग या अंक नहीं देते। उसकी जगह हर राशि के वर्ष में जिस ग्रह को सबसे अधिक सहारे की ज़रूरत है, उसके लिए एक "कर्म-सुधार" देते हैं: ऐसा आचरण जो उस ग्रह के गुणों को जीता है, जैसे शनि के लिए सेवा करने वालों को समय पर पूरा भुगतान, गुरु के लिए सच्ची सलाह और सिखाना। शास्त्र कहते हैं कि ग्रह उसके गुणों के पालन से बल पाता है। हमारे उपाय सरल पारम्परिक साधनाएँ हैं; किसी के लिए भी पैसे देकर पूजा कराने की ज़रूरत नहीं।{% else %}We do not give lucky colours or numbers. Instead, each rashi's year comes with a "karma rectifier" for the graha that needs most help: conduct that lives out that graha's qualities, such as paying those who serve you fully and on time for Shani, or honest advice and teaching for Guru. The classical view is that a graha gains strength when its qualities are practised. Our remedies are simple traditional practices; none of them needs money spent on a paid puja.{% endif %}</p>
+
+  <h2>{% if hindi %}7. लिखने के हमारे नियम{% else %}7. Our writing rules{% endif %}</h2>
+  <ul class="rf-list">
+    <li>{% if hindi %}सारा पाठ इसी साइट के लिए लिखा गया है; किसी दूसरे स्रोत से नहीं लिया गया।{% else %}All the text is written for this site; nothing is taken from another source.{% endif %}</li>
+    <li>{% if hindi %}डराना नहीं: हर कठिन स्थिति के साथ बताया जाता है कि क्या करें। मृत्यु, दुर्घटना या विनाश जैसी बातें हम नहीं लिखते, और हमारे परीक्षण इसकी जाँच करते हैं।{% else %}No fear: every hard placement comes with what to do. We do not write about death, accidents or ruin, and our tests check for it.{% endif %}</li>
+    <li>{% if hindi %}टकराव नहीं: हम किसी को "शत्रुओं पर विजय" या किसी से लड़ने के लिए नहीं उकसाते; प्रतियोगिता और विवाद सुलझने की बात करते हैं।{% else %}No conflict: we never urge anyone to "defeat enemies" or confront people; we speak of competition easing and disputes settling.{% endif %}</li>
+    <li>{% if hindi %}स्वास्थ्य के हर फल के साथ: अपने डॉक्टर की सलाह मानें। ज्योतिष चिकित्सा का विकल्प नहीं है।{% else %}Every health reading says to follow your doctor. Astrology is no substitute for medical care.{% endif %}</li>
+  </ul>
+
+  <h2>{% if hindi %}8. यह क्या नहीं कर सकता{% else %}8. What it cannot do{% endif %}</h2>
+  <p>{% if hindi %}राशिफल एक चन्द्र राशि के सभी लोगों के लिए एक जैसा है, यानी लगभग हर बारहवें व्यक्ति के लिए। आपके जीवन में यही गोचर कैसे काम करेंगे, यह आपकी कुण्डली, आपके लग्न और आपकी चल रही दशा पर निर्भर है। इसलिए हर राशिफल के साथ निःशुल्क कुण्डली का लिंक है।{% else %}A rashifal is the same for everyone with the same Moon sign, roughly one person in twelve. How these transits work out in your life depends on your own kundali, your lagna and the dasha you are running. That is why every rashifal links to the free kundali.{% endif %} <a href="{% url 'create_kundali' %}">{% if hindi %}निःशुल्क कुण्डली ›{% else %}Free kundali ›{% endif %}</a></p>
+
+  <h2>{% if hindi %}9. स्रोत और समीक्षा{% else %}9. Sources and review{% endif %}</h2>
+  <ul class="rf-list">
+    <li>{% if hindi %}मन्त्रेश्वर, फलदीपिका, अध्याय 26 (गोचर फल): शुभ भाव और वेध।{% else %}Mantreswara, Phaladeepika, chapter 26 (Gochara phala): favourable houses and vedha.{% endif %}</li>
+    <li>{% if hindi %}बृहत् पाराशर होरा शास्त्र: ग्रहों की दृष्टि, उच्च-नीच और स्वराशि।{% else %}Brihat Parashara Hora Shastra: graha aspects, exaltation, debilitation and own signs.{% endif %}</li>
+    <li>{% if hindi %}स्विस एफ़ेमेरिस (Astrodienst), लाहिरी अयनांश।{% else %}Swiss Ephemeris (Astrodienst), Lahiri ayanamsa.{% endif %}</li>
+  </ul>
+  <p>{% if hindi %}राशिफल और गोचर पेजों की समीक्षा नवनीत मिश्रा करते हैं। कोई तिथि या बात गलत लगे तो हमें बताएँ; हम उसे जाँचकर ठीक करते हैं।{% else %}The rashifal and gochar pages are reviewed by Navneet Mishra. If a date or a statement looks wrong to you, tell us and we will check and correct it.{% endif %} <a href="{% url 'contact' %}">{% if hindi %}संपर्क करें ›{% else %}Contact us ›{% endif %}</a></p>
+
+  <div class="nav-row">
+    <a class="btn" href="{% url 'rashifal_year' this_year %}">{% if hindi %}राशिफल{% else %}Rashifal{% endif %} {{ this_year }}</a>
+    <a class="btn alt" href="{% url 'rashifal' %}">{% if hindi %}आज का राशिफल{% else %}Today's rashifal{% endif %}</a>
+    <a class="btn alt" href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a>
+  </div>
+</div>
+{% endblock %}

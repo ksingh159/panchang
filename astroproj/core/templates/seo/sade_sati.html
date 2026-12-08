@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/sade-sati/ - core/views/gochar_views.py sade_sati(); periods from core/utils/shani.py via gochar_year.sade_sati_periods().{% endcomment %}
+
+{% block title %}{% if moon %}{% if hindi %}{{ moon.name.1 }} राशि की साढ़े साती और ढैया: सभी तिथियाँ{% else %}{{ moon.name.0 }} Rashi Sade Sati and Dhaiya: All Dates{% endif %}{% else %}{% if hindi %}साढ़े साती चेकर: क्या मुझ पर साढ़े साती है? जन्म तिथि या राशि से जाँचें{% else %}Sade Sati Checker: Am I in Sade Sati? Check by Birth Date or Rashi{% endif %}{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}अपनी साढ़े साती और ढैया की तिथियाँ जानें: अपनी राशि चुनें या जन्म तिथि लिखें। हर चरण (आरोही, शिखर, अवरोही) की शुरुआत और अन्त, स्विस एफ़ेमेरिस से।{% else %}Find your Sade Sati and Dhaiya dates: pick your rashi or enter your birth date. The start and end of every phase (rising, peak, setting), from the Swiss Ephemeris.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}साढ़े साती चेकर{% else %}Sade Sati Checker{% endif %}{% endblock %}
+{% block robots %}{% if has_query %}noindex, follow{% else %}{{ block.super }}{% endif %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}","item":"{{ SITE_URL }}{% url 'gochar_hub' %}"},
+ {"@type":"ListItem","position":3,"name":"{% if hindi %}साढ़े साती चेकर{% else %}Sade Sati checker{% endif %}"}]}
+</script>
+{% endblock %}
+
+{% block content %}
+{% include 'seo/_rashifal_style.html' %}
+{% include 'seo/_gochar_style.html' %}
+<div class="pg rf gy">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'gochar_hub' %}">{% if hindi %}ग्रह गोचर{% else %}Grah gochar{% endif %}</a> › {% if hindi %}साढ़े साती{% else %}Sade Sati{% endif %}</div>
+  <h1>{% if hindi %}साढ़े साती चेकर{% else %}Sade Sati checker{% endif %}</h1>
+  {% include 'partials/reviewed_by.html' %}
+  <p class="lede">{% if hindi %}साढ़े साती तब होती है जब शनि आपकी चन्द्र राशि से बारहवें, पहले और दूसरे भाव में होते हैं (लगभग साढ़े सात वर्ष)। ढैया तब होती है जब शनि चौथे (कण्टक) या आठवें (अष्टम) भाव में होते हैं (लगभग ढाई वर्ष)।{% else %}Sade Sati is when Shani moves through the 12th, 1st and 2nd sign from your Moon sign (about seven and a half years). Dhaiya is when Shani is in the 4th (Kantak) or 8th (Ashtama) sign from it (about two and a half years).{% endif %}</p>
+
+  <form method="get" class="card gy-form" action="{% url 'sade_sati' %}">
+    <label>{% if hindi %}अपनी राशि{% else %}Your rashi{% endif %}
+      <select name="rashi"><option value="">{% if hindi %}चुनें{% else %}Choose{% endif %}</option>{% for s in signs %}<option value="{{ s.slug }}"{% if s.slug == rashi %} selected{% endif %}>{{ s.symbol }} {{ s.name|pick }}{% if not hindi %} ({{ s.western }}){% endif %}</option>{% endfor %}</select></label>
+    <span class="gy-or">{% if hindi %}या{% else %}or{% endif %}</span>
+    <label>{% if hindi %}जन्म तिथि{% else %}Birth date{% endif %}<input type="date" name="dob" value="{{ dob }}" min="1900-01-01"></label>
+    <label>{% if hindi %}जन्म समय (यदि पता हो){% else %}Birth time (if known){% endif %}<input type="time" name="tob" value="{{ tob }}"></label>
+    <button class="btn" type="submit">{% if hindi %}जाँचें{% else %}Check{% endif %}</button>
+  </form>
+  <p class="muted">{% if hindi %}जन्म तिथि से राशि भारत के समय (IST) के अनुसार निकाली जाती है। विदेश में जन्म हो तो अपनी राशि चुनें, या अपनी निःशुल्क कुण्डली बनाएँ।{% else %}A birth date is read in Indian time (IST). If you were born abroad, pick your rashi instead, or make your free kundali.{% endif %}</p>
+
+  {% if error %}<div class="card"><strong>{{ error|pick }}</strong></div>{% endif %}
+
+  {% if choices %}
+  <div class="card">
+    <p><strong>{% if hindi %}उस दिन चन्द्रमा ने राशि बदली थी।{% else %}The Moon changed sign that day.{% endif %}</strong> {% if hindi %}जन्म समय लिखें, या इनमें से अपनी राशि चुनें:{% else %}Add your birth time, or pick your rashi from these two:{% endif %}</p>
+    <div class="nav-row">{% for c in choices %}<a class="btn alt" href="{% url 'sade_sati' %}?rashi={{ c.slug }}">{{ c.symbol }} {{ c.name|pick }}</a>{% endfor %}</div>
+  </div>
+  {% endif %}
+
+  {% if moon %}
+  <h2>{% if hindi %}{{ moon.name.1 }} राशि{% else %}{{ moon.name.0 }} rashi ({{ moon.western }}){% endif %}</h2>
+  <div class="card gy-status">
+    {% if running %}{% for p in running %}<p><strong>{% if hindi %}अभी {{ p.kind.1 }} चल रही है{% else %}{{ p.kind.0 }} is running now{% endif %}</strong>: {% if hindi %}{{ p.start|date:"j M Y" }} से {{ p.end|date:"j M Y" }} तक{% else %}{{ p.start|date:"j M Y" }} to {{ p.end|date:"j M Y" }}{% endif %}.</p>{% endfor %}
+    {% else %}<p><strong>{% if hindi %}अभी न साढ़े साती है न ढैया।{% else %}No Sade Sati or Dhaiya right now.{% endif %}</strong>{% if upcoming %} {% if hindi %}अगली: {{ upcoming.kind.1 }}, {{ upcoming.start|date:"j M Y" }} से।{% else %}Next: {{ upcoming.kind.0 }}, from {{ upcoming.start|date:"j M Y" }}.{% endif %}{% endif %}</p>{% endif %}
+  </div>
+
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>{% if hindi %}अवधि{% else %}Period{% endif %}</th><th>{% if hindi %}से{% else %}From{% endif %}</th><th>{% if hindi %}तक{% else %}Until{% endif %}</th>{% if birth %}<th>{% if hindi %}आयु{% else %}Age{% endif %}</th>{% endif %}</tr>
+    {% for p in periods %}
+    <tr{% if p.running %} class="now"{% endif %}><td><strong>{{ p.kind|pick }}</strong>{% for ph in p.phases %}<span class="muted">{{ ph.name|pick }}: {{ ph.start|date:"j M Y" }} – {{ ph.end|date:"j M Y" }}</span>{% endfor %}</td>
+      <td>{{ p.start|date:"j M Y" }}</td><td>{{ p.end|date:"j M Y" }}</td>{% if birth %}<td>{{ p.start_age }}–{{ p.end_age }}</td>{% endif %}</tr>
+    {% endfor %}
+  </table></div>
+  <p class="muted">{% if hindi %}शनि की वक्र गति से कुछ महीनों के लिए राशि से बाहर जाना और लौटना एक ही अवधि में गिना गया है।{% else %}Short exits during Shani's retrograde loops are counted inside the same period, so each row is one stretch you can plan around.{% endif %}</p>
+  <div class="nav-row"><a class="btn" href="{% url 'rashifal_year_sign' this_year moon.slug %}">{% if hindi %}{{ moon.name.1 }} राशिफल {{ this_year }}{% else %}{{ moon.name.0 }} rashifal {{ this_year }}{% endif %}</a>
+    <a class="btn alt" href="{% url 'gochar_planet' 'shani' this_year %}">{% if hindi %}शनि गोचर {{ this_year }}{% else %}Shani gochar {{ this_year }}{% endif %}</a></div>
+  {% endif %}
+
+  <h2>{% if hindi %}साढ़े साती में क्या करें{% else %}What helps in Sade Sati{% endif %}</h2>
+  <ul class="rf-list">
+    <li>{% if hindi %}नियमित दिनचर्या, पूरी नींद और समय पर स्वास्थ्य जाँच।{% else %}A regular routine, full sleep and timely health check-ups.{% endif %}</li>
+    <li>{% if hindi %}बचत और आपात कोष; बड़े जोखिम और उधार से बचें।{% else %}Savings and an emergency fund; avoid big risks and loans.{% endif %}</li>
+    <li>{% if hindi %}ईमानदार मेहनत और वचन निभाना: शनि इन्हीं का फल देते हैं।{% else %}Honest work and keeping your word: these are what Shani rewards.{% endif %}</li>
+    <li>{% if hindi %}शनिवार शाम तिल के तेल का दीपक, हनुमान चालीसा, और श्रमिकों व बुज़ुर्गों की मदद।{% else %}A sesame-oil lamp on Saturday evenings, the Hanuman Chalisa, and helping workers and the elderly.{% endif %}</li>
+  </ul>
+  <p class="muted">{% if hindi %}साढ़े साती हर व्यक्ति के लिए एक जैसी नहीं होती: आपकी कुण्डली में शनि की स्थिति और आपकी दशा इसे हल्का या भारी बनाती है।{% else %}Sade Sati is not the same for everyone: where Shani sits in your own chart and the dasha you are running make it lighter or heavier.{% endif %} <a href="{% url 'create_kundali' %}">{% if hindi %}अपनी निःशुल्क कुण्डली बनाएँ ›{% else %}Make your free kundali ›{% endif %}</a></p>
+  {% include 'partials/ad_slot.html' %}
+</div>
+{% endblock %}

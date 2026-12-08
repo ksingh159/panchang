@@ -1,0 +1,3 @@
+{% comment %}Reviewer line for the rashifal and gochar pages (owner, 8 Dec 2026). Method: /rashifal/method/.{% endcomment %}
+<style nonce="{{ csp_nonce }}">.gy-byline { font-size:13px; color:#5a4a3a; margin:6px 0 14px; }</style>
+<p class="gy-byline">{% if hindi %}समीक्षा: <strong>नवनीत मिश्रा</strong> · ग्रह-स्थिति: स्विस एफ़ेमेरिस, लाहिरी अयनांश · <a href="{% url 'rashifal_method' %}">यह कैसे बनता है ›</a>{% else %}Reviewed by <strong>Navneet Mishra</strong> · Positions: Swiss Ephemeris, Lahiri ayanamsa · <a href="{% url 'rashifal_method' %}">How this is worked out ›</a>{% endif %}</p>

@@ -382,3 +382,37 @@ be reversed quickly.
     will it end"; concerns.asks_close -> profile dispute_close) is answered "When can the dispute be brought to a
     close?": the same window, worded as the period most supportive for a close by settlement, compromise or
     decision, with what to ask the lawyer for in it; still never what or when a court will decide.
+
+81. **Rashifal <year>, gochar pages and Sade Sati checker (owner, 8 Dec 2026).** New pages from the owner's question
+    "what is trending": /rashifal/<year>/ and /rashifal/<year>/<sign>/ (yearly horoscope, 12 rashis, English and
+    Hindi), /gochar/ (where Guru, Shani, Rahu and Ketu are now), /gochar/<shani|guru|rahu-ketu>/<year>/ and
+    /sade-sati/ (by rashi, or by birth date and time read in IST). Engine: core/utils/gochar_year.py.
+    * Astronomy: Lahiri, mean Rahu (what printed panchangs use), Swiss Ephemeris. Dates checked against PanchangBodh,
+      Astroyogi, Jagannatha Hora and Drik Panchang (Rahu 5 Dec 2026 22:32; Guru 25 Jan / 26 Jun / 26 Nov 2027; Shani
+      3 Jun, 9 Aug retro, 20 Oct, 24 Dec direct, 23 Feb 2028); GocharYearTests keeps them.
+    * Astrology: Phaladeepika gochar from the Moon sign (Guru good in 2 5 7 9 11; Shani, Rahu, Ketu in 3 6 11), vedha by
+      Guru and Shani only (the classical vedha table names the seven grahas; Rahu and Ketu block nothing), exaltation
+      and debilitation, Sade Sati and Dhaiya. Months: the daily rashifal's score without the Moon, averaged per month.
+    * Labels calibrated over 2020-2035 x 12 rashis (gochar_year.calibrate()): classical gochar has more unfavourable
+      houses than favourable ones, so raw totals lean negative; tone ~20/30/30/20%, areas ~30/40/30%.
+    * Review fixes before release: a month line named the Sun's unfavourable house for help that came from its
+      favourable one; Shani's return to Pisces repeated every reading on the Shani page; Sade Sati phases now carry
+      their dates. Tests also hold the 2027 Sade Sati table against published ones, and that no reading uses
+      frightening words (owner's tone rule) and no Hindi reading carries English.
+    * All text written for this site. Readings say they are general for a Moon sign and lead to the free kundali.
+    * Indexing: yearly rashifal this year and the next two; gochar pages last year to three ahead; checker results
+      noindex and kept out of robots ("/sade-sati/?").
+
+82. **Yearly rashifal: eight life areas, karma rectifier, method page, reviewer (owner, 8 Dec 2026).** After comparing
+    with AstroSage, Dr A K Tripathi, GaneshaSpeaks and Ishvaram (ours led on accuracy and method, trailed on depth and
+    named authorship): each rashi page now reads career, money, love, marriage and family, education, property, travel
+    and health from their own houses (main house weighted 1, others 0.6), Guru's 5/7/9 and Shani's 3/7/10 aspects on
+    the main house, and the months when the area's karaka (Sun, Venus, Mercury, Mars; money and travel use the month's
+    overall rating) is well placed; levels calibrated 2020-2035 (LIFE_CUTS, calibrate_life()). ~2,400 words a page.
+    * Karma rectifier instead of a lucky colour or number (owner): conduct for the graha that needs most help that
+      year, three actions and its day; "karma means conduct, not ritual".
+    * "Must not instigate" (owner): the 6th-house readings no longer speak of rivals stepping back or victory; tests
+      forbid enemy/defeat/victory/rival words (and शत्रु, विजय, ...) beside the fear words.
+    * /rashifal/method/ (written here) with the rule tables generated from rashifal.GOOD and VEDHA; "Reviewed by
+      Navneet Mishra" on the daily, yearly, gochar and Sade Sati pages, and reviewedBy in the page schema. No
+      credentials are stated for the reviewer: add them in partials/reviewed_by.html when the owner gives them.
