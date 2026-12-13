@@ -266,3 +266,12 @@ ABOUT = {
         "muhurat": [],
     },
 }
+
+
+# More reading text, one module per season; a slug must not appear twice.
+from . import festival_about_spring, festival_about_summer, festival_about_winter  # noqa: E402
+
+for _extra in (festival_about_winter.ABOUT, festival_about_spring.ABOUT, festival_about_summer.ABOUT):
+    _dup = ABOUT.keys() & _extra.keys()
+    assert not _dup, f"festival_about: duplicate slugs {_dup}"
+    ABOUT.update(_extra)
