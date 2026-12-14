@@ -6,7 +6,7 @@
   },
   "deploy": {
     "preDeployCommand": ["python manage.py release"],
-    "startCommand": "gunicorn astroproj.wsgi --workers 2 --threads 4 --worker-class gthread --timeout 120 --max-requests 1000 --max-requests-jitter 100",
+    "startCommand": "gunicorn astroproj.wsgi --workers 1 --threads 6 --worker-class gthread --timeout 120 --max-requests 300 --max-requests-jitter 50",
     "healthcheckPath": "/robots.txt",
     "healthcheckTimeout": 120,
     "restartPolicyType": "ON_FAILURE",
