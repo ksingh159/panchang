@@ -546,3 +546,17 @@ details.region-season .region-grid { border: 0; border-radius: 0 0 10px 10px; }
   .tbl-stack td[data-label]:not([data-label=""])::before { content: attr(data-label); display: block; font-size: 12px; font-weight: 600; opacity: .7; }
   .tbl-stack td:empty { display: none; }
 }
+
+/* Ads: space reserved so content does not jump; labelled; kept apart from buttons and links */
+.ad-slot { margin: 18px 0; text-align: center; }
+.ad-slot .ad-label { font-size: 11px; letter-spacing: .04em; opacity: .55; margin-bottom: 4px; }
+.ad-inline { min-height: 280px; }
+.ad-side { min-height: 250px; }
+@media (min-width: 900px) { .ad-side { min-height: 280px; margin-top: 14px; } }
+@media (max-width: 899px) { .ad-side { display: none; } }  /* phones: the in-content ad follows a few cards later */
+
+/* Aaj ka gyaan: today's tithi and nakshatra explained */
+.gyaan { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.gyaan-card h3 { margin: 2px 0 8px; }
+.gyaan-kicker { font-size: 12px; font-weight: 600; letter-spacing: .03em; color: #B5651D; text-transform: uppercase; }
+@media (max-width: 700px) { .gyaan { grid-template-columns: 1fr; } }

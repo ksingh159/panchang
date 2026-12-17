@@ -5,6 +5,7 @@ Vikram Samvat and Shaka both turn over on Chaitra Shukla Pratipada, the Hindu ne
 Navratri, Gudi Padwa, Ugadi). Before that day in a Gregorian year the previous era year still runs:
   Vikram Samvat = Gregorian year + 57 from Chaitra Shukla Pratipada, else + 56
   Shaka         = Vikram Samvat - 135
+  Kali (Yugabda)= Vikram Samvat + 3044
 
 Time units, counted from sunrise (Ishtkaal) the way a printed panchang counts the day:
   1 day (sunrise to sunrise) = 60 ghati;  1 ghati = 60 pal = 24 minutes;  1 pal = 60 vipal = 24 seconds.
@@ -30,7 +31,7 @@ def era_years(d: date):
     """{"vikram": 2083, "shaka": 1948} for local date d."""
     ny = new_year(d.year)
     vikram = d.year + (57 if ny is not None and d >= ny else 56)
-    return {"vikram": vikram, "shaka": vikram - 135}
+    return {"vikram": vikram, "shaka": vikram - 135, "kali": vikram + 3044}
 
 
 def ghati_pal(seconds):

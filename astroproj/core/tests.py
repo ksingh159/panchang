@@ -4397,12 +4397,30 @@ class SamvatTests(TestCase):
         from core.utils import samvat
         ny = samvat.new_year(2027)
         self.assertIsNotNone(ny)
-        self.assertEqual(samvat.era_years(ny - timedelta(days=1)), {"vikram": 2083, "shaka": 1948})
-        self.assertEqual(samvat.era_years(ny), {"vikram": 2084, "shaka": 1949})
-        self.assertEqual(samvat.era_years(date(2026, 12, 17)), {"vikram": 2083, "shaka": 1948})
+        self.assertEqual(samvat.era_years(ny - timedelta(days=1)), {"vikram": 2083, "shaka": 1948, "kali": 5127})
+        self.assertEqual(samvat.era_years(ny), {"vikram": 2084, "shaka": 1949, "kali": 5128})
+        self.assertEqual(samvat.era_years(date(2026, 12, 17)), {"vikram": 2083, "shaka": 1948, "kali": 5127})
 
     def test_ghati_pal(self):
         from core.utils import samvat
         self.assertEqual(samvat.ghati_pal(24 * 60), (1, 0, 0))
         self.assertEqual(samvat.ghati_pal(12 * 3600), (30, 0, 0))
         self.assertEqual(samvat.ghati_pal(24 * 60 + 24 + 2), (1, 1, 5))
+
+
+class AajGyaanTests(TestCase):
+    """Today's tithi and nakshatra explained on Aaj ka panchang."""
+
+    def test_tithi_and_nakshatra(self):
+        from core.utils import aaj_gyaan
+        g = aaj_gyaan.today("Shukla Paksha Ashtami", "Purva Bhadrapada")
+        self.assertEqual(g["tithi"]["deity"][0], "Shiva")
+        self.assertEqual(g["tithi"]["group"][0], "Jaya (victory)")
+        self.assertEqual(g["nakshatra"]["number"], 25)
+        self.assertEqual(g["nakshatra"]["lord"][0], "Jupiter")
+        self.assertEqual(g["nakshatra"]["deity"][1], "अजैकपाद")
+
+    def test_amavasya_and_purnima_are_purna(self):
+        from core.utils import aaj_gyaan
+        self.assertEqual(aaj_gyaan.today("Krishna Paksha Amavasya", None)["tithi"]["deity"][0], "the Pitris (ancestors)")
+        self.assertEqual(aaj_gyaan.today("Shukla Paksha Purnima", None)["tithi"]["group"][0], "Purna (full)")

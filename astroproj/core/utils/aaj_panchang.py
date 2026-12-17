@@ -27,14 +27,14 @@ from . import festival_calculations as fc
 from . import muhurat as mu
 from . import panchang_engine as pe
 from . import panchang_store as ps
-from . import samvat, shani
+from . import aaj_gyaan, samvat, shani
 from .astro_calculations import get_panchang
 from .constants import ZODIAC_SIGNS
 
 logger = logging.getLogger(__name__)
 
 IST = pytz.timezone("Asia/Kolkata")
-CACHE_VERSION = 2          # 2: era years, dinmaan and the Ishtkaal clock's sunrise times
+CACHE_VERSION = 3          # 2: era years, dinmaan, Ishtkaal; 3: Yamaganda, moon phase, ratrimaan, aaj ka gyaan
 CACHE_SECONDS = 3 * 24 * 3600
 FESTIVAL_DAYS = 30           # upcoming festivals shown
 UNFAVOURABLE_DAYS = 90       # Kharmas, Shraddh, Holashtak, Panchak, Bhadra, asta, grahan ...
@@ -78,8 +78,21 @@ TEXT = {
     "vaar": ("Vaar", "वार"), "tithi": ("Tithi", "तिथि"), "nakshatra": ("Nakshatra", "नक्षत्र"), "yoga": ("Yoga", "योग"),
     "karana": ("Karana", "करण"), "moon_sign": ("Moon sign (Chandra rashi)", "चन्द्र राशि"),
     "month": ("Month (Purnimanta / Amanta)", "मास (पूर्णिमान्त / अमान्त)"), "ritu": ("Ritu", "ऋतु"),
-    "samvat": ("Vikram Samvat / Shaka", "विक्रम संवत् / शक"),
+    "samvat": ("Vikram / Shaka / Kali Samvat", "विक्रम / शक / कलि संवत्"),
     "dinmaan": ("Dinmaan (day length)", "दिनमान"),
+    "ratrimaan": ("Ratrimaan (night length)", "रात्रिमान"),
+    "yamaganda": ("Yamaganda", "यमगण्ड"),
+    "moon_phase": ("Moon", "चन्द्र कला"), "lit": ("lit", "प्रकाशित"),
+    "sun_nak": ("Sun's nakshatra", "सूर्य नक्षत्र"),
+    "phases": {"New Moon (Amavasya)": "अमावस्या", "Waxing Crescent": "बढ़ता चन्द्रमा", "First Quarter": "अर्ध चन्द्र (बढ़ता)",
+               "Waxing Gibbous": "बढ़ता चन्द्रमा", "Full Moon (Purnima)": "पूर्ण चन्द्र", "Waning Gibbous": "घटता चन्द्रमा",
+               "Last Quarter": "अर्ध चन्द्र (घटता)", "Waning Crescent": "घटता चन्द्रमा"},
+    "gyaan_h": ("Today's tithi and nakshatra: what they mean", "आज का ज्ञान: आज की तिथि और नक्षत्र"),
+    "tithi_deity": ("Deity of the tithi", "तिथि के देवता"), "tithi_group": ("Tithi group", "तिथि का वर्ग"),
+    "nak_deity": ("Deity of the nakshatra", "नक्षत्र के देवता"), "nak_lord": ("Ruling planet", "स्वामी ग्रह"),
+    "nak_letters": ("Name syllables for a baby born in it", "इसमें जन्मे शिशु के नाम के अक्षर"),
+    "nak_n": ("nakshatra {n} of 27", "27 में से {n}वाँ नक्षत्र"),
+    "gyaan_names": ("Baby names by nakshatra", "नक्षत्र से शिशु के नाम"),
     "gpv": ("{g} ghati {p} pal", "{g} घटी {p} पल"),
     "ishtkaal": ("Ishtkaal: time since sunrise in", "इष्टकाल: सूर्योदय से अब तक,"),
     "ishtkaal_note": ("1 ghati = 24 minutes, 1 pal = 24 seconds, 1 vipal = 0.4 seconds. A day from sunrise to sunrise is 60 ghati.",
@@ -201,7 +214,11 @@ def city_day(place, d):
         "sunrise": c("sunrise"), "sunset": c("sunset"),
         # The old clock: day length in ghati-pal, and sunrise times for the live Ishtkaal (ghati since sunrise)
         "era": samvat.era_years(d), "dinmaan": samvat.ghati_pal((sunset - sunrise).total_seconds()),
-        "sunrise_ts": int(sunrise.timestamp()), "next_sunrise_ts": int(next_sunrise.timestamp()), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
+        "sunrise_ts": int(sunrise.timestamp()), "next_sunrise_ts": int(next_sunrise.timestamp()),
+        "ratrimaan": samvat.ghati_pal((next_sunrise - sunset).total_seconds()),
+        "yamaganda": (c("yamakaalstart"), c("yamakaalend")),
+        "moon_phase": p.get("moon_phase") or {}, "sun_nakshatra": p.get("sun_nakshatra"),
+        "gyaan": aaj_gyaan.today(p.get("paksha_tithi"), p.get("nakshatra")), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
         "muhurats": [
             (MUHURAT_NAMES[0], c("brahma_muhurat_start"), c("brahma_muhurat_end")),
             (MUHURAT_NAMES[1], c("abhijeetstart"), c("abhijeetend")),

@@ -71,11 +71,14 @@
         <tr><td>{{ T.yoga|pick }}</td>{% for c in cities %}<td>{{ c.yoga|t }} <span class="end">{% if not hindi %}{{ T.upto|pick }} {% endif %}{{ c.yoga_end|time:"H:i" }}{% if c.yoga_end.date != d %}, {{ c.yoga_end|date:"j M" }}{% endif %}{% if hindi %} {{ T.upto|pick }}{% endif %}</span></td>{% endfor %}</tr>
         <tr><td>{{ T.karana|pick }}</td>{% for c in cities %}<td>{{ c.karana|t }} <span class="end">{% if not hindi %}{{ T.upto|pick }} {% endif %}{{ c.karana_end|time:"H:i" }}{% if c.karana_end.date != d %}, {{ c.karana_end|date:"j M" }}{% endif %}{% if hindi %} {{ T.upto|pick }}{% endif %}</span></td>{% endfor %}</tr>
         <tr><td>{{ T.moon_sign|pick }}</td>{% for c in cities %}<td>{{ c.moon_sign|t }}</td>{% endfor %}</tr>
+        {% if first.moon_phase.phase_name %}<tr><td>{{ T.moon_phase|pick }}</td>{% for c in cities %}<td>{% if hindi %}{% for k, v in T.phases.items %}{% if k == c.moon_phase.phase_name %}{{ v }}{% endif %}{% endfor %}{% else %}{{ c.moon_phase.phase_name }}{% endif %} <span class="end">{{ c.moon_phase.illumination|floatformat:0 }}% {{ T.lit|pick }}</span></td>{% endfor %}</tr>{% endif %}
+        {% if first.sun_nakshatra %}<tr><td>{{ T.sun_nak|pick }}</td>{% for c in cities %}<td>{{ c.sun_nakshatra|t }}</td>{% endfor %}</tr>{% endif %}
         <tr><td>{{ T.month|pick }}</td>{% for c in cities %}<td>{{ c.purnimanta_month|t }} / {{ c.amanta_month|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.ritu|pick }}</td>{% for c in cities %}<td>{{ c.ritu|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.sunrise|pick }} / {{ T.sunset|pick }}</td>{% for c in cities %}<td>{{ c.sunrise|time:"H:i" }} / {{ c.sunset|time:"H:i" }}</td>{% endfor %}</tr>
         {% if first.dinmaan %}<tr><td>{{ T.dinmaan|pick }}</td>{% for c in cities %}<td>{% if hindi %}{{ c.dinmaan.0 }} घटी {{ c.dinmaan.1 }} पल{% else %}{{ c.dinmaan.0 }} ghati {{ c.dinmaan.1 }} pal{% endif %}</td>{% endfor %}</tr>{% endif %}
-        {% if first.era %}<tr><td>{{ T.samvat|pick }}</td>{% for c in cities %}<td>{{ c.era.vikram }} / {{ c.era.shaka }}</td>{% endfor %}</tr>{% endif %}
+        {% if first.ratrimaan %}<tr><td>{{ T.ratrimaan|pick }}</td>{% for c in cities %}<td>{% if hindi %}{{ c.ratrimaan.0 }} घटी {{ c.ratrimaan.1 }} पल{% else %}{{ c.ratrimaan.0 }} ghati {{ c.ratrimaan.1 }} pal{% endif %}</td>{% endfor %}</tr>{% endif %}
+        {% if first.era %}<tr><td>{{ T.samvat|pick }}</td>{% for c in cities %}<td>{{ c.era.vikram }} / {{ c.era.shaka }}{% if c.era.kali %} / {{ c.era.kali }}{% endif %}</td>{% endfor %}</tr>{% endif %}
         <tr><td>{{ T.moonrise|pick }} / {{ T.moonset|pick }}</td>{% for c in cities %}<td>{{ c.moonrise }} / {{ c.moonset }}</td>{% endfor %}</tr>
       </tbody>
     </table>
@@ -127,6 +130,7 @@
       <tbody>
         <tr><td>{{ T.rahu|pick }}</td>{% for c in cities %}<td>{{ c.rahu_kaal.0|time:"H:i" }} – {{ c.rahu_kaal.1|time:"H:i" }}</td>{% endfor %}</tr>
         <tr><td>{{ T.gulika|pick }}</td>{% for c in cities %}<td>{{ c.gulika_kaal.0|time:"H:i" }} – {{ c.gulika_kaal.1|time:"H:i" }}</td>{% endfor %}</tr>
+        {% if first.yamaganda.0 %}<tr><td>{{ T.yamaganda|pick }}</td>{% for c in cities %}<td>{{ c.yamaganda.0|time:"H:i" }} – {{ c.yamaganda.1|time:"H:i" }}</td>{% endfor %}</tr>{% endif %}
       </tbody>
     </table>
   </div>
@@ -137,9 +141,37 @@
     <p><strong>{{ T.shool_dir|pick }}</strong> {{ first.disha_shool.directions|t }}</p>
     {% if first.disha_shool.remedy.0 %}<p><strong>{{ T.shool_remedy|pick }}:</strong> {{ first.disha_shool.remedy|pick }}</p>{% endif %}
   </div>
+  {% include 'partials/ad_slot.html' with ad_class='ad-side' %}
+  </div>
+  </div>
 
+  {% with g=first.gyaan %}{% if g %}
+  <h2>{{ T.gyaan_h|pick }}</h2>
+  <div class="gyaan">
+    {% if g.tithi %}
+    <div class="card gyaan-card">
+      <div class="gyaan-kicker">{{ T.tithi|pick }}</div>
+      <h3>{{ first.paksha_tithi|t }}</h3>
+      <dl class="kv">
+        <dt>{{ T.tithi_deity|pick }}</dt><dd>{{ g.tithi.deity|pick }}</dd>
+        <dt>{{ T.tithi_group|pick }}</dt><dd>{{ g.tithi.group|pick }}</dd>
+      </dl>
+    </div>
+    {% endif %}
+    {% if g.nakshatra %}
+    <div class="card gyaan-card">
+      <div class="gyaan-kicker">{{ T.nakshatra|pick }} · {% if hindi %}27 में से {{ g.nakshatra.number }}वाँ{% else %}{{ g.nakshatra.number }} of 27{% endif %}</div>
+      <h3>{{ first.nakshatra|t }}</h3>
+      <dl class="kv">
+        <dt>{{ T.nak_deity|pick }}</dt><dd>{{ g.nakshatra.deity|pick }}</dd>
+        <dt>{{ T.nak_lord|pick }}</dt><dd>{{ g.nakshatra.lord|pick }}</dd>
+        <dt>{{ T.nak_letters|pick }}</dt><dd><strong>{{ g.nakshatra.letters|pick }}</strong> · <a href="{% url 'naamkaran' %}">{{ T.gyaan_names|pick }} ›</a></dd>
+      </dl>
+    </div>
+    {% endif %}
   </div>
-  </div>
+  {% endif %}{% endwith %}
+  {% include 'partials/ad_slot.html' with ad_class='ad-inline' %}
   {% if first.special_yogas %}
   <h3 style="margin-top:14px">{{ T.special_yogas|pick }}</h3>
   <div class="grid">
