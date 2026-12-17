@@ -1,9 +1,9 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 
-{% block title %}{% with name=festival.name|fest dt=festival.date|date:"j F Y" %}{% blocktranslate trimmed %}{{ name }} {{ year }} Date, Tithi &amp; Muhurat - {{ dt }}{% endblocktranslate %}{% endwith %} | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}{% with name=festival.name|fest dt=festival.date|date:"l, j F Y" %}{% blocktranslate trimmed %}{{ name }} {{ year }} is on {{ dt }} by Kashi (Varanasi) rules. Tithi timings, rule and next years' dates.{% endblocktranslate %}{% endwith %} {{ festival.note|fnote }}{% endblock %}
-{% block og_title %}{{ festival.name|fest }} {{ year }}: {{ festival.date|date:"j F Y" }}{% endblock %}
+{% block title %}{% with name=title_name|fest dt=festival.date|date:"j F Y" %}{% if span_text %}{% blocktranslate trimmed %}{{ name }} {{ year }} Kab Se Kab Tak? {{ span_text }}{% endblocktranslate %}{% elif date_count > 1 %}{% blocktranslate trimmed %}{{ name }} {{ year }} Kab Hai? All {{ date_count }} Dates &amp; Tithi{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}{{ name }} {{ year }} Kab Hai? {{ dt }} - Date, Tithi &amp; Muhurat{% endblocktranslate %}{% endif %}{% endwith %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% with name=title_name|fest dt=festival.date|date:"l, j F Y" %}{% if span_text %}{% blocktranslate trimmed %}{{ name }} {{ year }}: {{ span_text }}, by Kashi (Varanasi) rules. Start and end times, what to do and avoid, and next years' dates.{% endblocktranslate %}{% elif date_count > 1 %}{% blocktranslate trimmed %}All {{ date_count }} {{ name }} dates in {{ year }} by Kashi (Varanasi) rules, with tithi timings. The first is on {{ dt }}.{% endblocktranslate %}{% else %}{% blocktranslate trimmed %}{{ name }} {{ year }} is on {{ dt }} by Kashi (Varanasi) rules. Tithi timings, rule and next years' dates.{% endblocktranslate %}{% endif %}{% endwith %} {{ festival.note|fnote }}{% endblock %}
+{% block og_title %}{% if span_text %}{{ festival.name|fest }} {{ year }}: {{ span_text }}{% else %}{{ festival.name|fest }} {{ year }}: {{ festival.date|date:"j F Y" }}{% endif %}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'festival_detail' year slug %}{% endblock %}
 {% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}

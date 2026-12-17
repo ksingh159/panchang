@@ -4450,3 +4450,40 @@ msgstr "नवम्बर"
 msgid "dec"
 msgstr "दिसम्बर"
 
+
+# Festival titles answer the searcher's question (kab hai / kab se kab tak)
+msgid " & "
+msgstr " और "
+
+msgid "%(name)s %(year)s Kab Se Kab Tak? %(span_text)s"
+msgstr "%(name)s %(year)s कब से कब तक? %(span_text)s"
+
+msgid "%(name)s %(year)s Kab Hai? All %(date_count)s Dates &amp; Tithi"
+msgstr "%(name)s %(year)s कब है? सभी %(date_count)s तिथियाँ"
+
+msgid "%(name)s %(year)s Kab Hai? %(dt)s - Date, Tithi &amp; Muhurat"
+msgstr "%(name)s %(year)s कब है? %(dt)s - तिथि और मुहूर्त"
+
+msgid "%(name)s %(year)s: %(span_text)s, by Kashi (Varanasi) rules. Start and end times, what to do and avoid, and next years' dates."
+msgstr "काशी (वाराणसी) के नियमों से %(name)s %(year)s: %(span_text)s। आरम्भ और समाप्ति का समय, क्या करें-क्या न करें, और अगले वर्षों की तिथियाँ।"
+
+msgid "All %(date_count)s %(name)s dates in %(year)s by Kashi (Varanasi) rules, with tithi timings. The first is on %(dt)s."
+msgstr "काशी (वाराणसी) के नियमों से %(year)s में %(name)s की सभी %(date_count)s तिथियाँ, तिथि के समय सहित। पहली %(dt)s को है।"
+
+
+# Django's own Hindi month names misspell these three (सितमबर, नवमबर, दिसमबर)
+msgid "September"
+msgstr "सितम्बर"
+
+msgid "November"
+msgstr "नवम्बर"
+
+msgid "December"
+msgstr "दिसम्बर"
+
+msgid "Baby Name by Date of Birth, Nakshatra and Rashi - Naamkaran Letters and Muhurat"
+msgstr "जन्म तिथि, नक्षत्र और राशि से बच्चे का नाम - नामकरण अक्षर और मुहूर्त"
+
+msgid "Find the first letter for your baby's name from the Moon's nakshatra pada at birth, with name suggestions and meanings, rashi letters, and good days for the Namakarana sanskar."
+msgstr "जन्म के समय चन्द्रमा के नक्षत्र चरण से बच्चे के नाम का पहला अक्षर जानें - अर्थ सहित नाम सुझाव, राशि के अक्षर और नामकरण संस्कार के शुभ दिन।"
+

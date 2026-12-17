@@ -205,7 +205,16 @@ def festival_detail(request, year, slug):
     from ..utils import kumbh
     kumbh_snans = kumbh.snans_on(slug, first["date"])
     muhurat_links = [(p, mu.PURPOSES[p]) for p in (about or {}).get("muhurat", [])]
+    # Searchers ask "kab hai" / "kab se kab tak": the title answers with every span (Kharmas comes twice a year).
+    from django.utils.formats import date_format
+    from django.utils.translation import gettext
+    spans = [(f["date"], f["end_date"]) for f in rows if f.get("end_date") and f["end_date"] != f["date"]]
+    span_text = gettext(" & ").join(
+        "%s – %s" % (date_format(a, "j F" if a.year == b.year else "j F Y"), date_format(b, "j F Y")) for a, b in spans)
     return render(request, "seo/festival_detail.html", {
+        "span_text": span_text, "date_count": len(rows),
+        # Monthly vrats: rows carry day names (Som / Shani Pradosh, Pausha Amavasya); the title names the vrat itself.
+        "title_name": first["name"] if span_text or len(rows) == 1 else slug.replace("-", " ").title(),
         "year": year, "slug": slug, "rows": rows, "festival": first,
         "other_years": other_years, "upcoming": upcoming, "related": related, "varanasi": fc.VARANASI,
         "puja": puja, "city": city, "timezone": tz, "month_label": month_label,
