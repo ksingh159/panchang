@@ -865,6 +865,13 @@
 
     <!-- Common JavaScript -->
     <script nonce="{{ csp_nonce }}">
+        // Tables marked tbl-stack become cards on phones; label each cell with its column heading.
+        document.querySelectorAll('table.tbl-stack').forEach(function (t) {
+            var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+            t.querySelectorAll('tbody tr').forEach(function (tr) {
+                Array.prototype.forEach.call(tr.children, function (td, i) { if (!td.hasAttribute('data-label') && heads[i]) td.setAttribute('data-label', heads[i]); });
+            });
+        });
         // The Content-Security-Policy forbids inline event-handler attributes, so markup declares them as data attributes:
         //   data-click="fnName" [data-arg="value"]  -> fnName(value) or fnName(element)
         //   data-change="fnName" | data-change="submit"  (submit the element's form)

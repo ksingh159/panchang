@@ -43,7 +43,7 @@
   {% for month, days in months.items %}
   <h2>{{ month|t }} {{ year }}</h2>
   <div class="card tbl-wrap" style="padding:0">
-    <table class="tbl">
+    <table class="tbl tbl-stack">
       <thead><tr><th style="width:150px">{% translate "Date" %}</th><th>{% translate "Time (local)" %}</th><th>{% translate "Nakshatra · Tithi" %}</th><th>{% translate "Special" %}</th></tr></thead>
       <tbody>
       {% for d in days %}
