@@ -4387,3 +4387,22 @@ class GocharYearTests(TestCase):
         self.assertContains(res, "Navneet Mishra")
         self.assertEqual(self.client.get("/hi/rashifal/method/").status_code, 200)
         self.assertContains(self.client.get("/rashifal/mesh/"), "Navneet Mishra")      # the daily page carries it too
+
+
+class SamvatTests(TestCase):
+    """Vikram Samvat and Shaka turn over on Chaitra Shukla Pratipada; ghati-pal from seconds."""
+
+    def test_era_years_turn_over_on_hindu_new_year(self):
+        from datetime import date, timedelta
+        from core.utils import samvat
+        ny = samvat.new_year(2027)
+        self.assertIsNotNone(ny)
+        self.assertEqual(samvat.era_years(ny - timedelta(days=1)), {"vikram": 2083, "shaka": 1948})
+        self.assertEqual(samvat.era_years(ny), {"vikram": 2084, "shaka": 1949})
+        self.assertEqual(samvat.era_years(date(2026, 12, 17)), {"vikram": 2083, "shaka": 1948})
+
+    def test_ghati_pal(self):
+        from core.utils import samvat
+        self.assertEqual(samvat.ghati_pal(24 * 60), (1, 0, 0))
+        self.assertEqual(samvat.ghati_pal(12 * 3600), (30, 0, 0))
+        self.assertEqual(samvat.ghati_pal(24 * 60 + 24 + 2), (1, 1, 5))

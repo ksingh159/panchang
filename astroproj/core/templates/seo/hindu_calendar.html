@@ -2,7 +2,7 @@
 {% load static i18n vp %}
 {% comment %}/hindu-calendar/[<year>/<month>/] - core/views/seo_views.py hindu_calendar(); data from core/utils/hindu_calendar.py.{% endcomment %}
 
-{% block title %}{% if hindi %}{{ h1 }}: तिथि, नक्षत्र, व्रत और त्योहार (हिन्दू पंचांग कैलेंडर){% else %}{{ h1 }}: Tithi, Nakshatra, Vrat and Festivals (Panchang Calendar){% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block title %}{% if hindi %}{{ h1 }} तिथि सहित: व्रत, त्योहार और पंचांग (मुफ़्त PDF){% else %}{{ h1 }} with Tithi: Vrat, Festivals and Panchang (Free PDF){% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% if hindi %}{{ label }} का हिन्दू कैलेंडर: हर दिन की सूर्योदय तिथि, नक्षत्र, एकादशी, पूर्णिमा, अमावस्या, व्रत और त्योहार, काशी (वाराणसी) के नियमों से। मुफ़्त PDF प्रिंट करें।{% else %}Hindu calendar for {{ label }}: the sunrise tithi and nakshatra of every day, Ekadashi, Purnima, Amavasya, vrats and festivals by Kashi (Varanasi) rules. Free printable PDF.{% endif %}{% endblock %}
 {% block canonical %}{% if current %}{{ CANONICAL_URL }}{% else %}{{ SITE_URL }}{{ month_url }}{% endif %}{% endblock %}
 {% block og_title %}{{ h1 }}{% endblock %}

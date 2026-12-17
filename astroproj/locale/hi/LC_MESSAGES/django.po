@@ -4487,3 +4487,20 @@ msgstr "जन्म तिथि, नक्षत्र और राशि स
 msgid "Find the first letter for your baby's name from the Moon's nakshatra pada at birth, with name suggestions and meanings, rashi letters, and good days for the Namakarana sanskar."
 msgstr "जन्म के समय चन्द्रमा के नक्षत्र चरण से बच्चे के नाम का पहला अक्षर जानें - अर्थ सहित नाम सुझाव, राशि के अक्षर और नामकरण संस्कार के शुभ दिन।"
 
+
+# Titles reworded to Google's own suggestions (Dec 2026)
+msgid "List: Month-wise Shubh Dates &amp; Time"
+msgstr "सूची: महीनेवार शुभ तिथियाँ और समय"
+
+msgid "Month-wise Dates &amp; Time List"
+msgstr "महीनेवार तिथियाँ और समय की सूची"
+
+msgid "Date &amp; Time in India, Sutak Kaal"
+msgstr "भारत में तिथि और समय, सूतक काल कब लगेगा"
+
+msgid "Hindu Festival List %(year)s: Month-wise Vrat & Tyohar Dates"
+msgstr "व्रत त्योहार %(year)s सूची: महीनेवार हिन्दू व्रत और त्योहार की तिथियाँ"
+
+msgid "Ayurvedic Diet Today: What to Eat This Season (Ritucharya) for Vata, Pitta, Kapha"
+msgstr "आज का आहार: ऋतु के अनुसार भोजन - वात, पित्त, कफ के लिए ऋतुचर्या"
+

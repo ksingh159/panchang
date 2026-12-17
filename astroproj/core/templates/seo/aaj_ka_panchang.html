@@ -58,6 +58,30 @@
   {% include 'partials/location_bar.html' %}
   {% if custom %}<p><a href="{% url 'aaj_ka_panchang' %}">← {{ T.back_two|pick }}</a></p>{% endif %}
 
+  {% if first.sunrise_ts %}
+  <div class="card ishtkaal" id="ishtkaal" data-sunrise="{{ first.sunrise_ts }}" data-next="{{ first.next_sunrise_ts }}">
+    <div class="ishtkaal-era">{% if hindi %}विक्रम संवत् {{ first.era.vikram }} · शक {{ first.era.shaka }}{% else %}Vikram Samvat {{ first.era.vikram }} · Shaka {{ first.era.shaka }}{% endif %}</div>
+    <div class="ishtkaal-label">{{ T.ishtkaal|pick }} {{ first.name|pick }}</div>
+    <div class="ishtkaal-clock" aria-live="off"><span data-u="g">–</span> <small>{{ T.ghati|pick }}</small> <span data-u="p">–</span> <small>{{ T.pal|pick }}</small> <span data-u="v">–</span> <small>{{ T.vipal|pick }}</small></div>
+    <div class="muted ishtkaal-note">{{ T.ishtkaal_note|pick }}</div>
+  </div>
+  <script nonce="{{ csp_nonce }}">
+  (function () {
+    var box = document.getElementById("ishtkaal"); if (!box) return;
+    var rise = +box.dataset.sunrise, next = +box.dataset.next, u = {};
+    ["g", "p", "v"].forEach(function (k) { u[k] = box.querySelector('[data-u="' + k + '"]'); });
+    function tick() {
+      var now = Date.now() / 1000, from = rise;
+      if (now < rise) from = rise - 86400;          // before today's sunrise: still the night of the previous day
+      else if (now >= next) from = next;            // page left open past the next sunrise
+      var s = Math.max(0, now - from), g = Math.floor(s / 1440), p = Math.floor((s % 1440) / 24), v = Math.floor((s % 24) / 0.4);
+      u.g.textContent = g; u.p.textContent = p; u.v.textContent = v;
+    }
+    tick(); setInterval(tick, 400);
+  })();
+  </script>
+  {% endif %}
+
   <h2>{{ T.panchang_h|pick }}</h2>
   <div class="card tbl-wrap" style="padding:0">
     <table class="tbl">
@@ -72,6 +96,8 @@
         <tr><td>{{ T.month|pick }}</td>{% for c in cities %}<td>{{ c.purnimanta_month|t }} / {{ c.amanta_month|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.ritu|pick }}</td>{% for c in cities %}<td>{{ c.ritu|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.sunrise|pick }} / {{ T.sunset|pick }}</td>{% for c in cities %}<td>{{ c.sunrise|time:"H:i" }} / {{ c.sunset|time:"H:i" }}</td>{% endfor %}</tr>
+        {% if first.dinmaan %}<tr><td>{{ T.dinmaan|pick }}</td>{% for c in cities %}<td>{% if hindi %}{{ c.dinmaan.0 }} घटी {{ c.dinmaan.1 }} पल{% else %}{{ c.dinmaan.0 }} ghati {{ c.dinmaan.1 }} pal{% endif %}</td>{% endfor %}</tr>{% endif %}
+        {% if first.era %}<tr><td>{{ T.samvat|pick }}</td>{% for c in cities %}<td>{{ c.era.vikram }} / {{ c.era.shaka }}</td>{% endfor %}</tr>{% endif %}
         <tr><td>{{ T.moonrise|pick }} / {{ T.moonset|pick }}</td>{% for c in cities %}<td>{{ c.moonrise }} / {{ c.moonset }}</td>{% endfor %}</tr>
       </tbody>
     </table>

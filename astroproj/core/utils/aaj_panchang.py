@@ -27,14 +27,14 @@ from . import festival_calculations as fc
 from . import muhurat as mu
 from . import panchang_engine as pe
 from . import panchang_store as ps
-from . import shani
+from . import samvat, shani
 from .astro_calculations import get_panchang
 from .constants import ZODIAC_SIGNS
 
 logger = logging.getLogger(__name__)
 
 IST = pytz.timezone("Asia/Kolkata")
-CACHE_VERSION = 1
+CACHE_VERSION = 2          # 2: era years, dinmaan and the Ishtkaal clock's sunrise times
 CACHE_SECONDS = 3 * 24 * 3600
 FESTIVAL_DAYS = 30           # upcoming festivals shown
 UNFAVOURABLE_DAYS = 90       # Kharmas, Shraddh, Holashtak, Panchak, Bhadra, asta, grahan ...
@@ -78,6 +78,13 @@ TEXT = {
     "vaar": ("Vaar", "वार"), "tithi": ("Tithi", "तिथि"), "nakshatra": ("Nakshatra", "नक्षत्र"), "yoga": ("Yoga", "योग"),
     "karana": ("Karana", "करण"), "moon_sign": ("Moon sign (Chandra rashi)", "चन्द्र राशि"),
     "month": ("Month (Purnimanta / Amanta)", "मास (पूर्णिमान्त / अमान्त)"), "ritu": ("Ritu", "ऋतु"),
+    "samvat": ("Vikram Samvat / Shaka", "विक्रम संवत् / शक"),
+    "dinmaan": ("Dinmaan (day length)", "दिनमान"),
+    "gpv": ("{g} ghati {p} pal", "{g} घटी {p} पल"),
+    "ishtkaal": ("Ishtkaal: time since sunrise in", "इष्टकाल: सूर्योदय से अब तक,"),
+    "ishtkaal_note": ("1 ghati = 24 minutes, 1 pal = 24 seconds, 1 vipal = 0.4 seconds. A day from sunrise to sunrise is 60 ghati.",
+                      "1 घटी = 24 मिनट, 1 पल = 24 सेकण्ड, 1 विपल = 0.4 सेकण्ड। सूर्योदय से सूर्योदय तक एक दिन 60 घटी का होता है।"),
+    "ghati": ("ghati", "घटी"), "pal": ("pal", "पल"), "vipal": ("vipal", "विपल"),
     "sunrise": ("Sunrise", "सूर्योदय"), "sunset": ("Sunset", "सूर्यास्त"), "moonrise": ("Moonrise", "चन्द्रोदय"),
     "moonset": ("Moonset", "चन्द्रास्त"), "upto": ("until", "तक"),
     "muhurat_h": ("Shubh muhurat today", "आज के शुभ मुहूर्त"),
@@ -171,7 +178,8 @@ def city_day(place, d):
     """Panchang at sunrise, muhurats, Rahu/Gulika Kaal, Disha Shool and Do's/Don'ts for one place on local date d."""
     tz = pytz.timezone(place["tz"])
     lat, lon = place["lat"], place["lon"]
-    sunrise, _ = pe.sun_times(d, lat, lon, tz)
+    sunrise, sunset = pe.sun_times(d, lat, lon, tz)
+    next_sunrise, _ = pe.sun_times(d + timedelta(days=1), lat, lon, tz)
     at = sunrise + timedelta(minutes=2)          # the limbs in force at sunrise (the vaar has begun)
     name = place["name"][0] if isinstance(place["name"], (list, tuple)) else place["name"]
     p = get_panchang(target_date=at, lat=lat, lon=lon, timezone_str=place["tz"], city_name=name)
@@ -190,7 +198,10 @@ def city_day(place, d):
         "moon_sign": moon_sign,
         "amanta_month": p.get("amanta_month"), "purnimanta_month": p.get("purnimanta_month"),
         "ritu": (p.get("ritu_sayana") or "").split(" (")[0],
-        "sunrise": c("sunrise"), "sunset": c("sunset"), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
+        "sunrise": c("sunrise"), "sunset": c("sunset"),
+        # The old clock: day length in ghati-pal, and sunrise times for the live Ishtkaal (ghati since sunrise)
+        "era": samvat.era_years(d), "dinmaan": samvat.ghati_pal((sunset - sunrise).total_seconds()),
+        "sunrise_ts": int(sunrise.timestamp()), "next_sunrise_ts": int(next_sunrise.timestamp()), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
         "muhurats": [
             (MUHURAT_NAMES[0], c("brahma_muhurat_start"), c("brahma_muhurat_end")),
             (MUHURAT_NAMES[1], c("abhijeetstart"), c("abhijeetend")),

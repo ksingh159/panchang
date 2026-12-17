@@ -73,12 +73,12 @@
     {% for f in rows %}{% for d in f.days %}
     <tr>
       <td><strong>{{ d.date|date:"j F Y" }}</strong><br>{% if hindi %}{{ d.vaar|t }}{% else %}{{ d.weekday }} ({{ d.vaar }}){% endif %}{% if f.days|length > 1 %}<br><small class="muted">{% if forloop.first %}{% translate "first day" %}{% else %}{% translate "last day" %}{% endif %}</small>{% endif %}</td>
-      <td>{% if d.tithi %}{{ d.tithi.paksha|t }} {{ d.tithi.name|t }}<br><small class="muted">{% with t=d.tithi.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
-      <td>{% if d.nakshatra %}{{ d.nakshatra.name|t }}<br><small class="muted">{% with t=d.nakshatra.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
-      <td>{% if d.yoga %}{{ d.yoga.name|t }}<br><small class="muted">{% with t=d.yoga.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
-      <td>{{ d.karana.name|t }}</td>
-      <td>{% if d.masa %}{% if d.adhik %}{% translate "Adhik" %} {% endif %}{{ d.masa|t }}<br><small class="muted">{% if month_label == "Amanta" %}{% translate "Amanta" %}{% else %}{% translate "Purnimanta" %}{% endif %}</small>{% endif %}</td>
-      <td>{{ d.sunrise|date:"H:i" }} / {{ d.sunset|date:"H:i" }}</td>
+      <td data-label="{% translate "Tithi" %}">{% if d.tithi %}{{ d.tithi.paksha|t }} {{ d.tithi.name|t }}<br><small class="muted">{% with t=d.tithi.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
+      <td data-label="{% translate "Nakshatra" %}">{% if d.nakshatra %}{{ d.nakshatra.name|t }}<br><small class="muted">{% with t=d.nakshatra.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
+      <td data-label="{% translate "Yoga" %}">{% if d.yoga %}{{ d.yoga.name|t }}<br><small class="muted">{% with t=d.yoga.end|date:"j F, H:i" %}{% blocktranslate trimmed %}until {{ t }}{% endblocktranslate %}{% endwith %}</small>{% endif %}</td>
+      <td data-label="{% translate "Karana" %}">{{ d.karana.name|t }}</td>
+      <td data-label="{% translate "Hindu month" %}">{% if d.masa %}{% if d.adhik %}{% translate "Adhik" %} {% endif %}{{ d.masa|t }}<br><small class="muted">{% if month_label == "Amanta" %}{% translate "Amanta" %}{% else %}{% translate "Purnimanta" %}{% endif %}</small>{% endif %}</td>
+      <td data-label="{% translate "Sunrise" %} / {% translate "Sunset" %}">{{ d.sunrise|date:"H:i" }} / {{ d.sunset|date:"H:i" }}</td>
       <td><a href="{% url 'panchang_on_date' d.date.isoformat %}">{% translate "Full panchang for this day" %} ›</a><br>
         <a rel="nofollow" href="{% url 'shubh_muhurat' %}?date={{ d.date.isoformat }}">{% translate "Shubh muhurat for this day" %} ›</a></td>
     </tr>

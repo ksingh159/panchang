@@ -2,7 +2,7 @@
 {% load i18n vp %}
 {% load static %}
 
-{% block title %}{{ heading }} - {% translate "Dates, Sutak Time, Visibility" %} | {{ SITE_NAME }}{% endblock %}
+{% block title %}{{ heading }} - {% translate "Date &amp; Time in India, Sutak Kaal" %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% blocktranslate trimmed %}{{ heading }}: dates, sparsha and moksha times for {{ city }}, whether sutak applies, visibility map on a 3D globe, and what to do during grahan.{% endblocktranslate %}{% endblock %}
 {% block extra_js %}<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>{% endblock %}
 

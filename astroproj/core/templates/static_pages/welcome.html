@@ -109,7 +109,7 @@
       {% if live.tithi %}<li>{% translate "Tithi" %} <b>{{ live.tithi|t }}</b></li>{% endif %}
       {% if live.nakshatra %}<li>{% translate "Nakshatra" %} <b>{{ live.nakshatra|t }}</b></li>{% endif %}
       {% if live.festival %}<li><a href="{% url 'festival_detail' live.festival.date.year live.festival.slug %}">🪔 <b>{{ live.festival.name|fest }}</b> · {{ live.festival.date|date:"j M" }}</a></li>{% endif %}
-      {% if live.grahan %}<li><a href="{% url 'grahan_detail' live.grahan.slug %}">🌘 <b>{% if hindi and live.grahan.name_hi %}{{ live.grahan.name_hi }}{% else %}{{ live.grahan.name_en }}{% endif %}</b> · {{ live.grahan.when|date:"j M Y" }}</a></li>{% endif %}
+      {% if live.grahan %}<li><a href="{% url 'grahan_detail' live.grahan.slug %}">🌘 <b>{% if hindi %}{{ live.grahan.name|fest }}{% else %}{{ live.grahan.name_en }}{% endif %}</b> · {{ live.grahan.when|date:"j M Y" }}</a></li>{% endif %}
     </ul>
   </header>
 
