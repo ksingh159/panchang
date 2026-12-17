@@ -663,7 +663,7 @@ def panchang_on_date(request, ymd):
     """Clean, indexable URL for a day's panchang: /panchang/date/2026-11-08/."""
     from .astro_views import home
     try:
-        date.fromisoformat(ymd)
+        request.panchang_date = date.fromisoformat(ymd)     # home.html gives each date its own title
     except ValueError:
         raise Http404("Bad date")
     request.GET = request.GET.copy()

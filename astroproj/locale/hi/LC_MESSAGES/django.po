@@ -4504,3 +4504,19 @@ msgstr "व्रत त्योहार %(year)s सूची: महीन�
 msgid "Ayurvedic Diet Today: What to Eat This Season (Ritucharya) for Vata, Pitta, Kapha"
 msgstr "आज का आहार: ऋतु के अनुसार भोजन - वात, पित्त, कफ के लिए ऋतुचर्या"
 
+
+# Date pages get their own title (they all said "Today's Panchang <city>")
+msgid "%(d)s Panchang: %(tithi)s, %(wd)s - Tithi, Nakshatra, Rahu Kaal"
+msgstr "%(d)s का पंचांग: %(tithi)s, %(wd)s - तिथि, नक्षत्र, राहुकाल"
+
+msgid "Panchang for %(d)s (%(city)s): %(tithi)s, %(nak)s nakshatra, %(yog)s yoga, sunrise %(sunrise)s, Rahu Kaal %(rahukaalstart)s-%(rahukaalend)s, choghadiya and festivals of the day."
+msgstr "%(d)s का पंचांग (%(city)s): %(tithi)s, %(nak)s नक्षत्र, %(yog)s योग, सूर्योदय %(sunrise)s, राहुकाल %(rahukaalstart)s-%(rahukaalend)s, चौघड़िया और उस दिन के त्योहार।"
+
+
+# Django's Hindi weekdays: Monday carries a zero-width non-joiner, Thursday is misspelt गुरूवार
+msgid "Monday"
+msgstr "सोमवार"
+
+msgid "Thursday"
+msgstr "गुरुवार"
+
