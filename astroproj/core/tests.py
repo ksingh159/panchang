@@ -2214,7 +2214,10 @@ class HinduCalendarTests(TestCase):
         self.assertEqual(len([f for f in fields if re.fullmatch(r"2027-03-\d\d", f)]), 31)
         self.assertIn("2027-03-22", fields)
         self.assertIn("2027-03-notes", fields)
-        year = self.client.get("/hi/hindu-calendar/2027/pdf/")
+        from unittest import mock
+        from core.utils import calendar_files as cf
+        with mock.patch.object(cf, "_drive", return_value={}):       # made here, not the Drive redirect
+            year = self.client.get("/hi/hindu-calendar/2027/pdf/")
         self.assertEqual(year["Content-Type"], "application/pdf")
         r = PdfReader(io.BytesIO(year.content))
         self.assertEqual(len(r.pages), 26)                              # cover, 12 x (grid + details), dates
@@ -2244,7 +2247,7 @@ class HinduCalendarTests(TestCase):
         with mock.patch.object(cf, "_drive", return_value={"2027": {"pune:hi:amanta": "FILE123"}}):
             r = self.client.get("/hindu-calendar/2027/pdf/?city=pune&lang=hi&months=amanta")
         self.assertEqual(r.status_code, 302)
-        self.assertEqual(r["Location"], "https://drive.google.com/uc?export=download&id=FILE123")
+        self.assertEqual(r["Location"], "https://drive.usercontent.google.com/download?id=FILE123&export=download")
 
     def test_marked_tithis_are_made_here_not_drive(self):
         """Up to three tithis are highlighted; such a file is personal, so it never redirects to Drive."""
@@ -2260,6 +2263,29 @@ class HinduCalendarTests(TestCase):
         text = PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
         self.assertIn("your tithis", text)
         self.assertIn("Nakshatra (N)", text)
+
+    def test_calendar_pdf_page_and_city_cards(self):
+        """/hindu-calendar-pdf/ lists every site city's files (site links, no Drive ids); city pages link theirs."""
+        from core.utils import cities
+        r = self.client.get("/hi/hindu-calendar-pdf/")
+        self.assertContains(r, "हिन्दू कैलेंडर")
+        self.assertContains(r, "PDF Download")
+        self.assertNotContains(r, "drive.google")
+        self.assertNotContains(r, "usercontent")
+        for c in cities.CITIES:
+            self.assertContains(r, f"?city={c['key']}&amp;lang=hi")
+        self.assertContains(r, '"@type":"FAQPage"')
+        page = self.client.get("/aaj-ka-panchang/mumbai/")
+        self.assertContains(page, "Mumbai Hindu Calendar")
+        self.assertContains(page, "?city=mumbai&amp;lang=en&amp;months=amanta")
+
+    def test_every_site_city_has_ready_files(self):
+        from core.utils import calendar_files as cf
+        from core.utils import cities
+        for c in cities.CITIES:
+            for hindi in (True, False):
+                for system in cf.SYSTEMS:
+                    self.assertTrue(cf.drive_url(2027, c["key"], hindi, system), (c["key"], hindi, system))
 
     def test_calendar_extras(self):
         """Regional festivals, melas, holidays and national days for the calendar; no Halloween."""

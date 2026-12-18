@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}
+  /hindu-calendar-pdf/: core/views/seo_views.py hindu_calendar_pdf_page(). Every site city's ready-made year PDF
+  (links go to /hindu-calendar/<year>/pdf/?city=..., which redirects to the file on Google Drive), and the form for
+  any other town or for highlighted tithis (made on our server). Titles follow Google's suggestions:
+  "hindu calendar 2027 pdf download", "हिन्दू कैलेंडर 2027 pdf download", "calendar 2027 pdf with holidays",
+  "calendar 2027 with tithi in hindi pdf", "hindu panchang 2027 pdf".
+{% endcomment %}
+
+{% block title %}{% if hindi %}हिन्दू कैलेंडर {{ year }} PDF Download: तिथि, त्योहार और छुट्टियों सहित (मुफ़्त){% else %}Hindu Calendar {{ year }} PDF Download Free: with Tithi, Festivals and Holidays{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}हिन्दू कैलेंडर {{ year }} PDF मुफ़्त डाउनलोड करें, अपने शहर के सूर्योदय-सूर्यास्त, चन्द्रोदय, तिथि और नक्षत्र के साथ। एकादशी, पूर्णिमा, सभी व्रत-त्योहार, सरकारी छुट्टियाँ, ग्रहण-सूतक, पंचक, शुभ योग। हिन्दी और English, पूर्णिमान्त और अमान्त; PDF में नोट्स भी लिखें।{% else %}Download the Hindu calendar {{ year }} PDF free for your city: sunrise, sunset, moonrise, tithi and nakshatra, Ekadashi, Purnima, every vrat and festival, government holidays, grahan and sutak, Panchak, auspicious yogas. Hindi and English, Purnimanta and Amanta; write notes in the PDF.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}हिन्दू कैलेंडर {{ year }} PDF (मुफ़्त){% else %}Hindu Calendar {{ year }} PDF (free){% endif %}{% endblock %}
+{% block og_image %}{{ SITE_URL }}{% static 'img/calendar/hindu-calendar-2027-grid-'|add:lang|add:'.jpg' %}{% endblock %}
+{% block canonical %}{{ SITE_URL }}{% url 'hindu_calendar_pdf_page' %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faq %}{% if not forloop.first %},{% endif %}
+ {"@type":"Question","name":"{{ q|escapejs }}","acceptedAnswer":{"@type":"Answer","text":"{{ a|escapejs }}"}}{% endfor %}]}
+</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}हिन्दू कैलेंडर{% else %}Hindu Calendar{% endif %}","item":"{{ SITE_URL }}{% url 'hindu_calendar' %}"},
+ {"@type":"ListItem","position":3,"name":"PDF {{ year }}"}]}
+</script>
+{% endblock %}
+
+{% block content %}
+<style nonce="{{ csp_nonce }}">
+  .hcp .hcp-shots { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:12px; margin:14px 0; }
+  .hcp .hcp-shots figure { margin:0; }
+  .hcp .hcp-shots img { width:100%; height:auto; border:1px solid #ecdfca; border-radius:8px; display:block; background:#fff; }
+  .hcp .hcp-shots figcaption { font-size:13px; color:#6d5a48; margin-top:4px; }
+  .hcp .hcp-feat { columns:2; column-gap:22px; padding-left:18px; }
+  .hcp .hcp-feat li { break-inside:avoid; margin-bottom:5px; }
+  .hcp table.hcp-cities { width:100%; border-collapse:collapse; font-size:14px; }
+  .hcp table.hcp-cities th, .hcp table.hcp-cities td { padding:7px 8px; border-bottom:1px solid #f0e6d6; text-align:left; vertical-align:top; }
+  .hcp table.hcp-cities th { color:var(--vp-maroon); }
+  .hcp .hcp-dl { display:flex; flex-wrap:wrap; gap:6px; }
+  .hcp .hcp-dl a { display:inline-block; padding:5px 9px; border:1px solid #e2d2ba; border-radius:6px; background:#fffaf0; text-decoration:none; font-size:13px; white-space:nowrap; }
+  .hcp .hcp-dl a:first-child { background:var(--vp-maroon); color:#fff; border-color:var(--vp-maroon); }
+  @media (max-width:640px) { .hcp .hcp-feat { columns:1; } .hcp table.hcp-cities td:first-child { width:30%; } }
+</style>
+<div class="pg hcp">
+  <nav class="crumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'hindu_calendar' %}">{% if hindi %}हिन्दू कैलेंडर{% else %}Hindu Calendar{% endif %}</a> › PDF {{ year }}</nav>
+  <h1>{% if hindi %}हिन्दू कैलेंडर {{ year }} PDF Download (मुफ़्त){% else %}Hindu Calendar {{ year }} PDF Download (Free){% endif %}</h1>
+  <p class="lede">{% if hindi %}अपने शहर का पूरे साल का पंचांग कैलेंडर: हर तारीख में चन्द्रमा की कला, सूर्योदय-सूर्यास्त, चन्द्रोदय, तिथि और नक्षत्र (समाप्ति समय सहित), सभी व्रत-त्योहार, सरकारी छुट्टियाँ और शुभ योग। फ़ोन में रखें और इसी में नोट्स लिखें, या प्रिंट करके दीवार पर टाँगें।{% else %}A whole year's panchang calendar for your city: every date has the Moon's phase, sunrise and sunset, moonrise, tithi and nakshatra with end times, every vrat and festival, government holidays and auspicious yogas. Keep it on your phone and write notes in it, or print it for the wall.{% endif %}</p>
+
+  <p><a class="btn" href="#cities">⬇ {% if hindi %}अपने शहर का PDF चुनें{% else %}Choose your city's PDF{% endif %}</a></p>
+
+  <div class="hcp-shots">
+    <figure><img src="{% static 'img/calendar/hindu-calendar-2027-grid-'|add:lang|add:'.jpg' %}" width="1400" height="989" loading="eager" alt="{% if hindi %}हिन्दू कैलेंडर {{ year }} PDF का एक महीना: तिथि, नक्षत्र, सूर्योदय, चन्द्रोदय, त्योहार और नोट्स की जगह{% else %}A month of the Hindu calendar {{ year }} PDF: tithi, nakshatra, sunrise, moonrise, festivals and space for notes{% endif %}"><figcaption>{% if hindi %}हर महीने का पृष्ठ, नोट्स की जगह के साथ{% else %}Each month, with room for notes{% endif %}</figcaption></figure>
+    <figure><img src="{% static 'img/calendar/hindu-calendar-2027-details-'|add:lang|add:'.jpg' %}" width="1400" height="989" loading="lazy" alt="{% if hindi %}महीने का विवरण पृष्ठ: संक्रान्ति, ग्रहण-सूतक, पंचक, शुभ योग और चन्द्र राशि परिवर्तन के समय{% else %}The month's details page: Sankranti, grahan and sutak, Panchak, auspicious yogas and Moon sign changes with times{% endif %}"><figcaption>{% if hindi %}उसके बाद सारे समय: संक्रान्ति, ग्रहण-सूतक, पंचक, योग{% else %}Then every timing: Sankranti, grahan and sutak, Panchak, yogas{% endif %}</figcaption></figure>
+  </div>
+
+  <h2>{% if hindi %}इस कैलेंडर में क्या है{% else %}What is in the calendar{% endif %}</h2>
+  <ul class="hcp-feat">
+    {% if hindi %}
+    <li>अपने शहर का सूर्योदय, सूर्यास्त और चन्द्रोदय</li>
+    <li>सूर्योदय की तिथि और नक्षत्र, समाप्ति के समय सहित; क्षय तिथि भी</li>
+    <li>हर दिन चन्द्रमा की असली कला की तस्वीर</li>
+    <li>एकादशी, प्रदोष, पूर्णिमा, अमावस्या और सभी व्रत-त्योहार (काशी के नियम से)</li>
+    <li>हर प्रदेश के पर्व: पोंगल, ओणम, बिहू, बैसाखी, गुड़ी पड़वा, छठ, दुर्गा पूजा…</li>
+    <li>कुम्भ, माघ मेला, पुष्कर, गंगासागर जैसे मेले</li>
+    <li>केन्द्र सरकार की छुट्टियाँ और राष्ट्रीय-अन्तरराष्ट्रीय दिवस</li>
+    <li>संक्रान्ति, चन्द्र राशि परिवर्तन, पंचक, ग्रहण और सूतक के समय</li>
+    <li>सर्वार्थ सिद्धि, अमृत सिद्धि, गुरु-पुष्य, रवि योग (रंगीन बिन्दु)</li>
+    <li>ऋतु, विक्रम संवत, पूर्णिमान्त या अमान्त मास के नाम</li>
+    <li>हर तारीख और हर महीने में लिखने की जगह (PDF में टाइप करें)</li>
+    {% else %}
+    <li>Your city's sunrise, sunset and moonrise</li>
+    <li>Sunrise tithi and nakshatra with end times, kshaya tithis too</li>
+    <li>A picture of the real Moon phase every day</li>
+    <li>Ekadashi, Pradosh, Purnima, Amavasya and every vrat and festival (Kashi rules)</li>
+    <li>Festivals of every state: Pongal, Onam, Bihu, Baisakhi, Gudi Padwa, Chhath, Durga Puja…</li>
+    <li>Melas: Kumbh, Magh Mela, Pushkar, Ganga Sagar</li>
+    <li>Central government holidays and national and world days</li>
+    <li>Sankranti, Moon sign changes, Panchak, grahan and sutak with times</li>
+    <li>Sarvartha Siddhi, Amrit Siddhi, Guru Pushya, Ravi Yoga (coloured dots)</li>
+    <li>Ritu, Vikram Samvat, Purnimanta or Amanta month names</li>
+    <li>Space to write on every date and every month (type into the PDF)</li>
+    {% endif %}
+  </ul>
+
+  <h2 id="cities">{% if hindi %}शहर चुनें और डाउनलोड करें{% else %}Pick your city and download{% endif %}</h2>
+  <p class="muted">{% if hindi %}पहला बटन आपके शहर में चलने वाले मास के नाम वाला है। हर फ़ाइल लगभग 1.3 MB की है, 26 पृष्ठ।{% else %}The first button uses the month names usual in that city. Each file is about 1.3 MB, 26 pages.{% endif %}</p>
+  <div class="card tbl-wrap" style="padding:0">
+  <table class="hcp-cities">
+    <thead><tr><th>{% if hindi %}शहर{% else %}City{% endif %}</th><th>{% if hindi %}कैलेंडर {{ year }} PDF{% else %}Calendar {{ year }} PDF{% endif %}</th></tr></thead>
+    <tbody>
+    {% for c in india %}<tr><td><strong>{{ c.name }}</strong></td><td class="hcp-dl">{% for l in c.links %}<a href="{{ l.url }}" rel="nofollow" download>⬇ {{ l.label }}</a>{% endfor %}</td></tr>{% endfor %}
+    <tr><th colspan="2">{% if hindi %}विदेश (स्थानीय समय){% else %}Abroad (local time){% endif %}</th></tr>
+    {% for c in abroad %}<tr><td><strong>{{ c.name }}</strong></td><td class="hcp-dl">{% for l in c.links %}<a href="{{ l.url }}" rel="nofollow" download>⬇ {{ l.label }}</a>{% endfor %}</td></tr>{% endfor %}
+    </tbody>
+  </table>
+  </div>
+
+  {% if hindi %}{% include 'partials/calendar_pdf_form.html' with form_title="कोई और शहर, या अपनी तिथियाँ चमकाएँ" %}{% else %}{% include 'partials/calendar_pdf_form.html' with form_title="Another town, or your own tithis highlighted" %}{% endif %}
+
+  <h2>{% translate "Frequently asked questions" %}</h2>
+  {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a }}</p></div>{% endfor %}
+
+  <h2>{% if hindi %}और देखें{% else %}See also{% endif %}</h2>
+  <div class="grid">
+    <a class="card" style="text-decoration:none" href="{% url 'hindu_calendar' %}"><h3>{% if hindi %}हिन्दू कैलेंडर (ऑनलाइन){% else %}Hindu Calendar (online){% endif %}</h3></a>
+    <a class="card" style="text-decoration:none" href="{% url 'festival_year' year %}"><h3>{% translate "Festivals" %} {{ year }}</h3></a>
+    <a class="card" style="text-decoration:none" href="{% url 'aaj_ka_panchang' %}"><h3>{% if hindi %}आज का पंचांग{% else %}Aaj Ka Panchang{% endif %}</h3></a>
+  </div>
+</div>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/calendar-pdf.js' %}"></script>
+{% endblock %}

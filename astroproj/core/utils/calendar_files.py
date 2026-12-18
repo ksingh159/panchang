@@ -34,7 +34,8 @@ def drive_key(key, hindi, system):
 def drive_url(year, key, hindi, system):
     """Direct-download link on Google Drive for a ready-made file, or None."""
     file_id = _drive().get(str(year), {}).get(drive_key(key, hindi, system))
-    return f"https://drive.google.com/uc?export=download&id={file_id}" if file_id else None
+    # drive.usercontent... is Drive's direct-download host: the file comes straight down, no Drive page in between
+    return f"https://drive.usercontent.google.com/download?id={file_id}&export=download" if file_id else None
 
 
 def default_system(key):
@@ -98,3 +99,29 @@ def site_choices(hindi):
     """[(key, label, abroad)] for the form's city list."""
     i = 1 if hindi else 0
     return [(c["key"], c["name"][i], bool(c.get("abroad"))) for c in cities.CITIES]
+
+
+def ready_year(today=None):
+    """The newest year with ready-made files (else the current year)."""
+    from datetime import date
+    years = sorted(int(y) for y in _drive())
+    today = today or date.today()
+    return years[-1] if years and years[-1] >= today.year else today.year
+
+
+def city_links(year, key, hindi_page):
+    """The four ready-made files of one city as (label, url) for the page's language first: site URLs that
+    redirect to Drive, so the Drive ids stay off the pages and the host can change."""
+    from django.urls import reverse
+    base = reverse("hindu_calendar_year_pdf", args=[year])
+    out = []
+    for lang in (("hi", "en") if hindi_page else ("en", "hi")):
+        for system in (default_system(key), "amanta" if default_system(key) == "purnimanta" else "purnimanta"):
+            label = {("hi", "purnimanta"): ("Hindi, Purnimanta", "हिन्दी, पूर्णिमान्त"),
+                     ("hi", "amanta"): ("Hindi, Amanta", "हिन्दी, अमान्त"),
+                     ("en", "purnimanta"): ("English, Purnimanta", "English, पूर्णिमान्त"),
+                     ("en", "amanta"): ("English, Amanta", "English, अमान्त")}[(lang, system)]
+            out.append({"lang": lang, "system": system, "label": label[1 if hindi_page else 0],
+                        "url": f"{base}?city={key}&lang={lang}&months={system}",
+                        "ready": bool(drive_url(year, key, lang == "hi", system))})
+    return out

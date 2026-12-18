@@ -1,0 +1,41 @@
+{% load static %}{% comment %}The calendar PDF download form: city (or any town), month names, language, up to 3 highlighted tithis.
+Needs pdf_form (seo_views._pdf_form), year_pdf_url, pdf_year; pdf_url + label for the one-month button (optional).{% endcomment %}
+<form class="card hc-pdf" id="calendar-pdf" method="get" action="{{ year_pdf_url }}" data-amanta="{{ pdf_form.amanta_cities }}">
+    <h2>{% if form_title %}{{ form_title }}{% elif hindi %}अपने शहर का {{ pdf_year }} कैलेंडर PDF, मुफ़्त{% else %}Your city's {{ pdf_year }} calendar PDF, free{% endif %}</h2>
+    <p class="muted">{% if hindi %}हर तारीख में चन्द्रमा की कला, आपके शहर का सूर्योदय-सूर्यास्त, तिथि-नक्षत्र (समाप्ति समय सहित), चन्द्र राशि परिवर्तन, पंचक, ग्रहण और सूतक, पूरे दिन वाले शुभ योग (हरे), सभी प्रदेशों के पर्व और मेले, सरकारी अवकाश और विशेष दिवस। हर महीने के बाद सारे समय का एक पृष्ठ।{% else %}Every date shows the Moon's phase, your city's sunrise and sunset, tithi and nakshatra with end times, Moon sign changes, Panchak, grahan and sutak, all-day auspicious yogas (green), festivals and melas of every region, government holidays and national days. After each month, a page with all the timings.{% endif %}</p>
+    <div class="hc-pdf-row">
+      <label>{% if hindi %}शहर{% else %}City{% endif %}
+        <select name="city" id="pdf-city">
+          <optgroup label="{% if hindi %}भारत{% else %}India{% endif %}">{% for k, name, _ in pdf_form.india %}<option value="{{ k }}"{% if k == pdf_form.selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>
+          <optgroup label="{% if hindi %}विदेश{% else %}Abroad{% endif %}">{% for k, name, _ in pdf_form.abroad %}<option value="{{ k }}"{% if k == pdf_form.selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>
+          <option value="other">{% if hindi %}कोई और शहर या कस्बा…{% else %}Another town…{% endif %}</option>
+        </select>
+      </label>
+      <label class="hc-pdf-town" id="pdf-town-wrap">{% if hindi %}शहर / कस्बे का नाम{% else %}Town name{% endif %}
+        <input type="text" name="town" id="pdf-town" autocomplete="off" placeholder="{% if hindi %}जैसे सीवान, झांसी{% else %}e.g. Siwan, Jhansi{% endif %}"
+               data-place-autocomplete data-place-id="#pdf-place-id">
+        <input type="hidden" name="place_id" id="pdf-place-id">
+      </label>
+      <label>{% if hindi %}मास के नाम{% else %}Month names{% endif %}
+        <select name="months" id="pdf-months">
+          <option value="purnimanta"{% if pdf_form.system == "purnimanta" %} selected{% endif %}>{% if hindi %}पूर्णिमान्त (उत्तर भारत){% else %}Purnimanta (North India){% endif %}</option>
+          <option value="amanta"{% if pdf_form.system == "amanta" %} selected{% endif %}>{% if hindi %}अमान्त (महाराष्ट्र, गुजरात, दक्षिण){% else %}Amanta (Maharashtra, Gujarat, South){% endif %}</option>
+        </select>
+      </label>
+      <label>{% if hindi %}भाषा{% else %}Language{% endif %}
+        <select name="lang">
+          <option value="hi"{% if pdf_form.lang == "hi" %} selected{% endif %}>हिन्दी</option>
+          <option value="en"{% if pdf_form.lang == "en" %} selected{% endif %}>English</option>
+        </select>
+      </label>
+    </div>
+    <fieldset class="hc-pdf-marks">
+      <legend>{% if hindi %}अपनी नियमित तिथियाँ चमकाएँ (अधिकतम 3, चाहें तो){% else %}Highlight your regular tithis (up to 3, optional){% endif %}</legend>
+      {% for k, name in pdf_form.marks %}<label><input type="checkbox" name="mark" value="{{ k }}"> {{ name }}</label>{% endfor %}
+    </fieldset>
+    <div class="hc-pdf-row">
+      <button class="btn" type="submit" rel="nofollow">📅 {% if hindi %}पूरे साल का PDF{% else %}Whole year PDF{% endif %}</button>
+      {% if pdf_url %}<button class="btn alt" type="submit" formaction="{{ pdf_url }}">📄 {% if hindi %}सिर्फ़ {{ label }}{% else %}Only {{ label }}{% endif %}</button>{% endif %}
+    </div>
+    <p class="hc-notes-tip">✍️ {% if hindi %}<strong>इसमें लिख भी सकते हैं:</strong> PDF को फ़ोन या कंप्यूटर पर खोलें, किसी भी तारीख की लाइनों पर टैप करें और जन्मदिन, बिल, व्रत का संकल्प, जो चाहें लिखें। फ़ाइल सेव करें: नोट्स आपकी फ़ाइल में ही रहते हैं, हमें कुछ नहीं भेजा जाता। चाहें तो प्रिंट करके पेन से लिखें।{% else %}<strong>You can write in it too:</strong> open the PDF on your phone or computer, tap the lines in any date and note birthdays, bills, a vrat sankalp, anything. Save the file: the notes stay in your copy and nothing is sent to us. Or print it and write with a pen.{% endif %}</p>
+  </form>

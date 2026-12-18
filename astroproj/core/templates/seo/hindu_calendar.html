@@ -84,7 +84,7 @@
       {% if next_url %}<a href="{{ next_url }}" rel="next">{{ next_label }} ›</a>{% endif %}
     </div>
     <div class="hc-actions">
-      <a class="btn" href="#calendar-pdf">📅 {% if hindi %}अपने शहर का कैलेंडर PDF{% else %}Your city's calendar PDF{% endif %}</a>
+      <a class="btn" href="{% url 'hindu_calendar_pdf_page' %}">📅 {% if hindi %}कैलेंडर {{ cal.year }} PDF डाउनलोड{% else %}Calendar {{ cal.year }} PDF download{% endif %}</a>
       {% include 'partials/share.html' with text=h1 %}
     </div>
   </div>
@@ -116,45 +116,7 @@
     <span class="hc-legend-phone">{% if hindi %}फ़ोन पर: शु 7 = शुक्ल सप्तमी, कृ 7 = कृष्ण सप्तमी{% else %}On phones: S 7 = Shukla Saptami, K 7 = Krishna Saptami{% endif %}</span>
   </div>
 
-  <form class="card hc-pdf" id="calendar-pdf" method="get" action="{{ year_pdf_url }}" data-amanta="{{ pdf_form.amanta_cities }}">
-    <h2>{% if hindi %}अपने शहर का {{ cal.year }} कैलेंडर PDF, मुफ़्त{% else %}Your city's {{ cal.year }} calendar PDF, free{% endif %}</h2>
-    <p class="muted">{% if hindi %}हर तारीख में चन्द्रमा की कला, आपके शहर का सूर्योदय-सूर्यास्त, तिथि-नक्षत्र (समाप्ति समय सहित), चन्द्र राशि परिवर्तन, पंचक, ग्रहण और सूतक, पूरे दिन वाले शुभ योग (हरे), सभी प्रदेशों के पर्व और मेले, सरकारी अवकाश और विशेष दिवस। हर महीने के बाद सारे समय का एक पृष्ठ।{% else %}Every date shows the Moon's phase, your city's sunrise and sunset, tithi and nakshatra with end times, Moon sign changes, Panchak, grahan and sutak, all-day auspicious yogas (green), festivals and melas of every region, government holidays and national days. After each month, a page with all the timings.{% endif %}</p>
-    <div class="hc-pdf-row">
-      <label>{% if hindi %}शहर{% else %}City{% endif %}
-        <select name="city" id="pdf-city">
-          <optgroup label="{% if hindi %}भारत{% else %}India{% endif %}">{% for k, name, _ in pdf_form.india %}<option value="{{ k }}"{% if k == pdf_form.selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>
-          <optgroup label="{% if hindi %}विदेश{% else %}Abroad{% endif %}">{% for k, name, _ in pdf_form.abroad %}<option value="{{ k }}"{% if k == pdf_form.selected %} selected{% endif %}>{{ name }}</option>{% endfor %}</optgroup>
-          <option value="other">{% if hindi %}कोई और शहर या कस्बा…{% else %}Another town…{% endif %}</option>
-        </select>
-      </label>
-      <label class="hc-pdf-town" id="pdf-town-wrap">{% if hindi %}शहर / कस्बे का नाम{% else %}Town name{% endif %}
-        <input type="text" name="town" id="pdf-town" autocomplete="off" placeholder="{% if hindi %}जैसे सीवान, झांसी{% else %}e.g. Siwan, Jhansi{% endif %}"
-               data-place-autocomplete data-place-id="#pdf-place-id">
-        <input type="hidden" name="place_id" id="pdf-place-id">
-      </label>
-      <label>{% if hindi %}मास के नाम{% else %}Month names{% endif %}
-        <select name="months" id="pdf-months">
-          <option value="purnimanta"{% if pdf_form.system == "purnimanta" %} selected{% endif %}>{% if hindi %}पूर्णिमान्त (उत्तर भारत){% else %}Purnimanta (North India){% endif %}</option>
-          <option value="amanta"{% if pdf_form.system == "amanta" %} selected{% endif %}>{% if hindi %}अमान्त (महाराष्ट्र, गुजरात, दक्षिण){% else %}Amanta (Maharashtra, Gujarat, South){% endif %}</option>
-        </select>
-      </label>
-      <label>{% if hindi %}भाषा{% else %}Language{% endif %}
-        <select name="lang">
-          <option value="hi"{% if pdf_form.lang == "hi" %} selected{% endif %}>हिन्दी</option>
-          <option value="en"{% if pdf_form.lang == "en" %} selected{% endif %}>English</option>
-        </select>
-      </label>
-    </div>
-    <fieldset class="hc-pdf-marks">
-      <legend>{% if hindi %}अपनी नियमित तिथियाँ चमकाएँ (अधिकतम 3, चाहें तो){% else %}Highlight your regular tithis (up to 3, optional){% endif %}</legend>
-      {% for k, name in pdf_form.marks %}<label><input type="checkbox" name="mark" value="{{ k }}"> {{ name }}</label>{% endfor %}
-    </fieldset>
-    <div class="hc-pdf-row">
-      <button class="btn" type="submit" rel="nofollow">📅 {% if hindi %}पूरे साल का PDF{% else %}Whole year PDF{% endif %}</button>
-      <button class="btn alt" type="submit" formaction="{{ pdf_url }}">📄 {% if hindi %}सिर्फ़ {{ label }}{% else %}Only {{ label }}{% endif %}</button>
-    </div>
-    <p class="hc-notes-tip">✍️ {% if hindi %}<strong>इसमें लिख भी सकते हैं:</strong> PDF को फ़ोन या कंप्यूटर पर खोलें, किसी भी तारीख की लाइनों पर टैप करें और जन्मदिन, बिल, व्रत का संकल्प, जो चाहें लिखें। फ़ाइल सेव करें: नोट्स आपकी फ़ाइल में ही रहते हैं, हमें कुछ नहीं भेजा जाता। चाहें तो प्रिंट करके पेन से लिखें।{% else %}<strong>You can write in it too:</strong> open the PDF on your phone or computer, tap the lines in any date and note birthdays, bills, a vrat sankalp, anything. Save the file: the notes stay in your copy and nothing is sent to us. Or print it and write with a pen.{% endif %}</p>
-  </form>
+  {% include 'partials/calendar_pdf_form.html' with pdf_year=cal.year %}
 
   {% include 'partials/app_promo.html' %}
 
@@ -187,30 +149,5 @@
   </div>
 </div>
 <script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>
-<script nonce="{{ csp_nonce }}">
-(function () {
-  var form = document.getElementById('calendar-pdf'); if (!form) return;
-  var city = document.getElementById('pdf-city'), wrap = document.getElementById('pdf-town-wrap'),
-      town = document.getElementById('pdf-town'), months = document.getElementById('pdf-months'),
-      amanta = (form.dataset.amanta || '').split(' ');
-  function sync() {
-    var other = city.value === 'other';
-    wrap.style.display = other ? '' : 'none';
-    town.required = other;
-    if (!other) { town.value = ''; document.getElementById('pdf-place-id').value = ''; }
-  }
-  city.addEventListener('change', function () {
-    if (city.value !== 'other') months.value = amanta.indexOf(city.value) >= 0 ? 'amanta' : 'purnimanta';
-    sync();
-    if (city.value === 'other') town.focus();
-  });
-  sync();
-  var boxes = form.querySelectorAll('input[name=mark]');
-  function limit() {
-    var n = 0; boxes.forEach(function (b) { if (b.checked) n++; });
-    boxes.forEach(function (b) { b.disabled = !b.checked && n >= 3; });
-  }
-  boxes.forEach(function (b) { b.addEventListener('change', limit); });
-})();
-</script>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/calendar-pdf.js' %}"></script>
 {% endblock %}
