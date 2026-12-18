@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% comment %}
+  /panchang-ganit/: why panchangs sometimes differ by a day - drik ganit and Surya Siddhanta, and how Indian
+  astronomers themselves kept correcting their constants. The comparison figures are from our own checks
+  (BHU Vedic Panchang Samvat 2080, Thakur Prasad 2027, Hrishikesh 2026-27), done in December 2026.
+{% endcomment %}
+{% block title %}{% if hindi %}दृक् गणित बनाम सूर्य सिद्धान्त: पंचांगों में तिथि अलग क्यों होती है? | {{ SITE_NAME }}{% else %}Drik Ganit vs Surya Siddhanta: why panchangs sometimes differ by a day | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block meta_description %}{% if hindi %}क्या प्राचीन भारतीय गणना गलत थी? सूर्य सिद्धान्त और दृक् गणित में अन्तर, तिथि का समय 2 घण्टे तक क्यों बदलता है, और कैसे भास्कराचार्य से परमेश्वर तक हमारे ज्योतिषी आकाश देखकर स्थिरांक सुधारते रहे। BHU, ठाकुर प्रसाद और हृषीकेश पंचांग से हमारा मिलान।{% else %}Was ancient Indian calculation wrong? The difference between Surya Siddhanta and drik ganit, why a tithi's end can move by two hours, and how Indian astronomers from Bhaskaracharya to Parameshvara kept correcting their constants by watching the sky. Our comparison with BHU, Thakur Prasad and Hrishikesh.{% endif %}{% endblock %}
+
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{% if hindi %}
+ {"@type":"Question","name":"अलग-अलग पंचांगों में त्योहार की तिथि अलग क्यों होती है?","acceptedAnswer":{"@type":"Answer","text":"कुछ पंचांग सूर्य सिद्धान्त जैसे प्राचीन ग्रन्थों के स्थिरांकों से गणना करते हैं, कुछ आधुनिक दृक् गणित (जो आकाश से मेल खाता है) से। चन्द्रमा की स्थिति में 1° के अन्तर से तिथि का अन्त लगभग 2 घण्टे खिसक जाता है, और जब तिथि सूर्योदय या मध्याह्न के पास बदलती है तो त्योहार एक दिन आगे-पीछे हो जाता है।"}},
+ {"@type":"Question","name":"क्या सूर्य सिद्धान्त गलत है?","acceptedAnswer":{"@type":"Answer","text":"अपने समय के लिए यह अद्भुत रूप से सटीक था: इसका वर्ष आधुनिक नाक्षत्र वर्ष से केवल लगभग साढ़े तीन मिनट लम्बा है। पर चन्द्रमा की कई छोटी गतियाँ इसमें नहीं हैं और स्थिरांक सदियों से नहीं बदले, इसलिए आज यह आकाश से कुछ घण्टे आगे-पीछे हो जाता है। भारतीय ज्योतिषी स्वयं बीज संस्कार से इसे सुधारते रहे।"}},
+ {"@type":"Question","name":"वाराणसी पंचांग कौन सी गणना का उपयोग करता है?","acceptedAnswer":{"@type":"Answer","text":"ग्रहों की स्थिति के लिए दृक् गणित (स्विस एफ़ेमेरिस, जो NASA JPL के आँकड़ों पर आधारित है), और त्योहार तय करने के लिए काशी के धर्मशास्त्रीय नियम (निर्णय सिन्धु, धर्म सिन्धु)।"}}
+{% else %}
+ {"@type":"Question","name":"Why do different panchangs give different festival dates?","acceptedAnswer":{"@type":"Answer","text":"Some panchangs calculate with the constants of old texts such as the Surya Siddhanta, others with modern drik ganit, which matches the sky. A 1° difference in the Moon's position moves a tithi's end by about two hours, and when a tithi changes near sunrise or midday the festival moves by a day."}},
+ {"@type":"Question","name":"Is the Surya Siddhanta wrong?","acceptedAnswer":{"@type":"Answer","text":"For its time it was remarkably accurate: its year is only about three and a half minutes longer than the modern sidereal year. But it leaves out several smaller motions of the Moon and its constants were never updated, so today it can be a few hours off the sky. Indian astronomers themselves kept correcting it with bija samskara."}},
+ {"@type":"Question","name":"Which calculation does Varanasi Panchang use?","acceptedAnswer":{"@type":"Answer","text":"Drik ganit for the planets (Swiss Ephemeris, built on NASA JPL data), and the dharmashastra rules of Kashi (Nirnaya Sindhu, Dharma Sindhu) to decide the festival day."}}
+{% endif %}]}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="pg article-pg">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}पंचांग गणित{% else %}Panchang calculation{% endif %}</div>
+{% if hindi %}
+  <h1>दृक् गणित बनाम सूर्य सिद्धान्त: पंचांगों में तिथि कभी-कभी अलग क्यों होती है?</h1>
+  <p class="lede">कभी एक पंचांग में रामनवमी 26 मार्च को होती है और दूसरे में 27 को। कोई गलत नहीं छाप रहा। फ़र्क गणना की <strong>दो पद्धतियों</strong> का है, और यह कहानी हमारे पूर्वजों की बुद्धि पर गर्व करने लायक है।</p>
+
+  <h2>तिथि कैसे बनती है</h2>
+  <p>जब चन्द्रमा सूर्य से 12° आगे निकलता है, एक तिथि पूरी होती है। इसलिए तिथि जानने के लिए सूर्य और चन्द्रमा की ठीक स्थिति चाहिए। चन्द्रमा सूर्य से रोज़ लगभग 12-13° आगे बढ़ता है, यानी <strong>लगभग हर 2 घण्टे में 1°</strong>। चन्द्रमा की गणना में 1° की चूक से तिथि का अन्त लगभग 2 घण्टे खिसक जाता है।</p>
+
+  <h2>सूर्य सिद्धान्त: अपने समय का चमत्कार</h2>
+  <ul>
+    <li>सूर्य सिद्धान्त का वर्ष 365.2588 दिन है; आधुनिक नाक्षत्र वर्ष 365.2564 दिन। अन्तर <strong>लगभग साढ़े तीन मिनट</strong>, और यह सब छाया, जल-घड़ी और आँखों से नापा गया।</li>
+    <li>आर्यभट (499 ई.) ने कहा कि पृथ्वी अपनी धुरी पर घूमती है, जब संसार का अधिकांश भाग मानता था कि आकाश घूमता है।</li>
+    <li>ग्रहण वर्षों पहले बताए जाते थे, ग्रहों के चक्र आधुनिक मानों के बहुत पास थे।</li>
+  </ul>
+  <p>पर चन्द्रमा की चाल बहुत उलझी है: सूर्य और पृथ्वी दोनों उसे खींचते हैं, जिससे वह कई चक्रों में तेज़-धीमा होता है। सूर्य सिद्धान्त इनमें से मुख्य सुधार ही लगाता है; बाकी छोटे चक्र (आज जिन्हें इवेक्शन, वैरिएशन, वार्षिक समीकरण कहते हैं) इसमें नहीं हैं। ये मिलकर चन्द्रमा को 1° से अधिक खिसका सकते हैं। ऊपर से, लगभग डेढ़ हज़ार साल पुराने स्थिरांक धीरे-धीरे आकाश से दूर होते गए।</p>
+
+  <h2>हमारे पूर्वज खुद सुधारते रहे</h2>
+  <p>यह बात कम लोग जानते हैं: भारतीय ज्योतिष की परम्परा ही कहती है कि <strong>गणना आकाश से मिलनी चाहिए</strong> (दृक्-तुल्यता)। जब नहीं मिली, तो उन्होंने सुधारा:</p>
+  <ul>
+    <li><strong>मुंजाल (932 ई.)</strong> ने चन्द्रमा के लिए एक दूसरा सुधार जोड़ा, जो आज के इवेक्शन जैसा है।</li>
+    <li><strong>ब्रह्मगुप्त, भास्कराचार्य</strong> और अन्य आचार्यों ने <strong>बीज संस्कार</strong> दिए: पुराने स्थिरांकों में सुधार।</li>
+    <li><strong>परमेश्वर (केरल, 1431 ई.)</strong> ने दशकों तक ग्रहण देखे, पुराने मानों को आकाश से हटता पाया, और नई पद्धति लिखी जिसका नाम ही है <strong>"दृग्गणित"</strong>: जो दिखे, उससे मेल खाती गणना। "दृक् पंचांग" शब्द यहीं से आया।</li>
+    <li><strong>नीलकण्ठ सोमयाजी</strong> (तन्त्रसंग्रह, लगभग 1500 ई.) और <strong>गणेश दैवज्ञ</strong> (ग्रहलाघव, 1520 ई.) ने फिर स्थिरांक नए किए।</li>
+    <li>उन्नीसवीं-बीसवीं सदी में <strong>केतकर</strong> जैसे विद्वानों ने और स्वतन्त्र भारत में <strong>पंचांग सुधार समिति (1952, अध्यक्ष मेघनाद साहा)</strong> ने दृक् गणित अपनाने की सिफ़ारिश की; भारत सरकार का राष्ट्रीय पंचांग इसी से बनता है।</li>
+  </ul>
+  <p>इसलिए जब आज कोई पंचांग आधुनिक आँकड़ों से गणना करता है, तो वह पूर्वजों को छोड़ नहीं रहा; वही कर रहा है जो परमेश्वर और भास्कराचार्य ने किया, बस बेहतर उपकरणों से।</p>
+
+  <h2>दोनों पद्धतियाँ आज</h2>
+  <div class="tbl-wrap card" style="padding:0"><table class="tbl tbl-stack">
+    <thead><tr><th></th><th>सूर्य सिद्धान्त / सिद्धान्तीय पंचांग</th><th>दृक् गणित पंचांग</th></tr></thead>
+    <tbody>
+      <tr><td>ग्रह-स्थिति</td><td>प्राचीन ग्रन्थ के स्थिरांक और सूत्र</td><td>आधुनिक खगोल-आँकड़े (जैसे NASA JPL), आकाश से मिलान</td></tr>
+      <tr><td>तिथि का समय</td><td>आकाश से 30 मिनट से 2-2½ घण्टे तक अलग</td><td>कुछ सेकण्ड-मिनट के भीतर सही</td></tr>
+      <tr><td>ग्रहण</td><td>समय में अधिक अन्तर संभव</td><td>सटीक; देखा जा सकता है</td></tr>
+      <tr><td>उदाहरण</td><td>कई पारम्परिक पंचांग; हमारे मिलान के अनुसार BHU और हृषीकेश के तिथि-समय इसी तरह के हैं</td><td>भारत सरकार का राष्ट्रीय पंचांग, दृक् पंचांग, वाराणसी पंचांग</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>हमने खुद मिलाकर देखा</h2>
+  <p>हमने अपनी त्योहार तिथियाँ तीन काशी पंचांगों से मिलाईं (दिसम्बर 2026):</p>
+  <ul>
+    <li><strong>BHU वैदिक पंचांग (संवत् 2080, 2023-24):</strong> लगभग 97 में से 86 तिथियाँ एक दिन (≈ 89%)।</li>
+    <li><strong>ठाकुर प्रसाद (2027):</strong> 81 प्रमुख त्योहारों में से 74 (≈ 91%)।</li>
+    <li><strong>हृषीकेश पंचांग (2026-27):</strong> लगभग 110 में से 102 (≈ 93%)।</li>
+  </ul>
+  <p>जहाँ दो या तीनों काशी पंचांग एक जैसे थे और हम अलग, वहाँ हमने अपना नियम सुधारा (जैसे अक्षय तृतीया, नरक चतुर्दशी, संकष्टी, छठ, होलाष्टक)। बाकी अन्तर लगभग सब <strong>तिथि के समय</strong> के हैं: जैसे 2026 में नवमी हमारे हिसाब से 27 मार्च को 10:07 पर ख़त्म हुई और हृषीकेश के हिसाब से लगभग 12:02 पर, इसलिए उनकी रामनवमी (मध्याह्न में नवमी) 27 को और हमारी 26 को।</p>
+
+  <h2>आप क्या मानें?</h2>
+  <p>अपने परिवार और कुल-पुरोहित की परम्परा। जहाँ हमारी तिथि आपके स्थानीय पंचांग से एक दिन अलग हो, वहाँ त्योहार के पेज पर हम कारण लिखते हैं, ताकि आप समझकर निर्णय ले सकें।</p>
+{% else %}
+  <h1>Drik Ganit vs Surya Siddhanta: why panchangs sometimes differ by a day</h1>
+  <p class="lede">Sometimes one panchang has Ram Navami on 26 March and another on 27 March. Neither has a misprint. The difference is between <strong>two ways of calculating</strong>, and the story is one to be proud of.</p>
+
+  <h2>How a tithi is made</h2>
+  <p>A tithi is complete each time the Moon gains 12° on the Sun, so the exact positions of both are needed. The Moon gains about 12-13° a day, <strong>roughly 1° every two hours</strong>. A 1° error in the Moon moves the end of a tithi by about two hours.</p>
+
+  <h2>Surya Siddhanta: a wonder of its age</h2>
+  <ul>
+    <li>Its year is 365.2588 days; the modern sidereal year is 365.2564. The gap is <strong>about three and a half minutes</strong>, measured with shadows, water clocks and the naked eye.</li>
+    <li>Aryabhata (499 CE) said the Earth turns on its axis, when most of the world believed the sky turned.</li>
+    <li>Eclipses were predicted years ahead, and planetary cycles were very close to modern values.</li>
+  </ul>
+  <p>But the Moon's motion is complicated: both the Sun and the Earth pull on it, so it speeds up and slows down in several overlapping cycles. The Surya Siddhanta applies the main correction only; the smaller cycles (today called evection, variation and the annual equation) are missing, and together they can move the Moon by more than 1°. And constants fixed some fifteen centuries ago slowly drift away from the sky.</p>
+
+  <h2>Our ancestors kept correcting it</h2>
+  <p>The tradition itself says <strong>calculation must agree with what is seen</strong> (drik-tulyata). When it did not, they corrected it:</p>
+  <ul>
+    <li><strong>Munjala (932 CE)</strong> added a second correction for the Moon, similar to what is now called evection.</li>
+    <li><strong>Brahmagupta, Bhaskaracharya</strong> and others gave <strong>bija samskara</strong>: corrections to the old constants.</li>
+    <li><strong>Parameshvara (Kerala, 1431 CE)</strong> watched eclipses for decades, found the old values drifting, and wrote a new system called <strong>Drigganita</strong>, "calculation that matches what is seen". That is where the word drik comes from.</li>
+    <li><strong>Nilakantha Somayaji</strong> (Tantrasangraha, c. 1500) and <strong>Ganesha Daivajna</strong> (Grahalaghava, 1520) updated the constants again.</li>
+    <li>In the 19th and 20th centuries scholars such as <strong>Ketkar</strong>, and after independence the <strong>Calendar Reform Committee (1952, chaired by Meghnad Saha)</strong>, recommended drik calculation; the Government of India's Rashtriya Panchang is made this way.</li>
+  </ul>
+  <p>So a panchang that calculates from modern data today is not abandoning the ancestors. It is doing what Parameshvara and Bhaskaracharya did, with better instruments.</p>
+
+  <h2>The two methods today</h2>
+  <div class="tbl-wrap card" style="padding:0"><table class="tbl tbl-stack">
+    <thead><tr><th></th><th>Surya Siddhanta / siddhantic panchangs</th><th>Drik ganit panchangs</th></tr></thead>
+    <tbody>
+      <tr><td>Planet positions</td><td>Constants and formulas of the old text</td><td>Modern astronomical data (such as NASA JPL), checked against the sky</td></tr>
+      <tr><td>Tithi times</td><td>30 minutes to 2-2½ hours off the sky</td><td>Within seconds to a minute</td></tr>
+      <tr><td>Eclipses</td><td>Times can be well off</td><td>Exact; you can watch them</td></tr>
+      <tr><td>Examples</td><td>Many traditional panchangs; from our comparison, the BHU and Hrishikesh tithi times look like this</td><td>The Government of India's Rashtriya Panchang, Drik Panchang, Varanasi Panchang</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>We checked ourselves</h2>
+  <p>We compared our festival dates with three Kashi panchangs (December 2026):</p>
+  <ul>
+    <li><strong>BHU Vedic Panchang (Samvat 2080, 2023-24):</strong> about 86 of 97 dates the same day (≈ 89%).</li>
+    <li><strong>Thakur Prasad (2027):</strong> 74 of 81 major festivals (≈ 91%).</li>
+    <li><strong>Hrishikesh Panchang (2026-27):</strong> about 102 of 110 (≈ 93%).</li>
+  </ul>
+  <p>Where two or all three Kashi panchangs agreed and we differed, we corrected our rule (Akshaya Tritiya, Narak Chaturdashi, Sankashti, Chhath, Holashtak). Almost every remaining difference comes from <strong>tithi times</strong>: in 2026 Navami ended at 10:07 on 27 March by our calculation and at about 12:02 by Hrishikesh, so their Ram Navami (Navami at midday) is the 27th and ours the 26th.</p>
+
+  <h2>Which should you follow?</h2>
+  <p>Your family's and your purohit's tradition. Where our date differs by a day from your local panchang, the festival page says why, so you can decide knowing the reason.</p>
+{% endif %}
+  <p class="muted"><a href="{% url 'festival_calendar' %}">{% if hindi %}त्योहार कैलेंडर ›{% else %}Festival calendar ›{% endif %}</a> · <a href="{% url 'how_it_works' %}">{% if hindi %}हमारी गणना कैसे होती है ›{% else %}How our calculation works ›{% endif %}</a></p>
+</div>
+{% endblock %}

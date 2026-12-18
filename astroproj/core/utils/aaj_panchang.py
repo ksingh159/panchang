@@ -364,8 +364,8 @@ def _city_key(key, d):
 
 def build_city(key, d=None, now=None):
     """Compute and store one city page's own data (the shared festival, Bhadra and Shani lists come from build())."""
-    d = d or today_ist()
     place = cities.get(key)
+    d = d or cities.local_today(place)
     snap = {"date": d, "computed_at": (now or timezone.now()).astimezone(IST), "city": city_day(place, d),
             "diet": _diet(d, place)}
     cache.set(_city_key(key, d), snap, CACHE_SECONDS)
@@ -373,7 +373,7 @@ def build_city(key, d=None, now=None):
 
 
 def city_snapshot(key):
-    d = today_ist()
+    d = cities.local_today(cities.get(key))
     snap = cache.get(_city_key(key, d))
     if snap is None:
         snap = build_city(key, d)
@@ -387,11 +387,11 @@ def build_all(d=None, now=None):
     snap = build(d, now)
     for c in cities.PANCHANG_PAGES:
         try:
-            build_city(c["key"], d, now)
+            build_city(c["key"], d if c["tz"] == "Asia/Kolkata" else None, now)
         except Exception:                      # one city failing must not stop the rest; its page builds on demand
             logger.exception("Aaj Ka Panchang: %s failed", c["key"])
     for c in cities.CITIES:
-        day_periods.cached(c, d)
+        day_periods.cached(c, d if c["tz"] == "Asia/Kolkata" else cities.local_today(c))
     from . import rashifal
     rashifal.build(d, now)
     return snap

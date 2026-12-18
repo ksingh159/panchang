@@ -79,6 +79,16 @@ urlpatterns = [
     path('festivals/', views.festival_calendar, name='festival_calendar'),
     path('festivals/<int:year>/', views.festival_calendar, name='festival_year'),
     path('festivals/<int:year>/<slug:slug>/', views.festival_detail, name='festival_detail'),
+    path('festivals/<slug:slug>/', views.festival_next, name='festival_next'),
+    path('festivals/<int:year>/<slug:slug>/remind.ics', views.festival_ics, name='festival_ics'),
+    path('vrat-calendar.ics', views.vrat_calendar_ics, name='vrat_calendar_ics'),
+    path('mera-panchang/', views.mera_panchang, name='mera_panchang'),
+    path('panchang-ganit/', views.panchang_ganit, name='panchang_ganit'),
+    path('kya-aaj-shubh-hai/', views.shubh_check_hub, name='shubh_check_hub'),
+    path('kya-aaj-shubh-hai/<slug:activity>/', views.shubh_check, name='shubh_check'),
+    path('shraddh-tithi/', views.tithi_finder, {'kind': 'shraddh'}, name='shraddh_tithi'),
+    path('tithi-janmdin/', views.tithi_finder, {'kind': 'birthday'}, name='tithi_birthday'),
+    path('api/naam-rashi/', views.naam_rashi, name='naam_rashi'),
     path('panchang/date/<str:ymd>/', views.panchang_on_date, name='panchang_on_date'),
 
     # Panchang finder, muhurat and yoga calendars (shared cache, instant)

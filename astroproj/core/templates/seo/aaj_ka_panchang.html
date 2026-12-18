@@ -58,6 +58,8 @@
   {% include 'partials/location_bar.html' %}
   {% if custom %}<p><a href="{% url 'aaj_ka_panchang' %}">← {{ T.back_two|pick }}</a></p>{% endif %}
 
+  <div class="abhi-wrap">{% include 'partials/abhi_now.html' with place_name=first.name|pick %}</div>
+
   <div class="aaj-top">
   <div class="aaj-main">
   <h2>{{ T.panchang_h|pick }}</h2>
@@ -228,6 +230,7 @@
   <div class="aaj-two">
   <div>
   <h2>{{ T.fest_today|pick }}</h2>
+  {% if city_page.abroad %}<p class="card abroad-note">🌍 {% if hindi %}ऊपर का पंचांग, मुहूर्त और राहुकाल {{ city_name }} के अपने सूर्योदय और घड़ी से हैं। नीचे त्योहारों की तारीखें भारत (काशी) की हैं; समय-अन्तर के कारण {{ city_name }} में कोई व्रत कभी-कभी एक दिन पहले या बाद पड़ सकता है, इसलिए अपने स्थानीय मन्दिर की तिथि भी देख लें।{% else %}The panchang, muhurat and Rahu Kaal above are for {{ city_name }}'s own sunrise and clock. The festival dates below are India's (Kashi); because of the time difference a vrat can sometimes fall a day earlier or later in {{ city_name }}, so check your local temple's date too.{% endif %}</p>{% endif %}
   {% if s.festivals_today %}
   <div class="grid">
     {% for f in s.festivals_today %}<div class="card"><h3><a href="{% url 'festival_detail' f.date.year f.slug %}">{{ f.name|fest }}</a></h3><p class="muted">{{ f.note|fnote }}</p></div>{% endfor %}
@@ -305,7 +308,7 @@
 
   <h2>{{ T.more_h|pick }}</h2>
   <div class="nav-row">{% if city_page %}{% include 'partials/share.html' with text=T.h1|pick|add:' '|add:city_name|add:' · '|add:d_label %}{% else %}{% include 'partials/share.html' with text=T.h1|pick|add:' · '|add:d_label %}{% endif %}</div>
-  {% if city_page %}{% include 'partials/app_promo.html' with push_city=city_page.key push_city_name=city_name %}{% else %}{% include 'partials/app_promo.html' %}{% endif %}
+  {% if city_page.abroad %}{% elif city_page %}{% include 'partials/app_promo.html' with push_city=city_page.key push_city_name=city_name %}{% else %}{% include 'partials/app_promo.html' %}{% endif %}
   <div class="nav-row">
     <a class="btn alt" href="{% url 'rashifal' %}">{% if hindi %}आज का राशिफल{% else %}Aaj Ka Rashifal{% endif %}</a>
     {% for c in cities %}<a class="btn alt" href="{% url 'panchang' %}?city={{ c.query|urlencode }}">{{ T.full_panchang|pick }} · {{ c.name|pick }}</a>{% endfor %}

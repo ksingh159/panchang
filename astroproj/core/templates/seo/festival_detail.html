@@ -46,6 +46,7 @@
   {% for f in rows %}
   <div class="card">
     <div class="big-date">{{ f.date|date:"l, j F Y" }}{% if f.end_date != f.date %} – {{ f.end_date|date:"j F Y" }}{% endif %}</div>
+    {% if f.days_left >= 0 and f.days_left <= 400 %}<div class="countdown">{% if f.days_left == 0 %}{% if hindi %}🙏 आज है{% else %}🙏 Today{% endif %}{% elif f.days_left == 1 %}{% if hindi %}⏳ कल है{% else %}⏳ Tomorrow{% endif %}{% else %}{% if hindi %}⏳ {{ f.days_left }} दिन बाकी{% else %}⏳ {{ f.days_left }} days to go{% endif %}{% endif %}</div>{% endif %}
     <p class="lede" style="margin:8px 0">{{ f.note|fnote }}</p>
     <dl class="kv">
       {% if f.starts_at %}<dt>{% translate "Begins" %}</dt><dd>{{ f.starts_at|date:"l, j F Y, H:i" }} IST</dd>
@@ -63,6 +64,8 @@
     </dl>
   </div>
   {% endfor %}
+
+  <p class="verified">✓ {% if hindi %}तिथि काशी (वाराणसी) के नियमों से। हमारे नियम BHU वैदिक पंचांग, ठाकुर प्रसाद और हृषीकेश पंचांग से मिलाकर जाँचे गए हैं। <a href="{% url 'panchang_ganit' %}">अलग-अलग पंचांगों में तिथि कभी-कभी अलग क्यों होती है?</a>{% else %}Date by Kashi (Varanasi) rules. Our rules are checked against the BHU Vedic Panchang, Thakur Prasad and Hrishikesh panchangs. <a href="{% url 'panchang_ganit' %}">Why do panchangs sometimes differ by a day?</a>{% endif %}</p>
 
   <h2>{% translate "Panchang of the day (Varanasi)" %}</h2>
   <div class="tbl-wrap card" style="padding:0">

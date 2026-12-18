@@ -560,3 +560,107 @@ details.region-season .region-grid { border: 0; border-radius: 0 0 10px 10px; }
 .gyaan-card h3 { margin: 2px 0 8px; }
 .gyaan-kicker { font-size: 12px; font-weight: 600; letter-spacing: .03em; color: #B5651D; text-transform: uppercase; }
 @media (max-width: 700px) { .gyaan { grid-template-columns: 1fr; } }
+
+/* "अभी" card and the day in plain words (partials/abhi_now.html) */
+.abhi-wrap { display:grid; gap:12px; grid-template-columns:1fr; margin:12px 0; }
+@media (min-width: 900px) { .abhi-wrap { grid-template-columns: 3fr 2fr; align-items:start; } }
+.abhi { border-left:5px solid var(--vp-maroon, #7a1f1f); }
+.abhi-head { display:flex; align-items:center; gap:8px; font-size:15px; }
+.abhi-badge { background:var(--vp-maroon, #7a1f1f); color:#fff; border-radius:6px; padding:2px 10px; font-weight:700; letter-spacing:.5px; }
+.abhi-clock { font-weight:700; font-variant-numeric:tabular-nums; font-size:18px; }
+.abhi-sum { margin:10px 0 6px; padding:8px 12px; border-radius:8px; font-weight:700; font-size:16px; }
+.abhi-sum.green { background:#e6f4e8; color:#1d5e33; }
+.abhi-sum.red { background:#fdecea; color:#9b1c1c; }
+.abhi-sum.amber { background:#fff4dc; color:#7a5200; }
+.abhi-sum.plain { background:#f3f1ee; color:#444; }
+.abhi-list { list-style:none; padding:0; margin:0; }
+.abhi-list li { display:flex; gap:10px; padding:8px 0; border-top:1px solid #eee; line-height:1.45; }
+.abhi-list li:first-child { border-top:0; }
+.abhi-ic { flex:0 0 22px; height:22px; border-radius:50%; text-align:center; font-weight:700; font-size:13px; line-height:22px; }
+.abhi-good .abhi-ic { background:#e6f4e8; color:#1d5e33; }
+.abhi-avoid .abhi-ic { background:#fdecea; color:#9b1c1c; }
+.abhi-neutral .abhi-ic { background:#f3f1ee; color:#555; }
+.abhi-name { font-weight:700; }
+.abhi-until { color:#555; font-size:14px; }
+.abhi-why { display:block; color:#555; font-size:14px; }
+.abhi-next { margin-top:8px; font-weight:600; color:var(--vp-maroon, #7a1f1f); }
+.abhi-next:empty, .abhi-limbs:empty { display:none; }
+.abhi-limbs { margin-top:6px; font-size:13px; }
+.verdict h3 { margin-top:0; }
+.verdict-list { list-style:none; padding:0; margin:0; }
+.verdict-list li { padding:7px 0; border-top:1px solid #eee; line-height:1.5; }
+.verdict-list li:first-child { border-top:0; }
+
+/* /mera-panchang/ */
+.mera-tools { margin:10px 0; }
+.mera-cards { display:grid; gap:12px; grid-template-columns:1fr; }
+@media (min-width: 900px) { .mera-cards { grid-template-columns:1fr 1fr; } }
+.mera-cards > [hidden] { display:none !important; }
+.mera-cards .card h3 { margin-top:0; }
+.mera-pick { list-style:none; padding:0; margin:0; }
+.mera-pick li { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:8px 0; border-top:1px solid #eee; }
+.mera-pick label { display:flex; gap:10px; align-items:center; font-size:16px; flex:1; }
+.mera-pick input { width:22px; height:22px; }
+.mera-move button { min-width:40px; min-height:40px; font-size:18px; border:1px solid #ddd; border-radius:8px; background:#fff; margin-left:4px; }
+.mera-rows { list-style:none; padding:0; margin:0; }
+.mera-rows li { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px solid #eee; }
+.mera-rows li:first-child { border-top:0; }
+.chog-rows li.chog-good span:first-child { color:#1d5e33; font-weight:600; }
+.chog-rows li.chog-avoid span:first-child { color:#9b1c1c; }
+.chog-rows li.now { background:#fff4dc; border-radius:6px; padding-left:8px; padding-right:8px; font-weight:700; }
+.chog-rows li.now::after { content:"अभी"; font-size:12px; background:var(--vp-maroon,#7a1f1f); color:#fff; border-radius:4px; padding:1px 6px; align-self:center; }
+html:not([lang="hi"]) .chog-rows li.now::after { content:"Now"; }
+.bal-form { display:flex; flex-wrap:wrap; gap:10px; align-items:end; margin:8px 0; }
+.bal-form label { display:flex; flex-direction:column; font-size:14px; gap:4px; }
+.bal-form input, .bal-form select { min-height:40px; font-size:16px; padding:4px 8px; }
+.bal-line { margin:6px 0; padding:8px 10px; border-radius:8px; font-weight:600; }
+.bal-line.ok { background:#e6f4e8; color:#1d5e33; }
+.bal-line.no { background:#fdecea; color:#9b1c1c; }
+.mera .kv { grid-template-columns:auto 1fr !important; font-size:15px; }
+.mera-cards > .card { margin:0; }
+
+/* Bottom action bar, reminders sheet, word meanings (partials/action_bar.html, static/js/vp-extras.js) */
+body { padding-bottom: 64px; }
+.vp-bar { position:fixed; left:0; right:0; bottom:0; z-index:900; display:flex; justify-content:space-around; gap:4px;
+  background:#fffdf9; border-top:1px solid #e8dcc8; box-shadow:0 -2px 10px rgba(0,0,0,.06); padding:4px 6px calc(4px + env(safe-area-inset-bottom)); }
+.vp-bar-btn { flex:1; max-width:140px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px; justify-content:center;
+  background:none; border:0; color:var(--vp-maroon,#7a1f1f); font-size:12px; font-weight:600; text-decoration:none; cursor:pointer; border-radius:10px; }
+.vp-bar-btn:hover, .vp-bar-btn:focus-visible { background:#f6eee2; }
+.vp-bar-btn span[aria-hidden] { font-size:20px; line-height:20px; }
+.vp-wa { color:#128c4b; }
+.vp-aa { font-size:18px; font-weight:800; line-height:20px; }
+@media (min-width: 900px) {
+  body { padding-bottom: 0; }
+  .vp-bar { left:auto; right:16px; bottom:16px; border:1px solid #e8dcc8; border-radius:14px; width:auto; }
+  .vp-bar-btn { min-width:84px; }
+}
+.vp-sheet { position:fixed; left:8px; right:8px; bottom:70px; z-index:901; background:#fff; border:1px solid #e8dcc8; border-radius:14px;
+  box-shadow:0 8px 30px rgba(0,0,0,.18); padding:8px 12px 12px; max-width:520px; margin:0 auto; }
+@media (min-width: 900px) { .vp-sheet { left:auto; right:16px; bottom:96px; width:420px; } }
+.vp-sheet-head { display:flex; justify-content:space-between; align-items:center; padding:6px 0; }
+.vp-sheet-head button { border:0; background:none; font-size:20px; min-width:40px; min-height:40px; cursor:pointer; }
+.vp-sheet-row { display:flex; gap:12px; align-items:flex-start; padding:10px 6px; border-top:1px solid #f0e8dc; color:inherit; text-decoration:none; line-height:1.4; }
+.vp-sheet-row:hover { background:#faf6ef; }
+.vp-sheet-row small { color:#666; }
+html.vp-big .pg { zoom:1.15; }
+html.vp-bigger .pg { zoom:1.3; }
+.vp-term { border-bottom:1px dotted currentColor; cursor:help; }
+.vp-pop { position:absolute; z-index:950; max-width:300px; background:#2b1d14; color:#fff; padding:10px 12px; border-radius:10px; font-size:14px; line-height:1.5;
+  box-shadow:0 6px 20px rgba(0,0,0,.25); }
+.vp-pop strong { color:#ffd27a; }
+.countdown { display:inline-block; margin-top:6px; background:#fff4dc; color:#7a5200; border-radius:999px; padding:3px 12px; font-weight:700; font-size:14px; }
+.verified { font-size:14px; color:#22663a; background:#eef7f0; border-radius:8px; padding:8px 12px; }
+/* yes/no answer cards (kya-aaj-shubh-hai, tithi finder) */
+.answer-card { border-left:6px solid #999; }
+.answer-card.ok { border-left-color:#1d8a46; }
+.answer-card.no { border-left-color:#b91c1c; }
+.answer-day { font-weight:600; color:#555; }
+.answer-big { font-size:28px; font-weight:800; margin:6px 0; }
+.answer-card.ok .answer-big { color:#1d5e33; }
+.answer-card.no .answer-big { color:#9b1c1c; }
+.answer-mid { font-size:17px; font-weight:600; margin-top:4px; }
+.ok-text { color:#1d5e33; } .no-text { color:#9b1c1c; }
+.tithi-form { display:flex; flex-wrap:wrap; gap:12px; align-items:end; }
+.tithi-form label { display:flex; flex-direction:column; gap:4px; font-weight:600; }
+.tithi-form input { min-height:44px; font-size:16px; padding:4px 8px; }
+.tithi-form .muted { flex-basis:100%; margin:0; }

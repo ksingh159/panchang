@@ -836,13 +836,13 @@ def _subtract(a, b, cuts):
     return [(x, y) for x, y in parts if (y - x) >= timedelta(minutes=20)]
 
 
-def find_muhurats(purpose, start, end, lat, lon, tz_name, natal=None, include_night=False, days=None):
+def find_muhurats(purpose, start, end, lat, lon, tz_name, natal=None, include_night=False, days=None, rule=None):
     """
     Good windows for ``purpose`` between local dates [start, end].
     ``natal`` = (nakshatra index, rashi index) adds Tarabalam/Chandrabalam filtering.
     ``days`` reuses an already built day_segments() list.
     """
-    rule = PURPOSES[purpose]
+    rule = rule or PURPOSES[purpose]          # rule: a purpose not listed on /shubh-muhurat/ (utils/shubh_check.py)
     blocked = blocked_periods(start, end, rule_level(rule), lat, lon, tz_name)
     results = []
     for day in days or day_segments(start, end, lat, lon, tz_name):

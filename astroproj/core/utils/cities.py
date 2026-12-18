@@ -20,6 +20,18 @@ CITIES = [
     {"key": "ahmedabad", "name": ("Ahmedabad", "अहमदाबाद"), "query": "Ahmedabad", "lat": 23.0225, "lon": 72.5714, "tz": "Asia/Kolkata"},
     {"key": "bengaluru", "name": ("Bengaluru", "बेंगलुरु"), "query": "Bengaluru", "lat": 12.9716, "lon": 77.5946, "tz": "Asia/Kolkata"},
     {"key": "pune", "name": ("Pune", "पुणे"), "query": "Pune", "lat": 18.5204, "lon": 73.8567, "tz": "Asia/Kolkata"},
+    # Cities with large Indian families abroad: the panchang is for their own sunrise and clock; festival dates on
+    # these pages stay the Kashi (India) dates, and the page says so.
+    {"key": "new-york", "name": ("New York", "न्यूयॉर्क"), "query": "New York", "lat": 40.7128, "lon": -74.0060,
+     "tz": "America/New_York", "abroad": True},
+    {"key": "london", "name": ("London", "लंदन"), "query": "London", "lat": 51.5074, "lon": -0.1278,
+     "tz": "Europe/London", "abroad": True},
+    {"key": "toronto", "name": ("Toronto", "टोरंटो"), "query": "Toronto", "lat": 43.6532, "lon": -79.3832,
+     "tz": "America/Toronto", "abroad": True},
+    {"key": "dubai", "name": ("Dubai", "दुबई"), "query": "Dubai", "lat": 25.2048, "lon": 55.2708,
+     "tz": "Asia/Dubai", "abroad": True},
+    {"key": "singapore", "name": ("Singapore", "सिंगापुर"), "query": "Singapore", "lat": 1.3521, "lon": 103.8198,
+     "tz": "Asia/Singapore", "abroad": True},
 ]
 BY_KEY = {c["key"]: c for c in CITIES}
 DEFAULT = "varanasi"
@@ -30,3 +42,10 @@ PANCHANG_PAGES = [c for c in CITIES if c["key"] not in ON_PANCHANG_INDEX]
 
 def get(key):
     return BY_KEY.get(key)
+
+
+def local_today(place):
+    """Today's date where the city is (a page for New York must not show India's date in New York's evening)."""
+    import pytz
+    from django.utils import timezone
+    return timezone.now().astimezone(pytz.timezone(place["tz"])).date()

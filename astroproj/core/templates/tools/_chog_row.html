@@ -1,0 +1,1 @@
+{% load vp %}<li class="chog-{{ x.kind }}" data-s="{{ x.start|date:'U' }}" data-e="{{ x.end|date:'U' }}"><span>{% if hindi %}{{ x.name_hi }}{% else %}{{ x.name }}{% endif %}</span> <span class="muted">{{ x.start|time:"H:i" }}–{{ x.end|time:"H:i" }}</span></li>

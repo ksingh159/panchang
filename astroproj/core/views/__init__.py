@@ -6,3 +6,4 @@ from .seo_views import *
 from .grahan_views import *
 from .naam_views import *
 from .gochar_views import *
+from .tools_views import *

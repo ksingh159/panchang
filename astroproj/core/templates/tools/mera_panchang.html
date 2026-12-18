@@ -1,0 +1,131 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}
+  /mera-panchang/: the visitor's own quick-reference page (core/views/tools_views.py). Every card is rendered;
+  static/js/mera.js shows the ones they chose, in their order, and keeps the choice on their phone (localStorage).
+{% endcomment %}
+{% block title %}{% if hindi %}मेरा पंचांग: अपनी पसन्द के कार्ड, एक नज़र में | {{ SITE_NAME }}{% else %}My Panchang: your own one-glance panchang page | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block meta_description %}{% if hindi %}अपना पंचांग खुद बनाएँ: अभी का समय, राहुकाल, तिथि, अगला व्रत, त्योहार, चन्द्र बल और तारा बल, जो चाहें वही और जिस क्रम में चाहें। बिना लॉगिन, आपके फ़ोन पर सहेजा जाता है।{% else %}Build your own panchang page: right now, Rahu Kaal, tithi, next vrat, festivals, Chandra and Tara bal, only what you want and in your order. No login; saved on your phone.{% endif %}{% endblock %}
+
+{% block content %}
+<div class="pg mera">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}मेरा पंचांग{% else %}My Panchang{% endif %}</div>
+  <h1>{% if hindi %}मेरा पंचांग{% else %}My Panchang{% endif %} · {{ d_label }}, {% if hindi %}{{ weekday_hi }}{% else %}{{ d|date:"l" }}{% endif %}</h1>
+  <p class="lede">{% if hindi %}जो आप रोज़ देखते हैं, बस वही। नीचे "✏️ बदलें" दबाकर कार्ड चुनें और ऊपर-नीचे करें; आपकी पसन्द इसी फ़ोन पर सहेजी रहती है।{% else %}Only what you check every day. Tap "✏️ Customise" to pick cards and move them up or down; your choice stays on this phone.{% endif %}</p>
+  {% include 'partials/location_bar.html' %}
+
+  <div class="mera-tools">
+    <button type="button" class="btn alt" data-mera-edit>✏️ {% if hindi %}बदलें{% else %}Customise{% endif %}</button>
+  </div>
+  <div class="card mera-edit" data-mera-panel hidden>
+    <h3>{% if hindi %}कौन से कार्ड दिखें, किस क्रम में{% else %}Which cards, in which order{% endif %}</h3>
+    <ul class="mera-pick" data-mera-list>
+      {% for key, en, hi in cards %}<li data-key="{{ key }}"><label><input type="checkbox" value="{{ key }}"> {% if hindi %}{{ hi }}{% else %}{{ en }}{% endif %}</label>
+        <span class="mera-move"><button type="button" data-up aria-label="{% if hindi %}ऊपर{% else %}Up{% endif %}">↑</button><button type="button" data-down aria-label="{% if hindi %}नीचे{% else %}Down{% endif %}">↓</button></span></li>{% endfor %}
+    </ul>
+    <p><button type="button" class="btn" data-mera-save>✓ {% if hindi %}सहेजें{% else %}Save{% endif %}</button>
+       <button type="button" class="btn alt" data-mera-reset>{% if hindi %}पहले जैसा{% else %}Reset{% endif %}</button></p>
+  </div>
+
+  <div class="mera-cards" data-mera data-default="{{ default_on|join:',' }}">
+    {% include 'partials/abhi_now.html' with place_name=place_name %}
+
+    <div class="card" data-card="basics">
+      <h3>{% if hindi %}तिथि, नक्षत्र, योग, करण{% else %}Tithi, nakshatra, yoga, karana{% endif %}</h3>
+      <dl class="kv">
+        <dt>{{ T.tithi|pick }}</dt><dd>{{ c.paksha_tithi|t }} <span class="muted">{% if hindi %}{{ c.tithi_end|time:"H:i" }} तक{% else %}until {{ c.tithi_end|time:"H:i" }}{% endif %}</span></dd>
+        <dt>{{ T.nakshatra|pick }}</dt><dd>{{ c.nakshatra|t }} <span class="muted">{% if hindi %}{{ c.nakshatra_end|time:"H:i" }} तक{% else %}until {{ c.nakshatra_end|time:"H:i" }}{% endif %}</span></dd>
+        <dt>{{ T.yoga|pick }}</dt><dd>{{ c.yoga|t }} <span class="muted">{% if hindi %}{{ c.yoga_end|time:"H:i" }} तक{% else %}until {{ c.yoga_end|time:"H:i" }}{% endif %}</span></dd>
+        <dt>{{ T.karana|pick }}</dt><dd>{{ c.karana|t }} <span class="muted">{% if hindi %}{{ c.karana_end|time:"H:i" }} तक{% else %}until {{ c.karana_end|time:"H:i" }}{% endif %}</span></dd>
+        <dt>{{ T.moon_sign|pick }}</dt><dd>{{ c.moon_sign|t }}</dd>
+        <dt>{{ T.month|pick }}</dt><dd>{{ c.purnimanta_month|t }} / {{ c.amanta_month|t }}</dd>
+      </dl>
+      <p class="muted"><a href="{% url 'aaj_ka_panchang' %}">{% if hindi %}पूरा पंचांग ›{% else %}Full panchang ›{% endif %}</a></p>
+    </div>
+
+    <div class="card" data-card="kaal">
+      <h3>{% if hindi %}टालने का समय{% else %}Times to avoid{% endif %}</h3>
+      <dl class="kv">
+        <dt>{{ T.rahu|pick }}</dt><dd><strong>{{ c.rahu_kaal.0|time:"H:i" }} – {{ c.rahu_kaal.1|time:"H:i" }}</strong></dd>
+        <dt>{{ T.gulika|pick }}</dt><dd>{{ c.gulika_kaal.0|time:"H:i" }} – {{ c.gulika_kaal.1|time:"H:i" }}</dd>
+        {% if c.yamaganda.0 %}<dt>{{ T.yamaganda|pick }}</dt><dd>{{ c.yamaganda.0|time:"H:i" }} – {{ c.yamaganda.1|time:"H:i" }}</dd>{% endif %}
+      </dl>
+    </div>
+
+    <div class="card" data-card="muhurat">
+      <h3>{% if hindi %}आज के मुहूर्त{% else %}Today's muhurat{% endif %}</h3>
+      <dl class="kv">{% for name, a, b in c.muhurats %}<dt>{{ name|pick }}</dt><dd>{{ a|time:"H:i" }} – {{ b|time:"H:i" }}</dd>{% endfor %}</dl>
+      {% if c.vaar == "Budhwar" %}<p class="muted">{{ T.abhijit_wed|pick }}</p>{% endif %}
+    </div>
+
+    <div class="card" data-card="vrat">
+      <h3>{% if hindi %}अगले व्रत{% else %}Next vrat dates{% endif %}</h3>
+      <ul class="mera-rows">{% for v in vrats %}
+        <li><span><a href="{% url 'festival_detail' v.year v.slug %}">{{ v.kind|pick }}</a>{% if v.kind.0 != v.name.0 %} <span class="muted">({{ v.name|pick }})</span>{% endif %}</span>
+          <span>{% if hindi %}{{ v.date|date:"j" }} {{ v.date|date:"F"|t }}{% else %}{{ v.date|date:"j M" }}{% endif %}{% if v.days == 0 %} · <strong>{% if hindi %}आज{% else %}today{% endif %}</strong>{% elif v.days == 1 %} · <strong>{% if hindi %}कल{% else %}tomorrow{% endif %}</strong>{% else %} · <span class="muted">{% if hindi %}{{ v.days }} दिन बाद{% else %}in {{ v.days }} days{% endif %}</span>{% endif %}</span></li>{% endfor %}
+      </ul>
+      <p class="muted"><a href="{% url 'vrat_calendar_ics' %}{% if hindi %}?lang=hi{% endif %}">📅 {% if hindi %}सारे व्रत अपने फ़ोन के कैलेंडर में जोड़ें{% else %}Add every vrat to your phone's calendar{% endif %}</a></p>
+    </div>
+
+    <div class="card" data-card="festivals">
+      <h3>{% if hindi %}अगले 30 दिनों के त्योहार{% else %}Festivals in the next 30 days{% endif %}</h3>
+      {% if festivals %}<ul class="mera-rows">{% for f in festivals %}
+        <li><a href="{% url 'festival_detail' f.date.year f.slug %}">{% if hindi %}{{ f.name_hi }}{% else %}{{ f.name }}{% endif %}</a> <span>{% if hindi %}{{ f.date|date:"j" }} {{ f.date|date:"F"|t }}{% else %}{{ f.date|date:"j M" }}{% endif %}</span></li>{% endfor %}
+      </ul>{% else %}<p class="muted">{% if hindi %}अगले 30 दिनों में कोई बड़ा त्योहार नहीं।{% else %}No major festival in the next 30 days.{% endif %}</p>{% endif %}
+    </div>
+
+    <div class="card" data-card="bal" data-bal>
+      <h3>{% if hindi %}मेरा चन्द्र बल और तारा बल{% else %}My Chandra bal and Tara bal{% endif %}</h3>
+      <p class="muted">{% if hindi %}अपनी राशि और नक्षत्र चुनें, या अपना नाम लिखें (नाम के पहले अक्षर से)। जन्म-समय नहीं चाहिए।{% else %}Pick your Moon sign and nakshatra, or type your name (its first syllable gives them). No birth time needed.{% endif %}</p>
+      <div class="bal-form">
+        <label>{% if hindi %}नाम{% else %}Name{% endif %} <input type="text" data-bal-name maxlength="40" placeholder="{% if hindi %}जैसे: राहुल{% else %}e.g. Rahul{% endif %}"></label>
+        <button type="button" class="btn alt" data-bal-fromname>{% if hindi %}नाम से जानें{% else %}From name{% endif %}</button>
+        <label>{% if hindi %}राशि{% else %}Moon sign{% endif %} <select data-bal-rashi><option value="">—</option>{% for en, hi in bal_names.rashi %}<option value="{{ forloop.counter0 }}">{% if hindi %}{{ hi }}{% else %}{{ en }}{% endif %}</option>{% endfor %}</select></label>
+        <label>{% if hindi %}नक्षत्र{% else %}Nakshatra{% endif %} <select data-bal-nak><option value="">—</option>{% for en, hi in bal_names.nak %}<option value="{{ forloop.counter0 }}">{% if hindi %}{{ hi }}{% else %}{{ en }}{% endif %}</option>{% endfor %}</select></label>
+      </div>
+      <div class="bal-out" data-bal-out></div>
+      <p class="muted">{% if hindi %}पूरी कुण्डली से सटीक बल के लिए <a href="{% url 'panchang' %}">पंचांग पेज</a> पर अपनी प्रोफ़ाइल जोड़ें।{% else %}For the exact bal from your full birth chart, add your profile on the <a href="{% url 'panchang' %}">panchang page</a>.{% endif %}</p>
+    </div>
+    {{ moon|json_script:"bal-moon" }}{{ bal_names|json_script:"bal-names" }}
+
+    <div class="card" data-card="sun">
+      <h3>{% if hindi %}सूर्य और चन्द्र{% else %}Sun and Moon{% endif %}</h3>
+      <dl class="kv">
+        <dt>{{ T.sunrise|pick }}</dt><dd>{{ c.sunrise|time:"H:i" }}</dd><dt>{{ T.sunset|pick }}</dt><dd>{{ c.sunset|time:"H:i" }}</dd>
+        <dt>{{ T.moonrise|pick }}</dt><dd>{{ c.moonrise }}</dd><dt>{{ T.moonset|pick }}</dt><dd>{{ c.moonset }}</dd>
+      </dl>
+    </div>
+
+    <div class="card" data-card="shool">
+      <h3>{{ T.shool_h|pick }}</h3>
+      <p><strong>{{ T.shool_dir|pick }}</strong> {{ c.disha_shool.directions|t }}</p>
+      {% if c.disha_shool.remedy.0 %}<p><strong>{{ T.shool_remedy|pick }}:</strong> {{ c.disha_shool.remedy|pick }}</p>{% endif %}
+    </div>
+
+    <div class="card" data-card="chog">
+      <h3>{% if hindi %}आज का चौघड़िया{% else %}Today's choghadiya{% endif %}</h3>
+      <ul class="mera-rows chog-rows">{% for x in periods.choghadiya.day %}{% include 'tools/_chog_row.html' %}{% endfor %}{% for x in periods.choghadiya.night %}{% include 'tools/_chog_row.html' %}{% endfor %}</ul>
+    </div>
+
+    {% if c.sunrise_ts %}
+    <div class="card ishtkaal" data-card="ishtkaal" id="ishtkaal" data-sunrise="{{ c.sunrise_ts }}" data-next="{{ c.next_sunrise_ts }}">
+      <div class="ishtkaal-era">{% if hindi %}विक्रम संवत् {{ c.era.vikram }} · शक {{ c.era.shaka }} · कलि {{ c.era.kali }}{% else %}Vikram Samvat {{ c.era.vikram }} · Shaka {{ c.era.shaka }} · Kali {{ c.era.kali }}{% endif %}</div>
+      <div class="ishtkaal-label">{{ T.ishtkaal|pick }}</div>
+      <div class="ishtkaal-clock"><span data-u="g">–</span> <small>{{ T.ghati|pick }}</small> <span data-u="p">–</span> <small>{{ T.pal|pick }}</small> <span data-u="v">–</span> <small>{{ T.vipal|pick }}</small></div>
+      <div class="muted ishtkaal-note">{{ T.ishtkaal_note|pick }}</div>
+    </div>
+    {% endif %}
+
+    {% with g=c.gyaan %}{% if g %}
+    <div class="card" data-card="gyaan">
+      <h3>{{ T.gyaan_h|pick }}</h3>
+      <dl class="kv">
+        {% if g.tithi %}<dt>{{ T.tithi_deity|pick }}</dt><dd>{{ g.tithi.deity|pick }}</dd><dt>{{ T.tithi_group|pick }}</dt><dd>{{ g.tithi.group|pick }}</dd>{% endif %}
+        {% if g.nakshatra %}<dt>{{ T.nak_deity|pick }}</dt><dd>{{ g.nakshatra.deity|pick }}</dd><dt>{{ T.nak_letters|pick }}</dt><dd>{{ g.nakshatra.letters|pick }}</dd>{% endif %}
+      </dl>
+    </div>
+    {% endif %}{% endwith %}
+  </div>
+</div>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/mera.js' %}" defer></script>
+{% endblock %}
