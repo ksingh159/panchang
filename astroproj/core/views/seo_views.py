@@ -365,6 +365,15 @@ def aaj_ka_panchang_city(request, city):
                        diet=cs["diet"]["hi" if hindi else "en"], good_groups=ap._good_groups([cs["city"]]))
 
 
+def _city_calendar_pdf(place, hindi):
+    """The city's ready-made calendar PDF links for its panchang page (None for a typed-in place)."""
+    if not place:
+        return None
+    from ..utils import calendar_files as cf
+    year = cf.ready_year()
+    return {"year": year, "links": cf.city_links(year, place["key"], hindi)}
+
+
 def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=None, diet=None, good_groups=None):
     from django.utils.http import http_date
     from ..utils import abhi
@@ -385,6 +394,7 @@ def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=
         "good_groups": good_groups, "muhurat_rows": ap.muhurat_rows(cities),
         "first": cities[0], "diet": diet,
         "T": ap.TEXT, "tomorrow": snap["date"] + timedelta(days=1), "year": snap["date"].year,
+        "cal_pdf": _city_calendar_pdf(city_page if city_page else (None if custom else cl.BY_KEY[cl.DEFAULT]), hindi),
         "city": box, "timezone": one["tz"] if one else "Asia/Kolkata",
         "city_links": cl.PANCHANG_PAGES, "here": city_page["key"] if city_page else "",
         "periods_city": city_page["key"] if city_page else cl.DEFAULT,
@@ -548,6 +558,73 @@ def _calendar_titles(year, m, hindi):
     return label, (f"हिन्दू कैलेंडर {label}" if hindi else f"Hindu Calendar {label}")
 
 
+def _pdf_form(request, hindi):
+    """The calendar download form: the city list and what to preselect (the visitor's city when it is one of ours)."""
+    from ..utils import calendar_files as cf
+    from ..utils import cities
+    from ..utils import user_city
+    saved = user_city.saved(request)
+    key = cities.DEFAULT
+    if saved:
+        for c in cities.CITIES:
+            if abs(c["lat"] - float(saved[0])) < 0.05 and abs(c["lon"] - float(saved[1])) < 0.05:
+                key = c["key"]
+    choices = cf.site_choices(hindi)
+    return {"india": [c for c in choices if not c[2]], "abroad": [c for c in choices if c[2]], "selected": key,
+            "system": cf.default_system(key), "amanta_cities": " ".join(sorted(cf.AMANTA_CITIES)),
+            "lang": "hi" if hindi else "en",
+            "marks": [(k, v[1] if hindi else v[0]) for k, v in _mark_choices().items()]}
+
+
+def _mark_choices():
+    from ..pdf.calendar_pdf import MARKS
+    return MARKS
+
+
+CALENDAR_PDF_FAQ = [
+    (("Is the Hindu calendar 2027 PDF free?", "क्या हिन्दू कैलेंडर 2027 PDF मुफ़्त है?"),
+     ("Yes. Every city's file is free to download, print and share; there is no sign-up.",
+      "हाँ। हर शहर की फ़ाइल मुफ़्त है: डाउनलोड करें, प्रिंट करें, आगे भेजें। कोई रजिस्ट्रेशन नहीं।")),
+    (("Purnimanta or Amanta: which should I pick?", "पूर्णिमान्त या अमान्त: कौन-सा चुनें?"),
+     ("Purnimanta months end on Purnima and are used in North India (UP, Bihar, MP, Rajasthan, Delhi, Punjab). "
+      "Amanta months end on Amavasya and are used in Maharashtra, Gujarat, Karnataka, Andhra and Telangana. "
+      "Festival dates are the same in both; only the month names in the Krishna paksha differ.",
+      "पूर्णिमान्त मास पूर्णिमा पर पूरे होते हैं और उत्तर भारत (उत्तर प्रदेश, बिहार, मध्य प्रदेश, राजस्थान, दिल्ली, पंजाब) में "
+      "चलते हैं। अमान्त मास अमावस्या पर पूरे होते हैं और महाराष्ट्र, गुजरात, कर्नाटक, आंध्र, तेलंगाना में चलते हैं। "
+      "त्योहारों की तारीखें दोनों में एक ही हैं; केवल कृष्ण पक्ष के मास का नाम बदलता है।")),
+    (("Can I write notes in the PDF?", "क्या PDF में नोट्स लिख सकते हैं?"),
+     ("Yes. Every date has ruled lines you can tap and type into, and each month has a notes page. Save the file "
+      "and the notes stay in your copy. Adobe Acrobat Reader and Xodo work best on phones.",
+      "हाँ। हर तारीख में लाइनें हैं जिन पर टैप करके लिख सकते हैं, और हर महीने के बाद नोट्स का पृष्ठ है। फ़ाइल सेव करें, "
+      "नोट्स आपकी ही फ़ाइल में रहेंगे। फ़ोन पर Adobe Acrobat Reader या Xodo सबसे अच्छे चलते हैं।")),
+    (("My town is not in the list. What do I do?", "मेरा शहर सूची में नहीं है, क्या करूँ?"),
+     ("Pick 'Another town' in the form, type its name and download: the calendar is made for your town's own sunrise "
+      "and sunset.", "फ़ॉर्म में 'कोई और शहर' चुनें, नाम लिखें और डाउनलोड करें: कैलेंडर आपके शहर के अपने सूर्योदय-सूर्यास्त से बनेगा।")),
+    (("Why are festival dates by Kashi rules?", "त्योहार काशी के नियमों से क्यों?"),
+     ("Varanasi Panchang decides vrat and festival dates by the rules followed in Kashi; sunrise, sunset, moonrise, "
+      "tithi and nakshatra are worked out for your own city.",
+      "Varanasi Panchang व्रत-त्योहार की तारीखें काशी में माने जाने वाले नियमों से तय करता है; सूर्योदय, सूर्यास्त, चन्द्रोदय, "
+      "तिथि और नक्षत्र आपके अपने शहर के हिसाब से निकाले जाते हैं।")),
+]
+
+
+def hindu_calendar_pdf_page(request):
+    """/hindu-calendar-pdf/: every city's ready-made calendar PDF, and the form for any other town."""
+    from ..utils import calendar_files as cf
+    from ..utils import cities as cl
+    hindi = _hindi(request)
+    i = 1 if hindi else 0
+    year = cf.ready_year(cl.local_today(cl.get(cl.DEFAULT)))
+    rows = [{"key": c["key"], "name": c["name"][i], "abroad": bool(c.get("abroad")),
+             "links": cf.city_links(year, c["key"], hindi)} for c in cl.CITIES]
+    return render(request, "seo/hindu_calendar_pdf.html", {
+        "hindi": hindi, "year": year, "pdf_year": year,
+        "india": [r for r in rows if not r["abroad"]], "abroad": [r for r in rows if r["abroad"]],
+        "pdf_form": _pdf_form(request, hindi), "year_pdf_url": reverse("hindu_calendar_year_pdf", args=[year]),
+        "faq": [(q[i], a[i]) for q, a in CALENDAR_PDF_FAQ], "lang": "hi" if hindi else "en",
+    })
+
+
 def hindu_calendar(request, year=None, month=None):
     """/hindu-calendar/ (this month) and /hindu-calendar/<year>/<month>/: tithi, nakshatra, festivals for each day."""
     from ..templatetags.vp import t
@@ -574,30 +651,87 @@ def hindu_calendar(request, year=None, month=None):
         "prev_url": link(py, pm), "next_url": link(ny, nm),
         "prev_label": _calendar_titles(py, pm, hindi)[0], "next_label": _calendar_titles(ny, nm, hindi)[0],
         "pdf_url": reverse("hindu_calendar_pdf", args=[y, hc.MONTH_SLUGS[m - 1]]),
+        "year_pdf_url": reverse("hindu_calendar_year_pdf", args=[y]),
+        "pdf_form": _pdf_form(request, hindi),
         "month_url": reverse("hindu_calendar_month", args=[y, hc.MONTH_SLUGS[m - 1]]),
         "year_months": [(hc.MONTHS_HI[k] if hindi else calendar.month_abbr[k + 1], reverse("hindu_calendar_month", args=[y, s]), k + 1 == m)
                         for k, s in enumerate(hc.MONTH_SLUGS)],
     })
 
 
-def hindu_calendar_pdf(request, year, month):
-    """The month as a one-page A4 PDF to print (free). Cached per month and language."""
-    from django.core.cache import cache
-    from ..pdf import calendar_pdf
-    y, m = _calendar_month(year, month)
-    hindi = _hindi(request)
-    key = f"hindu-calendar-pdf:v{calendar_pdf.VERSION}:{y}-{m:02d}:{'hi' if hindi else 'en'}"
-    data = cache.get(key)
-    if data is None:
-        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
-        data = calendar_pdf.render(y, m, hindi, site)
-        cache.set(key, data, 30 * 24 * 3600)
-    from ..utils import hindu_calendar as hc
-    name = f"hindu-calendar-{hc.MONTH_SLUGS[m - 1]}-{y}{'-hindi' if hindi else ''}.pdf"
+def _calendar_pdf_response(data, name):
     response = HttpResponse(data, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{name}"'
     response["X-Robots-Tag"] = "noindex"
     return response
+
+
+def _calendar_marks(request):
+    """The tithis the visitor asked to highlight (?mark=ekadashi&mark=sankashti, at most three)."""
+    from ..pdf.calendar_pdf import clean_marks
+    values = []
+    for v in request.GET.getlist("mark"):
+        values += v.split(",")
+    return clean_marks(values)
+
+
+def _calendar_pdf_args(request):
+    """(place, site city?, hindi, system) for a calendar PDF; 404 for a town we cannot find."""
+    from ..utils import calendar_files as cf
+    place, site_city = cf.place_from(request)
+    if place is None:
+        raise Http404("Town not found")
+    lang = request.GET.get("lang")
+    hindi = lang == "hi" if lang in ("hi", "en") else _hindi(request)
+    return place, site_city, hindi, cf.system_from(request, place.get("key", ""))
+
+
+def _pdf_cache_key(kind, y, place, hindi, system, marks=()):
+    from ..pdf import calendar_pdf
+    return (f"hindu-calendar-{kind}:v{calendar_pdf.VERSION}:{fc.ENGINE_VERSION}:{y}:{place['lat']:.3f},{place['lon']:.3f}:"
+            f"{place['tz']}:{'hi' if hindi else 'en'}:{system}:{','.join(marks)}")
+
+
+def hindu_calendar_pdf(request, year, month):
+    """One month for one city: grid page and details page (made here, small and quick). Cached."""
+    from django.core.cache import cache
+    from ..pdf import calendar_pdf
+    from ..utils import calendar_files as cf
+    from ..utils import hindu_calendar as hc
+    y, m = _calendar_month(year, month)
+    place, _, hindi, system = _calendar_pdf_args(request)
+    marks = _calendar_marks(request)
+    key = _pdf_cache_key(f"m{m:02d}", y, place, hindi, system, marks)
+    data = cache.get(key)
+    if data is None:
+        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
+        data = calendar_pdf.render(y, m, hindi, site, place, system, marks)
+        cache.set(key, data, 30 * 24 * 3600)
+    return _calendar_pdf_response(data, cf.filename(y, place, hindi, system, hc.MONTH_SLUGS[m - 1], marks))
+
+
+def hindu_calendar_year_pdf(request, year):
+    """The whole year for one city. Site cities: a redirect to the ready-made file on Google Drive (when uploaded);
+    any other town: made here once, then cached."""
+    from django.core.cache import cache
+    from django.shortcuts import redirect
+    from ..pdf import calendar_pdf
+    from ..utils import calendar_files as cf
+    if not 2000 <= year <= 2100:
+        raise Http404("Year out of range")
+    place, site_city, hindi, system = _calendar_pdf_args(request)
+    marks = _calendar_marks(request)
+    if site_city and not marks:                 # highlighted tithis are personal: those files are made here
+        url = cf.drive_url(year, place["key"], hindi, system)
+        if url:
+            return redirect(url)
+    key = _pdf_cache_key("year", year, place, hindi, system, marks)
+    data = cache.get(key)
+    if data is None:
+        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
+        data = calendar_pdf.render_year(year, hindi, site, place, system, marks)
+        cache.set(key, data, 60 * 24 * 3600)
+    return _calendar_pdf_response(data, cf.filename(year, place, hindi, system, marks=marks))
 
 
 # ---------------------------------------------------------------------------

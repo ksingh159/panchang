@@ -1102,7 +1102,8 @@ class HindiSiteTests(TestCase):
         for url in ("/hi/", "/hi/panchang/", "/hi/aahaar/", "/hi/festivals/2026/", "/hi/terms/", "/hi/how-it-works/"):
             res = self.client.get(url)
             self.assertEqual(res.status_code, 200, url)
-            self.assertContains(res, "वाराणसी पंचांग")
+            self.assertContains(res, '<html lang="hi">')
+            self.assertContains(res, "Varanasi Panchang")         # the brand stays in English (owner's rule)
         self.assertContains(self.client.get("/hi/aahaar/"), "हेमन्त")
 
     def test_aahaar_guidance_in_hindi(self):
@@ -2201,6 +2202,105 @@ class HinduCalendarTests(TestCase):
         pdf = self.client.get("/hi/hindu-calendar/2026/november/pdf/")
         self.assertEqual(pdf["Content-Type"], "application/pdf")
         self.assertTrue(pdf.content.startswith(b"%PDF"))
+
+    def test_pdf_has_notes_fields(self):
+        """Every date, every month and the dates-to-remember page can be typed in (fillable PDF)."""
+        import io
+        import re
+        from pypdf import PdfReader
+        month = PdfReader(io.BytesIO(self.client.get("/hindu-calendar/2027/march/pdf/").content))
+        self.assertEqual(len(month.pages), 2)                           # grid, then the details page
+        fields = month.get_fields()
+        self.assertEqual(len([f for f in fields if re.fullmatch(r"2027-03-\d\d", f)]), 31)
+        self.assertIn("2027-03-22", fields)
+        self.assertIn("2027-03-notes", fields)
+        from unittest import mock
+        from core.utils import calendar_files as cf
+        with mock.patch.object(cf, "_drive", return_value={}):       # made here, not the Drive redirect
+            year = self.client.get("/hi/hindu-calendar/2027/pdf/")
+        self.assertEqual(year["Content-Type"], "application/pdf")
+        r = PdfReader(io.BytesIO(year.content))
+        self.assertEqual(len(r.pages), 26)                              # cover, 12 x (grid + details), dates
+        names = r.get_fields()
+        self.assertEqual(len([f for f in names if re.fullmatch(r"2027-\d\d-\d\d", f)]), 365)
+        self.assertEqual(len([f for f in names if f.endswith("-dates")]), 12)
+        self.assertTrue(all(f"2027-{m:02d}-notes" in names for m in range(1, 13)))
+        self.assertEqual(self.client.get("/hindu-calendar/1990/pdf/").status_code, 404)
+        page = self.client.get("/hi/hindu-calendar/2027/march/")
+        self.assertContains(page, 'action="/hi/hindu-calendar/2027/pdf/"')
+        self.assertContains(page, 'value="mumbai"')
+
+    def test_pdf_is_for_the_chosen_city(self):
+        """Sunrise, sunset and the file name follow ?city=; an unknown town is a 404, not Varanasi's calendar."""
+        from pypdf import PdfReader
+        import io
+        r = self.client.get("/hindu-calendar/2027/january/pdf/?city=mumbai&lang=en&months=amanta")
+        self.assertIn("hindu-calendar-2027-january-mumbai-amanta.pdf", r["Content-Disposition"])
+        text = PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+        self.assertIn("Mumbai", text)
+        self.assertIn("07:1", text)                                     # Mumbai sunrise in January is after 7:10
+        self.assertEqual(self.client.get("/hindu-calendar/2027/pdf/?city=other&town=Zzqxville").status_code, 404)
+
+    def test_ready_made_files_redirect_to_drive(self):
+        from unittest import mock
+        from core.utils import calendar_files as cf
+        with mock.patch.object(cf, "_drive", return_value={"2027": {"pune:hi:amanta": "FILE123"}}):
+            r = self.client.get("/hindu-calendar/2027/pdf/?city=pune&lang=hi&months=amanta")
+        self.assertEqual(r.status_code, 302)
+        self.assertEqual(r["Location"], "https://drive.usercontent.google.com/download?id=FILE123&export=download")
+
+    def test_marked_tithis_are_made_here_not_drive(self):
+        """Up to three tithis are highlighted; such a file is personal, so it never redirects to Drive."""
+        from unittest import mock
+        from core.utils import calendar_files as cf
+        with mock.patch.object(cf, "_drive", return_value={"2027": {"pune:en:amanta": "FILE123"}}):
+            r = self.client.get("/hindu-calendar/2027/august/pdf/?city=pune&lang=en&months=amanta"
+                                "&mark=ekadashi&mark=sankashti&mark=purnima&mark=amavasya")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn("ekadashi-sankashti-purnima.pdf", r["Content-Disposition"])     # the fourth is dropped
+        import io
+        from pypdf import PdfReader
+        text = PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+        self.assertIn("your tithis", text)
+        self.assertIn("Nakshatra (N)", text)
+
+    def test_calendar_pdf_page_and_city_cards(self):
+        """/hindu-calendar-pdf/ lists every site city's files (site links, no Drive ids); city pages link theirs."""
+        from core.utils import cities
+        r = self.client.get("/hi/hindu-calendar-pdf/")
+        self.assertContains(r, "हिन्दू कैलेंडर")
+        self.assertContains(r, "PDF Download")
+        self.assertNotContains(r, "drive.google")
+        self.assertNotContains(r, "usercontent")
+        for c in cities.CITIES:
+            self.assertContains(r, f"?city={c['key']}&amp;lang=hi")
+        self.assertContains(r, '"@type":"FAQPage"')
+        page = self.client.get("/aaj-ka-panchang/mumbai/")
+        self.assertContains(page, "Mumbai Hindu Calendar")
+        self.assertContains(page, "?city=mumbai&amp;lang=en&amp;months=amanta")
+
+    def test_every_site_city_has_ready_files(self):
+        from core.utils import calendar_files as cf
+        from core.utils import cities
+        for c in cities.CITIES:
+            for hindi in (True, False):
+                for system in cf.SYSTEMS:
+                    self.assertTrue(cf.drive_url(2027, c["key"], hindi, system), (c["key"], hindi, system))
+
+    def test_calendar_extras(self):
+        """Regional festivals, melas, holidays and national days for the calendar; no Halloween."""
+        from datetime import date
+        from core.utils import calendar_extras as ce
+        rows = {(r["date"], r["name"][0]) for r in ce.regional(2027)}
+        self.assertIn((date(2027, 1, 15), "Thai Pongal"), rows)
+        self.assertIn((date(2027, 4, 14), "Baisakhi"), rows)
+        self.assertIn((date(2027, 10, 28), "Kali Puja"), rows)          # nishita Amavasya, the night before Diwali
+        self.assertIn((date(2027, 9, 29), "Mahalaya / Bathukamma begins"), rows)
+        self.assertIn((date(2027, 8, 2), "Nashik-Trimbakeshwar Kumbh: First Amrit Snan (Amavasya)"), rows)
+        self.assertEqual(len(ce.holidays(2027)), 17)
+        names = [r["name"][0] for r in ce.days(2027)]
+        self.assertIn("International Yoga Day", names)
+        self.assertNotIn("Halloween", " ".join(names))
 
 
 class SearchConsoleFixTests(TestCase):
@@ -3700,7 +3800,7 @@ class ReportRepetitionTests(TestCase):
         # Jagannatha Hora option name quoted so a reader can find it there
         allowed = {"Buyer", "buyer", "example", "com", "ORD", "UTC", "Asia", "Kolkata", "t25", "Traditional",
                    "Parasara", "Lagna", "Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu",
-                   "Ketu"}
+                   "Ketu", "Varanasi", "Panchang"}            # the brand name stays in English (owner's rule)
         bad = [t for t in drawn for w in re.findall(r"[A-Za-z]{3,}", t) if w not in allowed]
         self.assertEqual(bad, [])
         for t in drawn:                     # planet names only in the "हिन्दी · English" headings

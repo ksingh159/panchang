@@ -84,7 +84,7 @@
       {% if next_url %}<a href="{{ next_url }}" rel="next">{{ next_label }} ›</a>{% endif %}
     </div>
     <div class="hc-actions">
-      <a class="btn" href="{{ pdf_url }}" rel="nofollow">📄 {% if hindi %}PDF डाउनलोड (मुफ़्त){% else %}Download PDF (free){% endif %}</a>
+      <a class="btn" href="{% url 'hindu_calendar_pdf_page' %}">📅 {% if hindi %}कैलेंडर {{ cal.year }} PDF डाउनलोड{% else %}Calendar {{ cal.year }} PDF download{% endif %}</a>
       {% include 'partials/share.html' with text=h1 %}
     </div>
   </div>
@@ -116,6 +116,8 @@
     <span class="hc-legend-phone">{% if hindi %}फ़ोन पर: शु 7 = शुक्ल सप्तमी, कृ 7 = कृष्ण सप्तमी{% else %}On phones: S 7 = Shukla Saptami, K 7 = Krishna Saptami{% endif %}</span>
   </div>
 
+  {% include 'partials/calendar_pdf_form.html' with pdf_year=cal.year %}
+
   {% include 'partials/app_promo.html' %}
 
   <h2>{% if hindi %}{{ label }}: हर दिन का पंचांग{% else %}{{ label }} day by day{% endif %}</h2>
@@ -146,4 +148,6 @@
     </div>
   </div>
 </div>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>
+<script nonce="{{ csp_nonce }}" src="{% static 'js/calendar-pdf.js' %}"></script>
 {% endblock %}

@@ -48,7 +48,7 @@ VARGA_FACTORS = {k: int(k[1:]) for k in VARGAS}
 
 WORDS = {
     # key: (English, Hindi)
-    "site": ("Varanasi Panchang", "वाराणसी पंचांग"),
+    "site": ("Varanasi Panchang", "Varanasi Panchang"),
     "tagline": ("Know Your Time", "अपना समय जानें"),
     "kundali_title": ("Janma Kundali", "जन्म कुण्डली"),
     "kundali_sub": ("A complete Vedic birth chart report", "सम्पूर्ण वैदिक जन्म पत्रिका"),

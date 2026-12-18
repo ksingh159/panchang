@@ -1109,7 +1109,7 @@ msgid "Nakshatra Difference"
 msgstr "नक्षत्र अन्तर"
 
 msgid "Sun"
-msgstr "सूर्य"
+msgstr "रवि"
 
 msgid "Moon"
 msgstr "चन्द्र"

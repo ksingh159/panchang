@@ -271,6 +271,13 @@
   {% include 'partials/shani_list.html' with rows=s.shani %}
   <p class="card cta">{{ T.kundali_cta|pick }} <a href="{% url 'create_kundali' %}"><strong>{% translate "Create Kundali" %} ›</strong></a></p>
 
+  {% if cal_pdf %}<div class="card cal-pdf-card">
+    <h2 style="margin-top:0">📅 {% if hindi %}{{ city_name }} हिन्दू कैलेंडर {{ cal_pdf.year }} PDF, तिथि सहित{% else %}{{ city_name }} Hindu Calendar {{ cal_pdf.year }} PDF with Tithi{% endif %}</h2>
+    <p class="muted">{% if hindi %}{{ city_name }} का सूर्योदय-सूर्यास्त, चन्द्रोदय, तिथि-नक्षत्र, सभी व्रत-त्योहार और छुट्टियाँ, हर तारीख में नोट्स लिखने की जगह। मुफ़्त।{% else %}{{ city_name }}'s sunrise, sunset, moonrise, tithi and nakshatra, every vrat, festival and holiday, and room for notes on every date. Free.{% endif %}</p>
+    <div class="hcp-dl" style="display:flex;flex-wrap:wrap;gap:8px">{% for l in cal_pdf.links|slice:":2" %}<a class="btn{% if not forloop.first %} alt{% endif %}" href="{{ l.url }}" rel="nofollow" download>⬇ {{ l.label }}</a>{% endfor %}
+      <a class="btn alt" href="{% url 'hindu_calendar_pdf_page' %}">{% if hindi %}दूसरे शहर / विकल्प ›{% else %}Other cities / options ›{% endif %}</a></div>
+  </div>{% endif %}
+
   <h2>{{ T.more_h|pick }}</h2>
   <div class="nav-row">{% if city_page %}{% include 'partials/share.html' with text=T.h1|pick|add:' '|add:city_name|add:' · '|add:d_label %}{% else %}{% include 'partials/share.html' with text=T.h1|pick|add:' · '|add:d_label %}{% endif %}</div>
   {% if city_page.abroad %}{% elif city_page %}{% include 'partials/app_promo.html' with push_city=city_page.key push_city_name=city_name %}{% else %}{% include 'partials/app_promo.html' %}{% endif %}

@@ -100,7 +100,7 @@
       {% if w.best %}<span class="pill good">{% translate "Best time" %}</span>{% endif %}
       <h3>{{ w.label|fnote }}</h3>
       {% for s in w.spans %}<div class="puja-time">{{ s.start|time:"H:i" }} – {{ s.end|time:"H:i" }}{% if s.end|date:"Ymd" != s.start|date:"Ymd" %} <small>({% translate "next day" %})</small>{% endif %}</div>
-      <div class="muted">{{ s.start|date:"D, j M" }} · {{ s.end|timeuntil:s.start }}</div>{% endfor %}
+      <div class="muted">{{ s.start|date:"D, j M" }} · {{ s.end|span:s.start }}</div>{% endfor %}
     </div>
     {% empty %}
     <p class="card">{% blocktranslate trimmed %}The tithi does not fall in the prescribed kaal at {{ city }} on this date. Check your local panchang.{% endblocktranslate %}</p>

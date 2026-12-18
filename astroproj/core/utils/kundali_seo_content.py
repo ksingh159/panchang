@@ -163,7 +163,7 @@ MILAN_FAQ = [
       "परम्परा से 36 में से 18 गुण न्यूनतम माने जाते हैं। 25 या अधिक गुण सामान्यतः अनुकूल और 30 या अधिक उत्तम "
       "माने जाते हैं। फिर भी गुण अंक कुंडली मिलान का केवल एक हिस्सा हैं। पूरे आकलन में दोष, परिहार की स्थितियाँ "
       "और दोनों जन्म कुंडलियों की समग्र अनुकूलता भी देखी जाती है।")),
-    (("Is Kundali Milan free on Varanasi Panchang?", "क्या वाराणसी पंचांग पर कुंडली मिलान मुफ्त है?"),
+    (("Is Kundali Milan free on Varanasi Panchang?", "क्या Varanasi Panchang पर कुंडली मिलान मुफ्त है?"),
      ("Yes. You can generate a complete Kundali Milan report free of charge, including the Ashtakoota guna score, "
       "dosha assessment, applicable cancellation conditions and planetary details of both birth charts. No sign-up "
       "is required.",
@@ -186,12 +186,12 @@ MILAN_FAQ = [
       "अनुसार, कई अपवाद और परिहार मानता है। निष्कर्ष से पहले दोनों जन्म कुंडलियाँ साथ में देखनी चाहिए। रिपोर्ट "
       "इन बातों को पहचानने में मदद करती है, ताकि आप अपने परिवार के पंडित जी या ज्योतिषी से आगे चर्चा कर सकें।")),
     (("Which Kundali Matching system does Varanasi Panchang follow?",
-      "वाराणसी पंचांग कौन सी कुंडली मिलान पद्धति अपनाता है?"),
+      "Varanasi Panchang कौन सी कुंडली मिलान पद्धति अपनाता है?"),
      ("Varanasi Panchang follows the North Indian Ashtakoota Guna Milan framework, drawing on traditional Kundali "
       "Matching practices associated with Kashi (Varanasi). Planetary calculations use the Swiss Ephemeris with "
       "sidereal zodiac settings. The interpretation of certain doshas and their cancellations may differ across "
       "regional and astrological traditions.",
-      "वाराणसी पंचांग उत्तर भारतीय अष्टकूट गुण मिलान पद्धति अपनाता है, जो काशी (वाराणसी) की पारम्परिक कुंडली "
+      "Varanasi Panchang उत्तर भारतीय अष्टकूट गुण मिलान पद्धति अपनाता है, जो काशी (वाराणसी) की पारम्परिक कुंडली "
       "मिलान रीति पर आधारित है। ग्रहों की गणना स्विस एफेमेरिस से निरयन राशिचक्र में होती है। कुछ दोषों और उनके "
       "परिहारों का अर्थ अलग-अलग क्षेत्रीय और ज्योतिष परम्पराओं में भिन्न हो सकता है।")),
 ]
