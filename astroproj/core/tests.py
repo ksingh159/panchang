@@ -3774,7 +3774,7 @@ class ReportRepetitionTests(TestCase):
         # Jagannatha Hora option name quoted so a reader can find it there
         allowed = {"Buyer", "buyer", "example", "com", "ORD", "UTC", "Asia", "Kolkata", "t25", "Traditional",
                    "Parasara", "Lagna", "Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu",
-                   "Ketu"}
+                   "Ketu", "Varanasi", "Panchang"}            # the brand name stays in English (owner's rule)
         bad = [t for t in drawn for w in re.findall(r"[A-Za-z]{3,}", t) if w not in allowed]
         self.assertEqual(bad, [])
         for t in drawn:                     # planet names only in the "हिन्दी · English" headings
