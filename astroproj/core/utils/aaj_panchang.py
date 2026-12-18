@@ -192,7 +192,9 @@ def city_day(place, d):
     lat, lon = place["lat"], place["lon"]
     sunrise, sunset = pe.sun_times(d, lat, lon, tz)
     next_sunrise, _ = pe.sun_times(d + timedelta(days=1), lat, lon, tz)
-    at = sunrise + timedelta(minutes=2)          # the limbs in force at sunrise (the vaar has begun)
+    # the limbs in force at sunrise; one second past it so the vaar has begun. (It was 2 minutes, which showed the
+    # next tithi or nakshatra on days one ended within those 2 minutes, unlike the calendar and festival pages.)
+    at = sunrise + timedelta(seconds=1)
     name = place["name"][0] if isinstance(place["name"], (list, tuple)) else place["name"]
     p = get_panchang(target_date=at, lat=lat, lon=lon, timezone_str=place["tz"], city_name=name)
     g = mu.day_guidance(d, lat, lon, place["tz"])

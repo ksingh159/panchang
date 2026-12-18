@@ -24,6 +24,15 @@ import logging
 
 logger = logging.getLogger(__name__)
 
+
+def sun_day(observer, d, tz):
+    """{"sunrise", "sunset"} for local date d, from Swiss Ephemeris like the rest of the site (festival engine,
+    calendar). astral's sun() raised "Unable to find a dawn time" on some dates (Varanasi, 30 Mar 2027) and ran
+    ~10 s later than our other pages, so a time could differ by a minute between pages."""
+    from . import panchang_engine as pe
+    sr, ss = pe.sun_times(d, observer.latitude, observer.longitude, tz)
+    return {"sunrise": sr, "sunset": ss}
+
 def get_vaar(sunrise_time, next_day_sunrise, target_date, tz):
     """
     Calculate correct Vedic weekday (changes at sunrise)
@@ -460,8 +469,8 @@ def get_panchang(target_date, user=None, lat=None, lon=None, timezone_str=None, 
         karana_end = jd_to_datetime_correct(karana_end, tz_offset)  # uses tz_offset
 
     # 🌅 Sunrise / Sunset - uses tz
-    s = sun(city.observer, date=target_date.date(), tzinfo=tz)
-    s_1 = sun(city.observer, date=(target_date + timedelta(days=1)).date(), tzinfo=tz)
+    s = sun_day(city.observer, target_date.date(), tz)
+    s_1 = sun_day(city.observer, (target_date + timedelta(days=1)).date(), tz)
     sunrise = s["sunrise"]
     sunset = s["sunset"]
     nextsunrise = s_1["sunrise"]
@@ -1795,8 +1804,8 @@ def get_yoga_essential_data(target_date, user=None, lat=None, lon=None, timezone
     nakshatra_end_time = jd_to_datetime_correct(nakshatra_end_jd, tz_offset) if nakshatra_end_jd else None
     
     # Get weekday and vaar end
-    s = sun(city_name.observer, date=target_date.date(), tzinfo=tz)
-    s_1 = sun(city_name.observer, date=(target_date + timedelta(days=1)).date(), tzinfo=tz)
+    s = sun_day(city_name.observer, target_date.date(), tz)
+    s_1 = sun_day(city_name.observer, (target_date + timedelta(days=1)).date(), tz)
     vaar, vaar_end = get_vaar(s['sunrise'], s_1['sunrise'], target_date, tz)
     
     return {

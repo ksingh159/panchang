@@ -67,8 +67,8 @@ def planet_for_yogas(target_date, user=None, lat=None, lon=None, timezone_str=No
     nakshatra_end = find_transition(jd_current, key="nakshatra")
     if nakshatra_end:
         nakshatra_end = jd_to_datetime_correct(nakshatra_end, tz_offset)  # uses tz_offset
-    s = sun(city_name.observer, date=target_date.date(), tzinfo=tz)
-    s_1 = sun(city_name.observer, date=(target_date + timedelta(days=1)).date(), tzinfo=tz)
+    s = sun_day(city_name.observer, target_date.date(), tz)
+    s_1 = sun_day(city_name.observer, (target_date + timedelta(days=1)).date(), tz)
     sunrise = s["sunrise"]
     sunset = s["sunset"]
     nextsunrise = s_1["sunrise"]
