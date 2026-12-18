@@ -548,6 +548,29 @@ def _calendar_titles(year, m, hindi):
     return label, (f"हिन्दू कैलेंडर {label}" if hindi else f"Hindu Calendar {label}")
 
 
+def _pdf_form(request, hindi):
+    """The calendar download form: the city list and what to preselect (the visitor's city when it is one of ours)."""
+    from ..utils import calendar_files as cf
+    from ..utils import cities
+    from ..utils import user_city
+    saved = user_city.saved(request)
+    key = cities.DEFAULT
+    if saved:
+        for c in cities.CITIES:
+            if abs(c["lat"] - float(saved[0])) < 0.05 and abs(c["lon"] - float(saved[1])) < 0.05:
+                key = c["key"]
+    choices = cf.site_choices(hindi)
+    return {"india": [c for c in choices if not c[2]], "abroad": [c for c in choices if c[2]], "selected": key,
+            "system": cf.default_system(key), "amanta_cities": " ".join(sorted(cf.AMANTA_CITIES)),
+            "lang": "hi" if hindi else "en",
+            "marks": [(k, v[1] if hindi else v[0]) for k, v in _mark_choices().items()]}
+
+
+def _mark_choices():
+    from ..pdf.calendar_pdf import MARKS
+    return MARKS
+
+
 def hindu_calendar(request, year=None, month=None):
     """/hindu-calendar/ (this month) and /hindu-calendar/<year>/<month>/: tithi, nakshatra, festivals for each day."""
     from ..templatetags.vp import t
@@ -575,50 +598,86 @@ def hindu_calendar(request, year=None, month=None):
         "prev_label": _calendar_titles(py, pm, hindi)[0], "next_label": _calendar_titles(ny, nm, hindi)[0],
         "pdf_url": reverse("hindu_calendar_pdf", args=[y, hc.MONTH_SLUGS[m - 1]]),
         "year_pdf_url": reverse("hindu_calendar_year_pdf", args=[y]),
+        "pdf_form": _pdf_form(request, hindi),
         "month_url": reverse("hindu_calendar_month", args=[y, hc.MONTH_SLUGS[m - 1]]),
         "year_months": [(hc.MONTHS_HI[k] if hindi else calendar.month_abbr[k + 1], reverse("hindu_calendar_month", args=[y, s]), k + 1 == m)
                         for k, s in enumerate(hc.MONTH_SLUGS)],
     })
 
 
-def hindu_calendar_pdf(request, year, month):
-    """The month as a one-page A4 PDF to print (free). Cached per month and language."""
-    from django.core.cache import cache
-    from ..pdf import calendar_pdf
-    y, m = _calendar_month(year, month)
-    hindi = _hindi(request)
-    key = f"hindu-calendar-pdf:v{calendar_pdf.VERSION}:{y}-{m:02d}:{'hi' if hindi else 'en'}"
-    data = cache.get(key)
-    if data is None:
-        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
-        data = calendar_pdf.render(y, m, hindi, site)
-        cache.set(key, data, 30 * 24 * 3600)
-    from ..utils import hindu_calendar as hc
-    name = f"hindu-calendar-{hc.MONTH_SLUGS[m - 1]}-{y}{'-hindi' if hindi else ''}.pdf"
+def _calendar_pdf_response(data, name):
     response = HttpResponse(data, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{name}"'
     response["X-Robots-Tag"] = "noindex"
     return response
+
+
+def _calendar_marks(request):
+    """The tithis the visitor asked to highlight (?mark=ekadashi&mark=sankashti, at most three)."""
+    from ..pdf.calendar_pdf import clean_marks
+    values = []
+    for v in request.GET.getlist("mark"):
+        values += v.split(",")
+    return clean_marks(values)
+
+
+def _calendar_pdf_args(request):
+    """(place, site city?, hindi, system) for a calendar PDF; 404 for a town we cannot find."""
+    from ..utils import calendar_files as cf
+    place, site_city = cf.place_from(request)
+    if place is None:
+        raise Http404("Town not found")
+    lang = request.GET.get("lang")
+    hindi = lang == "hi" if lang in ("hi", "en") else _hindi(request)
+    return place, site_city, hindi, cf.system_from(request, place.get("key", ""))
+
+
+def _pdf_cache_key(kind, y, place, hindi, system, marks=()):
+    from ..pdf import calendar_pdf
+    return (f"hindu-calendar-{kind}:v{calendar_pdf.VERSION}:{fc.ENGINE_VERSION}:{y}:{place['lat']:.3f},{place['lon']:.3f}:"
+            f"{place['tz']}:{'hi' if hindi else 'en'}:{system}:{','.join(marks)}")
+
+
+def hindu_calendar_pdf(request, year, month):
+    """One month for one city: grid page and details page (made here, small and quick). Cached."""
+    from django.core.cache import cache
+    from ..pdf import calendar_pdf
+    from ..utils import calendar_files as cf
+    from ..utils import hindu_calendar as hc
+    y, m = _calendar_month(year, month)
+    place, _, hindi, system = _calendar_pdf_args(request)
+    marks = _calendar_marks(request)
+    key = _pdf_cache_key(f"m{m:02d}", y, place, hindi, system, marks)
+    data = cache.get(key)
+    if data is None:
+        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
+        data = calendar_pdf.render(y, m, hindi, site, place, system, marks)
+        cache.set(key, data, 30 * 24 * 3600)
+    return _calendar_pdf_response(data, cf.filename(y, place, hindi, system, hc.MONTH_SLUGS[m - 1], marks))
 
 
 def hindu_calendar_year_pdf(request, year):
-    """The whole year as one PDF with a notes space on every date (fillable form). Cached per year and language."""
+    """The whole year for one city. Site cities: a redirect to the ready-made file on Google Drive (when uploaded);
+    any other town: made here once, then cached."""
     from django.core.cache import cache
+    from django.shortcuts import redirect
     from ..pdf import calendar_pdf
+    from ..utils import calendar_files as cf
     if not 2000 <= year <= 2100:
         raise Http404("Year out of range")
-    hindi = _hindi(request)
-    key = f"hindu-calendar-year-pdf:v{calendar_pdf.VERSION}:{year}:{'hi' if hindi else 'en'}"
+    place, site_city, hindi, system = _calendar_pdf_args(request)
+    marks = _calendar_marks(request)
+    if site_city and not marks:                 # highlighted tithis are personal: those files are made here
+        url = cf.drive_url(year, place["key"], hindi, system)
+        if url:
+            return redirect(url)
+    key = _pdf_cache_key("year", year, place, hindi, system, marks)
     data = cache.get(key)
     if data is None:
         site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
-        data = calendar_pdf.render_year(year, hindi, site)
-        cache.set(key, data, 30 * 24 * 3600)
-    name = f"hindu-calendar-{year}{'-hindi' if hindi else ''}.pdf"
-    response = HttpResponse(data, content_type="application/pdf")
-    response["Content-Disposition"] = f'inline; filename="{name}"'
-    response["X-Robots-Tag"] = "noindex"
-    return response
+        data = calendar_pdf.render_year(year, hindi, site, place, system, marks)
+        cache.set(key, data, 60 * 24 * 3600)
+    return _calendar_pdf_response(data, cf.filename(year, place, hindi, system, marks=marks))
 
 
 # ---------------------------------------------------------------------------
