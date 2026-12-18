@@ -195,7 +195,7 @@ def vrat_calendar_ics(request):
             url = base + (("/hi" if hindi else "") + reverse("festival_detail", args=[f["date"].year, f["slug"]]))
             events.append(_ics_event(f"{f['slug']}-{f['date']:%Y%m%d}", f["date"], title,
                                      f"{f.get('note', '')} {url}".strip(), url))
-        body = _ics("Vrat aur Tyohar (Varanasi Panchang)" if not hindi else "व्रत और त्योहार (वाराणसी पंचांग)", events).content
+        body = _ics("Vrat aur Tyohar (Varanasi Panchang)" if not hindi else "व्रत और त्योहार (Varanasi Panchang)", events).content
         cache.set(key, body, 24 * 3600)
     resp = HttpResponse(body, content_type="text/calendar; charset=utf-8")
     resp["Content-Disposition"] = 'inline; filename="vrat-calendar.ics"'
