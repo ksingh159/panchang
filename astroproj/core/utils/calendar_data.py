@@ -25,7 +25,7 @@ from . import muhurat as mu
 from . import panchang_engine as pe
 from . import panchang_store as ps
 
-CACHE_VERSION = 1
+CACHE_VERSION = 2
 GOOD_YOGAS = ("sarvartha-siddhi", "amrit-siddhi", "guru-pushya", "ravi-pushya")
 YOGA_NAMES = {
     "sarvartha-siddhi": ("Sarvartha Siddhi", "सर्वार्थ सिद्धि"), "amrit-siddhi": ("Amrit Siddhi", "अमृत सिद्धि"),
@@ -101,13 +101,19 @@ def compute(year, m, place):
                if f["category"] in SKIP and f["date"] <= last and (f.get("end_date") or f["date"]) >= first]
     regional, holidays, days_ = ce.for_month(year, m)
 
+    def sun(d):
+        sr, ss = pe.sun_times(d, lat, lon, tz)
+        if sr is None:                          # polar day/night: never for our cities, but stay safe
+            sr = tz.localize(datetime.combine(d, datetime.min.time())) + timedelta(hours=6)
+            ss = sr + timedelta(hours=12)
+        return sr, ss
+
     days, masas, ritus = [], [], []
     d = first
+    next_sun = sun(first)
     while d <= last:
-        sunrise, sunset = pe.sun_times(d, lat, lon, tz)
-        if sunrise is None:                     # polar day/night: never for our cities, but stay safe
-            sunrise = tz.localize(datetime.combine(d, datetime.min.time())) + timedelta(hours=6)
-            sunset = sunrise + timedelta(hours=12)
+        sunrise, sunset = next_sun
+        next_sun = sun(d + timedelta(days=1))
         t = _u(sunrise)
         ti, nk, pk, mn, sn = _at(tithis, t), _at(naks, t), _at(pakshas, t), _at(moons, t), _at(suns, t)
         num = ti.number + 1 if ti else 0
@@ -125,9 +131,16 @@ def compute(year, m, place):
         dy = [y for y in yogas if y["start"] < day_end and y["end"] > day_start]
         full = [y for y in dy if y["good"] and y["start"] <= sunrise + timedelta(minutes=20) and y["end"] >= sunset]
         tithi_end = loc(ti.end_utc) if ti else None
+        # kshaya: a tithi that starts after this sunrise and ends before the next, so no sunrise ever has it
+        kshaya = None
+        if ti:
+            nxt = next((e for e in tithis if e.start_jd >= ti.end_jd - 1e-6), None)
+            if nxt and loc(nxt.end_utc) < next_sun[0]:
+                kshaya = {"name": nxt.name, "start": loc(nxt.start_utc), "end": loc(nxt.end_utc)}
+        moonrise = pe.moonrise_on(d, lat, lon, tz)
         days.append({
             "date": d, "day": d.day, "weekday": (d.weekday() + 1) % 7,
-            "sunrise": sunrise, "sunset": sunset,
+            "sunrise": sunrise, "sunset": sunset, "moonrise": moonrise, "kshaya": kshaya,
             "tithi": ti.name if ti else "", "tithi_n": num, "tithi_no": num if num <= 15 else num - 15,
             "paksha": (ti.extra or {}).get("paksha", "") if ti else "",
             "tithi_end": tithi_end if tithi_end and tithi_end.date() <= d + timedelta(days=1) else None,

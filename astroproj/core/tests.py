@@ -1102,7 +1102,8 @@ class HindiSiteTests(TestCase):
         for url in ("/hi/", "/hi/panchang/", "/hi/aahaar/", "/hi/festivals/2026/", "/hi/terms/", "/hi/how-it-works/"):
             res = self.client.get(url)
             self.assertEqual(res.status_code, 200, url)
-            self.assertContains(res, "वाराणसी पंचांग")
+            self.assertContains(res, '<html lang="hi">')
+            self.assertContains(res, "Varanasi Panchang")         # the brand stays in English (owner's rule)
         self.assertContains(self.client.get("/hi/aahaar/"), "हेमन्त")
 
     def test_aahaar_guidance_in_hindi(self):

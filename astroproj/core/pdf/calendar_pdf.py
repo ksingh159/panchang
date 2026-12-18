@@ -60,6 +60,52 @@ MASA_HI = {"Chaitra": "चैत्र", "Vaishakha": "वैशाख", "Jyesht
 WD_SHORT = [("Sun", "रवि"), ("Mon", "सोम"), ("Tue", "मंगल"), ("Wed", "बुध"), ("Thu", "गुरु"), ("Fri", "शुक्र"), ("Sat", "शनि")]
 SYSTEM = {"purnimanta": ("purnimanta", "पूर्णिमान्त"), "amanta": ("amanta", "अमान्त")}
 MM = 72 / 25.4          # points per millimetre
+BRAND = "Varanasi Panchang"         # the brand name stays in English, in Hindi files too (owner's rule)
+BRAND_DIR = Path(__file__).resolve().parent.parent.parent / "static" / "brand"
+HEADER_LOGO = BRAND_DIR / "pdf-page-header-logo.png"          # 479 x 160
+COVER_LOGO = BRAND_DIR / "pdf-cover-logo-1800w.png"
+WATERMARK_SRC = BRAND_DIR / "icon-elephant-1024-transparent.png"
+
+
+def _watermark_image():
+    """The elephant mark, faded to a whisper, for the middle of every page (made once per process)."""
+    global _WATERMARK
+    if _WATERMARK is None:
+        from PIL import Image
+        im = Image.open(WATERMARK_SRC).convert("RGBA")
+        im.thumbnail((400, 400))
+        r, g, b, a = im.split()
+        im.putalpha(a.point(lambda v: int(v * 0.07)))
+        _WATERMARK = im
+    return _WATERMARK
+
+
+_WATERMARK = None
+_COVER = None
+
+
+def _cover_logo():
+    """The cover logo at print size (the 1800 px original would add 0.8 MB to every file)."""
+    global _COVER
+    if _COVER is None:
+        from PIL import Image
+        im = Image.open(COVER_LOGO).convert("RGBA")
+        im.thumbnail((900, 900))
+        _COVER = im
+    return _COVER
+
+
+def _watermark(pdf, cx, cy, size=95):
+    pdf.image(_watermark_image(), x=cx - size / 2, y=cy - size / 2, w=size, h=size)
+
+
+def _pill(pdf, x, y, text, color, size=5.6):
+    """A small rounded label with white text; returns its width."""
+    w = pdf.width(text, size, "B") + 2.2
+    pdf.set_fill_color(*color)
+    pdf.rect(x, y - 0.1, w, 2.9, style="F", round_corners=True, corner_radius=0.9)
+    pdf.text_at(x, y + 0.1, w, text, size, "B", WHITE, "C")
+    return w
 
 
 class CalendarPDF(FPDF):
@@ -187,6 +233,10 @@ def _fname(f, x, w, system):
 def _day_events(x, w, system, prev):
     """What one cell lists, most important first: [(text, colour, bold)]."""
     out = []
+    if x.get("kshaya"):                 # a tithi no sunrise sees: say so, or it looks missing
+        k = x["kshaya"]
+        out.append((w.pick(f"{w.t(k['name'])} kshaya {_hm(k['start'])}-{_hm(k['end'])}",
+                           f"{w.t(k['name'])} क्षय {_hm(k['start'])}-{_hm(k['end'])}"), BROWN, True))
     others = [f["name"] for f in x["festivals"]] + [r["name"][0] for r in x["regional"]]
     for h in x["holidays"]:
         if not any(_same(h["name"][0], o) for o in others):      # the red date already says "holiday"
@@ -208,14 +258,15 @@ def _day_events(x, w, system, prev):
     key, adhik = ("masa", "adhik_p") if system == "purnimanta" else ("amanta", "adhik_a")
     if prev is not None and x[key] and x[key] != prev[key]:
         out.append((w.masa(x[key], x[adhik]) + w.pick(" month begins", " मास आरम्भ"), BROWN, True))
+    for c in x["moon_change"]:
+        out.append((w.pick(f"Moon enters {c['sign']} {_hm(c['at'])}", f"चन्द्र {w.t(c['sign'])} में {_hm(c['at'])}"),
+                    PURPLE if c["sign"] in ("Kumbh", "Meen") else GREY, False))
     for r in x["regional"]:
         if r["kind"] != "snan":
             out.append((w.p(r["name"]), TEAL, r["kind"] == "mela"))
     for f in x["festivals"]:
         if not f["high"]:
             out.append((_fname(f, x, w, system), BROWN, False))
-    for y in x["shubh_yogas"][:1]:
-        out.append((w.p(y["name"]) + w.pick(" Yoga", " योग"), GREEN, True))
     for r in x["regional"]:
         if r["kind"] == "snan":
             out.append((w.p(r["name"]), TEAL, False))
@@ -295,7 +346,7 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
     # header, one line: month and year, then the Hindu months and ritu; city and era on the right
     from django.conf import settings
     from ..utils import samvat
-    brand = getattr(settings, "SITE_NAME_HI" if w.hindi else "SITE_NAME", "")
+    brand = BRAND
     title = f"{w.month(month)} {year}"
     pdf.text_at(10, 7.5, 70, title, 21, "B", MAROON)
     x0 = 10 + pdf.width(title, 21, "B") + 5
@@ -317,10 +368,11 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
     pdf.rect(x1, 8.4, rw, 5.6, style="F", round_corners=True, corner_radius=1.4)
     pdf.text_at(x1, 9.4, rw, ritu_text, 9.5, "B", WHITE, "C")
     eras = samvat.era_years(data["days"][-1]["date"])
-    pdf.text_at(10 + W * 0.62, 7.6, W * 0.38, city, 13, "B", MAROON, align="R")
-    pdf.text_at(10 + W * 0.5, 13.6, W * 0.5,
-                w.pick(f"Vikram Samvat {eras['vikram']}  |  Shaka {eras['shaka']}  |  {brand}",
-                       f"विक्रम संवत {eras['vikram']}  |  शक {eras['shaka']}  |  {brand}"), 7.8, "", GREY, align="R")
+    pdf.image(str(HEADER_LOGO), x=10 + W - 33, y=5.6, w=33, h=11)
+    pdf.text_at(10 + W * 0.5, 7.4, W * 0.5 - 35, city, 13, "B", MAROON, align="R")
+    pdf.text_at(10 + W * 0.4, 13.4, W * 0.6 - 35,
+                w.pick(f"Vikram Samvat {eras['vikram']}  |  Shaka {eras['shaka']}",
+                       f"विक्रम संवत {eras['vikram']}  |  शक {eras['shaka']}"), 7.8, "", GREY, align="R")
 
     # weekday header
     top = 18.6
@@ -334,7 +386,7 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
     rows = len(data["weeks"])
     bottom = pdf.h - 19.5
     ch = (bottom - top) / rows
-    max_events = 2
+    max_events = 3 if rows == 5 else 2
     line = 2.9
     prev = None
     for r, week in enumerate(data["weeks"]):
@@ -353,12 +405,6 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
                 pdf.set_draw_color(*MARK_COLOR)
                 pdf.set_line_width(0.7)
                 pdf.rect(cx + 0.35, cy + 0.35, cw - 0.7, ch - 0.7)
-            if x["shubh"]:
-                pdf.set_fill_color(*GREEN)
-                pdf.rect(cx + 0.15, cy + 0.15, 1.3, ch - 0.3, style="F")
-            if x["panchak"]:
-                pdf.set_fill_color(*PURPLE)
-                pdf.rect(cx + cw - 1.15, cy + 0.15, 1.0, ch - 0.3, style="F")
             red = k == 0 or bool(x["holidays"])
             pdf.text_at(cx + 2, cy + 1.0, 10, str(x["day"]), 13.5, "B", RED if red else MAROON)
             _moon(pdf, cx + cw - 7.6, cy + 0.9, x["tithi_n"])
@@ -380,20 +426,23 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
                     color, filled = YOGA_DOTS[y["key"]]
                     _dot(pdf, dx, cy + 4.95, color, filled, 0.85)
                     dx += 2.4
-            # sunrise / sunset, Moon sign change
+            # sunrise-sunset, moonrise, then labels for an all-day shubh yoga and Panchak
             y = cy + 8.1
             _sun_icon(pdf, cx + 2.2, y + 0.45)
             sun = f"{_hm(x['sunrise'])}-{_hm(x['sunset'])}"
             pdf.text_at(cx + 4.4, y, 18, sun, 6.1, "", INK)
-            if x["moon_change"]:
-                c = x["moon_change"][-1]
-                mc = w.t(c["sign"]) + f" {_hm(c['at'])}"
-                room_w = cw - 4.4 - pdf.width(sun, 6.1) - 6.2
-                size = _size(pdf, mc, room_w, 6, 5.2)
-                mw = min(pdf.width(mc, size), room_w)
-                mx = cx + cw - 2.8 - mw
-                _moon(pdf, mx - 2.6, y + 0.05, 9, 2.2)
-                pdf.text_at(mx, y, mw + 0.5, mc, size, "", PURPLE if c["sign"] in ("Kumbh", "Meen") else GREY)
+            mx = cx + 4.4 + pdf.width(sun, 6.1) + 1.8
+            _moon(pdf, mx, y + 0.05, 15, 2.2)
+            mr = _hm(x["moonrise"]) if x["moonrise"] else "--:--"
+            pdf.text_at(mx + 2.6, y, 10, mr, 6.1, "", INK)
+            px = cx + cw - 2
+            for flag, text, color in ((x["panchak"], w.pick("Panchak", "पंचक"), PURPLE),
+                                      (x["shubh"], w.pick("Shubh", "शुभ"), GREEN)):
+                if flag:
+                    pw = pdf.width(text, 5.6, "B") + 2.2
+                    px -= pw
+                    _pill(pdf, px, y, text, color)
+                    px -= 0.8
             y += 3.0
             events = _day_events(x, w, system, prev)
             if mk:                                   # the visitor's own tithi first, in their colour
@@ -423,10 +472,20 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
         pdf.text_at(x0 + 3, y, 60, text, size, style, color)
         x0 += 3 + pdf.width(text, size, style) + 4
 
-    key_item(lambda xx: (pdf.set_fill_color(*GREEN), pdf.rect(xx, y - 0.2, 1.3, 3.4, style="F")),
-             w.pick("yoga all day", "पूरे दिन शुभ योग"))
-    key_item(lambda xx: (pdf.set_fill_color(*PURPLE), pdf.rect(xx, y - 0.2, 1.0, 3.4, style="F")),
-             w.pick("Panchak", "पंचक"))
+    for text, color, label in ((w.pick("Shubh", "शुभ"), GREEN, w.pick("auspicious yoga all day", "पूरे दिन शुभ योग")),
+                               (w.pick("Panchak", "पंचक"), PURPLE, "")):
+        x0 += _pill(pdf, x0, y + 0.2, text, color) + 1.2
+        if label:
+            pdf.text_at(x0, y, 50, label, 7, "", INK)
+            x0 += pdf.width(label, 7) + 4
+        else:
+            x0 += 3
+    _sun_icon(pdf, x0, y + 0.6)
+    pdf.text_at(x0 + 2.4, y, 40, w.pick("sunrise-sunset", "सूर्योदय-सूर्यास्त"), 7, "", INK)
+    x0 += 2.4 + pdf.width(w.pick("sunrise-sunset", "सूर्योदय-सूर्यास्त"), 7) + 3
+    _moon(pdf, x0, y + 0.1, 15, 2.4)
+    pdf.text_at(x0 + 2.8, y, 40, w.pick("moonrise", "चन्द्रोदय"), 7, "", INK)
+    x0 += 2.8 + pdf.width(w.pick("moonrise", "चन्द्रोदय"), 7) + 4
     for ykey, (color, filled) in YOGA_DOTS.items():
         key_item(lambda xx, c=color, f=filled: _dot(pdf, xx, y + 0.5, c, f, 0.9), w.p(cd.YOGA_NAMES[ykey]))
     if marks:
@@ -457,6 +516,7 @@ def draw_grid(pdf, data, w, system, site_url, fields, marks=()):
                   "किसी भी तारीख की लाइनों पर टैप करके लिखें  |  पर्व तिथियाँ काशी के नियम से  |  सारे समय अगले पृष्ठ पर")
     pdf.text_at(10, y, W * 0.62, foot, 6.8, "", BROWN)
     pdf.text_at(10 + W * 0.55, y, W * 0.45, url, 6.8, "", BROWN, "R")
+    _watermark(pdf, pdf.w / 2, top + (bottom - top) / 2)
     return brand
 
 
@@ -510,8 +570,9 @@ def draw_details(pdf, data, w, system, fields):
     city = w.city(data["place"])
     pdf.text_at(10, 9, W * 0.7, w.pick(f"{w.month(month)} {year}: festivals, yogas and timings  |  {city}",
                                        f"{w.month(month)} {year}: पर्व, योग और समय  |  {city}"), 15, "B", MAROON)
-    pdf.text_at(10 + W * 0.6, 10.5, W * 0.4, w.pick(f"times for {city} ({data['place']['tz']})",
-                                                    f"समय {city} के अनुसार"), 8.5, "", GREY, "R")
+    pdf.image(str(HEADER_LOGO), x=10 + W - 30, y=5.4, w=30, h=10)
+    pdf.text_at(10 + W * 0.5, 10.5, W * 0.5 - 33, w.pick(f"times for {city} ({data['place']['tz']})",
+                                                         f"समय {city} के अनुसार"), 8.5, "", GREY, "R")
     f = Flow(pdf, 10, 19, pdf.h - 9, 3, W)
 
     def when(d):
@@ -570,6 +631,13 @@ def draw_details(pdf, data, w, system, fields):
         else:
             f.row("", w.pick("Penumbral: no sutak, no fast.", "उपच्छाया: सूतक नहीं, व्रत नहीं।"), GREY)
 
+    ks = [x for x in data["days"] if x.get("kshaya")]
+    if ks:
+        f.heading(w.pick("Kshaya tithi (no sunrise sees it)", "क्षय तिथि (किसी सूर्योदय पर नहीं)"))
+        for x in ks:
+            k = x["kshaya"]
+            f.row(when(x["date"]), w.pick(f"{k['name']}: {dt(k['start'])} to {dt(k['end'])}",
+                                          f"{w.t(k['name'])}: {dt(k['start'])} से {dt(k['end'])} तक"), BROWN, True)
     f.heading(w.pick("Panchak (Moon in Kumbh and Meen)", "पंचक (चन्द्रमा कुम्भ और मीन में)"))
     for p in data["panchak"]:
         f.row("", w.pick(f"{dt(p['start'])}  to  {dt(p['end'])}", f"{dt(p['start'])}  से  {dt(p['end'])} तक"),
@@ -588,6 +656,7 @@ def draw_details(pdf, data, w, system, fields):
     for c in data["moon_changes"]:
         f.row(dt(c["at"]), w.t(c["sign"]), PURPLE if c["sign"] in ("Kumbh", "Meen") else INK, when_w=22)
 
+    _watermark(pdf, pdf.w / 2, pdf.h / 2 + 5)
     # the month's notes: the rest of the current column and every column after it
     f.heading(w.pick("Notes for the month", "इस महीने के नोट्स"))
     boxes = 0
@@ -610,48 +679,58 @@ def draw_details(pdf, data, w, system, fields):
 
 def _cover(pdf, w, year, system, place, site_url):
     from django.conf import settings
-    brand = getattr(settings, "SITE_NAME_HI" if w.hindi else "SITE_NAME", "")
+    brand = BRAND
     city = w.city(place)
     pdf.add_page()
     W = pdf.w - 20
+    pdf.image(_cover_logo(), x=12, y=6, w=72, h=72 * 1103 / 1800)
+    tx, tw = 92, pdf.w - 92 - 12
+    pdf.text_at(tx, 12, tw, w.pick(f"Hindu Calendar {year}", f"हिन्दू कैलेंडर {year}"), 30, "B", MAROON, "C")
+    pdf.text_at(tx, 28, tw, city, 18, "B", SAFFRON, "C")
+    pdf.text_at(tx, 39, tw, w.pick(f"Sunrise, sunset, moonrise, tithi and nakshatra for {city}  |  {w.p(SYSTEM[system])} months",
+                                   f"{city} का सूर्योदय, सूर्यास्त, चन्द्रोदय, तिथि और नक्षत्र  |  {w.p(SYSTEM[system])} मास"),
+                10.5, "", INK, "C")
+    for n, xx in ((8, tx + 20), (15, tx + tw / 2 - 5), (23, tx + tw - 30)):
+        _moon(pdf, xx, 46, n, 8)
     pdf.set_fill_color(*MAROON)
-    pdf.rect(0, 0, pdf.w, 62, style="F")
-    for n, xx in ((30, 22), (8, 34), (15, pdf.w - 40), (23, pdf.w - 28)):
-        _moon(pdf, xx, 18 if n in (15, 30) else 30, n, 13 if n in (15, 30) else 9)
-    pdf.text_at(10, 12, W, w.pick(f"Hindu Calendar {year}", f"हिन्दू कैलेंडर {year}"), 30, "B", WHITE, "C")
-    pdf.text_at(10, 28, W, city, 18, "B", (255, 222, 160), "C")
-    pdf.text_at(10, 40, W, w.pick(f"Sunrise, sunset, tithi and nakshatra for {city}  |  {w.p(SYSTEM[system])} months",
-                                  f"{city} का सूर्योदय, सूर्यास्त, तिथि और नक्षत्र  |  {w.p(SYSTEM[system])} मास"),
-                11.5, "", (255, 236, 200), "C")
-    pdf.text_at(10, 50, W, brand, 12, "B", WHITE, "C")
+    pdf.rect(0, 58, pdf.w, 1.4, style="F")
     left = 128
-    y = 70
+    y = 66
     pdf.text_at(14, y, left, w.pick("What every date shows", "हर तारीख में क्या है"), 13, "B", MAROON)
     y += 8
     legend = [
-        (None, w.pick("Moon picture: the Moon's phase that day. Tithi and nakshatra at sunrise, with the time they end.",
-                      "चन्द्रमा की तस्वीर: उस दिन चन्द्रमा की कला। सूर्योदय की तिथि और नक्षत्र, समाप्ति के समय सहित।")),
-        (SAFFRON, w.pick(f"Sunrise and sunset at {city}; the Moon's change of sign, with time.",
-                         f"{city} का सूर्योदय-सूर्यास्त; चन्द्रमा का राशि परिवर्तन, समय सहित।")),
-        (GREEN, w.pick("Green bar: an auspicious yoga (Sarvartha Siddhi, Amrit Siddhi, Guru/Ravi Pushya) all day.",
-                       "हरी पट्टी: पूरे दिन शुभ योग (सर्वार्थ सिद्धि, अमृत सिद्धि, गुरु/रवि पुष्य)।")),
-        (PURPLE, w.pick("Purple bar: Panchak.", "बैंगनी पट्टी: पंचक।")),
-        (RED, w.pick("Red date: Sunday or a central government holiday.", "लाल तारीख: रविवार या सरकारी अवकाश।")),
-        (TEAL, w.pick("Regional festivals of every state, Kumbh and other melas.", "हर प्रदेश के क्षेत्रीय पर्व, कुम्भ और दूसरे मेले।")),
-        (BROWN, w.pick("After every month: a page with all timings, Sankranti, grahan and sutak, Panchak and yogas.",
-                       "हर महीने के बाद एक पृष्ठ: सारे समय, संक्रान्ति, ग्रहण और सूतक, पंचक और योग।")),
+        (lambda yy: _moon(pdf, 13.4, yy + 0.2, 10, 4.4),
+         w.pick("Moon picture: the Moon's phase that day. Tithi at sunrise with its end time; N8 = nakshatra 8 "
+                "(numbers listed at the foot of each page) with its end time.",
+                "चन्द्रमा की तस्वीर: उस दिन चन्द्रमा की कला। सूर्योदय की तिथि, समाप्ति समय सहित; न8 = नक्षत्र 8 "
+                "(सूची हर पृष्ठ के नीचे), समाप्ति समय सहित।")),
+        (lambda yy: (_sun_icon(pdf, 14, yy + 1), _moon(pdf, 16.6, yy + 0.8, 15, 2.4)),
+         w.pick(f"Sunrise-sunset and moonrise at {city}.", f"{city} का सूर्योदय-सूर्यास्त और चन्द्रोदय।")),
+        (lambda yy: [_dot(pdf, 13.6 + i * 2.2, yy + 1.2, c, f, 0.8) for i, (c, f) in enumerate(list(YOGA_DOTS.values())[:3])],
+         w.pick("Coloured dots: the special yogas that day (key at the foot of each page).",
+                "रंगीन बिन्दु: उस दिन के विशेष योग (पहचान हर पृष्ठ के नीचे)।")),
+        (lambda yy: _pill(pdf, 13, yy + 0.8, w.pick("Shubh", "शुभ"), GREEN),
+         w.pick("An auspicious yoga (Sarvartha Siddhi, Amrit Siddhi, Guru/Ravi Pushya) lasts the whole day.",
+                "पूरे दिन शुभ योग (सर्वार्थ सिद्धि, अमृत सिद्धि, गुरु/रवि पुष्य)।")),
+        (lambda yy: _pill(pdf, 13, yy + 0.8, w.pick("Panchak", "पंचक"), PURPLE),
+         w.pick("Panchak on that day.", "उस दिन पंचक।")),
+        (None, w.pick("Kshaya: a tithi that begins and ends between two sunrises is written in the box, with its times.",
+                      "क्षय तिथि: जो तिथि दो सूर्योदयों के बीच शुरू होकर खत्म हो जाए, वह समय सहित उसी खाने में लिखी है।")),
+        (lambda yy: (pdf.set_fill_color(*RED), pdf.rect(14, yy + 0.6, 2.2, 3.6, style="F")),
+         w.pick("Red date: Sunday or a central government holiday. Teal: regional festivals and melas.",
+                "लाल तारीख: रविवार या सरकारी अवकाश। हरा-नीला: क्षेत्रीय पर्व और मेले।")),
+        (lambda yy: (pdf.set_fill_color(*BROWN), pdf.rect(14, yy + 0.6, 2.2, 3.6, style="F")),
+         w.pick("After every month: a page with all timings, Sankranti, grahan and sutak, Panchak and yogas.",
+                "हर महीने के बाद एक पृष्ठ: सारे समय, संक्रान्ति, ग्रहण और सूतक, पंचक और योग।")),
     ]
-    for color, text in legend:
-        if color:
-            pdf.set_fill_color(*color)
-            pdf.rect(14, y + 0.6, 2.2, 3.6, style="F")
-        else:
-            _moon(pdf, 13.4, y + 0.2, 10, 4.4)
-        pdf.font(9.6)
+    for draw, text in legend:
+        if draw:
+            draw(y)
+        pdf.font(9.2)
         pdf.set_text_color(*INK)
-        pdf.set_xy(19, y)
-        pdf.multi_cell(left - 5, 4.6, text)
-        y = pdf.get_y() + 1.6
+        pdf.set_xy(25, y)
+        pdf.multi_cell(left - 11, 4.4, text)
+        y = pdf.get_y() + 1.4
     y += 3
     pdf.text_at(14, y, left, w.pick("Write in it", "इसमें लिखें"), 13, "B", MAROON)
     y += 8
@@ -659,8 +738,9 @@ def _cover(pdf, w, year, system, place, site_url):
                     "किसी भी तारीख की लाइनों पर, या हर महीने के बाद नोट्स वाले डिब्बे में टैप करके लिखें।"),
              w.pick("Save the file. Notes stay in your copy; nothing is sent anywhere.",
                     "फ़ाइल सेव करें। नोट्स आपकी इसी फ़ाइल में रहते हैं, कहीं भेजे नहीं जाते।"),
-             w.pick("Open it in Adobe Acrobat Reader, Xodo, or Chrome/Edge. Printed, the lines are for a pen.",
-                    "Adobe Acrobat Reader, Xodo या Chrome/Edge में खोलें। छापने पर यही लाइनें पेन के लिए हैं।")]
+             w.pick("Open it in Adobe Acrobat Reader, Xodo, or Chrome/Edge.",
+                    "Adobe Acrobat Reader, Xodo या Chrome/Edge में खोलें।"),
+             w.pick("Printed, the same lines are for a pen.", "छापने पर यही लाइनें पेन से लिखने के लिए हैं।")]
     for n, text in enumerate(steps, 1):
         pdf.set_fill_color(*SAFFRON)
         pdf.ellipse(14, y + 0.2, 5.6, 5.6, style="F")
@@ -670,7 +750,7 @@ def _cover(pdf, w, year, system, place, site_url):
         pdf.set_xy(22, y)
         pdf.multi_cell(left - 8, 4.6, text)
         y = pdf.get_y() + 2.2
-    _year_festivals(pdf, w, year, 70, 14 + left + 10, pdf.w - (14 + left + 10) - 12)
+    _year_festivals(pdf, w, year, 66, 14 + left + 10, pdf.w - (14 + left + 10) - 12)
     url = f"{site_url}/{'hi/' if w.hindi else ''}hindu-calendar/"
     pdf.text_at(10, pdf.h - 12, W, w.pick("Every day's full panchang, muhurat and Rahu Kaal: ",
                                           "हर दिन का पूरा पंचांग, मुहूर्त और राहुकाल: ") + url, 9.5, "", BROWN, "C")

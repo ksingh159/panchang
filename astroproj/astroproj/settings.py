@@ -142,7 +142,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # SEO / monetisation
 SITE_NAME = config('SITE_NAME', default='Varanasi Panchang')   # the site's name, here or in .env
-SITE_NAME_HI = config('SITE_NAME_HI', default='वाराणसी पंचांग')
+SITE_NAME_HI = config('SITE_NAME_HI', default='Varanasi Panchang')   # brand stays in English (owner's rule)
 SITE_TAGLINE = config('SITE_TAGLINE', default='Know Your Time')
 SITE_TAGLINE_HI = config('SITE_TAGLINE_HI', default='अपना समय जानें')
 SITE_DESCRIPTION = ("Know your time: free Hindu panchang, festival calendar by Kashi (Varanasi) rules, shubh muhurat, "
