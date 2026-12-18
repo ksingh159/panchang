@@ -5,7 +5,7 @@
   astronomers themselves kept correcting their constants. The comparison figures are from our own checks
   (BHU Vedic Panchang Samvat 2080, Thakur Prasad 2027, Hrishikesh 2026-27), done in December 2026.
 {% endcomment %}
-{% block title %}{% if hindi %}दृक् गणित बनाम सूर्य सिद्धान्त: पंचांगों में तिथि अलग क्यों होती है? | {{ SITE_NAME }}{% else %}Drik Ganit vs Surya Siddhanta: why panchangs sometimes differ by a day | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block title %}{% if hindi %}सूर्य सिद्धांत बनाम दृक् सिद्धांत: कौन सा सही? पंचांग में तिथि अलग क्यों होती है | {{ SITE_NAME }}{% else %}Surya Siddhanta vs Drik Siddhanta: Which Is Better? Why Panchang Dates Differ | {{ SITE_NAME }}{% endif %}{% endblock %}
 {% block meta_description %}{% if hindi %}क्या प्राचीन भारतीय गणना गलत थी? घटी-यन्त्र और शंकु से आकाश कैसे नापा गया, सूर्य सिद्धान्त कितना सटीक था, तिथि का समय दो घण्टे तक क्यों बदलता है, और भास्कराचार्य से परमेश्वर तक हमारे आचार्य आकाश देखकर गणना कैसे सुधारते रहे। BHU, ठाकुर प्रसाद और हृषीकेश पंचांग से हमारा मिलान।{% else %}Was ancient Indian calculation wrong? How the sky was measured with the ghati-yantra and the shanku, how accurate the Surya Siddhanta was, why a tithi's end can move by two hours, and how Indian astronomers from Bhaskaracharya to Parameshvara kept correcting their constants by watching the sky. Our comparison with BHU, Thakur Prasad and Hrishikesh.{% endif %}{% endblock %}
 
 {% block structured_data %}
@@ -13,11 +13,11 @@
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {% if hindi %}
  {"@type":"Question","name":"अलग-अलग पंचांगों में त्योहार की तिथि अलग क्यों होती है?","acceptedAnswer":{"@type":"Answer","text":"कुछ पंचांग सूर्य सिद्धान्त जैसे प्राचीन ग्रन्थों के स्थिरांकों से गणना करते हैं, कुछ आधुनिक दृक् गणित (जो आकाश से मेल खाता है) से। चन्द्रमा की स्थिति में 1° के अन्तर से तिथि का अन्त लगभग 2 घण्टे खिसक जाता है, और जब तिथि सूर्योदय या मध्याह्न के पास बदलती है तो त्योहार एक दिन आगे-पीछे हो जाता है।"}},
- {"@type":"Question","name":"क्या सूर्य सिद्धान्त गलत है?","acceptedAnswer":{"@type":"Answer","text":"अपने समय के लिए यह अद्भुत रूप से सटीक था: इसका वर्ष आधुनिक नाक्षत्र वर्ष से केवल लगभग साढ़े तीन मिनट लम्बा है। पर चन्द्रमा की कई छोटी गतियाँ इसमें नहीं हैं और स्थिरांक सदियों से नहीं बदले, इसलिए आज इससे निकली तिथि आकाश से आधे से ढाई घण्टे तक और ग्रहण एक-दो घण्टे तक आगे-पीछे हो सकता है। भारतीय ज्योतिषी स्वयं बीज संस्कार से इसे सुधारते रहे।"}},
+ {"@type":"Question","name":"क्या सूर्य सिद्धान्त गलत है?","acceptedAnswer":{"@type":"Answer","text":"अपने समय के लिए यह अद्भुत रूप से सटीक था: इसका वर्ष आधुनिक नाक्षत्र वर्ष से केवल लगभग साढ़े तीन मिनट लम्बा है। पर चन्द्रमा की कई छोटी गतियाँ इसमें नहीं हैं और स्थिरांक सदियों से नहीं बदले, इसलिए आज इससे निकली तिथि आकाश से आगे-पीछे हो जाती है; हमारे मिलान में यह अन्तर आधे घण्टे से लगभग सवा दो घण्टे तक मिला। भारतीय ज्योतिषी स्वयं बीज संस्कार से इसे सुधारते रहे।"}},
  {"@type":"Question","name":"वाराणसी पंचांग कौन सी गणना का उपयोग करता है?","acceptedAnswer":{"@type":"Answer","text":"ग्रहों की स्थिति के लिए दृक् गणित (स्विस एफ़ेमेरिस, जो NASA JPL के आँकड़ों पर आधारित है), और त्योहार तय करने के लिए काशी के धर्मशास्त्रीय नियम (निर्णय सिन्धु, धर्म सिन्धु)।"}}
 {% else %}
  {"@type":"Question","name":"Why do different panchangs give different festival dates?","acceptedAnswer":{"@type":"Answer","text":"Some panchangs calculate with the constants of old texts such as the Surya Siddhanta, others with modern drik ganit, which matches the sky. A 1° difference in the Moon's position moves a tithi's end by about two hours, and when a tithi changes near sunrise or midday the festival moves by a day."}},
- {"@type":"Question","name":"Is the Surya Siddhanta wrong?","acceptedAnswer":{"@type":"Answer","text":"For its time it was remarkably accurate: its year is only about three and a half minutes longer than the modern sidereal year. But it leaves out several smaller motions of the Moon and its constants were never updated, so today its tithis can be half an hour to two and a half hours off the sky, and its eclipses an hour or two. Indian astronomers themselves kept correcting it with bija samskara."}},
+ {"@type":"Question","name":"Is the Surya Siddhanta wrong?","acceptedAnswer":{"@type":"Answer","text":"For its time it was remarkably accurate: its year is only about three and a half minutes longer than the modern sidereal year. But it leaves out several smaller motions of the Moon and its constants were never updated, so today its tithis drift from the sky; in our own comparison the gap ran from half an hour to about two and a quarter hours. Indian astronomers themselves kept correcting it with bija samskara."}},
  {"@type":"Question","name":"Which calculation does Varanasi Panchang use?","acceptedAnswer":{"@type":"Answer","text":"Drik ganit for the planets (Swiss Ephemeris, built on NASA JPL data), and the dharmashastra rules of Kashi (Nirnaya Sindhu, Dharma Sindhu) to decide the festival day."}}
 {% endif %}]}
 </script>
@@ -27,7 +27,7 @@
 <div class="pg article-pg">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}पंचांग गणित{% else %}Panchang calculation{% endif %}</div>
 {% if hindi %}
-  <h1>दृक् गणित और सूर्य सिद्धान्त: पंचांगों में तिथि कभी-कभी अलग क्यों होती है?</h1>
+  <h1>सूर्य सिद्धांत और दृक् सिद्धांत (दृक् गणित): पंचांगों में तिथि कभी-कभी अलग क्यों होती है?</h1>
   <p class="lede">किसी साल आपके घर के पंचांग में रामनवमी 27 मार्च को छपी होती है और मोबाइल पर 26 मार्च दिखती है। मन में सवाल उठता है कि गलत कौन है। सच यह है कि दोनों अपनी-अपनी जगह ठीक हैं। फ़र्क उस गणित का है जिससे चन्द्रमा की चाल निकाली जाती है, और इस फ़र्क की कहानी हमें अपने पूर्वजों पर शर्मिन्दा नहीं, गर्व करने का कारण देती है।</p>
 
   <h2>पहले यह समझें कि तिथि बनती कैसे है</h2>
@@ -43,7 +43,7 @@
 
   <h2>सूर्य सिद्धान्त कितना सटीक था</h2>
   <p>इन साधनों से निकले आँकड़े सूर्य सिद्धान्त में दर्ज हैं, और उनकी सटीकता आज भी चौंकाती है। उसके अनुसार एक वर्ष 365.2588 दिन का है; आधुनिक माप से नाक्षत्र वर्ष 365.2564 दिन का है। डेढ़ हज़ार साल पहले, पानी की घड़ी और डण्डे की छाया से नापे गए वर्ष में अन्तर केवल साढ़े तीन मिनट का है। आर्यभट ने 499 ईस्वी में लिख दिया था कि पृथ्वी अपनी धुरी पर घूमती है, जब दुनिया के ज़्यादातर हिस्से मानते थे कि आकाश घूमता है।</p>
-  <p>मुश्किल चन्द्रमा के साथ थी, और यह मुश्किल केवल भारत की नहीं थी। चन्द्रमा पर पृथ्वी और सूर्य दोनों का खिंचाव पड़ता है, इसलिए उसकी चाल कई अलग-अलग लयों में तेज़ और धीमी होती रहती है। सूर्य सिद्धान्त इनमें सबसे बड़ी लय का सुधार करता है। बाकी छोटी लयें, जिन्हें आज के खगोलशास्त्री इवेक्शन, वैरिएशन और वार्षिक समीकरण कहते हैं, उसके सूत्रों में नहीं हैं, और ये मिलकर चन्द्रमा को एक अंश से अधिक खिसका सकती हैं। ऊपर से, ग्रन्थ के स्थिरांक सदियों पहले तय हुए थे, और बहुत छोटी-सी भूल भी सैकड़ों वर्षों में जुड़ते-जुड़ते बड़ी हो जाती है। इसीलिए आज सूर्य सिद्धान्त से निकली तिथि आकाश से आधे घण्टे से लेकर दो-ढाई घण्टे तक आगे-पीछे हो सकती है, और ग्रहण का समय एक-दो घण्टे तक।</p>
+  <p>मुश्किल चन्द्रमा के साथ थी, और यह मुश्किल केवल भारत की नहीं थी। चन्द्रमा पर पृथ्वी और सूर्य दोनों का खिंचाव पड़ता है, इसलिए उसकी चाल कई अलग-अलग लयों में तेज़ और धीमी होती रहती है। सूर्य सिद्धान्त इनमें सबसे बड़ी लय का सुधार करता है। बाकी छोटी लयें, जिन्हें आज के खगोलशास्त्री इवेक्शन, वैरिएशन और वार्षिक समीकरण कहते हैं, उसके सूत्रों में नहीं हैं, और ये मिलकर चन्द्रमा को एक अंश से अधिक खिसका सकती हैं। ऊपर से, ग्रन्थ के स्थिरांक सदियों पहले तय हुए थे, और बहुत छोटी-सी भूल भी सैकड़ों वर्षों में जुड़ते-जुड़ते बड़ी हो जाती है। इसीलिए आज सूर्य सिद्धान्त से निकली तिथि आकाश से आगे-पीछे हो जाती है। हमने खुद तीन काशी पंचांगों से मिलाकर देखा कि यह अन्तर आधे घण्टे से लेकर लगभग सवा दो घण्टे तक का है।</p>
 
   <h2>हमारे आचार्यों ने खुद इसे सुधारा</h2>
   <p>यह बात कम लोग जानते हैं कि भारतीय ज्योतिष की परम्परा ने कभी यह दावा नहीं किया कि कोई ग्रन्थ हमेशा के लिए अचूक है। सिद्धान्त यह था कि गणना को आकाश से मिलना चाहिए, जिसे दृक्-तुल्यता कहा गया। जब मेल बिगड़ा, तो आचार्यों ने बिना झिझक आँकड़े बदले।</p>
@@ -61,7 +61,7 @@
   <h2>तो आप किसे मानें?</h2>
   <p>अपने परिवार और कुल-पुरोहित की परम्परा को। पंचांग का काम आपको जानकारी देना है, आपकी आस्था तय करना नहीं। जहाँ हमारी तिथि आपके स्थानीय पंचांग से एक दिन अलग हो, वहाँ हम त्योहार के पेज पर कारण लिखते हैं, ताकि आप समझकर निर्णय ले सकें।</p>
 {% else %}
-  <h1>Drik Ganit and the Surya Siddhanta: why panchangs sometimes differ by a day</h1>
+  <h1>Surya Siddhanta vs Drik Siddhanta (drik ganita): why panchangs sometimes differ by a day</h1>
   <p class="lede">Some years the panchang on your wall prints Ram Navami on 27 March while your phone says 26 March, and the natural question is which one is wrong. Usually neither is. They differ in the arithmetic used to follow the Moon, and the story behind that difference is one to be proud of, not embarrassed by.</p>
 
   <h2>First, what a tithi actually is</h2>
@@ -77,7 +77,7 @@
 
   <h2>How accurate the Surya Siddhanta was</h2>
   <p>The numbers those instruments produced are written into the Surya Siddhanta, and their accuracy still surprises. Its year is 365.2588 days; modern measurement gives the sidereal year as 365.2564 days. A year measured some fifteen centuries ago with a water clock and a rod's shadow is off by about three and a half minutes. Aryabhata wrote in 499 CE that the Earth turns on its axis, at a time when most of the world believed the sky turned around it.</p>
-  <p>The difficulty was the Moon, and it was not India's difficulty alone. Both the Earth and the Sun pull on the Moon, so it speeds up and slows down in several rhythms at once. The Surya Siddhanta corrects for the largest of them. The smaller ones, which astronomers now call evection, variation and the annual equation, are not in its formulas, and together they can shift the Moon by more than a degree. Its constants were also fixed many centuries ago, and a very small error, repeated over hundreds of years, grows. That is why a tithi worked out by the Surya Siddhanta today can be anywhere from half an hour to two and a half hours away from the sky, and an eclipse an hour or two.</p>
+  <p>The difficulty was the Moon, and it was not India's difficulty alone. Both the Earth and the Sun pull on the Moon, so it speeds up and slows down in several rhythms at once. The Surya Siddhanta corrects for the largest of them. The smaller ones, which astronomers now call evection, variation and the annual equation, are not in its formulas, and together they can shift the Moon by more than a degree. Its constants were also fixed many centuries ago, and a very small error, repeated over hundreds of years, grows. That is why a tithi worked out by the Surya Siddhanta today drifts from the sky. Comparing three Kashi panchangs ourselves, we found the gap to run from half an hour to about two and a quarter hours.</p>
 
   <h2>Our acharyas corrected it themselves</h2>
   <p>Few people know that the Indian tradition never claimed any text to be infallible for all time. Its principle was that calculation must agree with the sky, which it called drik-tulyata. When the agreement slipped, the acharyas changed the numbers without hesitation.</p>

@@ -277,6 +277,7 @@ def shubh_check(request, activity):
         "muhurat_link": purpose if purpose not in ("kshaur", "travel") else None,
         # an everyday matter like a haircut is "favourable" (anukool), not "auspicious" (shubh)
         "word": ("favourable", "अनुकूल") if purpose == "kshaur" else ("good", "शुभ"),
+        "seo": sc.SEO[activity],
     })
 
 

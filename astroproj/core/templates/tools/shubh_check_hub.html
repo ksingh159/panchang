@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% load i18n vp %}
-{% block title %}{% if hindi %}क्या आज शुभ है? बाल कटवाना, गाड़ी, सोना, गृह प्रवेश, यात्रा · {{ d_label }} | {{ SITE_NAME }}{% else %}Kya Aaj Shubh Hai? Haircut, vehicle, gold, griha pravesh, travel · {{ d_label }} | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block title %}{% if hindi %}क्या आज शुभ दिन है? गाड़ी, सोना, बाल कटवाना, गृह प्रवेश, यात्रा | {{ d_label }} | {{ SITE_NAME }}{% else %}Kya Aaj Shubh Din Hai? Gadi, Sona, Baal Katwana, Griha Pravesh, Yatra | {{ d_label }} | {{ SITE_NAME }}{% endif %}{% endblock %}
 {% block meta_description %}{% if hindi %}आज बाल कटवाना, गाड़ी या सोना खरीदना, गृह प्रवेश, नया काम या यात्रा शुभ है या नहीं: {{ d_label }} का सीधा जवाब, कारण और अगली शुभ तारीख।{% else %}Is today good for a haircut, buying a vehicle or gold, griha pravesh, a new business or travel? A straight answer for {{ d_label }}, with the reason and the next good date.{% endif %}{% endblock %}
 {% block content %}
 <div class="pg">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}क्या आज शुभ है?{% else %}Is today good?{% endif %}</div>
-  <h1>{% if hindi %}क्या आज शुभ है?{% else %}Kya aaj shubh hai?{% endif %} <small class="muted">{{ d_label }}</small></h1>
+  <h1>{% if hindi %}क्या आज शुभ दिन है?{% else %}Kya aaj shubh din hai?{% endif %} <small class="muted">{{ d_label }}</small></h1>
   <p class="lede">{% if hindi %}काम चुनें: आज और कल का सीधा जवाब, कारण, और अगली शुभ तारीख।{% else %}Pick the work: a straight answer for today and tomorrow, the reason, and the next good date.{% endif %}</p>
   {% include 'partials/location_bar.html' %}
   <div class="card"><ul class="mera-rows">

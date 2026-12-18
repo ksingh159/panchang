@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% load i18n vp %}
 {% comment %}/kya-aaj-shubh-hai/<activity>/ (core/views/tools_views.py, core/utils/shubh_check.py){% endcomment %}
-{% block title %}{% if hindi %}क्या आज {{ phrase.1 }} शुभ है? {{ d_label }} | {{ city|t }} | {{ SITE_NAME }}{% else %}Kya Aaj {{ name.0 }} Shubh Hai? Is it a good day to {{ phrase.0 }} today, {{ d_label }} | {{ SITE_NAME }}{% endif %}{% endblock %}
-{% block meta_description %}{% if hindi %}क्या आज {{ phrase.1 }} शुभ है? {{ d_label }} ({{ city|t }}) का सीधा जवाब, कारण के साथ, कल का हाल और अगली शुभ तारीखें। पंचांग के नियमों से।{% else %}Is today a good day to {{ phrase.0 }}? A straight answer for {{ d_label }} ({{ city }}) with the reason, tomorrow's answer and the next good dates, by panchang rules.{% endif %}{% endblock %}
+{% block title %}{% if hindi %}{{ seo.0.1 }} | {{ d_label }}{% else %}{{ seo.0.0 }} | {{ d_label }}{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}{{ seo.1.1 }} ({{ d_label }}, {{ city|t }}), पंचांग के नियमों से।{% else %}{{ seo.1.0 }} ({{ d_label }}, {{ city }}), by panchang rules.{% endif %}{% endblock %}
 
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
@@ -16,7 +16,7 @@
 {% block content %}
 <div class="pg shubh-check">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'shubh_check_hub' %}">{% if hindi %}क्या आज शुभ है?{% else %}Is today good?{% endif %}</a> › {{ name|pick }}</div>
-  <h1>{% if hindi %}क्या आज {{ phrase.1 }} शुभ है?{% else %}Kya aaj {{ name.0|lower }} shubh hai?{% endif %} <small class="muted">{{ d_label }}</small></h1>
+  <h1>{% if hindi %}{{ seo.0.1 }}{% else %}{{ seo.0.0 }}{% endif %} <small class="muted">{{ d_label }}</small></h1>
   {% include 'partials/location_bar.html' %}
 
   {% if purpose == 'travel' %}
