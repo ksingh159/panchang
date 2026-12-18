@@ -2202,6 +2202,23 @@ class HinduCalendarTests(TestCase):
         self.assertEqual(pdf["Content-Type"], "application/pdf")
         self.assertTrue(pdf.content.startswith(b"%PDF"))
 
+    def test_pdf_has_notes_fields(self):
+        """Every date, every month and the dates-to-remember page can be typed in (fillable PDF)."""
+        import io
+        from pypdf import PdfReader
+        month = PdfReader(io.BytesIO(self.client.get("/hindu-calendar/2027/march/pdf/").content))
+        fields = month.get_fields()
+        self.assertEqual(len(fields), 32)                               # 31 days + the month's notes
+        self.assertIn("2027-03-22", fields)
+        self.assertIn("2027-03-notes", fields)
+        year = self.client.get("/hi/hindu-calendar/2027/pdf/")
+        self.assertEqual(year["Content-Type"], "application/pdf")
+        r = PdfReader(io.BytesIO(year.content))
+        self.assertEqual(len(r.pages), 14)                              # cover, 12 months, dates to remember
+        self.assertEqual(len(r.get_fields()), 365 + 12 + 12)
+        self.assertEqual(self.client.get("/hindu-calendar/1990/pdf/").status_code, 404)
+        self.assertContains(self.client.get("/hi/hindu-calendar/2027/march/"), "/hi/hindu-calendar/2027/pdf/")
+
 
 class SearchConsoleFixTests(TestCase):
     """Search Console reports of 2026-11-27: www duplicate host, retired shrine URLs, path-like JS strings."""

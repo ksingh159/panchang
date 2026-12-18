@@ -101,3 +101,16 @@ def pick(pair):
     if isinstance(pair, (list, tuple)) and len(pair) >= 2:
         return pair[1] if _lang() == "hi" and pair[1] else pair[0]
     return pair
+
+
+@register.filter
+def span(end, start):
+    """Length between two datetimes as "3 घण्टे 29 मिनट" / "3 h 29 min" (Django's timeuntil has no Hindi)."""
+    try:
+        mins = int(round((end - start).total_seconds() / 60))
+    except (TypeError, AttributeError):
+        return ""
+    h, m = divmod(max(mins, 0), 60)
+    if (get_language() or "").startswith("hi"):
+        return " ".join(x for x in (f"{h} घण्टे" if h else "", f"{m} मिनट" if m or not h else "") if x)
+    return " ".join(x for x in (f"{h} h" if h else "", f"{m} min" if m or not h else "") if x)

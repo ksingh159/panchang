@@ -84,10 +84,12 @@
       {% if next_url %}<a href="{{ next_url }}" rel="next">{{ next_label }} ›</a>{% endif %}
     </div>
     <div class="hc-actions">
-      <a class="btn" href="{{ pdf_url }}" rel="nofollow">📄 {% if hindi %}PDF डाउनलोड (मुफ़्त){% else %}Download PDF (free){% endif %}</a>
+      <a class="btn" href="{{ year_pdf_url }}" rel="nofollow">📅 {% if hindi %}पूरे {{ cal.year }} का कैलेंडर PDF{% else %}Whole {{ cal.year }} calendar PDF{% endif %}</a>
+      <a class="btn alt" href="{{ pdf_url }}" rel="nofollow">📄 {% if hindi %}इस महीने का PDF{% else %}This month's PDF{% endif %}</a>
       {% include 'partials/share.html' with text=h1 %}
     </div>
   </div>
+  <p class="card hc-notes-tip">✍️ {% if hindi %}<strong>इसमें लिख भी सकते हैं:</strong> PDF को फ़ोन या कंप्यूटर पर खोलें, किसी भी तारीख के खाने के नीचे टैप करें और जन्मदिन, बिल, व्रत का संकल्प, जो चाहें लिखें। फ़ाइल सेव करें: नोट्स आपकी फ़ाइल में ही रहते हैं, हमें कुछ नहीं भेजा जाता। चाहें तो प्रिंट करके पेन से लिखें।{% else %}<strong>You can write in it too:</strong> open the PDF on your phone or computer, tap the space at the bottom of any date and note birthdays, bills, a vrat sankalp, anything. Save the file: the notes stay in your copy and nothing is sent to us. Or print it and write with a pen.{% endif %}</p>
 
   {% if cal.periods %}
   <div class="card hc-periods"><strong>{% if hindi %}इस महीने की अवधियाँ{% else %}Periods this month{% endif %}:</strong>

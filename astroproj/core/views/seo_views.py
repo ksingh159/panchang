@@ -574,6 +574,7 @@ def hindu_calendar(request, year=None, month=None):
         "prev_url": link(py, pm), "next_url": link(ny, nm),
         "prev_label": _calendar_titles(py, pm, hindi)[0], "next_label": _calendar_titles(ny, nm, hindi)[0],
         "pdf_url": reverse("hindu_calendar_pdf", args=[y, hc.MONTH_SLUGS[m - 1]]),
+        "year_pdf_url": reverse("hindu_calendar_year_pdf", args=[y]),
         "month_url": reverse("hindu_calendar_month", args=[y, hc.MONTH_SLUGS[m - 1]]),
         "year_months": [(hc.MONTHS_HI[k] if hindi else calendar.month_abbr[k + 1], reverse("hindu_calendar_month", args=[y, s]), k + 1 == m)
                         for k, s in enumerate(hc.MONTH_SLUGS)],
@@ -594,6 +595,26 @@ def hindu_calendar_pdf(request, year, month):
         cache.set(key, data, 30 * 24 * 3600)
     from ..utils import hindu_calendar as hc
     name = f"hindu-calendar-{hc.MONTH_SLUGS[m - 1]}-{y}{'-hindi' if hindi else ''}.pdf"
+    response = HttpResponse(data, content_type="application/pdf")
+    response["Content-Disposition"] = f'inline; filename="{name}"'
+    response["X-Robots-Tag"] = "noindex"
+    return response
+
+
+def hindu_calendar_year_pdf(request, year):
+    """The whole year as one PDF with a notes space on every date (fillable form). Cached per year and language."""
+    from django.core.cache import cache
+    from ..pdf import calendar_pdf
+    if not 2000 <= year <= 2100:
+        raise Http404("Year out of range")
+    hindi = _hindi(request)
+    key = f"hindu-calendar-year-pdf:v{calendar_pdf.VERSION}:{year}:{'hi' if hindi else 'en'}"
+    data = cache.get(key)
+    if data is None:
+        site = getattr(settings, "SITE_URL", "") or request.build_absolute_uri("/").rstrip("/")
+        data = calendar_pdf.render_year(year, hindi, site)
+        cache.set(key, data, 30 * 24 * 3600)
+    name = f"hindu-calendar-{year}{'-hindi' if hindi else ''}.pdf"
     response = HttpResponse(data, content_type="application/pdf")
     response["Content-Disposition"] = f'inline; filename="{name}"'
     response["X-Robots-Tag"] = "noindex"
