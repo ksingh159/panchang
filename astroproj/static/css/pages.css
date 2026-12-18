@@ -664,3 +664,23 @@ html.vp-bigger .pg { zoom:1.3; }
 .tithi-form label { display:flex; flex-direction:column; gap:4px; font-weight:600; }
 .tithi-form input { min-height:44px; font-size:16px; padding:4px 8px; }
 .tithi-form .muted { flex-basis:100%; margin:0; }
+/* Blackout periods and Sade Sati as lists (partials/unfav_list.html, partials/shani_list.html) */
+.unfav-list { list-style:none; padding:0; margin:0; display:grid; gap:10px; grid-template-columns:1fr; }
+@media (min-width: 700px) { .unfav-list { grid-template-columns:1fr 1fr; } }
+.unfav-item { margin:0; }
+.unfav-item.running { border-left:4px solid #b91c1c; }
+.unfav-top { font-size:17px; }
+.unfav-when { font-weight:600; margin:4px 0; font-variant-numeric:tabular-nums; }
+.unfav-item details summary { color:var(--vp-maroon,#7a1f1f); cursor:pointer; font-size:14px; }
+.unfav-item details p { margin:6px 0 0; font-size:14px; line-height:1.5; }
+.shani-list { list-style:none; padding:4px 14px; margin:0 0 10px; }
+.shani-list li { display:grid; grid-template-columns:90px 1fr; gap:2px 12px; padding:10px 0; border-top:1px solid #eee; }
+.shani-list li:first-child { border-top:0; }
+.shani-sign { grid-row:span 2; color:var(--vp-maroon,#7a1f1f); }
+.shani-when { font-size:14px; }
+.mera-cards > .mera-wide { grid-column:1 / -1; }
+.mera-cards > .mera-wide h3 { margin:4px 0 8px; color:var(--vp-maroon,#7a1f1f); }
+.pill .dot { display:inline-block; width:10px; height:10px; border-radius:50%; margin-right:4px; }
+.verdict-link { margin:14px 0 0; padding-top:10px; border-top:1px solid #eee; font-size:15px; }
+.status-btn-row { margin:14px 0 2px; }
+.status-btn-row .btn { width:100%; padding:12px 14px; line-height:1.3; }

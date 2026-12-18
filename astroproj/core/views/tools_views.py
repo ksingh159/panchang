@@ -37,6 +37,11 @@ CARDS = [
     ("chog", "Today's choghadiya", "आज का चौघड़िया"),
     ("ishtkaal", "Ishtkaal clock and Samvat", "इष्टकाल घड़ी और संवत्"),
     ("gyaan", "Aaj ka gyaan", "आज का ज्ञान"),
+    ("dos", "What to do today: good for, buy, wear", "आज क्या करें: किस काम के लिए शुभ, क्या खरीदें, क्या पहनें"),
+    ("yogas", "Special yogas today", "आज के विशेष योग"),
+    ("unfav", "Unfavourable periods ahead (Kharmas, Panchak, Bhadra)", "आगे के वर्जित काल (खरमास, पंचक, भद्रा)"),
+    ("shani", "Sade Sati and Dhaiya", "साढ़ेसाती और ढैया"),
+    ("diet", "Aaj ka aahaar (diet)", "आज का आहार"),
 ]
 DEFAULT_ON = ["abhi", "verdict", "basics", "kaal", "muhurat", "vrat", "festivals"]
 
@@ -98,6 +103,15 @@ def mera_panchang(request):
     from django.utils import translation
     place, city, d = _place_and_day(request)
     hindi = _hindi(request)
+    snap = ap.today_snapshot()
+    if place is city:                                 # Varanasi: the morning's stored diet
+        diet = snap["diet"]
+    else:
+        key = f"mera-diet:v1:{d.isoformat()}:{place['lat']:.3f}:{place['lon']:.3f}"
+        diet = cache.get(key)
+        if diet is None:
+            diet = ap._diet(d, place)
+            cache.set(key, diet, 6 * 3600)
     festivals = [f for f in fc.get_festivals_between(d, d + timedelta(days=30)) if f["importance"] == "high"]
     for f in festivals:
         f["name_hi"] = hindi_name(f["name"])
@@ -116,6 +130,9 @@ def mera_panchang(request):
                       "nak": [list(x) for x in zip(NAKSHATRA_NAMES, nak_hi)],
                       "tara": TARA_NAMES},
         "city": city["name"][0], "timezone": city["tz"],
+        "good_groups": ap._good_groups([city]), "year": d.year,
+        "unfavourable": snap["unfavourable"], "bhadra": snap["bhadra"], "shani": snap["shani"],
+        "diet": diet["hi" if hindi else "en"],
     })
 
 
@@ -258,6 +275,8 @@ def shubh_check(request, activity):
         "city": city, "timezone": tz, "year": d.year,
         "others": [(s, a[1], a[2]) for s, a in sc.ACTIVITIES.items() if s != activity],
         "muhurat_link": purpose if purpose not in ("kshaur", "travel") else None,
+        # an everyday matter like a haircut is "favourable" (anukool), not "auspicious" (shubh)
+        "word": ("favourable", "अनुकूल") if purpose == "kshaur" else ("good", "शुभ"),
     })
 
 
@@ -269,18 +288,21 @@ def shubh_check(request, activity):
 def tithi_finder(request, kind="shraddh"):
     from ..utils import tithi_finder as tf
     from ..utils import aaj_panchang as ap
+    from .seo_views import user_location
     hindi = _hindi(request)
+    lat, lon, tz, city = user_location(request)
+    place = {"lat": lat, "lon": lon, "tz": tz, "name": city}
     result, error, picked, picked_time = None, None, request.GET.get("date", ""), request.GET.get("time", "")
     if picked:
         try:
             day = date.fromisoformat(picked)
             at = datetime.strptime(picked_time, "%H:%M").time() if picked_time else None
-            result = tf.find(day, at, kind, ap.today_ist())
+            result = tf.find(day, at, kind, _today(tz), place)
             if result is None:
                 error = ("Please choose a date between 1900 and 2100.", "कृपया 1900 से 2100 के बीच की तारीख चुनें।")
         except ValueError:
             error = ("Please enter a valid date.", "कृपया सही तारीख लिखें।")
     return render(request, "tools/tithi_finder.html", {
         "kind": kind, "result": result, "error": error, "picked": picked, "picked_time": picked_time,
-        "today": ap.today_ist(),
+        "today": ap.today_ist(), "city": city, "timezone": tz,
     })

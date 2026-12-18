@@ -116,6 +116,41 @@
     </div>
     {% endif %}
 
+    <div class="card" data-card="dos">
+      <h3>{% if hindi %}आज क्या करें{% else %}What to do today{% endif %}</h3>
+      <p><strong>{{ T.good_for|pick }}</strong></p>
+      {% for g in good_groups %}<p>{% for k, title in g.purposes %}<a class="pill" href="{% url 'muhurat_purpose' k year %}">{% translate title %}</a> {% endfor %}<br>
+        {% for name, wins in g.per_city %}{% for a, b in wins %}<span class="pill good">{{ a|time:"H:i" }}–{{ b|time:"H:i" }}</span> {% empty %}–{% endfor %}{% endfor %}</p>
+      {% empty %}<p class="muted">{{ T.no_good|pick }}</p>{% endfor %}
+      <p><strong>{{ T.buy|pick }}:</strong> {% translate c.shopping.home %}; {% translate c.shopping.capital %}.</p>
+      <p><strong>{{ T.wear|pick }}:</strong> {% for name, hex in c.colours.wear %}<span class="pill"><i class="dot" style="background:{{ hex }}"></i>{% translate name %}</span> {% endfor %}</p>
+      <p class="muted">{{ T.avoid_buy|pick }}: {% translate c.shopping.avoid %}</p>
+    </div>
+
+    <div class="card" data-card="yogas">
+      <h3>{% if hindi %}आज के विशेष योग{% else %}Special yogas today{% endif %}</h3>
+      {% if c.special_yogas %}<ul class="mera-rows">{% for y in c.special_yogas %}<li><a href="{% url 'yoga_calendar' y.key year %}">{% translate y.name %}</a><span>{{ y.start|date:"H:i" }} – {{ y.end|date:"j M H:i" }}</span></li>{% endfor %}</ul>
+      {% else %}<p class="muted">{% if hindi %}आज कोई विशेष योग नहीं।{% else %}No special yoga today.{% endif %}</p>{% endif %}
+    </div>
+
+    <div data-card="unfav" class="mera-wide">
+      <h3>{{ T.unfav_h|pick }}</h3>
+      {% include 'partials/unfav_list.html' with rows=unfavourable %}
+      {% if bhadra %}<details class="card"><summary>{{ T.bhadra_h|pick }} ({{ bhadra|length }})</summary><ul class="plain">{% for a, b in bhadra %}<li>{{ a|date:"D, j M H:i" }} – {{ b|date:"D, j M H:i" }}</li>{% endfor %}</ul></details>{% endif %}
+    </div>
+
+    <div data-card="shani" class="mera-wide">
+      <h3>{{ T.shani_h|pick }}</h3>
+      {% include 'partials/shani_list.html' with rows=shani %}
+      <p><a href="{% url 'sade_sati' %}">{% if hindi %}साढ़ेसाती के बारे में ›{% else %}About Sade Sati ›{% endif %}</a></p>
+    </div>
+
+    <div class="card" data-card="diet">
+      <h3>{{ T.diet_h|pick }}</h3>
+      {% for l in diet.layers %}<p><strong>{{ l.label }}</strong>{% if l.favour %}<br>{{ T.favour|pick }}: {{ l.favour }}{% endif %}{% if l.avoid %}<br><span class="muted">{{ T.avoid|pick }}: {{ l.avoid }}</span>{% endif %}</p>{% endfor %}
+      <p><a href="{% url 'aahaar' %}">{{ T.diet_more|pick }} ›</a></p>
+    </div>
+
     {% with g=c.gyaan %}{% if g %}
     <div class="card" data-card="gyaan">
       <h3>{{ T.gyaan_h|pick }}</h3>

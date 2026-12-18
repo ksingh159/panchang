@@ -1,6 +1,6 @@
 # core/utils/aaj_panchang.py
 """
-"Aaj Ka Panchang" (/aaj-ka-panchang/): today's panchang for Varanasi and Delhi, built once a day and served to everyone.
+"Aaj Ka Panchang" (/aaj-ka-panchang/): today's panchang for Varanasi, built once a day and served to everyone.
 
     today_snapshot()          today's page data (IST date), built on first use if the 05:30 IST job has not run yet
     build(d)                  compute and store the page data for date ``d``; stamps the real time it was computed
@@ -34,13 +34,13 @@ from .constants import ZODIAC_SIGNS
 logger = logging.getLogger(__name__)
 
 IST = pytz.timezone("Asia/Kolkata")
-CACHE_VERSION = 3          # 2: era years, dinmaan, Ishtkaal; 3: Yamaganda, moon phase, ratrimaan, aaj ka gyaan
+CACHE_VERSION = 4          # 2: era years, dinmaan, Ishtkaal; 3: Yamaganda, moon phase, ratrimaan, aaj ka gyaan
 CACHE_SECONDS = 3 * 24 * 3600
 FESTIVAL_DAYS = 30           # upcoming festivals shown
 UNFAVOURABLE_DAYS = 90       # Kharmas, Shraddh, Holashtak, Panchak, Bhadra, asta, grahan ...
 SHANI_DAYS = 180             # Moon signs entering or under Sade Sati / Dhaiya
 
-# Varanasi and Delhi share /aaj-ka-panchang/; every other city in utils/cities.py has /aaj-ka-panchang/<city>/
+# Varanasi is /aaj-ka-panchang/; every other city in utils/cities.py has /aaj-ka-panchang/<city>/
 CITIES = [cities.BY_KEY[k] for k in cities.ON_PANCHANG_INDEX]
 
 # Period slugs that have their own festival page (/festivals/<year>/<slug>/)
@@ -65,13 +65,12 @@ TEXT = {
     "h1": ("Aaj Ka Panchang", "आज का पंचांग"),
     "updated": ("Updated", "अपडेट"),
     "computed_now": ("Calculated just now for", "अभी गणना की गई:"),
-    "lede": ("Today's panchang for Varanasi and Delhi: tithi, nakshatra, yoga and karana at sunrise, shubh muhurat, "
+    "lede": ("Today's panchang for Varanasi (Kashi): tithi, nakshatra, yoga and karana at sunrise, shubh muhurat, "
              "Rahu Kaal and Gulika Kaal, Disha Shool with its remedy, what to do and avoid, food for the day, festivals and "
              "the unfavourable periods ahead.",
-             "वाराणसी और दिल्ली का आज का पंचांग: सूर्योदय के समय की तिथि, नक्षत्र, योग और करण, शुभ मुहूर्त, राहुकाल और "
-             "गुलिक काल, दिशा शूल और उसका उपाय, आज क्या करें और क्या न करें, आज का आहार, त्योहार और आने वाले अशुभ काल।"),
-    "other_city": ("See today's panchang for your city", "अपने शहर का आज का पंचांग देखें"),
-    "back_two": ("Back to Varanasi and Delhi", "वाराणसी और दिल्ली पर वापस जाएँ"),
+             "वाराणसी (काशी) का आज का पंचांग: सूर्योदय के समय की तिथि, नक्षत्र, योग और करण, शुभ मुहूर्त, राहुकाल और "
+             "गुलिक काल, दिशा शूल और उसका उपाय, आज क्या करें और क्या न करें, आज का आहार, त्योहार और आगे के अशुभ काल।"),
+    "back_two": ("Back to Varanasi", "वाराणसी पर वापस जाएँ"),
     "panchang_h": ("Today's panchang", "आज का पंचांग"),
     "sunrise_note": ("Tithi, nakshatra, yoga and karana are the ones in force at sunrise in each city; the time shows when each one ends.",
                      "तिथि, नक्षत्र, योग और करण हर शहर में सूर्योदय के समय के हैं; समय बताता है कि हर एक कब समाप्त होता है।"),
@@ -128,7 +127,7 @@ TEXT = {
     "unfav_h": ("Unfavourable periods ahead (next 90 days)", "आने वाले अशुभ काल (अगले 90 दिन)"),
     "unfav_lede": ("Times when marriage, griha pravesh, big purchases or new beginnings are traditionally put off. Everyday life and worship go on as usual.",
                    "वे समय जब विवाह, गृह प्रवेश, बड़ी खरीदारी या नई शुरुआत परम्परा से टाली जाती है। रोज़ का जीवन और पूजा-पाठ सामान्य रूप से चलते रहते हैं।"),
-    "running": ("running now", "अभी चल रहा है"),
+    "running": ("Running now", "अभी चल रहा है"),
     "period": ("Period", "काल"), "from": ("From", "से"), "to": ("To", "तक"), "why": ("What it means", "अर्थ"),
     "details": ("Details", "विवरण"),
     "none_90": ("No blackout period in the next 90 days.", "अगले 90 दिनों में कोई वर्जित काल नहीं है।"),
@@ -139,8 +138,8 @@ TEXT = {
     "shani_lede": ("Sade Sati and Dhaiya are counted from the Moon sign you were born with (janma rashi), not from your Sun sign or name. They are seasons for patience, steady effort and care with health and money, not a reason for fear. Your free kundali shows your Moon sign and your own Sade Sati dates.",
                    "साढ़े साती और ढैया आपकी जन्म राशि (जन्म के समय चन्द्रमा की राशि) से गिनी जाती है, नाम राशि या सूर्य राशि से नहीं। यह धैर्य, लगातार मेहनत और स्वास्थ्य व धन में सावधानी का समय है, डरने का कारण नहीं। आपकी निःशुल्क कुण्डली आपकी जन्म राशि और आपकी अपनी साढ़े साती की तिथियाँ दिखाती है।"),
     "rashi": ("Moon sign", "राशि"), "shani_kind": ("Shani period", "शनि का काल"), "phase": ("Phase now", "अभी का चरण"),
-    "begins": ("begins", "शुरू"), "ends": ("ends", "समाप्त"), "since": ("since", "से"),
-    "next_phase": ("next phase", "अगला चरण"),
+    "begins": ("Begins", "शुरू"), "ends": ("Ends", "समाप्त"), "since": ("Since", "से"),
+    "next_phase": ("Next phase", "अगला चरण"),
     "check_kundali": ("Check yours: free kundali", "अपनी देखें: निःशुल्क कुण्डली"),
     "kundali_cta": ("Not sure of your Moon sign? Make your free kundali to see your own Sade Sati and Dhaiya dates.",
                     "अपनी जन्म राशि पता नहीं? अपनी साढ़े साती और ढैया की तिथियाँ देखने के लिए निःशुल्क कुण्डली बनाएँ।"),

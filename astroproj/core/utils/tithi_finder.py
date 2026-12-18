@@ -11,12 +11,15 @@ Shraddh tithi and tithi birthday (/shraddh-tithi/, /tithi-janmdin/).
     pitru_paksha(info, start)    the Mahalaya (Pitru Paksha) shraddh date for that tithi each year
 
 A death or birth in an adhik (extra) month is counted in the ordinary month of the same name, as is customary.
+Tithi moments are the same everywhere; the day each one falls on is worked out from the chosen city's own sunrise
+and sunset (the afternoon is the fourth fifth of the day).
 """
 from datetime import date, datetime, timedelta
 
 import pytz
 
 from . import festival_calculations as fc
+from . import panchang_engine as pe
 from .constants import TITHI_NAMES
 
 TZ = pytz.timezone("Asia/Kolkata")
@@ -49,12 +52,33 @@ def _occurrences(info, year):
             if t["n"] == info["n"] and t["masa"] == info["masa"] and not t["adhik"]]
 
 
-def yearly(info, kind, start, count=5):
-    kaal, both = ("aparahna", "max") if kind == "shraddh" else ("udaya", "first")
+def resolve(t0, t1, kind, place):
+    """Local date for a tithi [t0, t1): "shraddh" - the larger share of the afternoon (aparahna, 3/5-4/5 of the day);
+    "birthday" - the tithi at sunrise. If it touches neither day's window, the day it begins."""
+    tz = pytz.timezone(place["tz"])
+    a, b = t0.astimezone(tz), t1.astimezone(tz)
+    best, best_cover = a.date(), 0
+    d = a.date()
+    while d <= b.date():
+        sr, ss = pe.sun_times(d, place["lat"], place["lon"], tz)
+        if sr and ss:
+            if kind == "birthday":
+                if a <= sr < b:
+                    return d
+            else:
+                w0, w1 = sr + (ss - sr) * 3 / 5, sr + (ss - sr) * 4 / 5
+                cover = (min(b, w1) - max(a, w0)).total_seconds()
+                if cover > best_cover:
+                    best, best_cover = d, cover
+        d += timedelta(days=1)
+    return best
+
+
+def yearly(info, kind, start, place, count=5):
     out, seen = [], set()
     for y in range(start.year, min(start.year + count + 2, MAX_YEAR)):
         for t in _occurrences(info, y):
-            d = fc.resolve_day(t["start"], t["end"], kaal, both, "first")
+            d = resolve(t["start"], t["end"], kind, place)
             if d >= start and d not in seen:
                 seen.add(d)
                 out.append({"date": d, "starts": t["start"], "ends": t["end"]})
@@ -62,7 +86,7 @@ def yearly(info, kind, start, count=5):
     return out[:count]
 
 
-def pitru_paksha(info, start, count=5):
+def pitru_paksha(info, start, place, count=5):
     """Mahalaya shraddh: the same tithi number in Ashwin Krishna (Purnima: Bhadrapada Purnima; Amavasya: Sarva Pitru)."""
     n = info["n"]
     target = ("Bhadrapada", 14) if n == 14 else ("Ashwina", 15 + (n % 15))   # Purnima -> Bhadrapada Purnima
@@ -70,26 +94,28 @@ def pitru_paksha(info, start, count=5):
     for y in range(start.year, min(start.year + count + 2, MAX_YEAR)):
         for t in fc._tithi_table(y):
             if t["n"] == target[1] and t["masa"] == target[0] and not t["adhik"]:
-                d = fc.resolve_day(t["start"], t["end"], "aparahna", "max", "first")
+                d = resolve(t["start"], t["end"], "shraddh", place)
                 if d >= start and d not in seen:
                     seen.add(d)
                     out.append(d)
     return sorted(out)[:count]
 
 
-def find(day, at_time=None, kind="shraddh", today=None):
-    """Everything the page shows, or None if the date is out of range."""
+def find(day, at_time=None, kind="shraddh", today=None, place=None):
+    """Everything the page shows, or None if the date is out of range. place: {"lat", "lon", "tz", "name"}."""
     if not (MIN_YEAR <= day.year <= MAX_YEAR):
         return None
-    moment = TZ.localize(datetime.combine(day, at_time or datetime.strptime("12:00", "%H:%M").time()))
-    info = tithi_at(moment)
+    place = place or {"lat": fc.VARANASI["lat"], "lon": fc.VARANASI["lon"], "tz": fc.VARANASI["tz"], "name": "Varanasi"}
+    tz = pytz.timezone(place["tz"])
+    moment = tz.localize(datetime.combine(day, at_time or datetime.strptime("12:00", "%H:%M").time()))
+    info = tithi_at(moment.astimezone(TZ))
     if info is None:
         return None
     today = today or date.today()
     return {
         "moment": moment, "tithi": tithi_name(info["n"]), "n": info["n"],
         "masa": info["masa"], "amanta": info["amanta"], "adhik": info["adhik"],
-        "starts": info["start"], "ends": info["end"],
-        "dates": yearly(info, kind, today),
-        "pitru": pitru_paksha(info, today) if kind == "shraddh" else [],
+        "starts": info["start"].astimezone(tz), "ends": info["end"].astimezone(tz), "place": place,
+        "dates": yearly(info, kind, today, place),
+        "pitru": pitru_paksha(info, today, place) if kind == "shraddh" else [],
     }

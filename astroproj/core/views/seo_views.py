@@ -6,7 +6,7 @@ Crawlable, server-rendered pages built on the shared panchang cache:
   /festivals/<year>/  /festivals/<year>/<slug>/
   /shubh-muhurat/  /shubh-muhurat/<purpose>/<year>/
   /yogas/<yoga>/<year>/                  Guru Pushya, Sarvartha Siddhi, Pushkar ...
-  /aaj-ka-panchang/                      today's panchang for Varanasi and Delhi, computed at 05:30 IST
+  /aaj-ka-panchang/                      today's panchang for Varanasi, computed at 05:30 IST
   /aaj-ka-panchang/<city>/               the same for one more city (utils/cities.py)
   /aaj-ka-choghadiya/[<city>/]  /aaj-ki-hora/[<city>/]   today's choghadiya / hora
   /vrat/  /vrat/<kind>/<year>/           Ekadashi, Pradosh, Sankashti, Purnima, Amavasya ... date lists
@@ -326,7 +326,7 @@ def _day_label(x, hindi):
 
 
 def aaj_ka_panchang(request):
-    """Today's panchang for Varanasi and Delhi (stored at 05:30 IST), or for the visitor's city: one picked now,
+    """Today's panchang for Varanasi (stored at 05:30 IST), or for the visitor's city: one picked now,
     their saved city or their last choice (utils/user_city.py). Varanasi itself keeps the two-city page."""
     from ..utils import aaj_panchang as ap
     from ..utils import user_city
@@ -373,7 +373,7 @@ def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=
     hindi = _hindi(request)
     i = 1 if hindi else 0
     one = city_page or custom          # a page for one city: its name in the H1, the lede and the location box
-    name = one["name"][i] if one else ""
+    name = one["name"][i] if one else cl.BY_KEY[cl.DEFAULT]["name"][i]      # the bare page is Varanasi's
     lede = ap.TEXT["city_lede"][i].format(city=name) if one else ap.TEXT["lede"][i]
     from ..utils import user_city
     box = one["name"][0] if one else user_city.default_place()[3]       # the default page is Varanasi (+ Delhi)

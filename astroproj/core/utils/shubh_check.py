@@ -75,7 +75,7 @@ def _by_day(rows):
 
 def check(slug, d, lat, lon, tz, place=None):
     """{"today": {...}, "tomorrow": {...}, "next": [dates], "rule": rule} for one activity (cached 6 hours)."""
-    key = f"shubh-check:v1:{slug}:{d.isoformat()}:{lat:.3f}:{lon:.3f}:{tz}"
+    key = f"shubh-check:v2:{slug}:{d.isoformat()}:{lat:.3f}:{lon:.3f}:{tz}"
     hit = cache.get(key)
     if hit is not None:
         return hit

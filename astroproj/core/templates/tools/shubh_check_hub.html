@@ -10,7 +10,7 @@
   {% include 'partials/location_bar.html' %}
   <div class="card"><ul class="mera-rows">
     {% for x in rows %}<li><a href="{% url 'shubh_check' x.slug %}">{{ x.name|pick }}</a>
-      <span>{% if x.ok is None %}<span class="muted">{% if hindi %}दिशा और समय देखें ›{% else %}see direction and time ›{% endif %}</span>{% elif x.ok %}<strong class="ok-text">✓ {% if hindi %}आज शुभ{% else %}good today{% endif %}</strong>{% else %}<span class="no-text">✕ {% if hindi %}आज नहीं{% else %}not today{% endif %}</span>{% if x.next %} · <span class="muted">{% if hindi %}अगली: {{ x.next|date:"j M" }}{% else %}next: {{ x.next|date:"j M" }}{% endif %}</span>{% endif %}{% endif %}</span></li>{% endfor %}
+      <span>{% if x.ok is None %}<span class="muted">{% if hindi %}दिशा और समय देखें ›{% else %}See direction and time ›{% endif %}</span>{% elif x.ok %}<strong class="ok-text">✓ {% if hindi %}आज शुभ{% else %}Good today{% endif %}</strong>{% else %}<span class="no-text">✕ {% if hindi %}आज नहीं{% else %}Not today{% endif %}</span>{% if x.next %} · <span class="muted">{% if hindi %}अगली: {{ x.next|date:"j M" }}{% else %}Next: {{ x.next|date:"j M" }}{% endif %}</span>{% endif %}{% endif %}</span></li>{% endfor %}
   </ul></div>
 </div>
 {% endblock %}

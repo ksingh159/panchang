@@ -84,12 +84,15 @@ def windows(city, place):
     if d is None and city.get("sunrise"):
         d = city["sunrise"].date()
     if d is not None:
-        per = day_periods.cached(place, d)
-        for part in ("day", "night"):
-            for c in per["choghadiya"][part]:
-                add(c["kind"], "chog", (c["name"], c["name_hi"]), c["good"], c["start"], c["end"])
-            for h in per["hora"][part]:
-                add("neutral", "hora", (f"{h['planet']} hora", f"{h['planet_hi']} होरा"), h["good"], h["start"], h["end"])
+        from datetime import timedelta
+        # the previous night too: before sunrise (early morning, or a city abroad read from India) it is still running
+        nights = [(day_periods.cached(place, d - timedelta(days=1)), ("night",)), (day_periods.cached(place, d), ("day", "night"))]
+        for per, parts in nights:
+            for part in parts:
+                for c in per["choghadiya"][part]:
+                    add(c["kind"], "chog", (c["name"], c["name_hi"]), c["good"], c["start"], c["end"])
+                for h in per["hora"][part]:
+                    add("neutral", "hora", (f"{h['planet']} hora", f"{h['planet_hi']} होरा"), h["good"], h["start"], h["end"])
     for y in city.get("special_yogas") or []:
         add("good", "yoga", (y["name"], _hi(y["name"])), (y["meaning"], _hi(y["meaning"])), y["start"], y["end"])
     for x in city.get("cautions") or []:
@@ -128,7 +131,7 @@ def verdict(city):
     shool = (city.get("disha_shool") or {})
     if shool.get("directions"):
         remedy = shool.get("remedy") or ("", "")
-        out.append(("🧭", f"Avoid travelling {shool['directions']} (Disha Shool); if you must, {remedy[0].lower()} first.",
+        out.append(("🧭", f"Avoid travelling {shool['directions']} (Disha Shool); if you must go, the remedy is: {remedy[0].lower()}.",
                     f"{_hi(shool['directions'])} दिशा की यात्रा टालें (दिशा शूल); जाना ही हो तो {remedy[1]}।"))
     a, b = city.get("rahu_kaal") or (None, None)
     if a and b:

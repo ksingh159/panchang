@@ -2020,7 +2020,8 @@ class CityChoghadiyaHoraVratTests(TestCase):
         self.assertContains(r, "/aaj-ka-choghadiya/mumbai/")
         r = self.client.get("/hi/aaj-ka-panchang/mumbai/")
         self.assertContains(r, "आज का पंचांग मुंबई")
-        self.assertRedirects(self.client.get("/aaj-ka-panchang/delhi/"), "/aaj-ka-panchang/", status_code=301)
+        self.assertEqual(self.client.get("/aaj-ka-panchang/delhi/").status_code, 200)       # its own page since Dec 2026
+        self.assertRedirects(self.client.get("/aaj-ka-panchang/varanasi/"), "/aaj-ka-panchang/", status_code=301)
         self.assertEqual(self.client.get("/aaj-ka-panchang/atlantis/").status_code, 404)
 
     def test_choghadiya_and_hora_pages(self):
