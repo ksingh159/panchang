@@ -6,7 +6,7 @@ Crawlable, server-rendered pages built on the shared panchang cache:
   /festivals/<year>/  /festivals/<year>/<slug>/
   /shubh-muhurat/  /shubh-muhurat/<purpose>/<year>/
   /yogas/<yoga>/<year>/                  Guru Pushya, Sarvartha Siddhi, Pushkar ...
-  /aaj-ka-panchang/                      today's panchang for Varanasi and Delhi, computed at 05:30 IST
+  /aaj-ka-panchang/                      today's panchang for Varanasi, computed at 05:30 IST
   /aaj-ka-panchang/<city>/               the same for one more city (utils/cities.py)
   /aaj-ka-choghadiya/[<city>/]  /aaj-ki-hora/[<city>/]   today's choghadiya / hora
   /vrat/  /vrat/<kind>/<year>/           Ekadashi, Pradosh, Sankashti, Purnima, Amavasya ... date lists
@@ -155,6 +155,11 @@ def panchang_finder(request):
 # Festivals
 # ---------------------------------------------------------------------------
 
+def fa_name_hi(name):
+    from ..utils.festival_names_hi import hindi_name
+    return hindi_name(name)
+
+
 def festival_detail(request, year, slug):
     year = _year(year, None)
     rows = fc.get_festival_by_slug(slug, year)
@@ -205,7 +210,24 @@ def festival_detail(request, year, slug):
     from ..utils import kumbh
     kumbh_snans = kumbh.snans_on(slug, first["date"])
     muhurat_links = [(p, mu.PURPOSES[p]) for p in (about or {}).get("muhurat", [])]
+    # Searchers ask "kab hai" / "kab se kab tak": the title answers with every span (Kharmas comes twice a year).
+    from django.utils.formats import date_format
+    from django.utils.translation import gettext
+    spans = [(f["date"], f["end_date"]) for f in rows if f.get("end_date") and f["end_date"] != f["date"]]
+    span_text = gettext(" & ").join(
+        "%s – %s" % (date_format(a, "j F" if a.year == b.year else "j F Y"), date_format(b, "j F Y")) for a, b in spans)
+    for f in rows:
+        f["days_left"] = (f["date"] - today).days
+    remind_year, remind = (upcoming[0], upcoming[1]) if upcoming else (year, first)
+    hindi = _hindi(request)
+    remind_label = (f"{fa_name_hi(remind['name'])} {remind['date']:%d-%m-%Y}: कैलेंडर में जोड़ें" if hindi
+                    else f"Add {remind['name']} ({remind['date']:%d %b %Y}) to your calendar")
     return render(request, "seo/festival_detail.html", {
+        "remind_url": reverse("festival_ics", args=[remind_year, slug]) + ("?lang=hi" if hindi else ""),
+        "remind_label": remind_label,
+        "span_text": span_text, "date_count": len(rows),
+        # Monthly vrats: rows carry day names (Som / Shani Pradosh, Pausha Amavasya); the title names the vrat itself.
+        "title_name": first["name"] if span_text or len(rows) == 1 else slug.replace("-", " ").title(),
         "year": year, "slug": slug, "rows": rows, "festival": first,
         "other_years": other_years, "upcoming": upcoming, "related": related, "varanasi": fc.VARANASI,
         "puja": puja, "city": city, "timezone": tz, "month_label": month_label,
@@ -304,7 +326,7 @@ def _day_label(x, hindi):
 
 
 def aaj_ka_panchang(request):
-    """Today's panchang for Varanasi and Delhi (stored at 05:30 IST), or for the visitor's city: one picked now,
+    """Today's panchang for Varanasi (stored at 05:30 IST), or for the visitor's city: one picked now,
     their saved city or their last choice (utils/user_city.py). Varanasi itself keeps the two-city page."""
     from ..utils import aaj_panchang as ap
     from ..utils import user_city
@@ -336,6 +358,8 @@ def aaj_ka_panchang_city(request, city):
         return redirect(f"{reverse('aaj_ka_panchang')}?{request.GET.urlencode()}")
     snap = ap.today_snapshot()      # this city's own page: the URL's city, also in the location box (_render_aaj)
     cs = ap.city_snapshot(city)
+    if cs["date"] != snap["date"]:  # a city abroad: its own date in the heading (festivals stay India's)
+        snap = dict(snap, date=cs["date"])
     hindi = _hindi(request)
     return _render_aaj(request, snap, [cs["city"]], city_page=place, computed_at=cs["computed_at"],
                        diet=cs["diet"]["hi" if hindi else "en"], good_groups=ap._good_groups([cs["city"]]))
@@ -343,12 +367,13 @@ def aaj_ka_panchang_city(request, city):
 
 def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=None, diet=None, good_groups=None):
     from django.utils.http import http_date
+    from ..utils import abhi
     from ..utils import aaj_panchang as ap
     from ..utils import cities as cl
     hindi = _hindi(request)
     i = 1 if hindi else 0
     one = city_page or custom          # a page for one city: its name in the H1, the lede and the location box
-    name = one["name"][i] if one else ""
+    name = one["name"][i] if one else cl.BY_KEY[cl.DEFAULT]["name"][i]      # the bare page is Varanasi's
     lede = ap.TEXT["city_lede"][i].format(city=name) if one else ap.TEXT["lede"][i]
     from ..utils import user_city
     box = one["name"][0] if one else user_city.default_place()[3]       # the default page is Varanasi (+ Delhi)
@@ -363,6 +388,9 @@ def _render_aaj(request, snap, cities, custom=None, city_page=None, computed_at=
         "city": box, "timezone": one["tz"] if one else "Asia/Kolkata",
         "city_links": cl.PANCHANG_PAGES, "here": city_page["key"] if city_page else "",
         "periods_city": city_page["key"] if city_page else cl.DEFAULT,
+        "abhi": abhi.windows(cities[0], cities[0]), "verdict": abhi.verdict(cities[0]),
+        "status_card": abhi.status_card(cities[0], snap["date"] if not custom else _today(cities[0]["tz"]),
+                                        snap.get("festivals_today") or []),
     })
     if not custom:
         response["Last-Modified"] = http_date(computed_at.timestamp())
@@ -424,7 +452,7 @@ def _periods_page(request, city, template, url_name):
         lat, lon, tz, name = chosen
         place = {"key": "custom", "name": (name, name), "query": name, "lat": lat, "lon": lon, "tz": tz}
         custom = True
-    d = _today(place["tz"]) if custom else ap.today_ist()
+    d = _today(place["tz"])
     data = dp.cached(place, d)
     hindi = _hindi(request)
     i = 1 if hindi else 0
@@ -654,7 +682,7 @@ def panchang_on_date(request, ymd):
     """Clean, indexable URL for a day's panchang: /panchang/date/2026-11-08/."""
     from .astro_views import home
     try:
-        date.fromisoformat(ymd)
+        request.panchang_date = date.fromisoformat(ymd)     # home.html gives each date its own title
     except ValueError:
         raise Http404("Bad date")
     request.GET = request.GET.copy()

@@ -35,7 +35,7 @@ from django.utils.text import slugify
 from . import panchang_engine as pe
 from . import panchang_store as ps
 
-ENGINE_VERSION = 4
+ENGINE_VERSION = 5
 
 VARANASI = {
     "name": "Varanasi",
@@ -75,8 +75,9 @@ TITHI_FESTIVALS = [
      "Navami in Madhyahna - the hour of Shri Rama's birth."),
     ("Hanuman Jayanti", "Chaitra", "S", 15, "udaya", "first", "first", "Major Festival", "high",
      "Chaitra Purnima (North Indian tradition)."),
-    ("Akshaya Tritiya", "Vaishakha", "S", 3, "purvahna", "first", "second", "Major Festival", "high",
-     "Tritiya in Purvahna; auspicious for gold, daan and new beginnings."),
+    ("Akshaya Tritiya", "Vaishakha", "S", 3, "purvahna", "second", "second", "Major Festival", "high",
+     "Tritiya in Purvahna; if it touches the forenoon on both days, the second (udaya) day, "
+     "as in the BHU and Thakur Prasad panchangs. Auspicious for gold, daan and new beginnings."),
     ("Ganga Saptami", "Vaishakha", "S", 7, "madhyahna", "first", "second", "Festival", "normal",
      "Ganga's descent from Shiva's matted hair; Madhyahna puja."),
     ("Sita Navami", "Vaishakha", "S", 9, "madhyahna", "first", "second", "Festival", "normal",
@@ -119,28 +120,29 @@ TITHI_FESTIVALS = [
      "Pratipada at sunrise; Kalash sthapana in Pratah kaal."),
     ("Durga Ashtami", "Ashwina", "S", 8, "udaya", "first", "first", "Major Festival", "high",
      "Maha Ashtami; Kanya puja."),
-    ("Maha Navami", "Ashwina", "S", 9, "udaya", "first", "first", "Major Festival", "high",
-     "Navami puja and havan."),
+    ("Maha Navami", "Ashwina", "S", 9, "purvahna", "first", "first", "Major Festival", "high",
+     "Navami in the forenoon; Ashtami-viddha Navami is preferred, as in the Hrishikesh and Thakur Prasad panchangs. Navami puja and havan."),
     ("Vijaya Dashami / Dussehra", "Ashwina", "S", 10, "aparahna", "first", "second", "Major Festival", "high",
      "Dashami in Aparahna; Ramlila (Ramnagar) and Shami puja."),
-    ("Sharad Purnima", "Ashwina", "S", 15, "moonrise", "first", "first", "Festival", "high",
-     "Purnima at moonrise; kheer under moonlight."),
-    ("Karwa Chauth", "Kartika", "K", 4, "moonrise", "first", "first", "Vrat", "high",
+    ("Sharad Purnima", "Ashwina", "S", 15, "nishita", "max", "first", "Festival", "high",
+     "Purnima in the night (Kojagari); kheer under moonlight. Snan-daan Purnima can be the next morning."),
+    ("Karwa Chauth", "Kartika", "K", 4, "moonrise", "first", "second", "Vrat", "high",
      "Chaturthi at moonrise; fast broken after moon sighting."),
     ("Ahoi Ashtami", "Kartika", "K", 8, "sunset", "first", "first", "Vrat", "normal",
      "Ashtami at sunset; star sighting."),
     ("Dhanteras", "Kartika", "K", 13, "pradosh", "first", "second", "Major Festival", "high",
      "Trayodashi in Pradosh; Dhanvantari puja, Yama deepdaan, auspicious purchases."),
-    ("Narak Chaturdashi", "Kartika", "K", 14, "arunodaya", "first", "first", "Major Festival", "high",
-     "Chaturdashi before sunrise (Abhyang snan); Choti Diwali."),
+    ("Narak Chaturdashi", "Kartika", "K", 14, "nishita", "first", "first", "Major Festival", "high",
+     "Chaturdashi in the night (Kali Chaudas, Choti Diwali, Yama deepdaan), as in the BHU and Thakur Prasad "
+     "panchangs; Abhyang snan is before sunrise the next morning."),
     ("Diwali / Lakshmi Puja", "Kartika", "K", 15, "pradosh", "max", "second", "Major Festival", "high",
      "Amavasya in Pradosh; if both days, the day with greater Pradosh coverage (Kashi Vidvat Parishad)."),
     ("Govardhan Puja / Annakut", "Kartika", "S", 1, "udaya", "first", "first", "Major Festival", "high",
      "Pratipada in Pratah kaal; Annakut at Kashi temples."),
     ("Bhai Dooj / Yama Dwitiya", "Kartika", "S", 2, "aparahna", "max", "second", "Major Festival", "high",
      "Dwitiya in Aparahna; Chitragupta puja."),
-    ("Chhath Puja (Sandhya Arghya)", "Kartika", "S", 6, "sunset", "first", "first", "Major Festival", "high",
-     "Shashthi at sunset - evening arghya to Surya at the ghats."),
+    ("Chhath Puja (Sandhya Arghya)", "Kartika", "S", 6, "pratah", "max", "second", "Major Festival", "high",
+     "The Shashthi day (Shashthi over most of the morning); evening arghya to Surya at the ghats."),
     ("Akshaya Navami", "Kartika", "S", 9, "udaya", "first", "first", "Festival", "normal",
      "Amla tree puja."),
     ("Tulsi Vivah", "Kartika", "S", 12, "udaya", "first", "first", "Festival", "normal",
@@ -403,6 +405,12 @@ def compute_festivals(year):
         if udaya != f["date"]:
             f["details"]["vaishnava_date"] = udaya.isoformat()
             f["note"] += f" Udaya-Ashtami (Vaishnava / Mathura-Vrindavan) observance on {udaya:%d %b}."
+    if "govardhan-puja" in by_slug and "bhai-dooj" in by_slug:
+        g, bd = by_slug["govardhan-puja"], by_slug["bhai-dooj"]["date"]
+        if bd != g["date"]:
+            g["details"]["kashi_date"] = bd.isoformat()
+            g["note"] += (f" In Kashi, Govardhan puja is traditionally done on the Bhai Dooj day ({bd:%d %b}),"
+                          " as the BHU, Thakur Prasad and Hrishikesh panchangs show.")
     if "chhath-puja-sandhya-arghya" in by_slug:
         d = by_slug["chhath-puja-sandhya-arghya"]["date"]
         out.append(_fest("chhath-nahay-khay", "Chhath - Nahay Khay", d - timedelta(days=2), "Major Festival", "normal",
@@ -460,7 +468,8 @@ def compute_festivals(year):
             out.append(_fest("pradosh-vrat", f"{prefix}Pradosh Vrat", d, "Vrat", "normal",
                              "Trayodashi in Pradosh", "Shiva puja at twilight.", **common))
         elif t["n"] == 18:
-            d = resolve_day(t["start"], t["end"], "moonrise", "first", "first")
+            # if Chaturthi is not current at moonrise on either day, Kashi panchangs take the later day
+            d = resolve_day(t["start"], t["end"], "moonrise", "first", "second")
             special = " (Angaraki)" if d.weekday() == 1 else ""
             out.append(_fest("sankashti-chaturthi", f"Sankashti Chaturthi{special}", d, "Vrat", "normal",
                              "Krishna Chaturthi at moonrise", "Ganesha vrat; break after moonrise.",
@@ -560,14 +569,15 @@ def _periods(year, table):
                 name = "Chaitra Navratri" if t["masa"] == "Chaitra" else "Sharad Navratri"
                 out.append(_fest(slugify(name), name, d, "Period", "high", "Pratipada to Navami",
                                  "Nine nights of Durga upasana.", end_date=(d + timedelta(days=8)).isoformat()))
-    # Holashtak: Phalguna Shukla Ashtami to Purnima
+    # Holashtak: the eight days ending on Holika Dahan (as the Thakur Prasad and Hrishikesh panchangs count it)
     for t in table:
-        if t["n"] == 7 and t["masa"] == "Phalguna" and not t["adhik"]:
-            d = resolve_day(t["start"], t["end"], "udaya", "first", "first")
+        if t["n"] == 14 and t["masa"] == "Phalguna" and not t["adhik"]:
+            hd = resolve_day(t["start"], t["end"], "pradosh_no_bhadra", "max", "first")
+            d = hd - timedelta(days=7)
             if d.year == year:
-                out.append(_fest("holashtak", "Holashtak", d, "Period", "normal", "Phalguna Shukla Ashtami to Purnima",
+                out.append(_fest("holashtak", "Holashtak", d, "Period", "normal", "Eight days ending on Holika Dahan",
                                  "Eight days before Holi; auspicious ceremonies avoided.",
-                                 end_date=(d + timedelta(days=7)).isoformat()))
+                                 end_date=hd.isoformat()))
     return out
 
 

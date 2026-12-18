@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 
-{% block title %}{% translate rule.title %} {% translate "Muhurat" %} {{ year }} - {% translate "Shubh Dates &amp; Time" %}{% if city %} ({{ city }}){% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block title %}{% translate rule.title %} {% translate "Muhurat" %} {{ year }} {% translate "List: Month-wise Shubh Dates &amp; Time" %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% translate rule.title as title %}{% translate rule.items as items %}{% blocktranslate trimmed %}{{ count }} shubh muhurat dates for {{ title }} in {{ year }} ({{ items }}) with exact timings, nakshatra and special yogas, avoiding Rahu Kaal, Bhadra and Kharmas.{% endblocktranslate %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'muhurat_purpose' purpose year %}{% endblock %}
 {% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}
@@ -43,7 +43,7 @@
   {% for month, days in months.items %}
   <h2>{{ month|t }} {{ year }}</h2>
   <div class="card tbl-wrap" style="padding:0">
-    <table class="tbl">
+    <table class="tbl tbl-stack">
       <thead><tr><th style="width:150px">{% translate "Date" %}</th><th>{% translate "Time (local)" %}</th><th>{% translate "Nakshatra · Tithi" %}</th><th>{% translate "Special" %}</th></tr></thead>
       <tbody>
       {% for d in days %}

@@ -1,6 +1,6 @@
 # core/utils/aaj_panchang.py
 """
-"Aaj Ka Panchang" (/aaj-ka-panchang/): today's panchang for Varanasi and Delhi, built once a day and served to everyone.
+"Aaj Ka Panchang" (/aaj-ka-panchang/): today's panchang for Varanasi, built once a day and served to everyone.
 
     today_snapshot()          today's page data (IST date), built on first use if the 05:30 IST job has not run yet
     build(d)                  compute and store the page data for date ``d``; stamps the real time it was computed
@@ -27,20 +27,20 @@ from . import festival_calculations as fc
 from . import muhurat as mu
 from . import panchang_engine as pe
 from . import panchang_store as ps
-from . import shani
+from . import aaj_gyaan, samvat, shani
 from .astro_calculations import get_panchang
 from .constants import ZODIAC_SIGNS
 
 logger = logging.getLogger(__name__)
 
 IST = pytz.timezone("Asia/Kolkata")
-CACHE_VERSION = 1
+CACHE_VERSION = 4          # 2: era years, dinmaan, Ishtkaal; 3: Yamaganda, moon phase, ratrimaan, aaj ka gyaan
 CACHE_SECONDS = 3 * 24 * 3600
 FESTIVAL_DAYS = 30           # upcoming festivals shown
 UNFAVOURABLE_DAYS = 90       # Kharmas, Shraddh, Holashtak, Panchak, Bhadra, asta, grahan ...
 SHANI_DAYS = 180             # Moon signs entering or under Sade Sati / Dhaiya
 
-# Varanasi and Delhi share /aaj-ka-panchang/; every other city in utils/cities.py has /aaj-ka-panchang/<city>/
+# Varanasi is /aaj-ka-panchang/; every other city in utils/cities.py has /aaj-ka-panchang/<city>/
 CITIES = [cities.BY_KEY[k] for k in cities.ON_PANCHANG_INDEX]
 
 # Period slugs that have their own festival page (/festivals/<year>/<slug>/)
@@ -65,19 +65,38 @@ TEXT = {
     "h1": ("Aaj Ka Panchang", "आज का पंचांग"),
     "updated": ("Updated", "अपडेट"),
     "computed_now": ("Calculated just now for", "अभी गणना की गई:"),
-    "lede": ("Today's panchang for Varanasi and Delhi: tithi, nakshatra, yoga and karana at sunrise, shubh muhurat, "
+    "lede": ("Today's panchang for Varanasi (Kashi): tithi, nakshatra, yoga and karana at sunrise, shubh muhurat, "
              "Rahu Kaal and Gulika Kaal, Disha Shool with its remedy, what to do and avoid, food for the day, festivals and "
              "the unfavourable periods ahead.",
-             "वाराणसी और दिल्ली का आज का पंचांग: सूर्योदय के समय की तिथि, नक्षत्र, योग और करण, शुभ मुहूर्त, राहुकाल और "
-             "गुलिक काल, दिशा शूल और उसका उपाय, आज क्या करें और क्या न करें, आज का आहार, त्योहार और आने वाले अशुभ काल।"),
-    "other_city": ("See today's panchang for your city", "अपने शहर का आज का पंचांग देखें"),
-    "back_two": ("Back to Varanasi and Delhi", "वाराणसी और दिल्ली पर वापस जाएँ"),
+             "वाराणसी (काशी) का आज का पंचांग: सूर्योदय के समय की तिथि, नक्षत्र, योग और करण, शुभ मुहूर्त, राहुकाल और "
+             "गुलिक काल, दिशा शूल और उसका उपाय, आज क्या करें और क्या न करें, आज का आहार, त्योहार और आगे के अशुभ काल।"),
+    "back_two": ("Back to Varanasi", "वाराणसी पर वापस जाएँ"),
     "panchang_h": ("Today's panchang", "आज का पंचांग"),
     "sunrise_note": ("Tithi, nakshatra, yoga and karana are the ones in force at sunrise in each city; the time shows when each one ends.",
                      "तिथि, नक्षत्र, योग और करण हर शहर में सूर्योदय के समय के हैं; समय बताता है कि हर एक कब समाप्त होता है।"),
     "vaar": ("Vaar", "वार"), "tithi": ("Tithi", "तिथि"), "nakshatra": ("Nakshatra", "नक्षत्र"), "yoga": ("Yoga", "योग"),
     "karana": ("Karana", "करण"), "moon_sign": ("Moon sign (Chandra rashi)", "चन्द्र राशि"),
     "month": ("Month (Purnimanta / Amanta)", "मास (पूर्णिमान्त / अमान्त)"), "ritu": ("Ritu", "ऋतु"),
+    "samvat": ("Vikram / Shaka / Kali Samvat", "विक्रम / शक / कलि संवत्"),
+    "dinmaan": ("Dinmaan (day length)", "दिनमान"),
+    "ratrimaan": ("Ratrimaan (night length)", "रात्रिमान"),
+    "yamaganda": ("Yamaganda", "यमगण्ड"),
+    "moon_phase": ("Moon", "चन्द्र कला"), "lit": ("lit", "प्रकाशित"),
+    "sun_nak": ("Sun's nakshatra", "सूर्य नक्षत्र"),
+    "phases": {"New Moon (Amavasya)": "अमावस्या", "Waxing Crescent": "बढ़ता चन्द्रमा", "First Quarter": "अर्ध चन्द्र (बढ़ता)",
+               "Waxing Gibbous": "बढ़ता चन्द्रमा", "Full Moon (Purnima)": "पूर्ण चन्द्र", "Waning Gibbous": "घटता चन्द्रमा",
+               "Last Quarter": "अर्ध चन्द्र (घटता)", "Waning Crescent": "घटता चन्द्रमा"},
+    "gyaan_h": ("Today's tithi and nakshatra: what they mean", "आज का ज्ञान: आज की तिथि और नक्षत्र"),
+    "tithi_deity": ("Deity of the tithi", "तिथि के देवता"), "tithi_group": ("Tithi group", "तिथि का वर्ग"),
+    "nak_deity": ("Deity of the nakshatra", "नक्षत्र के देवता"), "nak_lord": ("Ruling planet", "स्वामी ग्रह"),
+    "nak_letters": ("Name syllables for a baby born in it", "इसमें जन्मे शिशु के नाम के अक्षर"),
+    "nak_n": ("nakshatra {n} of 27", "27 में से {n}वाँ नक्षत्र"),
+    "gyaan_names": ("Baby names by nakshatra", "नक्षत्र से शिशु के नाम"),
+    "gpv": ("{g} ghati {p} pal", "{g} घटी {p} पल"),
+    "ishtkaal": ("Ishtkaal: time since sunrise in", "इष्टकाल: सूर्योदय से अब तक,"),
+    "ishtkaal_note": ("1 ghati = 24 minutes, 1 pal = 24 seconds, 1 vipal = 0.4 seconds. A day from sunrise to sunrise is 60 ghati.",
+                      "1 घटी = 24 मिनट, 1 पल = 24 सेकण्ड, 1 विपल = 0.4 सेकण्ड। सूर्योदय से सूर्योदय तक एक दिन 60 घटी का होता है।"),
+    "ghati": ("ghati", "घटी"), "pal": ("pal", "पल"), "vipal": ("vipal", "विपल"),
     "sunrise": ("Sunrise", "सूर्योदय"), "sunset": ("Sunset", "सूर्यास्त"), "moonrise": ("Moonrise", "चन्द्रोदय"),
     "moonset": ("Moonset", "चन्द्रास्त"), "upto": ("until", "तक"),
     "muhurat_h": ("Shubh muhurat today", "आज के शुभ मुहूर्त"),
@@ -108,7 +127,7 @@ TEXT = {
     "unfav_h": ("Unfavourable periods ahead (next 90 days)", "आने वाले अशुभ काल (अगले 90 दिन)"),
     "unfav_lede": ("Times when marriage, griha pravesh, big purchases or new beginnings are traditionally put off. Everyday life and worship go on as usual.",
                    "वे समय जब विवाह, गृह प्रवेश, बड़ी खरीदारी या नई शुरुआत परम्परा से टाली जाती है। रोज़ का जीवन और पूजा-पाठ सामान्य रूप से चलते रहते हैं।"),
-    "running": ("running now", "अभी चल रहा है"),
+    "running": ("Running now", "अभी चल रहा है"),
     "period": ("Period", "काल"), "from": ("From", "से"), "to": ("To", "तक"), "why": ("What it means", "अर्थ"),
     "details": ("Details", "विवरण"),
     "none_90": ("No blackout period in the next 90 days.", "अगले 90 दिनों में कोई वर्जित काल नहीं है।"),
@@ -119,8 +138,8 @@ TEXT = {
     "shani_lede": ("Sade Sati and Dhaiya are counted from the Moon sign you were born with (janma rashi), not from your Sun sign or name. They are seasons for patience, steady effort and care with health and money, not a reason for fear. Your free kundali shows your Moon sign and your own Sade Sati dates.",
                    "साढ़े साती और ढैया आपकी जन्म राशि (जन्म के समय चन्द्रमा की राशि) से गिनी जाती है, नाम राशि या सूर्य राशि से नहीं। यह धैर्य, लगातार मेहनत और स्वास्थ्य व धन में सावधानी का समय है, डरने का कारण नहीं। आपकी निःशुल्क कुण्डली आपकी जन्म राशि और आपकी अपनी साढ़े साती की तिथियाँ दिखाती है।"),
     "rashi": ("Moon sign", "राशि"), "shani_kind": ("Shani period", "शनि का काल"), "phase": ("Phase now", "अभी का चरण"),
-    "begins": ("begins", "शुरू"), "ends": ("ends", "समाप्त"), "since": ("since", "से"),
-    "next_phase": ("next phase", "अगला चरण"),
+    "begins": ("Begins", "शुरू"), "ends": ("Ends", "समाप्त"), "since": ("Since", "से"),
+    "next_phase": ("Next phase", "अगला चरण"),
     "check_kundali": ("Check yours: free kundali", "अपनी देखें: निःशुल्क कुण्डली"),
     "kundali_cta": ("Not sure of your Moon sign? Make your free kundali to see your own Sade Sati and Dhaiya dates.",
                     "अपनी जन्म राशि पता नहीं? अपनी साढ़े साती और ढैया की तिथियाँ देखने के लिए निःशुल्क कुण्डली बनाएँ।"),
@@ -171,7 +190,8 @@ def city_day(place, d):
     """Panchang at sunrise, muhurats, Rahu/Gulika Kaal, Disha Shool and Do's/Don'ts for one place on local date d."""
     tz = pytz.timezone(place["tz"])
     lat, lon = place["lat"], place["lon"]
-    sunrise, _ = pe.sun_times(d, lat, lon, tz)
+    sunrise, sunset = pe.sun_times(d, lat, lon, tz)
+    next_sunrise, _ = pe.sun_times(d + timedelta(days=1), lat, lon, tz)
     at = sunrise + timedelta(minutes=2)          # the limbs in force at sunrise (the vaar has begun)
     name = place["name"][0] if isinstance(place["name"], (list, tuple)) else place["name"]
     p = get_panchang(target_date=at, lat=lat, lon=lon, timezone_str=place["tz"], city_name=name)
@@ -190,7 +210,14 @@ def city_day(place, d):
         "moon_sign": moon_sign,
         "amanta_month": p.get("amanta_month"), "purnimanta_month": p.get("purnimanta_month"),
         "ritu": (p.get("ritu_sayana") or "").split(" (")[0],
-        "sunrise": c("sunrise"), "sunset": c("sunset"), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
+        "sunrise": c("sunrise"), "sunset": c("sunset"),
+        # The old clock: day length in ghati-pal, and sunrise times for the live Ishtkaal (ghati since sunrise)
+        "era": samvat.era_years(d), "dinmaan": samvat.ghati_pal((sunset - sunrise).total_seconds()),
+        "sunrise_ts": int(sunrise.timestamp()), "next_sunrise_ts": int(next_sunrise.timestamp()),
+        "ratrimaan": samvat.ghati_pal((next_sunrise - sunset).total_seconds()),
+        "yamaganda": (c("yamakaalstart"), c("yamakaalend")),
+        "moon_phase": p.get("moon_phase") or {}, "sun_nakshatra": p.get("sun_nakshatra"),
+        "gyaan": aaj_gyaan.today(p.get("paksha_tithi"), p.get("nakshatra")), "moonrise": p.get("moonrise"), "moonset": p.get("moonset"),
         "muhurats": [
             (MUHURAT_NAMES[0], c("brahma_muhurat_start"), c("brahma_muhurat_end")),
             (MUHURAT_NAMES[1], c("abhijeetstart"), c("abhijeetend")),
@@ -336,8 +363,8 @@ def _city_key(key, d):
 
 def build_city(key, d=None, now=None):
     """Compute and store one city page's own data (the shared festival, Bhadra and Shani lists come from build())."""
-    d = d or today_ist()
     place = cities.get(key)
+    d = d or cities.local_today(place)
     snap = {"date": d, "computed_at": (now or timezone.now()).astimezone(IST), "city": city_day(place, d),
             "diet": _diet(d, place)}
     cache.set(_city_key(key, d), snap, CACHE_SECONDS)
@@ -345,7 +372,7 @@ def build_city(key, d=None, now=None):
 
 
 def city_snapshot(key):
-    d = today_ist()
+    d = cities.local_today(cities.get(key))
     snap = cache.get(_city_key(key, d))
     if snap is None:
         snap = build_city(key, d)
@@ -359,11 +386,11 @@ def build_all(d=None, now=None):
     snap = build(d, now)
     for c in cities.PANCHANG_PAGES:
         try:
-            build_city(c["key"], d, now)
+            build_city(c["key"], d if c["tz"] == "Asia/Kolkata" else None, now)
         except Exception:                      # one city failing must not stop the rest; its page builds on demand
             logger.exception("Aaj Ka Panchang: %s failed", c["key"])
     for c in cities.CITIES:
-        day_periods.cached(c, d)
+        day_periods.cached(c, d if c["tz"] == "Asia/Kolkata" else cities.local_today(c))
     from . import rashifal
     rashifal.build(d, now)
     return snap

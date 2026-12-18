@@ -2,15 +2,15 @@
 {% load i18n vp %}
 {% load static %}
 
-{% block title %}{{ heading }} - {% translate "Dates, Sutak Time, Visibility" %} | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}{% blocktranslate trimmed %}{{ heading }}: dates, sparsha and moksha times for {{ city }}, whether sutak applies, visibility map on a 3D globe, and what to do during grahan.{% endblocktranslate %}{% endblock %}
+{% block title %}{{ heading }} - {% translate "Date &amp; Time in India, Sutak Kaal" %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% blocktranslate trimmed with city=city|t %}{{ heading }}: dates, sparsha and moksha times for {{ city }}, whether sutak applies, visibility map on a 3D globe, and what to do during grahan.{% endblocktranslate %}{% endblock %}
 {% block extra_js %}<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>{% endblock %}
 
 {% block content %}
 <div class="pg">
   <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% translate "Grahan" %}</div>
   <h1>{{ heading }}</h1>
-  <p class="lede">{% blocktranslate trimmed %}Every eclipse, worked out for your location: when it happens, whether you can see it, and whether
+  <p class="lede">{% blocktranslate trimmed with city=city|t %}Every eclipse, worked out for your location: when it happens, whether you can see it, and whether
     sutak applies to you. Open any grahan to follow its path on the globe.{% endblocktranslate %}</p>
   {% include 'partials/location_bar.html' %}
   <div class="nav-row">
@@ -35,8 +35,8 @@
         <div class="muted">{% if not hindi %}{{ c.name_en }} · {% endif %}{{ c.rashi|t }} {% translate "rashi" %} · {{ c.nakshatra|t }} {% translate "nakshatra" %}</div>
         <div style="margin-top:8px">
           {% if c.local.visible %}
-            {% if c.subtype == 'Penumbral' %}<span class="pill">{% blocktranslate trimmed %}Faint dimming in {{ city }}: not a grahan{% endblocktranslate %}</span>
-            {% else %}<span class="pill good">{% blocktranslate trimmed %}Visible in {{ city }}{% endblocktranslate %}</span>{% endif %}
+            {% if c.subtype == 'Penumbral' %}<span class="pill">{% blocktranslate trimmed with city=city|t %}Faint dimming in {{ city }}: not a grahan{% endblocktranslate %}</span>
+            {% else %}<span class="pill good">{% blocktranslate trimmed with city=city|t %}Visible in {{ city }}{% endblocktranslate %}</span>{% endif %}
             {% if c.local.sutak_applies %}<span class="pill bad">{% translate "Sutak from" %} {{ c.local.sutak_start|date:"j M, H:i" }}</span>
             {% else %}<span class="pill">{% translate "No sutak" %}</span>{% endif %}
             <div class="muted" style="margin-top:6px">{{ c.local.sparsha|date:"H:i" }} – {{ c.local.moksha|date:"H:i" }} {% translate "local time" %}</div>

@@ -2,8 +2,8 @@
 {% load i18n %}
 {% load static %}
 
-{% block title %}Baby Name by Nakshatra and Rashi - Naamkaran Letters and Muhurat | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}Find the first letter for your baby's name from the Moon's nakshatra pada at birth, with name suggestions and meanings, rashi letters, and good days for the Namakarana sanskar.{% endblock %}
+{% block title %}{% translate "Baby Name by Date of Birth, Nakshatra and Rashi - Naamkaran Letters and Muhurat" %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% translate "Find the first letter for your baby's name from the Moon's nakshatra pada at birth, with name suggestions and meanings, rashi letters, and good days for the Namakarana sanskar." %}{% endblock %}
 {% block extra_js %}
 <script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>
 <script nonce="{{ csp_nonce }}">

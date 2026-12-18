@@ -28,11 +28,16 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ SITE_NAME }} - {{ SITE_TAGLINE }}">
     <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@vpanchang">
     <meta name="theme-color" content="#8B1A2B">
     {% include 'partials/pwa_head.html' %}
     <script nonce="{{ csp_nonce }}" type="application/ld+json">
     {"@context":"https://schema.org","@type":"WebSite","name":"{{ SITE_NAME }}","url":"{{ SITE_URL }}/",
      "potentialAction":{"@type":"SearchAction","target":"{{ SITE_URL }}/panchang-finder/?q={query}","query-input":"required name=query"}}
+    </script>
+    <script nonce="{{ csp_nonce }}" type="application/ld+json">
+    {"@context":"https://schema.org","@type":"Organization","name":"{{ SITE_NAME }}","url":"{{ SITE_URL }}/","logo":"{{ SITE_URL }}{% static 'icons/icon-512.png' %}",
+     "sameAs":["https://www.pinterest.com/varanasipanchang/","https://x.com/vpanchang"{% if SOURCE_URL %},"{{ SOURCE_URL }}"{% endif %}]}
     </script>
     {% block structured_data %}{% endblock %}
     {% if ADSENSE_CLIENT_ID %}
@@ -600,6 +605,9 @@
             padding-bottom: 8px;
         }
 
+        .social-links { display: flex; gap: 14px; margin-top: 12px; }
+        .social-links a { color: inherit; opacity: .9; display: inline-flex; align-items: center; justify-content: center; min-width: 40px; min-height: 40px; }
+        .social-links a:hover { opacity: 1; }
         .footer-section ul {
             list-style: none;
         }
@@ -756,6 +764,7 @@
             <ul class="nav-links" id="navLinks">
                 <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>{% translate "Home" %}</a></li>
                 <li><a href="{% url 'aaj_ka_panchang' %}" {% if request.resolver_match.url_name == 'aaj_ka_panchang' %}class="active"{% endif %}>{% translate "Aaj Ka Panchang" %}</a></li>
+                <li><a href="{% url 'mera_panchang' %}" {% if request.resolver_match.url_name == 'mera_panchang' %}class="active"{% endif %}>{% if LANGUAGE_CODE == 'hi' %}मेरा पंचांग{% else %}My Panchang{% endif %}</a></li>
                 <li><a href="{% url 'panchang' %}" {% if request.resolver_match.url_name == 'panchang' or request.resolver_match.url_name == 'panchang_on_date' %}class="active"{% endif %}>{% translate "Panchang" %}</a></li>
                 <li><a href="{% url 'festival_calendar' %}" {% if request.resolver_match.url_name == 'festival_calendar' or request.resolver_match.url_name == 'festival_year' %}class="active"{% endif %}>{% translate "Festivals" %}</a></li>
                 <li><a href="{% url 'panchang_finder' %}" {% if request.resolver_match.url_name == 'panchang_finder' %}class="active"{% endif %}>{% translate "Panchang Finder" %}</a></li>
@@ -791,6 +800,7 @@
     </div>
 
     <!-- Footer -->
+    {% if not hide_action_bar %}{% include 'partials/action_bar.html' %}{% endif %}
     <footer class="footer">
         <div class="footer-content">
             <div class="footer-section">
@@ -806,6 +816,9 @@
                 <ul class="two-col">
                     <li><a href="{% url 'home' %}">{% translate "Home" %}</a></li>
                     <li><a href="{% url 'aaj_ka_panchang' %}">{% translate "Aaj Ka Panchang" %}</a></li>
+                    <li><a href="{% url 'mera_panchang' %}">{% if LANGUAGE_CODE == 'hi' %}मेरा पंचांग{% else %}My Panchang{% endif %}</a></li>
+                    <li><a href="{% url 'shubh_check_hub' %}">{% if LANGUAGE_CODE == 'hi' %}क्या आज शुभ है?{% else %}Is today good?{% endif %}</a></li>
+                    <li><a href="{% url 'shraddh_tithi' %}">{% if LANGUAGE_CODE == 'hi' %}श्राद्ध तिथि{% else %}Shraddh tithi{% endif %}</a></li>
                     <li><a href="{% url 'panchang' %}">{% translate "Panchang" %}</a></li>
                     <li><a href="{% url 'festival_calendar' %}">{% translate "Festivals" %}</a></li>
                     <li><a href="{% url 'grahan_calendar' %}">{% translate "Grahan" %}</a></li>
@@ -841,6 +854,10 @@
                     <li><a rel="nofollow" href="{% url 'contact' %}?kind=feedback&amp;from={{ request.path|urlencode }}">{% translate "Send feedback" %}</a></li>
                     <li><a rel="nofollow" href="{% url 'contact' %}?kind=date&amp;from={{ request.path|urlencode }}">{% translate "Report a wrong date" %}</a></li>
                 </ul>
+                <p class="social-links">
+                    <a href="https://www.pinterest.com/varanasipanchang/" rel="me noopener" target="_blank" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.64 19.31c-.09-.78-.16-1.98.03-2.83l1.19-5.03s-.3-.61-.3-1.5c0-1.4.81-2.45 1.82-2.45.86 0 1.27.65 1.27 1.42 0 .86-.55 2.15-.83 3.35-.24 1 .5 1.82 1.49 1.82 1.79 0 3.17-1.89 3.17-4.62 0-2.41-1.74-4.1-4.21-4.1-2.87 0-4.55 2.15-4.55 4.37 0 .87.33 1.8.75 2.3.08.1.1.19.07.29l-.28 1.14c-.04.18-.15.22-.34.13-1.25-.58-2.03-2.41-2.03-3.88 0-3.16 2.3-6.06 6.62-6.06 3.48 0 6.18 2.48 6.18 5.79 0 3.45-2.18 6.23-5.2 6.23-1.02 0-1.97-.53-2.3-1.15l-.62 2.38c-.23.87-.84 1.96-1.25 2.62A10 10 0 1 0 12 2z"/></svg></a>
+                    <a href="https://x.com/vpanchang" rel="me noopener" target="_blank" aria-label="X (Twitter)" title="X (Twitter)"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.67l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64z"/></svg></a>
+                </p>
             </div>
         </div>
 
@@ -853,6 +870,13 @@
 
     <!-- Common JavaScript -->
     <script nonce="{{ csp_nonce }}">
+        // Tables marked tbl-stack become cards on phones; label each cell with its column heading.
+        document.querySelectorAll('table.tbl-stack').forEach(function (t) {
+            var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+            t.querySelectorAll('tbody tr').forEach(function (tr) {
+                Array.prototype.forEach.call(tr.children, function (td, i) { if (!td.hasAttribute('data-label') && heads[i]) td.setAttribute('data-label', heads[i]); });
+            });
+        });
         // The Content-Security-Policy forbids inline event-handler attributes, so markup declares them as data attributes:
         //   data-click="fnName" [data-arg="value"]  -> fnName(value) or fnName(element)
         //   data-change="fnName" | data-change="submit"  (submit the element's form)

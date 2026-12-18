@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% load i18n vp %}
+{% comment %}/kya-aaj-shubh-hai/<activity>/ (core/views/tools_views.py, core/utils/shubh_check.py){% endcomment %}
+{% block title %}{% if hindi %}{{ seo.0.1 }} | {{ d_label }}{% else %}{{ seo.0.0 }} | {{ d_label }}{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}{{ seo.1.1 }} ({{ d_label }}, {{ city|t }}), पंचांग के नियमों से।{% else %}{{ seo.1.0 }} ({{ d_label }}, {{ city }}), by panchang rules.{% endif %}{% endblock %}
+
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+ {"@type":"Question","name":"{% if hindi %}क्या आज {{ phrase.1 }} शुभ है?{% else %}Is today a good day to {{ phrase.0 }}?{% endif %}",
+  "acceptedAnswer":{"@type":"Answer","text":"{% if purpose == 'travel' %}{% if hindi %}आज {{ r.today.shool.directions|t }} दिशा में दिशा शूल है; राहुकाल {{ r.today.rahu.0|time:'H:i' }}-{{ r.today.rahu.1|time:'H:i' }}।{% else %}Today Disha Shool is towards {{ r.today.shool.directions }}; Rahu Kaal {{ r.today.rahu.0|time:'H:i' }}-{{ r.today.rahu.1|time:'H:i' }}.{% endif %}{% elif r.today.ok %}{% if hindi %}हाँ, {{ d_label }} को {% for a, b in r.today.windows %}{{ a|time:'H:i' }}-{{ b|time:'H:i' }} {% endfor %}{{ word.1 }} समय है।{% else %}Yes, on {{ d_label }} the {{ word.0 }} time is {% for a, b in r.today.windows %}{{ a|time:'H:i' }}-{{ b|time:'H:i' }} {% endfor %}.{% endif %}{% else %}{% if hindi %}नहीं। {{ r.today.reason.1|escapejs }}{% if r.next %} अगली {{ word.1 }} तारीख: {{ r.next.0|date:'j F Y' }}।{% endif %}{% else %}No. {{ r.today.reason.0|escapejs }}{% if r.next %} Next {{ word.0 }} date: {{ r.next.0|date:'j F Y' }}.{% endif %}{% endif %}{% endif %}"}}
+]}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="pg shubh-check">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'shubh_check_hub' %}">{% if hindi %}क्या आज शुभ है?{% else %}Is today good?{% endif %}</a> › {{ name|pick }}</div>
+  <h1>{% if hindi %}{{ seo.0.1 }}{% else %}{{ seo.0.0 }}{% endif %} <small class="muted">{{ d_label }}</small></h1>
+  {% include 'partials/location_bar.html' %}
+
+  {% if purpose == 'travel' %}
+    {% for label, day in r.items %}{% if label == 'today' or label == 'tomorrow' %}
+    <div class="card answer-card ok">
+      <div class="answer-day">{% if label == 'today' %}{% if hindi %}आज{% else %}Today{% endif %}, {{ d_label }}{% else %}{% if hindi %}कल{% else %}Tomorrow{% endif %}, {{ tomorrow_label }}{% endif %}</div>
+      <p>🧭 <strong>{% if hindi %}इस दिशा की यात्रा टालें (दिशा शूल):{% else %}Avoid travelling (Disha Shool):{% endif %}</strong> {{ day.shool.directions|t }}{% if day.shool.remedy.0 %} · {% if hindi %}जाना ही हो तो {{ day.shool.remedy.1 }}{% else %}if you must: {{ day.shool.remedy.0|lower }}{% endif %}{% endif %}</p>
+      <p>⏰ <strong>{% if hindi %}राहुकाल में न निकलें:{% else %}Do not set out in Rahu Kaal:{% endif %}</strong> {{ day.rahu.0|time:"H:i" }} – {{ day.rahu.1|time:"H:i" }}</p>
+      {% for a, b in day.bhadra %}<p>⚠️ <strong>{% if hindi %}भद्रा:{% else %}Bhadra:{% endif %}</strong> {{ a|date:"j M H:i" }} – {{ b|date:"j M H:i" }}</p>{% endfor %}
+      <p>✅ <strong>{% if hindi %}निकलने का अच्छा समय (चौघड़िया):{% else %}Good times to set out (choghadiya):{% endif %}</strong>
+        {% for a, b, n, nh in day.good %}<span class="pill">{% if hindi %}{{ nh }}{% else %}{{ n }}{% endif %} {{ a|time:"H:i" }}–{{ b|time:"H:i" }}</span> {% endfor %}</p>
+    </div>
+    {% endif %}{% endfor %}
+  {% else %}
+    {% with t=r.today %}
+    <div class="card answer-card {% if t.ok %}ok{% else %}no{% endif %}">
+      <div class="answer-day">{% if hindi %}आज{% else %}Today{% endif %}, {{ d_label }}</div>
+      <div class="answer-big">{% if t.ok %}✓ {% if hindi %}हाँ, {{ word.1 }} है{% else %}Yes, it is a {{ word.0 }} day{% endif %}{% else %}✕ {% if hindi %}आज नहीं{% else %}Not today{% endif %}{% endif %}</div>
+      {% if t.ok %}<p>{% if hindi %}{{ word.1 }} समय:{% else %}{{ word.0|capfirst }} time:{% endif %} {% for a, b in t.windows %}<strong>{{ a|time:"H:i" }} – {{ b|time:"H:i" }}</strong>{% if not forloop.last %}, {% endif %}{% endfor %}</p>
+      {% else %}<p>{{ t.reason|pick }}</p>{% endif %}
+    </div>
+    {% endwith %}
+    {% with t=r.tomorrow %}
+    <div class="card answer-card small {% if t.ok %}ok{% else %}no{% endif %}">
+      <div class="answer-day">{% if hindi %}कल{% else %}Tomorrow{% endif %}, {{ tomorrow_label }}</div>
+      <div class="answer-mid">{% if t.ok %}✓ {% if hindi %}{{ word.1 }}{% else %}{{ word.0|capfirst }}{% endif %}: {% for a, b in t.windows %}{{ a|time:"H:i" }}–{{ b|time:"H:i" }}{% if not forloop.last %}, {% endif %}{% endfor %}{% else %}✕ {{ t.reason|pick }}{% endif %}</div>
+    </div>
+    {% endwith %}
+    <h2>{% if hindi %}अगली {{ word.1 }} तारीखें{% else %}Next {{ word.0 }} dates{% endif %}</h2>
+    {% if r.next %}<div class="card"><ul class="mera-rows">{% for x in r.next %}<li><span>{% if hindi %}{{ x|date:"l" }}{% else %}{{ x|date:"l" }}{% endif %}</span><strong>{{ x|date:"j F Y" }}</strong></li>{% endfor %}</ul>
+      {% if muhurat_link %}<p class="muted"><a href="{% url 'muhurat_purpose' muhurat_link year %}">{% if hindi %}पूरे साल की तारीखें और समय ›{% else %}Every date and time this year ›{% endif %}</a></p>{% endif %}</div>
+    {% else %}<p class="muted">{% if hindi %}अगले 60 दिनों में कोई {{ word.1 }} तारीख नहीं (खरमास, चातुर्मास या अधिक मास के कारण हो सकता है)।{% else %}No {{ word.0 }} date in the next 60 days (often because of Kharmas, Chaturmas or Adhik maas).{% endif %}</p>{% endif %}
+    {% if rule_why %}<h2>{% if hindi %}नियम{% else %}The rule{% endif %}</h2><p>{{ rule_why|pick }}</p>{% endif %}
+  {% endif %}
+  <p class="muted">{% if purpose == 'kshaur' %}{% if hindi %}बाल कटवाने के दिन परिवारों में अलग-अलग माने जाते हैं (कई घरों में गुरुवार भी नहीं); अपनी कुल-परम्परा को प्राथमिकता दें।{% else %}Families keep different days for haircuts (many also avoid Thursday); your family custom comes first.{% endif %}{% else %}{% if hindi %}राहुकाल को छोड़कर, पंचांग के सामान्य नियमों से। बड़े संस्कारों के लिए अपने पुरोहित से लग्न भी दिखवाएँ।{% else %}Rahu Kaal is left out; general panchang rules. For major ceremonies, have your purohit check the lagna too.{% endif %}{% endif %}</p>
+
+  <h2>{% if hindi %}और क्या आज शुभ है?{% else %}What else is good today?{% endif %}</h2>
+  <p>{% for s, en, hi in others %}<a class="pill" href="{% url 'shubh_check' s %}">{% if hindi %}{{ hi }}{% else %}{{ en }}{% endif %}</a> {% endfor %}</p>
+</div>
+{% endblock %}

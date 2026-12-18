@@ -2020,7 +2020,8 @@ class CityChoghadiyaHoraVratTests(TestCase):
         self.assertContains(r, "/aaj-ka-choghadiya/mumbai/")
         r = self.client.get("/hi/aaj-ka-panchang/mumbai/")
         self.assertContains(r, "आज का पंचांग मुंबई")
-        self.assertRedirects(self.client.get("/aaj-ka-panchang/delhi/"), "/aaj-ka-panchang/", status_code=301)
+        self.assertEqual(self.client.get("/aaj-ka-panchang/delhi/").status_code, 200)       # its own page since Dec 2026
+        self.assertRedirects(self.client.get("/aaj-ka-panchang/varanasi/"), "/aaj-ka-panchang/", status_code=301)
         self.assertEqual(self.client.get("/aaj-ka-panchang/atlantis/").status_code, 404)
 
     def test_choghadiya_and_hora_pages(self):
@@ -4387,3 +4388,137 @@ class GocharYearTests(TestCase):
         self.assertContains(res, "Navneet Mishra")
         self.assertEqual(self.client.get("/hi/rashifal/method/").status_code, 200)
         self.assertContains(self.client.get("/rashifal/mesh/"), "Navneet Mishra")      # the daily page carries it too
+
+
+class SamvatTests(TestCase):
+    """Vikram Samvat and Shaka turn over on Chaitra Shukla Pratipada; ghati-pal from seconds."""
+
+    def test_era_years_turn_over_on_hindu_new_year(self):
+        from datetime import date, timedelta
+        from core.utils import samvat
+        ny = samvat.new_year(2027)
+        self.assertIsNotNone(ny)
+        self.assertEqual(samvat.era_years(ny - timedelta(days=1)), {"vikram": 2083, "shaka": 1948, "kali": 5127})
+        self.assertEqual(samvat.era_years(ny), {"vikram": 2084, "shaka": 1949, "kali": 5128})
+        self.assertEqual(samvat.era_years(date(2026, 12, 17)), {"vikram": 2083, "shaka": 1948, "kali": 5127})
+
+    def test_ghati_pal(self):
+        from core.utils import samvat
+        self.assertEqual(samvat.ghati_pal(24 * 60), (1, 0, 0))
+        self.assertEqual(samvat.ghati_pal(12 * 3600), (30, 0, 0))
+        self.assertEqual(samvat.ghati_pal(24 * 60 + 24 + 2), (1, 1, 5))
+
+
+class AajGyaanTests(TestCase):
+    """Today's tithi and nakshatra explained on Aaj ka panchang."""
+
+    def test_tithi_and_nakshatra(self):
+        from core.utils import aaj_gyaan
+        g = aaj_gyaan.today("Shukla Paksha Ashtami", "Purva Bhadrapada")
+        self.assertEqual(g["tithi"]["deity"][0], "Shiva")
+        self.assertEqual(g["tithi"]["group"][0], "Jaya (victory)")
+        self.assertEqual(g["nakshatra"]["number"], 25)
+        self.assertEqual(g["nakshatra"]["lord"][0], "Jupiter")
+        self.assertEqual(g["nakshatra"]["deity"][1], "अजैकपाद")
+
+    def test_amavasya_and_purnima_are_purna(self):
+        from core.utils import aaj_gyaan
+        self.assertEqual(aaj_gyaan.today("Krishna Paksha Amavasya", None)["tithi"]["deity"][0], "the Pitris (ancestors)")
+        self.assertEqual(aaj_gyaan.today("Shukla Paksha Purnima", None)["tithi"]["group"][0], "Purna (full)")
+
+
+class KashiFestivalRuleTests(TestCase):
+    """Rules corrected after comparing with the BHU, Thakur Prasad and Hrishikesh panchangs (December 2026)."""
+
+    def _date(self, year, slug):
+        return next(f["date"] for f in fc.compute_festivals(year) if f["slug"] == slug)
+
+    def test_rules_match_the_kashi_panchangs(self):
+        self.assertEqual(self._date(2027, "akshaya-tritiya"), date(2027, 5, 9))         # Thakur Prasad
+        self.assertEqual(self._date(2026, "akshaya-tritiya"), date(2026, 4, 20))        # Hrishikesh
+        self.assertEqual(self._date(2023, "narak-chaturdashi"), date(2023, 11, 11))     # BHU
+        self.assertEqual(self._date(2027, "narak-chaturdashi"), date(2027, 10, 27))     # Thakur Prasad
+        self.assertEqual(self._date(2023, "chhath-puja-sandhya-arghya"), date(2023, 11, 19))
+        self.assertEqual(self._date(2025, "chhath-puja-sandhya-arghya"), date(2025, 10, 27))
+        self.assertEqual(self._date(2025, "karwa-chauth"), date(2025, 10, 10))
+        self.assertEqual(self._date(2027, "sharad-purnima"), date(2027, 10, 14))
+        self.assertEqual(self._date(2026, "maha-navami"), date(2026, 10, 19))            # Hrishikesh: with Ashtami
+        self.assertEqual(self._date(2027, "maha-navami"), date(2027, 10, 8))
+
+    def test_holashtak_ends_on_holika_dahan(self):
+        rows = {f["slug"]: f for f in fc.compute_festivals(2027)}
+        self.assertEqual(rows["holashtak"]["date"], date(2027, 3, 14))
+        self.assertEqual(rows["holashtak"]["details"]["end_date"], rows["holika-dahan"]["date"].isoformat())
+
+    def test_govardhan_kashi_note(self):
+        g = next(f for f in fc.compute_festivals(2027) if f["slug"] == "govardhan-puja")
+        self.assertEqual(g["details"].get("kashi_date"), "2027-10-31")
+        from core.utils.festival_text_hi import note_hi
+        self.assertIn("काशी में गोवर्धन पूजा", note_hi(g["note"]))
+
+
+class AbhiAndToolsTests(TestCase):
+    """The "अभी" card, Mera Panchang, the shubh checker, the tithi finder and the calendar files."""
+
+    def test_abhi_windows_and_verdict(self):
+        from core.utils import aaj_panchang as ap, abhi, cities
+        place = cities.get("varanasi")
+        c = ap.city_day(place, date(2026, 12, 18))
+        rows = abhi.windows(c, place)
+        groups = {r["g"] for r in rows}
+        self.assertTrue({"kaal", "muhurat", "chog", "hora", "limb"} <= groups)
+        self.assertTrue(all(r["e"] > r["s"] for r in rows))
+        rahu = next(r for r in rows if r["n"][0] == "Rahu Kaal")
+        self.assertEqual(rahu["k"], "avoid")
+        panchak = [r for r in rows if r["n"][0] == "Panchak"]
+        self.assertTrue(all(r["k"] == "neutral" for r in panchak))        # only restricts a few things
+        lines = abhi.verdict(c)
+        self.assertTrue(any(icon == "⏰" for icon, _, _ in lines))
+        self.assertTrue(all(hi and not any(ch.isascii() and ch.isalpha() for ch in hi.replace("Rahu", ""))
+                            for icon, _, hi in lines if icon in ("⏰", "🧭")))
+
+    def test_pages(self):
+        for url in ("/mera-panchang/", "/hi/mera-panchang/", "/panchang-ganit/", "/hi/panchang-ganit/",
+                    "/kya-aaj-shubh-hai/", "/hi/kya-aaj-shubh-hai/baal-katwana/", "/kya-aaj-shubh-hai/yatra/",
+                    "/hi/shraddh-tithi/?date=2019-03-12", "/tithi-janmdin/?date=1990-08-15&time=08:30",
+                    "/aaj-ka-panchang/new-york/", "/hi/aaj-ka-choghadiya/london/"):
+            self.assertEqual(self.client.get(url).status_code, 200, url)
+        self.assertEqual(self.client.get("/kya-aaj-shubh-hai/no-such/").status_code, 404)
+        r = self.client.get("/hi/aaj-ka-panchang/")
+        self.assertContains(r, "data-abhi")
+        self.assertContains(r, "data-vpbar")
+
+    def test_tithi_finder(self):
+        from core.utils import tithi_finder as tf
+        r = tf.find(date(2019, 3, 12), None, "shraddh", date(2026, 12, 18))
+        self.assertEqual(r["tithi"][0], "Shukla Shashthi")
+        self.assertEqual(r["masa"], "Phalguna")
+        self.assertEqual(r["dates"][0]["date"], date(2027, 3, 13))
+        self.assertEqual(len(r["pitru"]), 5)
+        self.assertIsNone(tf.find(date(1800, 1, 1)))
+
+    def test_shubh_check_haircut_rule(self):
+        from core.utils import shubh_check as sc, cities
+        v = cities.get("varanasi")
+        r = sc.check("baal-katwana", date(2026, 12, 18), v["lat"], v["lon"], v["tz"], v)
+        self.assertFalse(r["tomorrow"]["ok"])                       # Saturday
+        self.assertTrue(all(((d.weekday() + 1) % 7) in sc.KSHAUR["weekdays"] for d in r["next"]))
+
+    def test_calendar_files(self):
+        r = self.client.get("/vrat-calendar.ics?lang=hi")
+        self.assertEqual(r.status_code, 200)
+        body = r.content.decode()
+        self.assertIn("BEGIN:VCALENDAR", body)
+        self.assertIn("एकादशी", body)
+        r = self.client.get("/festivals/2027/holi/remind.ics")
+        self.assertIn("DTSTART;VALUE=DATE:20270322", r.content.decode())
+
+    def test_festival_next_redirects_to_upcoming_year(self):
+        r = self.client.get("/festivals/holi/")
+        self.assertEqual(r.status_code, 302)
+        self.assertRegex(r["Location"], r"/festivals/20\d\d/holi/$")
+
+    def test_naam_rashi(self):
+        j = self.client.get("/api/naam-rashi/?name=Rahul").json()
+        self.assertTrue(j["ok"])
+        self.assertEqual((j["rashi"], j["nak"]), (6, 13))            # Tula, Chitra

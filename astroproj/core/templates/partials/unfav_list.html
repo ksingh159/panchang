@@ -1,0 +1,20 @@
+{% load i18n vp %}{% comment %}Blackout periods and Panchak ahead, as a short list that reads well on a phone (aaj ka panchang, mera panchang).
+Needs: rows (aaj_panchang._unfavourable), T, year.{% endcomment %}
+<ul class="unfav-list">
+{% for r in rows %}
+  <li class="card unfav-item{% if r.running %} running{% endif %}">
+    <div class="unfav-top"><strong>{% if r.kind == "panchak" %}{{ T.panchak|pick }}{% else %}{% translate r.name %}{% endif %}</strong>{% if r.running %} <span class="pill bad">{{ T.running|pick }}</span>{% endif %}</div>
+    <div class="unfav-when">{% if r.timed %}{{ r.start|date:"j M, H:i" }} → {{ r.end|date:"j M, H:i" }}{% else %}{{ r.start|date:"j M Y" }} → {{ r.end|date:"j M Y" }}{% endif %}</div>
+    <details><summary>{{ T.why|pick }}</summary>
+      <p>{% if r.kind == "panchak" %}{{ r.note|pick }} <a href="{% url 'panchang_on_date' r.start|date:'Y-m-d' %}">{{ T.details|pick }} ›</a>
+        {% else %}{% translate r.note %}
+          {% if r.slug %} <a href="{% url 'festival_detail' r.year r.slug %}">{{ T.details|pick }} ›</a>
+          {% elif r.name == "Grahan" %} <a href="{% url 'grahan_calendar' %}">{{ T.details|pick }} ›</a>
+          {% else %} <a href="{% url 'muhurat_purpose' 'vivah' year %}">{{ T.details|pick }} ›</a>{% endif %}
+        {% endif %}</p>
+    </details>
+  </li>
+{% empty %}
+  <li class="card">{{ T.none_90|pick }}</li>
+{% endfor %}
+</ul>

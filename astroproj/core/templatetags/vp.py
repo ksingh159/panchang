@@ -48,6 +48,10 @@ def t(value):
     text = str(value)
     if text in EXTRA_HI:
         return EXTRA_HI[text]
+    from ..utils import cities
+    city_hi = next((c["name"][1] for c in cities.CITIES if text in (c["name"][0], c["query"])), None)
+    if city_hi:
+        return city_hi
     if text in DISHA_SHOOL_REMEDY_HI:
         return DISHA_SHOOL_REMEDY_HI[text]
     if "," in text:                     # lists such as "North, West"

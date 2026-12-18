@@ -1,0 +1,9 @@
+{% load i18n vp %}{% comment %}Moon signs under or entering Sade Sati / Dhaiya, one line each (aaj ka panchang, mera panchang).
+Needs: rows (aaj_panchang._shani), T.{% endcomment %}
+<ul class="shani-list card">
+{% for r in rows %}
+  <li><strong class="shani-sign">{{ r.sign|t }}</strong>
+    <span class="shani-what">{{ r.kind|pick }}{% if r.phase and not r.begins_soon %} · {{ r.phase.name|pick|capfirst }}{% endif %}</span>
+    <span class="shani-when muted">{% if r.begins_soon %}{{ T.begins|pick }} {{ r.start|date:"j M Y" }}{% else %}{{ T.since|pick }} {{ r.start|date:"j M Y" }}{% endif %} · {{ T.ends|pick }} {{ r.end|date:"j M Y" }}{% if r.next_phase %} · {{ T.next_phase|pick }}: {{ r.next_phase.name|pick|capfirst }}, {{ r.next_phase.start|date:"j M Y" }}{% endif %}</span></li>
+{% endfor %}
+</ul>

@@ -2,8 +2,8 @@
 {% load i18n vp %}
 {% load static %}
 
-{% block title %}{% translate "Ayurvedic Diet Today - Ritucharya for Vata, Pitta, Kapha" %} | {{ ritu_name|t }} {% translate "ritu" %} | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}{% blocktranslate trimmed %}What to eat and avoid today by Ritu, Maas, Vaar and Tithi; daily rhythm by pahar for {{ city }}; regional foods of India; diet for children, teenagers, adults, pregnancy, seniors, weight loss, gym and yoga.{% endblocktranslate %}{% endblock %}
+{% block title %}{% translate "Ayurvedic Diet Today: What to Eat This Season (Ritucharya) for Vata, Pitta, Kapha" %} | {{ ritu_name|t }} {% translate "ritu" %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% blocktranslate trimmed with city=city|t %}What to eat and avoid today by Ritu, Maas, Vaar and Tithi; daily rhythm by pahar for {{ city }}; regional foods of India; diet for children, teenagers, adults, pregnancy, seniors, weight loss, gym and yoga.{% endblocktranslate %}{% endblock %}
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"Article","headline":"Ritucharya: eating with the seasons to balance Vata, Pitta and Kapha",
@@ -43,7 +43,7 @@ document.querySelectorAll('[data-food-filter]').forEach(bar => {
   <header class="aa-head">
     <div>
       <h1>{% translate "Aahaar and Ritucharya" %}</h1>
-      <p class="lede">{% blocktranslate trimmed %}Seasonal guidance on food and daily routine from Ayurveda and Hindu tradition, worked out for today in {{ city }}.{% endblocktranslate %}</p>
+      <p class="lede">{% blocktranslate trimmed with city=city|t %}Seasonal guidance on food and daily routine from Ayurveda and Hindu tradition, worked out for today in {{ city }}.{% endblocktranslate %}</p>
     </div>
     <nav class="aa-days" aria-label="{% translate 'Change day' %}">
       <a rel="nofollow" href="?date={{ prev|date:'Y-m-d' }}&city={{ city|urlencode }}">← {{ prev|date:"j M" }}</a>

@@ -1,11 +1,11 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 {% comment %}
-  /aaj-ka-panchang/ - today's panchang for Varanasi and Delhi, computed at 05:30 IST by `manage.py daily`
+  /aaj-ka-panchang/ - today's panchang for Varanasi (every other city has its own page), computed at 05:30 IST by `manage.py daily`
   (core/utils/aaj_panchang.py). Text is (English, Hindi) pairs in aaj_panchang.TEXT, shown with |pick.
 {% endcomment %}
 
-{% block title %}{% if city_page %}{% if hindi %}आज का पंचांग {{ city_name }} {{ d_label }} | तिथि, शुभ मुहूर्त, राहुकाल, दिशा शूल{% else %}Aaj Ka Panchang {{ city_name }} {{ d_label }} - Today's Panchang {{ city_name }} | Tithi, Rahu Kaal{% endif %} | {{ SITE_NAME }}{% elif custom %}{{ T.h1|pick }} {{ d_label }} - {{ city }} | {{ SITE_NAME }}{% elif hindi %}आज का पंचांग {{ d_label }} - वाराणसी, दिल्ली | तिथि, शुभ मुहूर्त, राहुकाल, दिशा शूल | {{ SITE_NAME }}{% else %}Aaj Ka Panchang {{ d_label }} - Today's Panchang Varanasi, Delhi | Tithi, Shubh Muhurat, Rahu Kaal | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block title %}{% if city_page.abroad %}{% if hindi %}आज का पंचांग {{ city_name }} {{ d_label }} | स्थानीय समय में तिथि, राहुकाल, चौघड़िया{% else %}Panchang {{ city_name }} Today, {{ d_label }}: Tithi, Rahu Kaal, Choghadiya in Local Time{% endif %} | {{ SITE_NAME }}{% elif city_page %}{% if hindi %}आज का पंचांग {{ city_name }} {{ d_label }} | तिथि, शुभ मुहूर्त, राहुकाल, दिशा शूल{% else %}Aaj Ka Panchang {{ city_name }} {{ d_label }} - Today's Panchang {{ city_name }} | Tithi, Rahu Kaal{% endif %} | {{ SITE_NAME }}{% elif custom %}{{ T.h1|pick }} {{ d_label }} - {{ city }} | {{ SITE_NAME }}{% elif hindi %}आज का पंचांग वाराणसी {{ d_label }} | तिथि, शुभ मुहूर्त, राहुकाल, दिशा शूल | {{ SITE_NAME }}{% else %}Aaj Ka Panchang Varanasi {{ d_label }} - Today's Panchang Kashi | Tithi, Shubh Muhurat, Rahu Kaal | {{ SITE_NAME }}{% endif %}{% endblock %}
 {% block meta_description %}{% with c=first %}{% if hindi %}आज का पंचांग, {{ d|date:"l" }}, {{ d_label }} ({{ c.name|pick }}): {{ c.paksha_tithi|t }}, {{ c.nakshatra|t }} नक्षत्र, {{ c.yoga|t }} योग। सूर्योदय {{ c.sunrise|time:"H:i" }}, राहुकाल {{ c.rahu_kaal.0|time:"H:i" }}-{{ c.rahu_kaal.1|time:"H:i" }}, दिशा शूल {{ c.disha_shool.directions|t }}। शुभ मुहूर्त, आहार, त्योहार और अशुभ काल।{% else %}Aaj ka panchang, {{ d|date:"l" }}, {{ d_label }} ({{ c.name|pick }}): {{ c.paksha_tithi }}, {{ c.nakshatra }} nakshatra, {{ c.yoga }} yoga. Sunrise {{ c.sunrise|time:"H:i" }}, Rahu Kaal {{ c.rahu_kaal.0|time:"H:i" }}-{{ c.rahu_kaal.1|time:"H:i" }}, Disha Shool {{ c.disha_shool.directions }}. Shubh muhurat, diet, festivals and unfavourable periods.{% endif %}{% endwith %}{% endblock %}
 {% block og_title %}{{ T.h1|pick }}{% if city_page %} {{ city_name }}{% endif %} {{ d_label }}{% endblock %}
 
@@ -58,6 +58,10 @@
   {% include 'partials/location_bar.html' %}
   {% if custom %}<p><a href="{% url 'aaj_ka_panchang' %}">← {{ T.back_two|pick }}</a></p>{% endif %}
 
+  <div class="abhi-wrap">{% include 'partials/abhi_now.html' with place_name=first.name|pick %}</div>
+
+  <div class="aaj-top">
+  <div class="aaj-main">
   <h2>{{ T.panchang_h|pick }}</h2>
   <div class="card tbl-wrap" style="padding:0">
     <table class="tbl">
@@ -69,14 +73,45 @@
         <tr><td>{{ T.yoga|pick }}</td>{% for c in cities %}<td>{{ c.yoga|t }} <span class="end">{% if not hindi %}{{ T.upto|pick }} {% endif %}{{ c.yoga_end|time:"H:i" }}{% if c.yoga_end.date != d %}, {{ c.yoga_end|date:"j M" }}{% endif %}{% if hindi %} {{ T.upto|pick }}{% endif %}</span></td>{% endfor %}</tr>
         <tr><td>{{ T.karana|pick }}</td>{% for c in cities %}<td>{{ c.karana|t }} <span class="end">{% if not hindi %}{{ T.upto|pick }} {% endif %}{{ c.karana_end|time:"H:i" }}{% if c.karana_end.date != d %}, {{ c.karana_end|date:"j M" }}{% endif %}{% if hindi %} {{ T.upto|pick }}{% endif %}</span></td>{% endfor %}</tr>
         <tr><td>{{ T.moon_sign|pick }}</td>{% for c in cities %}<td>{{ c.moon_sign|t }}</td>{% endfor %}</tr>
+        {% if first.moon_phase.phase_name %}<tr><td>{{ T.moon_phase|pick }}</td>{% for c in cities %}<td>{% if hindi %}{% for k, v in T.phases.items %}{% if k == c.moon_phase.phase_name %}{{ v }}{% endif %}{% endfor %}{% else %}{{ c.moon_phase.phase_name }}{% endif %} <span class="end">{{ c.moon_phase.illumination|floatformat:0 }}% {{ T.lit|pick }}</span></td>{% endfor %}</tr>{% endif %}
+        {% if first.sun_nakshatra %}<tr><td>{{ T.sun_nak|pick }}</td>{% for c in cities %}<td>{{ c.sun_nakshatra|t }}</td>{% endfor %}</tr>{% endif %}
         <tr><td>{{ T.month|pick }}</td>{% for c in cities %}<td>{{ c.purnimanta_month|t }} / {{ c.amanta_month|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.ritu|pick }}</td>{% for c in cities %}<td>{{ c.ritu|t }}</td>{% endfor %}</tr>
         <tr><td>{{ T.sunrise|pick }} / {{ T.sunset|pick }}</td>{% for c in cities %}<td>{{ c.sunrise|time:"H:i" }} / {{ c.sunset|time:"H:i" }}</td>{% endfor %}</tr>
+        {% if first.dinmaan %}<tr><td>{{ T.dinmaan|pick }}</td>{% for c in cities %}<td>{% if hindi %}{{ c.dinmaan.0 }} घटी {{ c.dinmaan.1 }} पल{% else %}{{ c.dinmaan.0 }} ghati {{ c.dinmaan.1 }} pal{% endif %}</td>{% endfor %}</tr>{% endif %}
+        {% if first.ratrimaan %}<tr><td>{{ T.ratrimaan|pick }}</td>{% for c in cities %}<td>{% if hindi %}{{ c.ratrimaan.0 }} घटी {{ c.ratrimaan.1 }} पल{% else %}{{ c.ratrimaan.0 }} ghati {{ c.ratrimaan.1 }} pal{% endif %}</td>{% endfor %}</tr>{% endif %}
+        {% if first.era %}<tr><td>{{ T.samvat|pick }}</td>{% for c in cities %}<td>{{ c.era.vikram }} / {{ c.era.shaka }}{% if c.era.kali %} / {{ c.era.kali }}{% endif %}</td>{% endfor %}</tr>{% endif %}
         <tr><td>{{ T.moonrise|pick }} / {{ T.moonset|pick }}</td>{% for c in cities %}<td>{{ c.moonrise }} / {{ c.moonset }}</td>{% endfor %}</tr>
       </tbody>
     </table>
   </div>
   <p class="muted">{{ T.sunrise_note|pick }}</p>
+
+  </div>
+  <div class="aaj-side">
+  {% if first.sunrise_ts %}
+  <div class="card ishtkaal" id="ishtkaal" data-sunrise="{{ first.sunrise_ts }}" data-next="{{ first.next_sunrise_ts }}">
+    <div class="ishtkaal-era">{% if hindi %}विक्रम संवत् {{ first.era.vikram }} · शक {{ first.era.shaka }}{% else %}Vikram Samvat {{ first.era.vikram }} · Shaka {{ first.era.shaka }}{% endif %}</div>
+    <div class="ishtkaal-label">{{ T.ishtkaal|pick }} {{ first.name|pick }}</div>
+    <div class="ishtkaal-clock" aria-live="off"><span data-u="g">–</span> <small>{{ T.ghati|pick }}</small> <span data-u="p">–</span> <small>{{ T.pal|pick }}</small> <span data-u="v">–</span> <small>{{ T.vipal|pick }}</small></div>
+    <div class="muted ishtkaal-note">{{ T.ishtkaal_note|pick }}</div>
+  </div>
+  <script nonce="{{ csp_nonce }}">
+  (function () {
+    var box = document.getElementById("ishtkaal"); if (!box) return;
+    var rise = +box.dataset.sunrise, next = +box.dataset.next, u = {};
+    ["g", "p", "v"].forEach(function (k) { u[k] = box.querySelector('[data-u="' + k + '"]'); });
+    function tick() {
+      var now = Date.now() / 1000, from = rise;
+      if (now < rise) from = rise - 86400;          // before today's sunrise: still the night of the previous day
+      else if (now >= next) from = next;            // page left open past the next sunrise
+      var s = Math.max(0, now - from), g = Math.floor(s / 1440), p = Math.floor((s % 1440) / 24), v = Math.floor((s % 24) / 0.4);
+      u.g.textContent = g; u.p.textContent = p; u.v.textContent = v;
+    }
+    tick(); setInterval(tick, 400);
+  })();
+  </script>
+  {% endif %}
 
   <h2>{{ T.muhurat_h|pick }}</h2>
   <div class="card tbl-wrap" style="padding:0">
@@ -90,15 +125,6 @@
     </table>
   </div>
   {% if first.vaar == "Budhwar" %}<p class="muted">{{ T.abhijit_wed|pick }}</p>{% endif %}
-  {% if first.special_yogas %}
-  <h3 style="margin-top:14px">{{ T.special_yogas|pick }}</h3>
-  <div class="grid">
-    {% for y in first.special_yogas %}
-    <div class="card"><h3><a href="{% url 'yoga_calendar' y.key year %}">{% translate y.name %}</a></h3><p>{{ y.start|date:"j M H:i" }} – {{ y.end|date:"j M H:i" }}</p><p class="muted">{% translate y.meaning %}</p></div>
-    {% endfor %}
-  </div>
-  {% endif %}
-
   <h2>{{ T.avoid_h|pick }}</h2>
   <div class="card tbl-wrap" style="padding:0">
     <table class="tbl">
@@ -106,6 +132,7 @@
       <tbody>
         <tr><td>{{ T.rahu|pick }}</td>{% for c in cities %}<td>{{ c.rahu_kaal.0|time:"H:i" }} – {{ c.rahu_kaal.1|time:"H:i" }}</td>{% endfor %}</tr>
         <tr><td>{{ T.gulika|pick }}</td>{% for c in cities %}<td>{{ c.gulika_kaal.0|time:"H:i" }} – {{ c.gulika_kaal.1|time:"H:i" }}</td>{% endfor %}</tr>
+        {% if first.yamaganda.0 %}<tr><td>{{ T.yamaganda|pick }}</td>{% for c in cities %}<td>{{ c.yamaganda.0|time:"H:i" }} – {{ c.yamaganda.1|time:"H:i" }}</td>{% endfor %}</tr>{% endif %}
       </tbody>
     </table>
   </div>
@@ -116,6 +143,45 @@
     <p><strong>{{ T.shool_dir|pick }}</strong> {{ first.disha_shool.directions|t }}</p>
     {% if first.disha_shool.remedy.0 %}<p><strong>{{ T.shool_remedy|pick }}:</strong> {{ first.disha_shool.remedy|pick }}</p>{% endif %}
   </div>
+  {% include 'partials/ad_slot.html' with ad_class='ad-side' %}
+  </div>
+  </div>
+
+  {% with g=first.gyaan %}{% if g %}
+  <h2>{{ T.gyaan_h|pick }}</h2>
+  <div class="gyaan">
+    {% if g.tithi %}
+    <div class="card gyaan-card">
+      <div class="gyaan-kicker">{{ T.tithi|pick }}</div>
+      <h3>{{ first.paksha_tithi|t }}</h3>
+      <dl class="kv">
+        <dt>{{ T.tithi_deity|pick }}</dt><dd>{{ g.tithi.deity|pick }}</dd>
+        <dt>{{ T.tithi_group|pick }}</dt><dd>{{ g.tithi.group|pick }}</dd>
+      </dl>
+    </div>
+    {% endif %}
+    {% if g.nakshatra %}
+    <div class="card gyaan-card">
+      <div class="gyaan-kicker">{{ T.nakshatra|pick }} · {% if hindi %}27 में से {{ g.nakshatra.number }}वाँ{% else %}{{ g.nakshatra.number }} of 27{% endif %}</div>
+      <h3>{{ first.nakshatra|t }}</h3>
+      <dl class="kv">
+        <dt>{{ T.nak_deity|pick }}</dt><dd>{{ g.nakshatra.deity|pick }}</dd>
+        <dt>{{ T.nak_lord|pick }}</dt><dd>{{ g.nakshatra.lord|pick }}</dd>
+        <dt>{{ T.nak_letters|pick }}</dt><dd><strong>{{ g.nakshatra.letters|pick }}</strong> · <a href="{% url 'naamkaran' %}">{{ T.gyaan_names|pick }} ›</a></dd>
+      </dl>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}{% endwith %}
+  {% include 'partials/ad_slot.html' with ad_class='ad-inline' %}
+  {% if first.special_yogas %}
+  <h3 style="margin-top:14px">{{ T.special_yogas|pick }}</h3>
+  <div class="grid">
+    {% for y in first.special_yogas %}
+    <div class="card"><h3><a href="{% url 'yoga_calendar' y.key year %}">{% translate y.name %}</a></h3><p>{{ y.start|date:"j M H:i" }} – {{ y.end|date:"j M H:i" }}</p><p class="muted">{% translate y.meaning %}</p></div>
+    {% endfor %}
+  </div>
+  {% endif %}
 
   <h2>{{ T.dos_h|pick }}</h2>
   <div class="two">
@@ -161,13 +227,18 @@
 
   {% include 'partials/ad_slot.html' %}
 
+  <div class="aaj-two">
+  <div>
   <h2>{{ T.fest_today|pick }}</h2>
+  {% if city_page.abroad %}<p class="card abroad-note">🌍 {% if hindi %}ऊपर का पंचांग, मुहूर्त और राहुकाल {{ city_name }} के अपने सूर्योदय और घड़ी से हैं। नीचे त्योहारों की तारीखें भारत (काशी) की हैं; समय-अन्तर के कारण {{ city_name }} में कोई व्रत कभी-कभी एक दिन पहले या बाद पड़ सकता है, इसलिए अपने स्थानीय मन्दिर की तिथि भी देख लें।{% else %}The panchang, muhurat and Rahu Kaal above are for {{ city_name }}'s own sunrise and clock. The festival dates below are India's (Kashi); because of the time difference a vrat can sometimes fall a day earlier or later in {{ city_name }}, so check your local temple's date too.{% endif %}</p>{% endif %}
   {% if s.festivals_today %}
   <div class="grid">
     {% for f in s.festivals_today %}<div class="card"><h3><a href="{% url 'festival_detail' f.date.year f.slug %}">{{ f.name|fest }}</a></h3><p class="muted">{{ f.note|fnote }}</p></div>{% endfor %}
   </div>
   {% else %}<p class="card">{{ T.fest_none|pick }}</p>{% endif %}
 
+  </div>
+  <div>
   <h2>{{ T.fest_next|pick }}</h2>
   <div class="card tbl-wrap" style="padding:0">
     <table class="tbl"><tbody>
@@ -178,30 +249,12 @@
   </div>
   <p class="muted">{{ T.kashi_note|pick }} <a href="{% url 'festival_calendar' %}">{{ T.fest_all|pick }} ›</a></p>
 
+  </div>
+  </div>
+
   <h2>{{ T.unfav_h|pick }}</h2>
   <p class="lede">{{ T.unfav_lede|pick }}</p>
-  <div class="card tbl-wrap" style="padding:0">
-    <table class="tbl">
-      <thead><tr><th>{{ T.period|pick }}</th><th>{{ T.from|pick }}</th><th>{{ T.to|pick }}</th><th>{{ T.why|pick }}</th></tr></thead>
-      <tbody>
-      {% for r in s.unfavourable %}
-        <tr>
-          <td><strong>{% if r.kind == "panchak" %}{{ T.panchak|pick }}{% else %}{% translate r.name %}{% endif %}</strong>{% if r.running %} <span class="pill bad">{{ T.running|pick }}</span>{% endif %}</td>
-          <td style="white-space:nowrap">{% if r.timed %}{{ r.start|date:"j M, H:i" }}{% else %}{{ r.start|date:"j M Y" }}{% endif %}</td>
-          <td style="white-space:nowrap">{% if r.timed %}{{ r.end|date:"j M, H:i" }}{% else %}{{ r.end|date:"j M Y" }}{% endif %}</td>
-          <td>{% if r.kind == "panchak" %}{{ r.note|pick }} <a href="{% url 'panchang_on_date' r.start|date:'Y-m-d' %}">{{ T.details|pick }} ›</a>
-              {% else %}{% translate r.note %}
-                {% if r.slug %} <a href="{% url 'festival_detail' r.year r.slug %}">{{ T.details|pick }} ›</a>
-                {% elif r.name == "Grahan" %} <a href="{% url 'grahan_calendar' %}">{{ T.details|pick }} ›</a>
-                {% else %} <a href="{% url 'muhurat_purpose' 'vivah' year %}">{{ T.details|pick }} ›</a>{% endif %}
-              {% endif %}</td>
-        </tr>
-      {% empty %}
-        <tr><td colspan="4">{{ T.none_90|pick }}</td></tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% include 'partials/unfav_list.html' with rows=s.unfavourable %}
   {% if s.bhadra %}
   <details class="card" style="margin-top:12px">
     <summary>{{ T.bhadra_h|pick }} ({{ s.bhadra|length }})</summary>
@@ -215,26 +268,12 @@
 
   <h2 id="shani">{{ T.shani_h|pick }}</h2>
   <p class="lede">{{ T.shani_lede|pick }}</p>
-  <div class="card tbl-wrap" style="padding:0">
-    <table class="tbl">
-      <thead><tr><th>{{ T.rashi|pick }}</th><th>{{ T.shani_kind|pick }}</th><th>{{ T.phase|pick }}</th><th></th></tr></thead>
-      <tbody>
-      {% for r in s.shani %}
-        <tr>
-          <td><strong>{{ r.sign|t }}</strong></td>
-          <td>{{ r.kind|pick }}<br><span class="muted">{% if r.begins_soon %}{{ T.begins|pick }} {{ r.start|date:"j M Y" }}{% else %}{{ T.since|pick }} {{ r.start|date:"j M Y" }}{% endif %} · {{ T.ends|pick }} {{ r.end|date:"j M Y" }}</span></td>
-          <td>{% if r.phase %}{{ r.phase.name|pick }}{% else %}–{% endif %}{% if r.next_phase %}<br><span class="muted">{{ T.next_phase|pick }}: {{ r.next_phase.name|pick }}, {{ r.next_phase.start|date:"j M Y" }}</span>{% endif %}</td>
-          <td><a class="btn alt" href="{% url 'create_kundali' %}">{{ T.check_kundali|pick }}</a></td>
-        </tr>
-      {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% include 'partials/shani_list.html' with rows=s.shani %}
   <p class="card cta">{{ T.kundali_cta|pick }} <a href="{% url 'create_kundali' %}"><strong>{% translate "Create Kundali" %} ›</strong></a></p>
 
   <h2>{{ T.more_h|pick }}</h2>
   <div class="nav-row">{% if city_page %}{% include 'partials/share.html' with text=T.h1|pick|add:' '|add:city_name|add:' · '|add:d_label %}{% else %}{% include 'partials/share.html' with text=T.h1|pick|add:' · '|add:d_label %}{% endif %}</div>
-  {% if city_page %}{% include 'partials/app_promo.html' with push_city=city_page.key push_city_name=city_name %}{% else %}{% include 'partials/app_promo.html' %}{% endif %}
+  {% if city_page.abroad %}{% elif city_page %}{% include 'partials/app_promo.html' with push_city=city_page.key push_city_name=city_name %}{% else %}{% include 'partials/app_promo.html' %}{% endif %}
   <div class="nav-row">
     <a class="btn alt" href="{% url 'rashifal' %}">{% if hindi %}आज का राशिफल{% else %}Aaj Ka Rashifal{% endif %}</a>
     {% for c in cities %}<a class="btn alt" href="{% url 'panchang' %}?city={{ c.query|urlencode }}">{{ T.full_panchang|pick }} · {{ c.name|pick }}</a>{% endfor %}

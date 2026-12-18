@@ -1,8 +1,8 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 
-{% block title %}{% with d=date|date:"j F Y" %}{% blocktranslate trimmed %}Aaj Ka Shubh Muhurat {{ d }} {{ city }} - What to Buy Today, Rahu Kaal, Bhadra, Disha Shool{% endblocktranslate %}{% endwith %} | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}{% with d=date|date:"j F Y" %}{% blocktranslate trimmed %}Shubh muhurat for {{ d }} in {{ city }}: what to buy and what to avoid today, best time for gold, vehicle and property, Rahu Kaal, Bhadra, Panchak, Disha Shool with remedy, Tarabalam and Chandrabalam.{% endblocktranslate %}{% endwith %}{% endblock %}
+{% block title %}{% with d=date|date:"j F Y" %}{% blocktranslate trimmed with city=city|t %}Aaj Ka Shubh Muhurat {{ d }} {{ city }} - What to Buy Today, Rahu Kaal, Bhadra, Disha Shool{% endblocktranslate %}{% endwith %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% with d=date|date:"j F Y" %}{% blocktranslate trimmed with city=city|t %}Shubh muhurat for {{ d }} in {{ city }}: what to buy and what to avoid today, best time for gold, vehicle and property, Rahu Kaal, Bhadra, Panchak, Disha Shool with remedy, Tarabalam and Chandrabalam.{% endblocktranslate %}{% endwith %}{% endblock %}
 {% block extra_js %}<script nonce="{{ csp_nonce }}" src="{% static 'js/place-autocomplete.js' %}"></script>{% endblock %}
 
 {% block content %}
@@ -18,14 +18,14 @@
   </div>
   {% include 'partials/location_bar.html' %}
 
-  <h2>{% with day=g.weekday|t planet=g.guide.planet|t %}{% blocktranslate trimmed %}Today's shopping guide · {{ day }} is ruled by {{ planet }}{% endblocktranslate %}{% endwith %}</h2>
+  <h2>{% with day=g.weekday|t planet=g.guide.planet|t %}{% blocktranslate trimmed with city=city|t %}Today's shopping guide · {{ day }} is ruled by {{ planet }}{% endblocktranslate %}{% endwith %}</h2>
   <div class="grid">
     <div class="card"><h3>🛒 {% translate "Daily needs &amp; FMCG" %}</h3><p>{% translate g.shopping.fmcg %}</p></div>
     <div class="card"><h3>🏠 {% translate "Home &amp; lifestyle" %}</h3><p>{% translate g.shopping.home %}</p></div>
     <div class="card"><h3>🏭 {% translate "Big-ticket &amp; capital goods" %}</h3><p>{% translate g.shopping.capital %}</p></div>
     <div class="card" style="border-color:#e8b9b2"><h3>🚫 {% translate "Traditionally avoided today" %}</h3><p>{% translate g.shopping.avoid %}</p></div>
   </div>
-  <p class="muted">{% blocktranslate trimmed %}Item lists follow each graha's traditional significations and vary by family and region. For a big
+  <p class="muted">{% blocktranslate trimmed with city=city|t %}Item lists follow each graha's traditional significations and vary by family and region. For a big
     online order, also place it inside a good window below, and away from Rahu Kaal and Bhadra.{% endblocktranslate %}</p>
 
   <h2>{% translate "What to wear today" %}</h2>

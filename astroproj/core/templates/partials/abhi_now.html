@@ -1,0 +1,22 @@
+{% load static vp %}{% comment %}
+  "अभी" card and the day in plain words (core/utils/abhi.py, static/js/abhi.js).
+  {% include 'partials/abhi_now.html' with abhi=abhi verdict=verdict place_name=... %}
+{% endcomment %}
+<div class="card abhi" data-abhi data-lang="{% if hindi %}hi{% else %}en{% endif %}" data-tz="{{ first.tz|default:'Asia/Kolkata' }}" data-card="abhi">
+  <div class="abhi-head"><span class="abhi-badge">{% if hindi %}अभी{% else %}Now{% endif %}</span> <span class="abhi-clock" data-clock></span>{% if place_name %} <span class="muted">· {{ place_name }}</span>{% endif %}</div>
+  <div class="abhi-sum plain" data-sum>{% if hindi %}समय देखा जा रहा है…{% else %}Checking the time…{% endif %}</div>
+  <ul class="abhi-list" data-list></ul>
+  <div class="abhi-next" data-next></div>
+  <div class="abhi-limbs muted" data-limbs></div>
+</div>
+{{ abhi|json_script:"abhi-data" }}
+<script nonce="{{ csp_nonce }}" src="{% static 'js/abhi.js' %}" defer></script>
+{% if verdict %}
+<div class="card verdict" data-card="verdict">
+  <h3>{% if hindi %}आज का दिन, सीधी बात में{% else %}Today, in plain words{% endif %}</h3>
+  <ul class="verdict-list">{% for icon, en, hi in verdict %}<li><span aria-hidden="true">{{ icon }}</span> {% if hindi %}{{ hi }}{% else %}{{ en }}{% endif %}</li>{% endfor %}</ul>
+  <p class="verdict-link"><a href="{% url 'shubh_check_hub' %}">{% if hindi %}क्या आज बाल कटवाना, गाड़ी या सोना खरीदना शुभ है? ›{% else %}Is today good for a haircut, a vehicle or gold? ›{% endif %}</a></p>
+  {% if status_card %}<p class="status-btn-row"><button type="button" class="btn alt" data-status-card data-lang="{% if hindi %}hi{% else %}en{% endif %}">🖼️ {% if hindi %}आज का पंचांग, फ़ोटो बनाकर भेजें (स्टेटस){% else %}Share today's panchang as an image (Status){% endif %}</button></p>{% endif %}
+</div>
+{% endif %}
+{% if status_card %}{{ status_card|json_script:"status-card-data" }}<script nonce="{{ csp_nonce }}" src="{% static 'js/status-card.js' %}" defer></script>{% endif %}

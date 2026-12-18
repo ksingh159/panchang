@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 
-{% block title %}{% translate name %} {{ year }} {% translate "Dates &amp; Timings" %}{% if city %} ({{ city }}){% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block title %}{% translate name %} {{ year }} {% translate "Month-wise Dates &amp; Time List" %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% translate name as yname %}{% blocktranslate trimmed with n=windows|length %}All {{ n }} {{ yname }} dates in {{ year }} with exact start and end time.{% endblocktranslate %} {% translate meaning %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'yoga_calendar' yoga year %}{% endblock %}
 {% block robots %}{% if year|indexable_year %}{{ block.super }}{% else %}noindex, follow{% endif %}{% endblock %}

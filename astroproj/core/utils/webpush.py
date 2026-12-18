@@ -50,7 +50,8 @@ def allowed_endpoint(url):
 
 def _city(key):
     from . import aaj_panchang as ap
-    if key in ("varanasi", "delhi"):
+    from . import cities
+    if key in cities.ON_PANCHANG_INDEX:
         snap = ap.today_snapshot()
         return next(c for c in snap["cities"] if c["key"] == key), snap["festivals_today"]
     return ap.city_snapshot(key)["city"], ap.today_snapshot()["festivals_today"]

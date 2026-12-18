@@ -29,7 +29,8 @@ NOTES = {
     "Pratipada at sunrise; Hindu new year (Vikram Samvat), Gudi Padwa, Ugadi.": "सूर्योदय पर प्रतिपदा; हिन्दू नववर्ष (विक्रम संवत), गुड़ी पड़वा, उगादि।",
     "Navami in Madhyahna - the hour of Shri Rama's birth.": "मध्याह्न में नवमी - श्रीराम के जन्म का समय।",
     "Chaitra Purnima (North Indian tradition).": "चैत्र पूर्णिमा (उत्तर भारतीय परम्परा)।",
-    "Tritiya in Purvahna; auspicious for gold, daan and new beginnings.": "पूर्वाह्न में तृतीया; सोना, दान और नए आरम्भ के लिए शुभ।",
+    "Tritiya in Purvahna; if it touches the forenoon on both days, the second (udaya) day, as in the BHU and Thakur Prasad panchangs. Auspicious for gold, daan and new beginnings.":
+        "पूर्वाह्न में तृतीया; दोनों दिन पूर्वाह्न में हो तो दूसरा (उदया) दिन, जैसा BHU और ठाकुर प्रसाद पंचांग में है। सोना, दान और नए आरम्भ के लिए शुभ।",
     "Ganga's descent from Shiva's matted hair; Madhyahna puja.": "शिव की जटाओं से गंगा का अवतरण; मध्याह्न पूजा।",
     "Janaki jayanti; Madhyahna puja.": "जानकी जयन्ती; मध्याह्न पूजा।",
     "Chaturdashi at sunset (Sayankala).": "सूर्यास्त (सायंकाल) पर चतुर्दशी।",
@@ -51,21 +52,22 @@ NOTES = {
     "Mahalaya; shraddha for all ancestors in Aparahna.": "महालया; अपराह्न में सभी पितरों का श्राद्ध।",
     "Pratipada at sunrise; Kalash sthapana in Pratah kaal.": "सूर्योदय पर प्रतिपदा; प्रातः काल में कलश स्थापना।",
     "Maha Ashtami; Kanya puja.": "महाष्टमी; कन्या पूजन।",
-    "Navami puja and havan.": "नवमी पूजा और हवन।",
+    "Navami in the forenoon; Ashtami-viddha Navami is preferred, as in the Hrishikesh and Thakur Prasad panchangs. Navami puja and havan.": "पूर्वाह्न में नवमी; अष्टमी-विद्धा नवमी श्रेष्ठ, जैसा हृषीकेश और ठाकुर प्रसाद पंचांग में है। नवमी पूजा और हवन।",
     "Dashami in Aparahna; Ramlila (Ramnagar) and Shami puja.": "अपराह्न में दशमी; रामलीला (रामनगर) और शमी पूजा।",
-    "Purnima at moonrise; kheer under moonlight.": "चन्द्रोदय पर पूर्णिमा; चाँदनी में खीर।",
+    "Purnima in the night (Kojagari); kheer under moonlight. Snan-daan Purnima can be the next morning.": "रात्रि (कोजागरी) में पूर्णिमा; चाँदनी में खीर। स्नान-दान की पूर्णिमा अगले प्रातः हो सकती है।",
     "Chaturthi at moonrise; fast broken after moon sighting.": "चन्द्रोदय पर चतुर्थी; चन्द्र दर्शन के बाद व्रत खोला जाता है।",
     "Ashtami at sunset; star sighting.": "सूर्यास्त पर अष्टमी; तारा दर्शन।",
     "Trayodashi in Pradosh; Dhanvantari puja, Yama deepdaan, auspicious purchases.":
         "प्रदोष में त्रयोदशी; धन्वन्तरि पूजा, यम दीपदान, शुभ ख़रीदारी।",
-    "Chaturdashi before sunrise (Abhyang snan); Choti Diwali.": "सूर्योदय से पहले चतुर्दशी (अभ्यंग स्नान); छोटी दीपावली।",
+    "Chaturdashi in the night (Kali Chaudas, Choti Diwali, Yama deepdaan), as in the BHU and Thakur Prasad panchangs; Abhyang snan is before sunrise the next morning.":
+        "रात्रि में चतुर्दशी (काली चौदस, छोटी दीपावली, यम दीपदान), जैसा BHU और ठाकुर प्रसाद पंचांग में है; अभ्यंग स्नान अगले दिन सूर्योदय से पहले।",
     "Amavasya in Pradosh; if both days, the day with greater Pradosh coverage (Kashi Vidvat Parishad).":
         "प्रदोष में अमावस्या; दोनों दिन हो तो जिस दिन प्रदोष में अधिक व्याप्ति हो (काशी विद्वत् परिषद्)।",
     "Pratipada in Pratah kaal; Annakut at Kashi temples.": "प्रातः काल में प्रतिपदा; काशी के मन्दिरों में अन्नकूट।",
     "Dwitiya in Aparahna; Chitragupta puja.": "अपराह्न में द्वितीया; चित्रगुप्त पूजा।",
     "First day of Chhath.": "छठ का पहला दिन।",
     "Kheer prasad after day-long fast.": "दिन भर के उपवास के बाद खीर का प्रसाद।",
-    "Shashthi at sunset - evening arghya to Surya at the ghats.": "सूर्यास्त पर षष्ठी - घाटों पर सूर्य को सन्ध्या अर्घ्य।",
+    "The Shashthi day (Shashthi over most of the morning); evening arghya to Surya at the ghats.": "षष्ठी का दिन (जिस दिन प्रातः अधिकतर षष्ठी हो); घाटों पर सूर्य को सन्ध्या अर्घ्य।",
     "Arghya to the rising Sun; parana.": "उगते सूर्य को अर्घ्य; पारण।",
     "Amla tree puja.": "आँवले के वृक्ष की पूजा।",
     "Kartika Shukla Dwadashi.": "कार्तिक शुक्ल द्वादशी।",
@@ -160,19 +162,27 @@ RULES = {
     "Day before Sandhya Arghya": "सन्ध्या अर्घ्य से एक दिन पहले", "Two days before Sandhya Arghya": "सन्ध्या अर्घ्य से दो दिन पहले",
     "Morning after Sandhya Arghya": "सन्ध्या अर्घ्य के अगले प्रातः", "Eve of Makar Sankranti": "मकर संक्रान्ति की पूर्व सन्ध्या",
     "Lunar month without a sankranti": "संक्रान्ति रहित चान्द्र मास", "Monday in Shravana (Purnimanta)": "श्रावण (पूर्णिमान्त) का सोमवार",
-    "Phalguna Shukla Ashtami to Purnima": "फाल्गुन शुक्ल अष्टमी से पूर्णिमा", "Pratipada to Navami": "प्रतिपदा से नवमी",
+    "Phalguna Shukla Ashtami to Purnima": "फाल्गुन शुक्ल अष्टमी से पूर्णिमा", "Eight days ending on Holika Dahan": "होलिका दहन तक के आठ दिन", "Pratipada to Navami": "प्रतिपदा से नवमी",
     "Bhadrapada Purnima to Ashwin Amavasya": "भाद्रपद पूर्णिमा से आश्विन अमावस्या",
     "Official shrine board announcement": "मन्दिर बोर्ड की आधिकारिक घोषणा",
     "Mela organisers' announcement": "मेला आयोजकों की घोषणा",
     "Sun's sidereal ingress; punya kaal next day if after sunset": "सूर्य का निरयण राशि प्रवेश; सूर्यास्त के बाद हो तो पुण्य काल अगले दिन",
 }
 KAAL = {"udaya": "उदय", "aparahna": "अपराह्न", "madhyahna": "मध्याह्न", "purvahna": "पूर्वाह्न", "pradosh": "प्रदोष",
-        "nishita": "निशीथ", "moonrise": "चन्द्रोदय", "sunset": "सूर्यास्त", "arunodaya": "अरुणोदय",
+        "nishita": "निशीथ", "moonrise": "चन्द्रोदय", "sunset": "सूर्यास्त", "arunodaya": "अरुणोदय", "pratah": "प्रातः",
         "guru purnima": "गुरु पूर्णिमा", "pradosh no bhadra": "भद्रा रहित प्रदोष", "aparahna no bhadra": "भद्रा रहित अपराह्न"}
 TITHI = ["प्रतिपदा", "द्वितीया", "तृतीया", "चतुर्थी", "पंचमी", "षष्ठी", "सप्तमी", "अष्टमी", "नवमी", "दशमी", "एकादशी",
          "द्वादशी", "त्रयोदशी", "चतुर्दशी"]
 SIGN = {"Mesh": "मेष", "Vrishabh": "वृषभ", "Mithun": "मिथुन", "Kark": "कर्क", "Simha": "सिंह", "Kanya": "कन्या",
         "Tula": "तुला", "Vrishchik": "वृश्चिक", "Dhanu": "धनु", "Makar": "मकर", "Kumbh": "कुम्भ", "Meen": "मीन"}
+
+
+_MON = {"Jan": "जनवरी", "Feb": "फ़रवरी", "Mar": "मार्च", "Apr": "अप्रैल", "May": "मई", "Jun": "जून", "Jul": "जुलाई",
+        "Aug": "अगस्त", "Sep": "सितम्बर", "Oct": "अक्टूबर", "Nov": "नवम्बर", "Dec": "दिसम्बर"}
+
+
+def _month_hi(text):
+    return re.sub(r"\b(%s)\b" % "|".join(_MON), lambda m: _MON[m.group(1)], text)
 
 
 def _word(x):
@@ -223,6 +233,11 @@ def note_hi(text):
     m = re.fullmatch(r"(Festival of colours; Chaitra Krishna Pratipada\.) Moved a day because of the Chandra Grahan on (.+?)\.?", text)
     if m:
         return NOTES[m.group(1)] + f" {m.group(2)} के चन्द्र ग्रहण के कारण एक दिन आगे।"
+    m = re.fullmatch(r"(.+?) In Kashi, Govardhan puja is traditionally done on the Bhai Dooj day \((.+?)\), "
+                     r"as the BHU, Thakur Prasad and Hrishikesh panchangs show\.", text)
+    if m and m.group(1) in NOTES:
+        return NOTES[m.group(1)] + (f" काशी में गोवर्धन पूजा परम्परा से भैयादूज के दिन ({_month_hi(m.group(2))}) होती है,"
+                                    " जैसा BHU, ठाकुर प्रसाद और हृषीकेश पंचांग में है।")
     m = re.fullmatch(r"Purnima must prevail for (\d+) muhurta after sunrise, else the previous day\.", text)
     if m:
         return f"सूर्योदय के बाद {m.group(1)} मुहूर्त पूर्णिमा होनी चाहिए, अन्यथा पिछला दिन।"

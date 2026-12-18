@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static i18n vp %}
 
-{% block title %}{% blocktranslate trimmed %}Hindu Festival Calendar {{ year }} - Vrat & Tyohar Dates by Kashi Rules{% endblocktranslate %} | {{ SITE_NAME }}{% endblock %}
+{% block title %}{% blocktranslate trimmed %}Hindu Festival List {{ year }}: Month-wise Vrat & Tyohar Dates{% endblocktranslate %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% blocktranslate trimmed %}Hindu festivals and vrat dates {{ year }} by Kashi (Varanasi) rules: Diwali, Holi, Navratri, Ekadashi, Pradosh, Purnima, Amavasya, Sankranti with tithi timings and rules.{% endblocktranslate %}{% endblock %}
 {% block og_title %}{% blocktranslate trimmed %}Hindu Festival Calendar {{ year }} (Kashi Rules){% endblocktranslate %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'festival_year' year %}{% endblock %}

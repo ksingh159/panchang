@@ -1,0 +1,100 @@
+{% extends 'base.html' %}
+{% load i18n %}
+{% comment %}
+  /panchang-ganit/: why panchangs sometimes differ by a day - drik ganit and Surya Siddhanta, and how Indian
+  astronomers themselves kept correcting their constants. The comparison figures are from our own checks
+  (BHU Vedic Panchang Samvat 2080, Thakur Prasad 2027, Hrishikesh 2026-27), done in December 2026.
+{% endcomment %}
+{% block title %}{% if hindi %}सूर्य सिद्धांत बनाम दृक् सिद्धांत: कौन सा सही? पंचांग में तिथि अलग क्यों होती है | {{ SITE_NAME }}{% else %}Surya Siddhanta vs Drik Siddhanta: Which Is Better? Why Panchang Dates Differ | {{ SITE_NAME }}{% endif %}{% endblock %}
+{% block meta_description %}{% if hindi %}क्या प्राचीन भारतीय गणना गलत थी? घटी-यन्त्र और शंकु से आकाश कैसे नापा गया, सूर्य सिद्धान्त कितना सटीक था, तिथि का समय दो घण्टे तक क्यों बदलता है, और भास्कराचार्य से परमेश्वर तक हमारे आचार्य आकाश देखकर गणना कैसे सुधारते रहे। BHU, ठाकुर प्रसाद और हृषीकेश पंचांग से हमारा मिलान।{% else %}Was ancient Indian calculation wrong? How the sky was measured with the ghati-yantra and the shanku, how accurate the Surya Siddhanta was, why a tithi's end can move by two hours, and how Indian astronomers from Bhaskaracharya to Parameshvara kept correcting their constants by watching the sky. Our comparison with BHU, Thakur Prasad and Hrishikesh.{% endif %}{% endblock %}
+
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{% if hindi %}
+ {"@type":"Question","name":"अलग-अलग पंचांगों में त्योहार की तिथि अलग क्यों होती है?","acceptedAnswer":{"@type":"Answer","text":"कुछ पंचांग सूर्य सिद्धान्त जैसे प्राचीन ग्रन्थों के स्थिरांकों से गणना करते हैं, कुछ आधुनिक दृक् गणित (जो आकाश से मेल खाता है) से। चन्द्रमा की स्थिति में 1° के अन्तर से तिथि का अन्त लगभग 2 घण्टे खिसक जाता है, और जब तिथि सूर्योदय या मध्याह्न के पास बदलती है तो त्योहार एक दिन आगे-पीछे हो जाता है।"}},
+ {"@type":"Question","name":"क्या सूर्य सिद्धान्त गलत है?","acceptedAnswer":{"@type":"Answer","text":"अपने समय के लिए यह अद्भुत रूप से सटीक था: इसका वर्ष आधुनिक नाक्षत्र वर्ष से केवल लगभग साढ़े तीन मिनट लम्बा है। पर चन्द्रमा की कई छोटी गतियाँ इसमें नहीं हैं और स्थिरांक सदियों से नहीं बदले, इसलिए आज इससे निकली तिथि आकाश से आगे-पीछे हो जाती है; हमारे मिलान में यह अन्तर आधे घण्टे से लगभग सवा दो घण्टे तक मिला। भारतीय ज्योतिषी स्वयं बीज संस्कार से इसे सुधारते रहे।"}},
+ {"@type":"Question","name":"वाराणसी पंचांग कौन सी गणना का उपयोग करता है?","acceptedAnswer":{"@type":"Answer","text":"ग्रहों की स्थिति के लिए दृक् गणित (स्विस एफ़ेमेरिस, जो NASA JPL के आँकड़ों पर आधारित है), और त्योहार तय करने के लिए काशी के धर्मशास्त्रीय नियम (निर्णय सिन्धु, धर्म सिन्धु)।"}}
+{% else %}
+ {"@type":"Question","name":"Why do different panchangs give different festival dates?","acceptedAnswer":{"@type":"Answer","text":"Some panchangs calculate with the constants of old texts such as the Surya Siddhanta, others with modern drik ganit, which matches the sky. A 1° difference in the Moon's position moves a tithi's end by about two hours, and when a tithi changes near sunrise or midday the festival moves by a day."}},
+ {"@type":"Question","name":"Is the Surya Siddhanta wrong?","acceptedAnswer":{"@type":"Answer","text":"For its time it was remarkably accurate: its year is only about three and a half minutes longer than the modern sidereal year. But it leaves out several smaller motions of the Moon and its constants were never updated, so today its tithis drift from the sky; in our own comparison the gap ran from half an hour to about two and a quarter hours. Indian astronomers themselves kept correcting it with bija samskara."}},
+ {"@type":"Question","name":"Which calculation does Varanasi Panchang use?","acceptedAnswer":{"@type":"Answer","text":"Drik ganit for the planets (Swiss Ephemeris, built on NASA JPL data), and the dharmashastra rules of Kashi (Nirnaya Sindhu, Dharma Sindhu) to decide the festival day."}}
+{% endif %}]}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="pg article-pg">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}पंचांग गणित{% else %}Panchang calculation{% endif %}</div>
+{% if hindi %}
+  <h1>सूर्य सिद्धांत और दृक् सिद्धांत (दृक् गणित): पंचांगों में तिथि कभी-कभी अलग क्यों होती है?</h1>
+  <p class="lede">किसी साल आपके घर के पंचांग में रामनवमी 27 मार्च को छपी होती है और मोबाइल पर 26 मार्च दिखती है। मन में सवाल उठता है कि गलत कौन है। सच यह है कि दोनों अपनी-अपनी जगह ठीक हैं। फ़र्क उस गणित का है जिससे चन्द्रमा की चाल निकाली जाती है, और इस फ़र्क की कहानी हमें अपने पूर्वजों पर शर्मिन्दा नहीं, गर्व करने का कारण देती है।</p>
+
+  <h2>पहले यह समझें कि तिथि बनती कैसे है</h2>
+  <p>तिथि कोई कैलेंडर की तारीख नहीं, आकाश की एक घटना है। अमावस्या को सूर्य और चन्द्रमा एक ही दिशा में होते हैं। उसके बाद चन्द्रमा तेज़ चलकर सूर्य से आगे निकलता जाता है, और हर बार जब वह 12 अंश और आगे निकल जाता है, एक तिथि पूरी हो जाती है। पूरे 360 अंश का चक्कर तीस तिथियों में बँटा है।</p>
+  <p>चन्द्रमा रोज़ सूर्य से लगभग 12-13 अंश आगे बढ़ता है, यानी मोटे तौर पर हर दो घण्टे में एक अंश। इसी से पूरी बात समझ आ जाती है: अगर किसी गणना में चन्द्रमा की जगह एक अंश भी इधर-उधर निकली, तो तिथि के ख़त्म होने का समय लगभग दो घण्टे खिसक जाएगा। और जब तिथि ठीक सूर्योदय या दोपहर के आसपास बदल रही हो, तो यही दो घण्टे त्योहार को एक दिन आगे या पीछे कर देते हैं।</p>
+
+  <h2>बिना दूरबीन के आकाश को कैसे नापा गया</h2>
+  <p>आज हम मान लेते हैं कि घड़ी और कम्प्यूटर हैं। पर जिन आचार्यों ने सूर्य सिद्धान्त और उसके बाद के ग्रन्थ लिखे, उनके पास न दूरबीन थी, न यान्त्रिक घड़ी। फिर भी उन्होंने समय और कोण दोनों को इतनी बारीकी से नापा कि आज के वैज्ञानिक भी हैरान होते हैं।</p>
+  <p>समय नापने के लिए <strong>घटी-यन्त्र</strong> था। ताँबे का एक छोटा कटोरा, जिसकी तली में बहुत बारीक छेद होता था, पानी से भरे बड़े बर्तन में रख दिया जाता। छेद से पानी धीरे-धीरे भीतर आता और कटोरा ठीक एक घटी, यानी 24 मिनट में डूब जाता। छेद का आकार और कटोरे का वज़न इसी हिसाब से तय किया जाता था। सूर्य सिद्धान्त के यन्त्र वाले अध्याय में इसका वर्णन है। दिन-रात 60 घटी, एक घटी 60 पल, एक पल 60 विपल: वही घड़ी जो हमारे पंचांगों में आज भी "इष्टकाल" के रूप में छपती है।</p>
+  <p>दिन के समय और मौसम के लिए <strong>शंकु</strong> था: समतल ज़मीन पर सीधा गाड़ा गया एक डण्डा। उसकी छाया की लम्बाई और दिशा से दोपहर का ठीक क्षण, विषुव (जब दिन-रात बराबर हों), अयन (सबसे छोटा और सबसे बड़ा दिन) और उस जगह का अक्षांश तक निकाला जाता था। दोपहर की छाया को रोज़ नापते-नापते साल की लम्बाई पता चलती थी।</p>
+  <p>आकाश में कोण नापने के लिए अंश-चिह्नों वाला <strong>चक्र-यन्त्र</strong>, लम्बी सीधी <strong>यष्टि</strong>, और आकाश के वृत्तों का ढाँचा, <strong>गोल-यन्त्र</strong>, इस्तेमाल होते थे। भास्कराचार्य ने सिद्धान्त शिरोमणि में इन यन्त्रों पर अलग अध्याय लिखा और अपना एक नया यन्त्र, फलक-यन्त्र, भी बताया। हर नक्षत्र के एक चमकीले तारे को उसका <strong>योगतारा</strong> माना गया, और उनकी स्थितियाँ लिखकर रखी गईं, ताकि चन्द्रमा और ग्रहों को उन तारों के सामने नापा जा सके। रात-दर-रात, वर्ष-दर-वर्ष यही देखना और लिखना चलता रहा।</p>
+  <p>और सबसे बड़ी परीक्षा थी <strong>ग्रहण</strong>। ग्रहण का समय पहले से गणना करके बताया जाता, फिर उस दिन आकाश में देखा जाता कि स्पर्श और मोक्ष ठीक उसी समय हुए या नहीं। जहाँ मेल नहीं बैठा, वहाँ आचार्य समझ जाते कि गणना के आँकड़ों में सुधार चाहिए। यही परम्परा अठारहवीं सदी तक चली, जब सवाई जयसिंह ने जयपुर, दिल्ली, उज्जैन, मथुरा और यहीं काशी में मानमन्दिर घाट पर पत्थर की विशाल वेधशालाएँ बनवाईं। काशी की वह वेधशाला आज भी गंगा किनारे खड़ी है।</p>
+
+  <h2>सूर्य सिद्धान्त कितना सटीक था</h2>
+  <p>इन साधनों से निकले आँकड़े सूर्य सिद्धान्त में दर्ज हैं, और उनकी सटीकता आज भी चौंकाती है। उसके अनुसार एक वर्ष 365.2588 दिन का है; आधुनिक माप से नाक्षत्र वर्ष 365.2564 दिन का है। डेढ़ हज़ार साल पहले, पानी की घड़ी और डण्डे की छाया से नापे गए वर्ष में अन्तर केवल साढ़े तीन मिनट का है। आर्यभट ने 499 ईस्वी में लिख दिया था कि पृथ्वी अपनी धुरी पर घूमती है, जब दुनिया के ज़्यादातर हिस्से मानते थे कि आकाश घूमता है।</p>
+  <p>मुश्किल चन्द्रमा के साथ थी, और यह मुश्किल केवल भारत की नहीं थी। चन्द्रमा पर पृथ्वी और सूर्य दोनों का खिंचाव पड़ता है, इसलिए उसकी चाल कई अलग-अलग लयों में तेज़ और धीमी होती रहती है। सूर्य सिद्धान्त इनमें सबसे बड़ी लय का सुधार करता है। बाकी छोटी लयें, जिन्हें आज के खगोलशास्त्री इवेक्शन, वैरिएशन और वार्षिक समीकरण कहते हैं, उसके सूत्रों में नहीं हैं, और ये मिलकर चन्द्रमा को एक अंश से अधिक खिसका सकती हैं। ऊपर से, ग्रन्थ के स्थिरांक सदियों पहले तय हुए थे, और बहुत छोटी-सी भूल भी सैकड़ों वर्षों में जुड़ते-जुड़ते बड़ी हो जाती है। इसीलिए आज सूर्य सिद्धान्त से निकली तिथि आकाश से आगे-पीछे हो जाती है। हमने खुद तीन काशी पंचांगों से मिलाकर देखा कि यह अन्तर आधे घण्टे से लेकर लगभग सवा दो घण्टे तक का है।</p>
+
+  <h2>हमारे आचार्यों ने खुद इसे सुधारा</h2>
+  <p>यह बात कम लोग जानते हैं कि भारतीय ज्योतिष की परम्परा ने कभी यह दावा नहीं किया कि कोई ग्रन्थ हमेशा के लिए अचूक है। सिद्धान्त यह था कि गणना को आकाश से मिलना चाहिए, जिसे दृक्-तुल्यता कहा गया। जब मेल बिगड़ा, तो आचार्यों ने बिना झिझक आँकड़े बदले।</p>
+  <p>मुंजाल ने 932 ईस्वी में चन्द्रमा के लिए एक दूसरा सुधार जोड़ा, जो काफ़ी हद तक आज के इवेक्शन जैसा है। ब्रह्मगुप्त, भास्कराचार्य और बाद के कई आचार्यों ने पुराने स्थिरांकों में "बीज संस्कार" दिए: छोटे-छोटे सुधार ताकि गणना फिर से आकाश से मिल जाए।</p>
+  <p>सबसे सुन्दर उदाहरण केरल के परमेश्वर का है। उन्होंने कई दशकों तक ग्रहण देखे, हर बार गणना और आकाश का अन्तर लिखा, और 1431 ईस्वी में एक नई पद्धति दी जिसका नाम ही था <strong>दृग्गणित</strong>, यानी वह गणित जो आँख से दिखे उससे मेल खाए। आज जब हम "दृक् पंचांग" कहते हैं, तो वह शब्द यहीं से आया है। उनके बाद नीलकण्ठ सोमयाजी ने तन्त्रसंग्रह में और महाराष्ट्र के गणेश दैवज्ञ ने 1520 में ग्रहलाघव में फिर आँकड़े नए किए।</p>
+  <p>उन्नीसवीं-बीसवीं सदी में केतकर जैसे विद्वानों ने आधुनिक मापों से पंचांग बनाने की राह दिखाई, और स्वतन्त्र भारत में 1952 की पंचांग सुधार समिति (अध्यक्ष मेघनाद साहा) ने यही सिफ़ारिश की। भारत सरकार का राष्ट्रीय पंचांग आज इसी तरह बनता है। इसलिए जो पंचांग आज आधुनिक आँकड़ों से गणना करता है, वह पूर्वजों की परम्परा छोड़ नहीं रहा, उसे आगे बढ़ा रहा है। वह वही कर रहा है जो परमेश्वर और भास्कराचार्य ने किया था, बस अब यन्त्र बेहतर हैं।</p>
+
+  <h2>आज के पंचांग: दो रास्ते</h2>
+  <p>आज भी कई पारम्परिक पंचांग सूर्य सिद्धान्त या उसी परिवार के ग्रन्थों के स्थिरांकों से गणना करते हैं। यह उनकी परम्परा है, और उसका आदर है। दूसरी ओर दृक् पंचांग ग्रहों की स्थिति आधुनिक खगोल-आँकड़ों से लेते हैं, जैसे NASA की JPL प्रयोगशाला के आँकड़े, जो आकाश से कुछ सेकण्ड के भीतर मिलते हैं। वाराणसी पंचांग दूसरा रास्ता अपनाता है: ग्रह-स्थिति आधुनिक गणित से, और कौन-सा त्योहार किस दिन, यह काशी के धर्मशास्त्रीय नियमों से, जैसे निर्णय सिन्धु और धर्म सिन्धु में लिखे हैं।</p>
+
+  <h2>हमने खुद तीन काशी पंचांगों से मिलाकर देखा</h2>
+  <p>दिसम्बर 2026 में हमने अपनी त्योहार तिथियाँ तीन पंचांगों से एक-एक करके मिलाईं। BHU वैदिक पंचांग (संवत् 2080, यानी 2023-24) से लगभग 97 में से 86 तिथियाँ एक ही दिन निकलीं। ठाकुर प्रसाद पंचांग (2027) के 81 प्रमुख त्योहारों में से 74 मेल खाए, और हृषीकेश पंचांग (2026-27) की लगभग 110 में से 102।</p>
+  <p>जहाँ दो या तीनों काशी पंचांग एक बात कह रहे थे और हम कुछ और, वहाँ हमने अपना नियम सुधारा। अक्षय तृतीया, नरक चतुर्दशी, संकष्टी चतुर्थी, छठ और होलाष्टक के नियम इसी तरह ठीक हुए। जो अन्तर बचे, वे लगभग सब तिथि के समय के हैं। जैसे 2026 में नवमी हमारी गणना से 27 मार्च को सुबह 10:07 पर ख़त्म हुई, और हृषीकेश के अनुसार लगभग दोपहर 12:02 पर। रामनवमी उस दिन मनाई जाती है जब दोपहर (मध्याह्न) में नवमी हो, इसलिए उनकी रामनवमी 27 को पड़ी और हमारी 26 को। नियम दोनों का एक ही है; दो घण्टे का अन्तर चन्द्रमा की गणना का है।</p>
+
+  <h2>तो आप किसे मानें?</h2>
+  <p>अपने परिवार और कुल-पुरोहित की परम्परा को। पंचांग का काम आपको जानकारी देना है, आपकी आस्था तय करना नहीं। जहाँ हमारी तिथि आपके स्थानीय पंचांग से एक दिन अलग हो, वहाँ हम त्योहार के पेज पर कारण लिखते हैं, ताकि आप समझकर निर्णय ले सकें।</p>
+{% else %}
+  <h1>Surya Siddhanta vs Drik Siddhanta (drik ganita): why panchangs sometimes differ by a day</h1>
+  <p class="lede">Some years the panchang on your wall prints Ram Navami on 27 March while your phone says 26 March, and the natural question is which one is wrong. Usually neither is. They differ in the arithmetic used to follow the Moon, and the story behind that difference is one to be proud of, not embarrassed by.</p>
+
+  <h2>First, what a tithi actually is</h2>
+  <p>A tithi is not a calendar date; it is something happening in the sky. At Amavasya the Sun and the Moon stand in the same direction. The faster Moon then pulls ahead, and every time it has gained another 12 degrees on the Sun, one tithi is complete. The full circle of 360 degrees is divided into thirty tithis.</p>
+  <p>The Moon gains roughly 12 to 13 degrees a day, which is about one degree every two hours. That single fact explains almost everything: if a calculation places the Moon even one degree off, the end of the tithi moves by about two hours. And when a tithi happens to change close to sunrise or midday, those two hours are enough to move a festival to the next day or the one before.</p>
+
+  <h2>Measuring the sky without a telescope</h2>
+  <p>We take clocks and computers for granted. The acharyas who wrote the Surya Siddhanta and the texts that followed had neither a telescope nor a mechanical clock, and still measured time and angle with a care that impresses astronomers today.</p>
+  <p>Time was kept with the <strong>ghati-yantra</strong>. A small copper bowl with a very fine hole in its base was set floating in a larger vessel of water; water seeped in through the hole and the bowl sank in exactly one ghati, twenty-four minutes, its weight and hole chosen to make it so. The Surya Siddhanta describes it in its chapter on instruments. Sixty ghatis to a day and night, sixty pal to a ghati, sixty vipal to a pal: the same clock that panchangs still print as the "ishtkaal".</p>
+  <p>For the hour of the day and the turn of the seasons there was the <strong>shanku</strong>, a straight rod set upright on level ground. From the length and direction of its shadow came the exact moment of noon, the equinoxes, the solstices and even the latitude of the place. Measuring the noon shadow day after day gave the length of the year.</p>
+  <p>Angles in the sky were read with a graduated <strong>chakra-yantra</strong>, a long straight <strong>yashti</strong> and the <strong>gola-yantra</strong>, a frame of the sky's great circles. Bhaskaracharya gave these instruments a chapter of their own in the Siddhanta Shiromani and described one of his own invention, the phalaka-yantra. One bright star of each nakshatra was taken as its <strong>yogatara</strong>, its position written down, so that the Moon and the planets could be measured against those fixed points, night after night and year after year.</p>
+  <p>The hardest test of all was the <strong>eclipse</strong>. Its timing was calculated in advance and then watched: did the first contact and the release come when the calculation said? Where they did not, the astronomer knew the numbers needed correcting. The tradition ran into the eighteenth century, when Sawai Jai Singh built great stone observatories at Jaipur, Delhi, Ujjain, Mathura and here in Kashi, at Man Mandir Ghat, where it still stands above the Ganga.</p>
+
+  <h2>How accurate the Surya Siddhanta was</h2>
+  <p>The numbers those instruments produced are written into the Surya Siddhanta, and their accuracy still surprises. Its year is 365.2588 days; modern measurement gives the sidereal year as 365.2564 days. A year measured some fifteen centuries ago with a water clock and a rod's shadow is off by about three and a half minutes. Aryabhata wrote in 499 CE that the Earth turns on its axis, at a time when most of the world believed the sky turned around it.</p>
+  <p>The difficulty was the Moon, and it was not India's difficulty alone. Both the Earth and the Sun pull on the Moon, so it speeds up and slows down in several rhythms at once. The Surya Siddhanta corrects for the largest of them. The smaller ones, which astronomers now call evection, variation and the annual equation, are not in its formulas, and together they can shift the Moon by more than a degree. Its constants were also fixed many centuries ago, and a very small error, repeated over hundreds of years, grows. That is why a tithi worked out by the Surya Siddhanta today drifts from the sky. Comparing three Kashi panchangs ourselves, we found the gap to run from half an hour to about two and a quarter hours.</p>
+
+  <h2>Our acharyas corrected it themselves</h2>
+  <p>Few people know that the Indian tradition never claimed any text to be infallible for all time. Its principle was that calculation must agree with the sky, which it called drik-tulyata. When the agreement slipped, the acharyas changed the numbers without hesitation.</p>
+  <p>In 932 CE Munjala added a second correction for the Moon, close to what is now called evection. Brahmagupta, Bhaskaracharya and many after them gave <em>bija samskara</em>, small corrections to the old constants so that calculation and sky would agree again.</p>
+  <p>The most beautiful example is Parameshvara of Kerala. He watched eclipses for decades, noted each time how far the calculation was from what he saw, and in 1431 gave a new system whose very name is <strong>Drigganita</strong>, the mathematics that agrees with the eye. When we say "drik panchang" today, that is where the word comes from. After him Nilakantha Somayaji in the Tantrasangraha, and Ganesha Daivajna in the Grahalaghava of 1520, renewed the numbers again.</p>
+  <p>In the nineteenth and twentieth centuries scholars such as Ketkar showed how to build a panchang from modern measurements, and in independent India the Calendar Reform Committee of 1952, chaired by Meghnad Saha, recommended the same. The Government of India's Rashtriya Panchang is made this way. A panchang that calculates from modern data is therefore not leaving the ancestors' tradition but carrying it on, doing what Parameshvara and Bhaskaracharya did with better instruments.</p>
+
+  <h2>Two paths today</h2>
+  <p>Many traditional panchangs still calculate with the constants of the Surya Siddhanta or texts of its family. That is their tradition and it deserves respect. Drik panchangs take the positions of the planets from modern astronomical data, such as that of NASA's Jet Propulsion Laboratory, which agrees with the sky to within seconds. Varanasi Panchang follows the second path for the planets, and decides which festival falls on which day by the dharmashastra rules of Kashi, as written in the Nirnaya Sindhu and the Dharma Sindhu.</p>
+
+  <h2>We checked against three Kashi panchangs</h2>
+  <p>In December 2026 we went through our festival dates one by one against three panchangs. With the BHU Vedic Panchang for Samvat 2080 (2023-24), about 86 of 97 dates fell on the same day. With the Thakur Prasad panchang for 2027, 74 of its 81 major festivals matched, and with the Hrishikesh panchang for 2026-27, about 102 of 110.</p>
+  <p>Where two or all three of the Kashi panchangs agreed and we said something else, we corrected our rule; that is how Akshaya Tritiya, Narak Chaturdashi, Sankashti Chaturthi, Chhath and Holashtak were put right. Nearly every difference that remains comes from the time of the tithi. In 2026, for example, Navami ended at 10:07 on 27 March by our calculation and at about 12:02 by Hrishikesh's. Ram Navami is kept on the day Navami holds at midday, so their Ram Navami fell on the 27th and ours on the 26th. The rule is the same in both; the two hours belong to the Moon.</p>
+
+  <h2>So which should you follow?</h2>
+  <p>The tradition of your family and your purohit. A panchang is there to inform you, not to decide your faith. Where our date differs by a day from your local panchang, the festival page says why, so that you can decide knowing the reason.</p>
+{% endif %}
+  <p class="muted"><a href="{% url 'festival_calendar' %}">{% if hindi %}त्योहार कैलेंडर ›{% else %}Festival calendar ›{% endif %}</a> · <a href="{% url 'how_it_works' %}">{% if hindi %}हमारी गणना कैसे होती है ›{% else %}How our calculation works ›{% endif %}</a></p>
+</div>
+{% endblock %}

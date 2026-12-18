@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load i18n vp %}
+{% comment %}/shraddh-tithi/ and /tithi-janmdin/ (core/views/tools_views.py, core/utils/tithi_finder.py){% endcomment %}
+{% block title %}{% if kind == 'shraddh' %}{% if hindi %}श्राद्ध तिथि कैलकुलेटर {{ today.year }}: श्राद्ध की तिथि कैसे निकालें, बरसी कब है{% else %}Shradh Tithi Calculator {{ today.year }}: Shradh Ki Tithi Kaise Nikale, Barsi Kab Hai{% endif %}{% else %}{% if hindi %}तिथि बर्थडे कैलकुलेटर {{ today.year }}: तिथि के अनुसार जन्मदिन कब है{% else %}Tithi Birthday Calculator {{ today.year }}: Hindu Birthday by Tithi (Tithi Ke Anusar Janmdin){% endif %}{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if kind == 'shraddh' %}{% if hindi %}श्राद्ध की तिथि कैसे निकालें: स्वर्गवास की तारीख डालें, उस दिन की तिथि, हर साल की बरसी (वार्षिक श्राद्ध) की तिथि और तारीख, और पितृ पक्ष में श्राद्ध का दिन, आपके शहर के अनुसार। निःशुल्क।{% else %}How to find the shradh tithi: enter the date of passing to get that day's tithi, the barsi (varshik shradh) tithi and date every year, and the Pitru Paksha shradh day, for your city. Free.{% endif %}{% else %}{% if hindi %}तिथि के अनुसार जन्मदिन: जन्म तारीख डालें, जन्म-तिथि और हर साल तिथि-जन्मदिन की अंग्रेज़ी तारीख जानें। निःशुल्क तिथि बर्थडे कैलकुलेटर।{% else %}Tithi birthday calculator: enter your date of birth to get your birth tithi and the English date of your tithi birthday every year. Free.{% endif %}{% endif %}{% endblock %}
+{% block content %}
+<div class="pg">
+  <div class="breadcrumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if kind == 'shraddh' %}{% if hindi %}श्राद्ध तिथि{% else %}Shraddh tithi{% endif %}{% else %}{% if hindi %}तिथि अनुसार जन्मदिन{% else %}Tithi birthday{% endif %}{% endif %}</div>
+  <h1>{% if kind == 'shraddh' %}{% if hindi %}श्राद्ध तिथि कैलकुलेटर: श्राद्ध की तिथि कैसे निकालें{% else %}Shradh tithi calculator: find the shradh tithi{% endif %}{% else %}{% if hindi %}तिथि बर्थडे कैलकुलेटर: तिथि के अनुसार जन्मदिन{% else %}Tithi birthday calculator{% endif %}{% endif %}</h1>
+  <p class="lede">{% if kind == 'shraddh' %}{% if hindi %}श्राद्ध अंग्रेज़ी तारीख से नहीं, तिथि से होता है। स्वर्गवास की तारीख डालें; हम उस दिन की तिथि बताएँगे और यह भी कि हर साल वह तिथि किस तारीख को पड़ेगी।{% else %}Shraddh follows the tithi, not the calendar date. Enter the date of passing and we show that day's tithi and the date it falls on each year.{% endif %}{% else %}{% if hindi %}कई परिवार जन्मदिन तिथि से मनाते हैं। जन्म तारीख डालें; हम जन्म-तिथि और हर साल का तिथि-जन्मदिन बताएँगे।{% else %}Many families celebrate birthdays by tithi. Enter the date of birth; we show the birth tithi and the tithi birthday each year.{% endif %}{% endif %}</p>
+
+  {% include 'partials/location_bar.html' %}
+  <form method="get" class="card tithi-form">
+    <label>{% if kind == 'shraddh' %}{% if hindi %}स्वर्गवास की तारीख{% else %}Date of passing{% endif %}{% else %}{% if hindi %}जन्म तारीख{% else %}Date of birth{% endif %}{% endif %}
+      <input type="date" name="date" value="{{ picked }}" min="1900-01-01" max="2100-12-31" required></label>
+    <label>{% if hindi %}समय (पता हो तो){% else %}Time (if known){% endif %}
+      <input type="time" name="time" value="{{ picked_time }}"></label>
+    <button class="btn" type="submit">{% if hindi %}तिथि देखें{% else %}Find the tithi{% endif %}</button>
+    <p class="muted">{% if hindi %}समय न डालें तो दोपहर 12 बजे की तिथि ली जाती है। सूर्योदय से पहले का समय पिछले दिन की तिथि में गिना जाता है, इसलिए समय पता हो तो ज़रूर डालें।{% else %}Without a time, the tithi at 12 noon is used. A time before sunrise belongs to the previous day's tithi, so add the time if you know it.{% endif %}</p>
+  </form>
+
+  {% if error %}<p class="card" style="border-left:4px solid #b91c1c">{{ error|pick }}</p>{% endif %}
+
+  {% if result %}
+  <div class="card answer-card ok">
+    <div class="answer-day">{{ result.moment|date:"j F Y, H:i" }}</div>
+    <div class="answer-big">{{ result.tithi|pick }}</div>
+    <p>{% if hindi %}मास: {{ result.masa|t }} (पूर्णिमान्त){% if result.amanta != result.masa %} / {{ result.amanta|t }} (अमान्त){% endif %}{% if result.adhik %} · अधिक मास (हर साल सामान्य {{ result.masa|t }} में गिना जाता है){% endif %}{% else %}Month: {{ result.masa }} (purnimanta){% if result.amanta != result.masa %} / {{ result.amanta }} (amanta){% endif %}{% if result.adhik %} · an adhik month (counted in the ordinary {{ result.masa }} each year){% endif %}{% endif %}</p>
+    <p class="muted">{% if hindi %}यह तिथि {{ result.starts|date:"j M, H:i" }} से {{ result.ends|date:"j M, H:i" }} तक थी ({{ result.place.name|t }} के समय से)।{% else %}This tithi ran from {{ result.starts|date:"j M, H:i" }} to {{ result.ends|date:"j M, H:i" }} ({{ result.place.name }} time).{% endif %}</p>
+  </div>
+
+  <h2>{% if kind == 'shraddh' %}{% if hindi %}हर साल श्राद्ध की तिथि (बरसी), तारीख सहित{% else %}The shraddh tithi each year, with its date{% endif %}{% else %}{% if hindi %}हर साल तिथि-जन्मदिन{% else %}Your tithi birthday each year{% endif %}{% endif %}</h2>
+  <div class="card"><ul class="mera-rows">{% for x in result.dates %}<li><span>{{ x.date|date:"l" }}</span><strong>{{ x.date|date:"j F Y" }}</strong></li>{% endfor %}</ul>
+    <p class="muted">{% if kind == 'shraddh' %}{% if hindi %}नियम: जिस दिन यह तिथि अपराह्न (दोपहर बाद) में हो; दोनों दिन हो तो जिस दिन अधिक हो।{% else %}Rule: the day this tithi covers the afternoon (aparahna); if both days, the one it covers more.{% endif %}{% else %}{% if hindi %}नियम: जिस दिन सूर्योदय पर यह तिथि हो (उदया तिथि)।{% else %}Rule: the day this tithi is current at sunrise (udaya tithi).{% endif %}{% endif %}</p></div>
+
+  {% if result.pitru %}
+  <h2>{% if hindi %}पितृ पक्ष (महालय) में श्राद्ध का दिन{% else %}Shraddh day in Pitru Paksha (Mahalaya){% endif %}</h2>
+  <div class="card"><ul class="mera-rows">{% for x in result.pitru %}<li><span>{{ x|date:"l" }}</span><strong>{{ x|date:"j F Y" }}</strong></li>{% endfor %}</ul>
+    <p class="muted">{% if hindi %}पितृ पक्ष में श्राद्ध उसी तिथि (कृष्ण या शुक्ल, संख्या वही) को होता है; पूर्णिमा का श्राद्ध भाद्रपद पूर्णिमा को और तिथि याद न हो तो सर्वपितृ अमावस्या को।{% else %}In Pitru Paksha the shraddh is on the same tithi number (Krishna or Shukla alike); a Purnima death on Bhadrapada Purnima, and if the tithi is not known, on Sarva Pitru Amavasya.{% endif %}</p></div>
+  {% endif %}
+  <p class="muted">{% if hindi %}तारीखें {{ result.place.name|t }} के सूर्योदय-सूर्यास्त से। परिवार की परम्परा अलग हो तो अपने पुरोहित से पूछें।{% else %}Dates by {{ result.place.name }}'s sunrise and sunset. If your family follows a different custom, ask your purohit.{% endif %}</p>
+  {% endif %}
+
+  <p>{% if kind == 'shraddh' %}<a href="{% url 'tithi_birthday' %}">{% if hindi %}तिथि अनुसार जन्मदिन ›{% else %}Tithi birthday ›{% endif %}</a>{% else %}<a href="{% url 'shraddh_tithi' %}">{% if hindi %}श्राद्ध तिथि ›{% else %}Shraddh tithi ›{% endif %}</a>{% endif %} · <a href="{% url 'festival_detail' today.year 'pitru-paksha' %}">{% if hindi %}पितृ पक्ष {{ today.year }}{% else %}Pitru Paksha {{ today.year }}{% endif %} ›</a></p>
+</div>
+{% endblock %}
