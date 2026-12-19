@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static i18n vp %}
+{% comment %}/rashi-ratna/<sign>/: gem_views.rashi_ratna_sign(). One Lagna's (or Moon sign's) stones. Titles follow
+"<sign> लग्न का रत्न", "<sign> राशि का रत्न कौन सा है", "gemstone for <sign> ascendant".{% endcomment %}
+
+{% block title %}{% if hindi %}{{ sign.hi }} लग्न और राशि का रत्न: कौन सा रत्न पहनें, कौन सा नहीं{% else %}Gemstone for {{ sign.en }} Ascendant (Lagna) and Rashi: Which to Wear, Which to Avoid{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}{{ sign.hi }} लग्न के लिए जीवन रत्न, पुण्य रत्न और भाग्य रत्न, कौन से रत्न न पहनें, उंगली, धातु, दिन, मंत्र और असली रत्न की पहचान। साथ में बिना खर्च के उपाय।{% else %}The life, punya and bhagya stones for {{ sign.en }} ascendant, stones to avoid, finger, metal, day, mantra and how to tell a real stone, with the free remedies.{% endif %}{% endblock %}
+{% block canonical %}{{ SITE_URL }}{% url 'rashi_ratna_sign' sign.slug %}{% endblock %}
+{% block structured_data %}
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
+ {"@type":"ListItem","position":1,"name":"{% translate 'Home' %}","item":"{{ SITE_URL }}/"},
+ {"@type":"ListItem","position":2,"name":"{% if hindi %}राशि रत्न{% else %}Rashi Ratna{% endif %}","item":"{{ SITE_URL }}{% url 'rashi_ratna' %}"},
+ {"@type":"ListItem","position":3,"name":"{{ sign.name|escapejs }}"}]}
+</script>
+{% endblock %}
+
+{% block content %}
+<div class="pg rr">
+  <nav class="crumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › <a href="{% url 'rashi_ratna' %}">{% if hindi %}राशि रत्न{% else %}Rashi Ratna{% endif %}</a> › {{ sign.name }}</nav>
+  <h1>{% if hindi %}{{ sign.hi }} लग्न का रत्न: कौन सा पहनें, कौन सा नहीं{% else %}Gemstone for {{ sign.en }} Ascendant: Which to Wear, Which to Avoid{% endif %}</h1>
+  <div class="rr-signs">{% for s in signs %}<a href="{% url 'rashi_ratna_sign' s.slug %}"{% if s.slug == sign.slug %} class="on" aria-current="page"{% endif %}>{{ s.name }}</a>{% endfor %}</div>
+  <p class="lede">{% if hindi %}यह {{ sign.hi }} लग्न का सामान्य नियम है। लग्न न पता हो तो इसे चन्द्र राशि से पढ़ सकते हैं। आपकी कुंडली में ग्रह किस भाव में है, कितना बलवान है और कौन सी दशा चल रही है, इससे सलाह बदल सकती है, इसलिए अपनी कुंडली से भी देखें।{% else %}This is the general rule for {{ sign.en }} Lagna; if you do not know your Lagna you can read it by Moon sign. Where the planets sit in your chart, how strong they are and the running dasha can change the advice, so check your own kundali too.{% endif %}</p>
+  <p><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी कुंडली से रत्न देखें (मुफ़्त){% else %}See the stones for your own kundali (free){% endif %}</a></p>
+
+  <p>{{ story }}</p>
+
+  <h2>{% if hindi %}अनुकूल रत्न{% else %}Suitable Stones{% endif %}</h2>
+  <form class="gem-tools" method="get">
+    <label>{% if hindi %}आपका शहर (शुभ तारीखों के लिए){% else %}Your city (for the good dates){% endif %}
+      <select name="city" onchange="this.form.submit()">{% for k, n in city_choices %}<option value="{{ k }}"{% if k == place.key %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
+  </form>
+  {% for x in good %}{% include 'partials/gem_card.html' %}{% endfor %}
+
+  {% if avoid %}<h2>{% if hindi %}ये रत्न न पहनें{% else %}Stones to Avoid{% endif %}</h2>
+  {% for x in avoid %}<div class="card gem-avoid"><h3><span class="gem-dot gem-{{ x.slug }}" aria-hidden="true"></span>{{ x.name }} <span class="muted">· {{ x.planet_name }}</span></h3>
+    <p>{% if hindi %}{{ x.planet_name }} {{ sign.hi }} लग्न के लिए {{ x.houses }} का स्वामी है, इसलिए इसका रत्न सामान्यतः नहीं पहना जाता। इस ग्रह की शान्ति के लिए मंत्र ({{ x.mantra }}) और दान ({{ x.daan }}) करें।{% else %}For {{ sign.en }} Lagna, {{ x.planet_name }} rules the {{ x.houses }}, so its stone is usually not worn. For this planet use the mantra ({{ x.mantra }}) and daan ({{ x.daan }}) instead.{% endif %}</p></div>{% endfor %}{% endif %}
+
+  {% if neutral %}<p class="muted">{% if hindi %}सामान्यतः आवश्यक नहीं:{% else %}Usually not needed:{% endif %} {% for x in neutral %}{{ x.name }} ({{ x.planet_name }}){% if not forloop.last %}, {% endif %}{% endfor %}. {% if hindi %}राहु-केतु के रत्न केवल पूरी कुंडली दिखाकर।{% else %}Rahu and Ketu stones only after a full reading.{% endif %}</p>{% endif %}
+
+  <div class="gem-honest">{% if hindi %}<em>जातक पारिजात</em> "सुजात्यममलं" कहता है: रत्न उत्तम जाति का और निर्दोष हो। इसलिए केवल स्वतंत्र लैब रिपोर्ट वाला रत्न लें, रिपोर्ट नम्बर लैब की वेबसाइट पर स्वयं जाँचें, और डर दिखाकर बेचे जा रहे रत्न से बचें।{% else %}Jataka Parijata asks for a gem "of good birth and flawless". So buy only with an independent lab report, check its number on the lab's own website yourself, and walk away from anyone selling through fear.{% endif %} <a href="{% url 'rashi_ratna' %}#fakes">{% if hindi %}नकली रत्न कैसे बिकते हैं{% else %}How fakes are sold{% endif %}</a></div>
+
+  <p><a href="{% url 'rashi_ratna_sign' prev %}">← {{ prev_name }}</a> · <a href="{% url 'rashi_ratna_sign' next %}">{{ next_name }} →</a></p>
+</div>
+{% endblock %}

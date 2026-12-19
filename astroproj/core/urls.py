@@ -43,6 +43,8 @@ urlpatterns = [
     path('hindu-calendar/<int:year>/<slug:month>/pdf/', rate_limit('calendar-pdf', 20, methods=('GET',))(views.hindu_calendar_pdf),
          name='hindu_calendar_pdf'),
     path('kumbh-mela/', views.kumbh_mela, name='kumbh_mela'),
+    path('rashi-ratna/', views.rashi_ratna, name='rashi_ratna'),
+    path('rashi-ratna/<slug:sign>/', views.rashi_ratna_sign, name='rashi_ratna_sign'),
 
     # path('transit_chart/', views.transit_chart_new, name = 'transit_chart'),
     

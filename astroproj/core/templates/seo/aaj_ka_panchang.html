@@ -272,9 +272,9 @@
   <p class="card cta">{{ T.kundali_cta|pick }} <a href="{% url 'create_kundali' %}"><strong>{% translate "Create Kundali" %} ›</strong></a></p>
 
   {% if cal_pdf %}<div class="card cal-pdf-card">
-    <h2 style="margin-top:0">📅 {% if hindi %}{{ city_name }} हिन्दू कैलेंडर {{ cal_pdf.year }} PDF, तिथि सहित{% else %}{{ city_name }} Hindu Calendar {{ cal_pdf.year }} PDF with Tithi{% endif %}</h2>
+    <h2 style="margin-top:0">{% icon "calendar" 22 %} {% if hindi %}{{ city_name }} हिन्दू कैलेंडर {{ cal_pdf.year }} PDF, तिथि सहित{% else %}{{ city_name }} Hindu Calendar {{ cal_pdf.year }} PDF with Tithi{% endif %}</h2>
     <p class="muted">{% if hindi %}{{ city_name }} का सूर्योदय-सूर्यास्त, चन्द्रोदय, तिथि-नक्षत्र, सभी व्रत-त्योहार और छुट्टियाँ, हर तारीख में नोट्स लिखने की जगह। मुफ़्त।{% else %}{{ city_name }}'s sunrise, sunset, moonrise, tithi and nakshatra, every vrat, festival and holiday, and room for notes on every date. Free.{% endif %}</p>
-    <div class="hcp-dl" style="display:flex;flex-wrap:wrap;gap:8px">{% for l in cal_pdf.links|slice:":2" %}<a class="btn{% if not forloop.first %} alt{% endif %}" href="{{ l.url }}" rel="nofollow" download>⬇ {{ l.label }}</a>{% endfor %}
+    <div class="hcp-dl" style="display:flex;flex-wrap:wrap;gap:8px">{% for l in cal_pdf.links|slice:":2" %}<a class="btn{% if not forloop.first %} alt{% endif %}" href="{{ l.url }}" rel="nofollow" download>{% icon "download" 18 %} {{ l.label }}</a>{% endfor %}
       <a class="btn alt" href="{% url 'hindu_calendar_pdf_page' %}">{% if hindi %}दूसरे शहर / विकल्प ›{% else %}Other cities / options ›{% endif %}</a></div>
   </div>{% endif %}
 
@@ -291,6 +291,8 @@
     <a class="btn alt" href="{% url 'panchang_on_date' tomorrow|date:'Y-m-d' %}">{{ T.tomorrow|pick }} ({{ tomorrow|date:"j M" }})</a>
     <a class="btn alt" href="{% url 'shubh_muhurat' %}">{{ T.shubh_page|pick }}</a>
     <a class="btn alt" href="{% url 'kumbh_mela' %}">{% if hindi %}कुम्भ मेला: स्नान तिथियाँ{% else %}Kumbh Mela: snan dates{% endif %}</a>
+    <a class="btn alt" href="{% url 'mera_panchang' %}">{% if hindi %}मेरा पंचांग: अपनी पसन्द के कार्ड{% else %}My Panchang: pick your own cards{% endif %}</a>
+    <a class="btn alt" href="{% url 'rashi_ratna' %}">{% if hindi %}कौन सा रत्न पहनें: लग्न अनुसार{% else %}Which gemstone to wear: by Lagna{% endif %}</a>
   </div>
 </div>
 {% endblock %}

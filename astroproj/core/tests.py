@@ -4622,3 +4622,107 @@ class AbhiAndToolsTests(TestCase):
         j = self.client.get("/api/naam-rashi/?name=Rahul").json()
         self.assertTrue(j["ok"])
         self.assertEqual((j["rashi"], j["nak"]), (6, 13))            # Tula, Chitra
+
+
+from unittest import mock  # noqa: E402
+
+
+class GemstoneTests(TestCase):
+    """Gemstones by the chart (core/utils/gemstones.py), the free kundali section and the /rashi-ratna/ pages."""
+
+    def test_lagna_rule(self):
+        from core.utils import gemstones as g
+        aries = g.for_lagna(0)
+        self.assertEqual([(x["planet"], x["role"]) for x in aries["good"]],
+                         [("Mars", "life"), ("Sun", "punya"), ("Jupiter", "bhagya")])
+        self.assertTrue(aries["good"][2]["mixed"])                  # Jupiter also rules the 12th for Aries
+        self.assertEqual([x["planet"] for x in aries["avoid"]], ["Mercury"])
+        taurus = g.for_lagna(1)
+        self.assertTrue(next(x for x in taurus["good"] if x["planet"] == "Saturn")["yogakaraka"])
+        for asc in range(12):
+            r = g.for_lagna(asc)
+            names = [x["planet"] for x in r["good"]] + [x["planet"] for x in r["avoid"]] + r["neutral"]
+            self.assertEqual(sorted(names), sorted(g.SEVEN))       # every planet in exactly one group
+            self.assertNotIn("Rahu", names)
+            self.assertEqual(r["good"][0]["role"], "life")
+            for a in r["avoid"]:
+                self.assertTrue(set(a["houses"]) & {6, 8, 12})
+
+    def test_every_gem_has_its_text(self):
+        from core.utils import gemstones as g, gem_text as gt, gem_facts as gf
+        for p in g.ORDER:
+            x, t = g.GEMS[p], gt.GEM_TEXT[p]
+            self.assertNotIn("upratna", x)                           # not a planetary substitute in the texts
+            for k in ("name", "metal", "finger", "day", "daan"):
+                self.assertTrue(x[k][0] and x[k][1], (p, k))
+            for k in ("intro", "judge", "fakes"):
+                self.assertGreater(len(t[k][0]), 150, (p, k))        # written out, not one-liners
+                self.assertTrue(t[k][1], (p, k))
+            self.assertTrue(t["varieties"] and all("₹" in v[2][0] for v in t["varieties"]))
+            self.assertIn(p, gf.SANSKRIT)
+            self.assertIn(x["slug"], gt.PHOTOS)
+
+    def test_wearing_dates(self):
+        from datetime import date
+        from core.utils import cities, gem_facts as gf
+        place = cities.get("varanasi")
+        for planet in ("Jupiter", "Saturn", "Moon"):
+            ds = gf.wearing_dates(planet, place, date(2027, 1, 1))
+            self.assertTrue(ds, planet)
+            for d in ds:
+                self.assertEqual((d["date"].weekday() + 1) % 7, gf.DAY_OF[planet])
+                self.assertGreaterEqual(d["date"], date(2027, 1, 1))
+                self.assertLess(d["sunrise"], d["hora_end"])
+
+    def test_no_seller_links(self):
+        for url in ("/rashi-ratna/", "/rashi-ratna/dhanu/"):
+            res = self.client.get(url)
+            self.assertNotContains(res, "sponsored")
+            self.assertNotContains(res, "affiliate", status_code=200)
+        self.assertContains(self.client.get("/rashi-ratna/"), 'href="https://www.gia.edu/report-check-landing"')
+
+    def test_guide_pages(self):
+        res = self.client.get("/rashi-ratna/")
+        self.assertContains(res, "Which Gemstone Should I Wear According to My Kundali")
+        self.assertContains(res, '"@type":"FAQPage"')
+        self.assertContains(res, "Jataka Parijata")
+        self.assertContains(res, "माणिक्यं तरणेः")                     # the verse itself
+        self.assertContains(res, "pandit")
+        self.assertContains(res, "pakki")
+        self.assertContains(res, "SAMPLE")                                # the sample lab report, clearly marked
+        self.assertContains(res, "img/gems/ruby.jpg")
+        self.assertContains(res, "commons.wikimedia.org")
+        self.assertContains(res, "December 2026")
+        self.assertNotContains(res, "scientific")
+        hi = self.client.get("/hi/rashi-ratna/")
+        self.assertContains(hi, "कौन सा रत्न धारण करना चाहिए")
+        self.assertContains(hi, "Varanasi Panchang")
+        self.assertContains(res, '"@type":"Article"')
+        self.assertContains(res, "Lagna, Rashi and Zodiac Sign")
+        self.assertContains(res, "<em>Brihat Samhita</em>")
+        self.assertNotContains(res, "127.0.0.1")
+        self.assertNotContains(hi, "भावेश")
+        self.assertNotContains(hi, "लग्नेश")
+        home = self.client.get("/")
+        self.assertContains(home, 'href="/rashi-ratna/"')                 # in the main menu
+        self.assertContains(home, "data-nav-mera hidden")               # My Panchang shows only once customised
+        self.assertContains(self.client.get("/rashifal/mesh/"), "/rashi-ratna/mesh/")
+        taurus = self.client.get("/rashi-ratna/vrishabh/")
+        self.assertContains(taurus, "yogakaraka")                       # Saturn for Taurus: a paragraph unique to the sign
+        sign = self.client.get("/hi/rashi-ratna/mesh/")
+        self.assertContains(sign, "मेष लग्न का रत्न")
+        self.assertContains(sign, "मूंगा")
+        self.assertEqual(self.client.get("/rashi-ratna/nosuch/").status_code, 404)
+        self.assertContains(self.client.get("/sitemap-rashi-ratna.xml"), "/rashi-ratna/meen/")
+
+    def test_kundali_page_shows_gems_free(self):
+        user = User.objects.create_user("gem1", "g@example.com", "x-pass-12345")
+        k = _kundali(user)
+        self.client.force_login(user)
+        res = self.client.get(f"/kundali/{k.id}/")
+        self.assertFalse(res.context["unlocked"])
+        gems = res.context["chart_yogas"]["gems"]
+        self.assertTrue(gems and gems["good"])
+        self.assertContains(res, 'id="gemstones"')
+        self.assertContains(res, "Gemstones for your kundali")
+        self.assertContains(self.client.get(f"/hi/kundali/{k.id}/"), "आपकी कुंडली के अनुसार रत्न")

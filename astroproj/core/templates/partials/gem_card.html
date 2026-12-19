@@ -1,0 +1,31 @@
+{% load vp static %}{% comment %}One gemstone as a short article: x = gem_views._gem_row() (+ role, houses for a sign's stones).{% endcomment %}
+<article class="card gem-card" id="gem-{{ x.slug }}">
+  <h3>{{ x.name }} <span class="muted">· {{ x.planet_name }}</span></h3>
+  <p class="gem-sk">{% if hindi %}शास्त्रीय नाम{% else %}Classical name{% endif %}: <span lang="sa">{{ x.sanskrit }}</span>{% if x.role %} · <strong>{{ x.role }}</strong>{% if x.houses %}, {% if hindi %}स्वामी: {{ x.houses }}{% else %}rules the {{ x.houses }}{% endif %}{% endif %}{% if x.yogakaraka %} <span class="gem-tag good">{% if hindi %}योगकारक{% else %}Yogakaraka{% endif %}</span>{% endif %}{% if x.mixed %} <span class="gem-tag care">{% if hindi %}मिश्रित: पूरी कुंडली देखकर{% else %}mixed: only after a full reading{% endif %}</span>{% endif %}{% endif %}</p>
+  {% for n in x.notes %}<p class="gem-note">{{ n|pick }}</p>{% endfor %}
+  {% if x.photo %}<figure class="gem-fig"><img class="gem-photo" src="{% static x.photo %}" width="220" height="220" loading="lazy" alt="{{ x.name }}">{% if x.credit %}<figcaption>{% if hindi %}फ़ोटो{% else %}Photo{% endif %}: <a href="{{ x.credit.url }}" target="_blank" rel="noopener">{{ x.credit.author }}</a>, {{ x.credit.license }}</figcaption>{% endif %}</figure>{% endif %}
+  <p>{{ x.intro|em }}</p>
+
+  <h4>{% if hindi %}अच्छा {{ x.name }} कैसे पहचानें{% else %}How to Judge a Good {{ x.name }}{% endif %}</h4>
+  <p>{{ x.judge|em }}</p>
+
+  <h4>{% if hindi %}बाज़ार में किस्में और अनुमानित दाम (प्रति कैरेट, {{ price_date }}){% else %}Varieties and Approximate Prices (per carat, {{ price_date }}){% endif %}</h4>
+  <div class="tbl-wrap"><table class="gem-price">
+    <thead><tr><th>{% if hindi %}किस्म{% else %}Variety{% endif %}</th><th>{% if hindi %}कैसा दिखता है{% else %}What it is like{% endif %}</th><th>{% if hindi %}दाम{% else %}Price{% endif %}</th></tr></thead>
+    <tbody>{% for n, d, pr in x.varieties %}<tr><td>{{ n }}</td><td>{{ d }}</td><td class="gem-rs">{{ pr }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+
+  <h4>{% if hindi %}नकली और उपचारित {{ x.name }}{% else %}Imitations and Treatments{% endif %}</h4>
+  <p>{{ x.fakes|em }}</p>
+
+  <h4>{% if hindi %}धारण करना{% else %}Wearing It{% endif %}</h4>
+  <table class="gem-kv">
+    <tr><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th><td>{{ x.metal|capfirst }}</td></tr>
+    <tr><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><td>{{ x.finger|capfirst }}</td></tr>
+    <tr><th>{% if hindi %}दिन और समय{% else %}Day and time{% endif %}</th><td>{{ x.day|capfirst }}</td></tr>
+    <tr><th>{% if hindi %}मंत्र{% else %}Mantra{% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
+    <tr><th>{% if hindi %}दान{% else %}Daan{% endif %}</th><td>{{ x.daan|capfirst }}</td></tr>
+  </table>
+  {% if x.dates %}<div class="gem-dates"><strong>{% if hindi %}पहनने की अगली शुभ तारीखें ({{ place_name }}){% else %}Next good dates to wear it ({{ place_name }}){% endif %}</strong>
+    <ul>{% for d in x.dates %}<li>{{ d.date|date:"j M Y, l" }}{% if d.time %} · {{ d.time }}{% endif %} · {{ d.tithi }}, {{ d.nakshatra }}{% if d.best %} <span class="gem-tag good">{% if hindi %}ग्रह का अपना नक्षत्र{% else %}planet's own nakshatra{% endif %}</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+</article>

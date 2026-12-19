@@ -763,8 +763,13 @@
             <button class="mobile-menu-btn" data-click="toggleMobileMenu" aria-label="Menu">☰</button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}class="active"{% endif %}>{% translate "Home" %}</a></li>
-                <li><a href="{% url 'aaj_ka_panchang' %}" {% if request.resolver_match.url_name == 'aaj_ka_panchang' %}class="active"{% endif %}>{% translate "Aaj Ka Panchang" %}</a></li>
-                <li><a href="{% url 'mera_panchang' %}" {% if request.resolver_match.url_name == 'mera_panchang' %}class="active"{% endif %}>{% if LANGUAGE_CODE == 'hi' %}मेरा पंचांग{% else %}My Panchang{% endif %}</a></li>
+                {% comment %}One daily-panchang link: "Aaj Ka Panchang" for everyone, swapped for "My Panchang" once the visitor
+                has picked their own cards there (localStorage vp-mera-cards, set by static/js/mera.js). On the My Panchang
+                page itself its link shows, active. The footer keeps both.{% endcomment %}
+                {% with page=request.resolver_match.url_name %}
+                <li data-nav-aaj{% if page == 'mera_panchang' %} hidden{% endif %}><a href="{% url 'aaj_ka_panchang' %}" {% if request.resolver_match.url_name == 'aaj_ka_panchang' %}class="active"{% endif %}>{% translate "Aaj Ka Panchang" %}</a></li>
+                <li data-nav-mera{% if page != 'mera_panchang' %} hidden{% endif %}><a href="{% url 'mera_panchang' %}" {% if page == 'mera_panchang' %}class="active"{% endif %}>{% if LANGUAGE_CODE == 'hi' %}मेरा पंचांग{% else %}My Panchang{% endif %}</a></li>
+                {% endwith %}
                 <li><a href="{% url 'panchang' %}" {% if request.resolver_match.url_name == 'panchang' or request.resolver_match.url_name == 'panchang_on_date' %}class="active"{% endif %}>{% translate "Panchang" %}</a></li>
                 <li><a href="{% url 'festival_calendar' %}" {% if request.resolver_match.url_name == 'festival_calendar' or request.resolver_match.url_name == 'festival_year' %}class="active"{% endif %}>{% translate "Festivals" %}</a></li>
                 <li><a href="{% url 'panchang_finder' %}" {% if request.resolver_match.url_name == 'panchang_finder' %}class="active"{% endif %}>{% translate "Panchang Finder" %}</a></li>
@@ -777,7 +782,9 @@
                 <li><a href="{% url 'create_kundali' %}" {% if request.resolver_match.url_name == 'create_kundali' %}class="active"{% endif %}>{% translate "Create Kundali" %}</a></li>
                 <li><a href="{% url 'compatibility' %}" {% if request.resolver_match.url_name == 'compatibility' %}class="active"{% endif %}>{% translate "Match Making" %}</a></li>
                 <li><a href="{% url 'transits' %}" {% if request.resolver_match.url_name == 'transits' %}class="active"{% endif %}>{% translate "Gochar" %}</a></li>
+                <li><a href="{% url 'rashi_ratna' %}" {% if 'rashi_ratna' in request.resolver_match.url_name %}class="active"{% endif %}>{% if LANGUAGE_CODE == 'hi' %}रत्न{% else %}Gemstones{% endif %}</a></li>
             </ul>
+            <script nonce="{{ csp_nonce }}">try{if(localStorage.getItem("vp-mera-cards")){var a=document.querySelector("[data-nav-aaj]"),m=document.querySelector("[data-nav-mera]");if(a&&m&&!m.querySelector(".active")&&!a.querySelector(".active")){a.hidden=true;m.hidden=false}}}catch(e){}</script>
         </div>
     </nav>
 
@@ -829,6 +836,7 @@
                     <li><a href="{% url 'create_kundali' %}">{% translate "Create Kundali" %}</a></li>
                     <li><a href="{% url 'compatibility' %}">{% translate "Match Making" %}</a></li>
                     <li><a href="{% url 'transits' %}">{% translate "Gochar (Transits)" %}</a></li>
+                    <li><a href="{% url 'rashi_ratna' %}">{% if hindi %}राशि रत्न{% else %}Gemstones (Ratna){% endif %}</a></li>
                 </ul>
             </div>
 

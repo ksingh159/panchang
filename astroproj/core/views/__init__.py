@@ -7,3 +7,4 @@ from .grahan_views import *
 from .naam_views import *
 from .gochar_views import *
 from .tools_views import *
+from .gem_views import *
