@@ -811,7 +811,6 @@
                 <tr><th>{% if hindi %}कब पहनें{% else %}When{% endif %}</th><td>{{ x.day|pick }}</td></tr>
                 <tr><th>{% if hindi %}मंत्र{% else %}Mantra{% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
                 <tr><th>{% if hindi %}दान{% else %}Daan{% endif %}</th><td>{{ x.daan|pick }}</td></tr>
-                <tr><th>{% if hindi %}उपरत्न{% else %}Upratna{% endif %}</th><td>{{ x.upratna|pick }}</td></tr>
             </table>
             {% if x.dates %}<div class="gem-dates"><strong>{% if hindi %}पहनने की अगली शुभ तारीखें ({{ g.place.1 }}){% else %}Next good dates to wear it ({{ g.place.0 }}){% endif %}</strong>
                 <ul>{% for d in x.dates %}<li>{{ d.date|date:"j M Y, l" }}{% if d.time %} · {{ d.time }}{% endif %} · {{ d.nakshatra|pick }}{% if d.best %} <span class="gem-tag good">{% if hindi %}ग्रह का अपना नक्षत्र{% else %}planet's own nakshatra{% endif %}</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}

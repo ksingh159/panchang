@@ -4652,7 +4652,8 @@ class GemstoneTests(TestCase):
         from core.utils import gemstones as g
         for p in g.ORDER:
             x = g.GEMS[p]
-            for k in ("name", "upratna", "metal", "finger", "day", "daan", "check"):
+            self.assertNotIn("upratna", x)                           # not a planetary substitute in the texts
+            for k in ("name", "metal", "finger", "day", "daan", "check"):
                 self.assertTrue(x[k][0] and x[k][1], (p, k))
             self.assertIn("report", x["check"][0])
 
@@ -4678,7 +4679,7 @@ class GemstoneTests(TestCase):
             res = self.client.get(url)
             self.assertNotContains(res, "sponsored")
             self.assertNotContains(res, "affiliate", status_code=200)
-        self.assertContains(self.client.get("/rashi-ratna/"), 'href="https://www.gia.edu/"')
+        self.assertContains(self.client.get("/rashi-ratna/"), 'href="https://www.gia.edu/report-check-landing"')
 
     def test_guide_pages(self):
         res = self.client.get("/rashi-ratna/")

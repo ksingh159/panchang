@@ -82,7 +82,6 @@
     <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
   </form>
   <p class="muted">{{ weight_note }}</p>
-  <p class="muted">{{ upratna_note }}</p>
   {% for x in gems %}{% include 'partials/gem_card.html' %}{% endfor %}
 
   <h2 id="vidhi">{% if hindi %}रत्न धारण विधि और प्राण प्रतिष्ठा{% else %}How to wear it: the vidhi and prana pratishtha{% endif %}</h2>
@@ -112,7 +111,7 @@
   </ol>
   {% endif %}
   <p><strong>{% if hindi %}कुछ मान्य लैब{% else %}Some recognised labs{% endif %}:</strong></p>
-  <ul>{% for name, site in labs %}<li>{% if site %}<a href="{{ site }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</li>{% endfor %}</ul>
+  <ul>{% for name, site in labs %}<li>{{ name }}: <a href="{{ site }}" target="_blank" rel="noopener">{% if hindi %}रिपोर्ट नम्बर जाँचें{% else %}check a report number{% endif %}</a></li>{% endfor %}</ul>
   <p class="muted">{% if hindi %}हम किसी विक्रेता से कमीशन नहीं लेते और कोई रत्न नहीं बेचते; ये लिंक केवल रिपोर्ट जाँचने के लिए हैं।{% else %}We take no commission from any seller and sell no stones; these links are only for checking a report.{% endif %}</p>
 
   <h2 id="myths">{% if hindi %}आम भ्रम{% else %}Common myths{% endif %}</h2>

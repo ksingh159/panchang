@@ -77,7 +77,7 @@ def _gem_row(planet, hindi, place=None):
     x, f = g.GEMS[planet], gf.FACTS[planet]
     w = f["weight"]
     return {"planet": planet, "planet_name": g.PLANET[planet][i], "name": x["name"][i], "slug": x["slug"],
-            "upratna": x["upratna"][i], "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i],
+            "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i],
             "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i],
             "sanskrit": f["sanskrit"], "origins": [o[i] for o in f["origins"]], "trade": f["colour"][i],
             "weight": (f"{w[0]}–{w[1]} " + ("रत्ती" if hindi else "ratti") + f" ({w[0] * 0.91:.1f}–{w[1] * 0.91:.1f} "
@@ -109,7 +109,7 @@ def _common(request):
                       "city_choices": [(c["key"], c["name"][i]) for c in cities.CITIES if c.get("tz") == "Asia/Kolkata"],
                       "books": [(b[i], d[i]) for b, d in gf.BOOKS], "verse": gf.VERSE, "verse_meaning": gf.VERSE_MEANING[i],
                       "fakes": [x[i] for x in gf.FAKES], "vidhi": [x[i] for x in gf.VIDHI],
-                      "upratna_note": gf.UPRATNA_NOTE[i], "weight_note": gf.WEIGHT_NOTE[i],
+                      "weight_note": gf.WEIGHT_NOTE[i],
                       "signs": [{"slug": s, "name": g.SIGNS[n][i], "n": n} for n, s in enumerate(g.SIGN_SLUGS)]}
 
 

@@ -35,7 +35,6 @@ P = lambda en, hi: (en, hi)  # noqa: E731
 GEMS = {
     "Sun": {
         "slug": "ruby", "name": P("Ruby", "माणिक्य (माणिक)"), "colour": P("red", "लाल"),
-        "upratna": P("red garnet (tamda)", "तामड़ा (लाल गार्नेट)"),
         "metal": P("gold or copper", "सोना या ताँबा"), "finger": P("ring finger", "अनामिका"),
         "day": P("Sunday, in the first hora after sunrise", "रविवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
@@ -47,7 +46,6 @@ GEMS = {
     },
     "Moon": {
         "slug": "pearl", "name": P("Pearl", "मोती"), "colour": P("white", "सफ़ेद"),
-        "upratna": P("moonstone (chandrakant mani)", "चन्द्रकान्त मणि (मूनस्टोन)"),
         "metal": P("silver", "चाँदी"), "finger": P("little finger", "कनिष्ठा"),
         "day": P("Monday, in the first hora after sunrise", "सोमवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः",
@@ -59,7 +57,6 @@ GEMS = {
     },
     "Mars": {
         "slug": "red-coral", "name": P("Red coral", "मूंगा"), "colour": P("red-orange", "लाल-नारंगी"),
-        "upratna": P("carnelian (lal akik)", "लाल अकीक (कार्नेलियन)"),
         "metal": P("gold or copper", "सोना या ताँबा"), "finger": P("ring finger", "अनामिका"),
         "day": P("Tuesday, in the first hora after sunrise", "मंगलवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
@@ -71,7 +68,6 @@ GEMS = {
     },
     "Mercury": {
         "slug": "emerald", "name": P("Emerald", "पन्ना"), "colour": P("green", "हरा"),
-        "upratna": P("peridot (zabarjad)", "ज़बरजद (पेरिडॉट)"),
         "metal": P("gold", "सोना"), "finger": P("little finger", "कनिष्ठा"),
         "day": P("Wednesday, in the first hora after sunrise", "बुधवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः",
@@ -83,7 +79,6 @@ GEMS = {
     },
     "Jupiter": {
         "slug": "yellow-sapphire", "name": P("Yellow sapphire", "पुखराज"), "colour": P("yellow", "पीला"),
-        "upratna": P("yellow topaz (sold as a topaz, not as pukhraj)", "पीला टोपाज़ (टोपाज़ के नाम से, पुखराज बताकर नहीं)"),
         "metal": P("gold", "सोना"), "finger": P("index finger", "तर्जनी"),
         "day": P("Thursday, in the first hora after sunrise", "गुरुवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः",
@@ -95,7 +90,6 @@ GEMS = {
     },
     "Venus": {
         "slug": "diamond", "name": P("Diamond", "हीरा"), "colour": P("white", "सफ़ेद"),
-        "upratna": P("white zircon (jarkan)", "जरकन (सफ़ेद ज़िरकॉन)"),
         "metal": P("silver, platinum or white gold", "चाँदी, प्लैटिनम या सफ़ेद सोना"), "finger": P("middle finger", "मध्यमा"),
         "day": P("Friday, in the first hora after sunrise", "शुक्रवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ द्रां द्रीं द्रौं सः शुक्राय नमः",
@@ -107,7 +101,6 @@ GEMS = {
     },
     "Saturn": {
         "slug": "blue-sapphire", "name": P("Blue sapphire", "नीलम"), "colour": P("blue", "नीला"),
-        "upratna": P("amethyst (jamuniya)", "जामुनिया (एमेथिस्ट)"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("middle finger", "मध्यमा"),
         "day": P("Saturday, in the first hora after sunrise", "शनिवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः",
@@ -119,7 +112,6 @@ GEMS = {
     },
     "Rahu": {
         "slug": "hessonite", "name": P("Hessonite", "गोमेद"), "colour": P("honey-brown", "शहद जैसा भूरा"),
-        "upratna": P("none in common use: mantra and daan instead", "प्रचलित कोई नहीं: इसकी जगह मंत्र और दान"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("middle finger", "मध्यमा"),
         "day": P("Saturday; Rahu has no hora, custom is the evening", "शनिवार; राहु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः",
@@ -130,7 +122,6 @@ GEMS = {
     },
     "Ketu": {
         "slug": "cats-eye", "name": P("Cat's eye", "लहसुनिया"), "colour": P("grey-green with a line of light", "धारी वाला हरा-भूरा"),
-        "upratna": P("none in common use: mantra and daan instead", "प्रचलित कोई नहीं: इसकी जगह मंत्र और दान"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("little finger", "कनिष्ठा"),
         "day": P("Tuesday; Ketu has no hora, custom is the evening", "मंगलवार; केतु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ स्रां स्रीं स्रौं सः केतवे नमः",
@@ -145,12 +136,12 @@ ORDER = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu",
 BY_SLUG = {g["slug"]: p for p, g in GEMS.items()}
 
 # Independent labs whose reports can be checked online by report number.
-# (name, homepage or None). Plain reference links so a reader can check a report number at the lab itself.
+# (name, the lab's own report-check page). Checked Dec 2026. giionline.com now redirects to giigemlab.com.
 LABS = [
-    ("GIA (Gemological Institute of America), Mumbai", "https://www.gia.edu/"),
-    ("IGI (International Gemological Institute), Mumbai", "https://www.igi.org/"),
-    ("GII (Gemmological Institute of India), Mumbai", "https://www.giionline.com/"),
-    ("GTL Jaipur (Gem Testing Laboratory, run by GJEPC)", None),
+    ("IIGJ Lab, Jaipur (GTL; run by GJEPC, set up by the Ministry of Commerce)", "https://iigjrlc.com/"),
+    ("GII (Gemmological Institute of India), Mumbai", "https://www.giigemlab.com/Verification.aspx"),
+    ("GIA (Gemological Institute of America), Mumbai", "https://www.gia.edu/report-check-landing"),
+    ("IGI (International Gemological Institute), Mumbai", "https://www.igi.org/reports/verify-your-report"),
 ]
 
 ROLE = {
@@ -301,7 +292,7 @@ def page_data(res, place=None):
     def row(p, extra=None):
         x, f = GEMS[p], FACTS[p]
         w = f["weight"]
-        d = {"planet": PLANET[p], "name": x["name"], "slug": x["slug"], "upratna": x["upratna"], "metal": x["metal"],
+        d = {"planet": PLANET[p], "name": x["name"], "slug": x["slug"], "metal": x["metal"],
              "finger": x["finger"], "day": x["day"], "mantra": x["mantra"], "daan": x["daan"], "check": x["check"],
              "sanskrit": f["sanskrit"], "trade": f["colour"],
              "origins": (" · ".join(o[0] for o in f["origins"]), " · ".join(o[1] for o in f["origins"])),

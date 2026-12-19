@@ -247,12 +247,6 @@ VIDHI = [
       "शनि 23,000, राहु 18,000, केतु 17,000। परम्पराओं में संख्या अलग है; यह प्रायः पण्डित कई दिनों में करते हैं।"),
 ]
 
-UPRATNA_NOTE = P(
-    "Upratna are not in Jataka Parijata or the Puranas' gem chapters; the substitutes come from later practice and the "
-    "gem trade, and lists differ. We give only the one most commonly agreed for each planet.",
-    "उपरत्न जातक पारिजात या पुराणों के रत्न अध्यायों में नहीं हैं; ये बाद की परम्परा और रत्न व्यापार से आए हैं, और सूचियाँ "
-    "अलग-अलग हैं। हमने हर ग्रह का सबसे अधिक माना जाने वाला उपरत्न ही दिया है।")
-
 WEIGHT_NOTE = P(
     "Weight is trade custom, not scripture: about 1 ratti for every 10 to 12 kg of body weight, not below the minimum "
     "for that gem. 1 ratti (pakki) = 0.91 carat = 182 mg. A cleaner, better-coloured stone matters more than a bigger "
