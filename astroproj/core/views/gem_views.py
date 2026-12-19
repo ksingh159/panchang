@@ -15,10 +15,10 @@ __all__ = ["rashi_ratna", "rashi_ratna_sign"]
 
 FAQ = [
     (("Which gemstone should I wear as per my kundali?", "कुंडली के अनुसार मुझे कौन सा रत्न धारण करना चाहिए?"),
-     ("The usual rule reads it from the Lagna (ascendant): the stone of the Lagna lord is the life stone, those of the "
+     ("The usual method is to determine it from the Lagna (ascendant): the stone of the Lagna lord is the life stone, those of the "
       "5th and 9th lords are supportive, and stones of the 6th, 8th and 12th lords are avoided. Then the planet's "
       "house, strength and the running dasha are checked. Make your free kundali to see this for your own chart.",
-      "सामान्य नियम लग्न से देखा जाता है: लग्नेश का रत्न जीवन रत्न है, पंचमेश और नवमेश के रत्न सहायक हैं, और 6, 8, 12 भाव "
+      "सामान्य नियम लग्न से देखा जाता है: लग्न के स्वामी का रत्न जीवन रत्न है, पाँचवें और नौवें भाव के स्वामियों के रत्न सहायक हैं, और 6, 8, 12 भाव "
       "के स्वामियों के रत्न नहीं पहने जाते। फिर ग्रह का भाव, बल और चल रही दशा देखी जाती है। अपनी कुंडली के लिए यह देखने को "
       "मुफ़्त कुंडली बनाएँ।")),
     (("Lagna or rashi: which one decides the stone?", "रत्न लग्न से देखें या राशि से?"),
@@ -40,13 +40,13 @@ FAQ = [
       "अपनी वेबसाइट पर जाँचें, और देखें कि उसमें natural लिखा हो और हर उपचार (treatment) बताया गया हो। पानी, आग या खरोंच "
       "वाले घरेलू परीक्षण काम नहीं करते और रत्न को नुकसान पहुँचा सकते हैं।")),
     (("Which book says which gem is for which planet?", "किस ग्रन्थ में लिखा है कि किस ग्रह का कौन सा रत्न है?"),
-     ("Jataka Parijata (chapter 2, verse 21) names the nine: ruby for the Sun, pearl for the Moon, coral for Mars, "
+     ("*Jataka Parijata* (chapter 2, verse 21) names the nine: ruby for the Sun, pearl for the Moon, coral for Mars, "
       "emerald for Mercury, pukhraj for Jupiter, diamond for Venus, neelam for Saturn, gomed for Rahu and cat's eye for "
-      "Ketu, and asks that each be flawless. Brihat Samhita (ch. 80-83) and the Garuda Purana (from ch. 68) teach how "
+      "Ketu, and asks that each be flawless. *Brihat Samhita* (ch. 80-83) and the *Garuda Purana* (from ch. 68) teach how "
       "to judge a gem's quality.",
       "जातक पारिजात (अध्याय 2, श्लोक 21) नौ रत्न बताता है: सूर्य का माणिक, चन्द्रमा का मोती, मंगल का मूंगा, बुध का पन्ना, "
-      "गुरु का पुखराज, शुक्र का हीरा, शनि का नीलम, राहु का गोमेद और केतु का लहसुनिया, और कहता है कि रत्न निर्दोष हो। बृहत् "
-      "संहिता (अध्याय 80-83) और गरुड़ पुराण (अध्याय 68 से) रत्न की परख सिखाते हैं।")),
+      "गुरु का पुखराज, शुक्र का हीरा, शनि का नीलम, राहु का गोमेद और केतु का लहसुनिया, और कहता है कि रत्न निर्दोष हो। "
+      "*बृहत् संहिता* (अध्याय 80-83) और *गरुड़ पुराण* (अध्याय 68 से) रत्न की परख सिखाते हैं।")),
     (("How many ratti or carats should the stone be?", "रत्न कितने रत्ती या कैरेट का होना चाहिए?"),
      ("The classical texts give no rule linking a gem's weight to the wearer's body weight; they weigh gems only to "
       "price them. Choose quality first, a stone of good colour and clarity, and let size follow your budget and "
@@ -103,6 +103,48 @@ def _sign_rows(asc, hindi, place=None):
     return good, avoid, neutral
 
 
+def _sign_story(asc, hindi):
+    """A paragraph written for one Lagna: which sign falls in the 5th and 9th, who rules them, the yogakaraka, and why
+    each avoided stone is avoided. Unique per sign page."""
+    L = g.lords(asc)
+    res = g.for_lagna(asc)
+    i = 1 if hindi else 0
+    sg = lambda h: g.SIGNS[(asc + h - 1) % 12][i]  # noqa: E731
+    pl = lambda p: g.PLANET[p][i]  # noqa: E731
+    gm = lambda p: g.GEMS[p]["name"][i]  # noqa: E731
+    out = []
+    if hindi:
+        out.append(f"{sg(1)} लग्न का स्वामी {pl(L[1])} है, इसलिए {gm(L[1])} इस लग्न का जीवन रत्न है। पाँचवें भाव में {sg(5)} राशि "
+                   f"आती है, जिसका स्वामी {pl(L[5])} है, और नौवें भाव में {sg(9)}, जिसका स्वामी {pl(L[9])} है।")
+        for x in res["good"]:
+            if x["yogakaraka"]:
+                out.append(f"{pl(x['planet'])} एक केन्द्र और एक त्रिकोण दोनों का स्वामी है, इसलिए यह इस लग्न का योगकारक, यानी सबसे शुभ ग्रह "
+                           f"है, और {gm(x['planet'])} विशेष रूप से अनुकूल माना जाता है।")
+            elif x["mixed"]:
+                bad = [h for h in x["houses"] if h in (6, 8, 12)]
+                out.append(f"{pl(x['planet'])} साथ में {g.houses_text(bad, True)} का भी स्वामी है, इसलिए {gm(x['planet'])} पूरी कुंडली "
+                           "देखकर ही पहनें।")
+        for a in res["avoid"]:
+            out.append(f"{pl(a['planet'])} यहाँ {g.houses_text(a['houses'], True)} का स्वामी है, इसलिए {gm(a['planet'])} सामान्यतः नहीं पहना "
+                       "जाता।")
+    else:
+        out.append(f"For {sg(1)} Lagna the ascendant is ruled by {pl(L[1])}, so {gm(L[1]).lower()} is the life stone. The 5th "
+                   f"house falls in {sg(5)}, ruled by {pl(L[5])}, and the 9th in {sg(9)}, ruled by {pl(L[9])}.")
+        for x in res["good"]:
+            if x["yogakaraka"]:
+                out.append(f"{pl(x['planet'])} rules both a kendra (an angular house) and a trikona, which makes it the "
+                           f"yogakaraka, the most favourable planet for this Lagna, and {gm(x['planet']).lower()} an "
+                           "especially suitable stone.")
+            elif x["mixed"]:
+                bad = [h for h in x["houses"] if h in (6, 8, 12)]
+                out.append(f"{pl(x['planet'])} also rules the {g.houses_text(bad, False)}, so {gm(x['planet']).lower()} "
+                           "should be worn only after a full reading of the chart.")
+        for a in res["avoid"]:
+            out.append(f"{pl(a['planet'])} rules the {g.houses_text(a['houses'], False)} here, so "
+                       f"{gm(a['planet']).lower()} is usually avoided.")
+    return " ".join(out)
+
+
 def _place(request):
     c = cities.get((request.GET.get("city") or "").strip().lower())
     return c or cities.get(cities.DEFAULT)
@@ -114,7 +156,9 @@ def _common(request):
     place = _place(request)
     return hindi, i, {"hindi": hindi, "labs": g.LABS, "place": place, "place_name": place["name"][i],
                       "city_choices": [(c["key"], c["name"][i]) for c in cities.CITIES if c.get("tz") == "Asia/Kolkata"],
-                      "books": [(b[i], d[i]) for b, d in gf.BOOKS], "verse": gf.VERSE, "verse_meaning": gf.VERSE_MEANING[i],
+                      "books": [(b[i], d[i], link) for b, d, link in gf.BOOKS],
+                      "price_sources": gt.PRICE_SOURCES,
+                      "published": date.fromisoformat(gt.PUBLISHED), "updated": date.fromisoformat(gt.UPDATED), "verse": gf.VERSE, "verse_meaning": gf.VERSE_MEANING[i],
                       "fakes": [x[i] for x in gt.FAKES], "wear": [x[i] for x in gt.WEAR], "after": gt.AFTER[i],
                       "quality": gt.QUALITY[i], "size": gt.SIZE[i], "ratti": gt.RATTI[i],
                       "cert": [(f[i], v, m[i]) for f, v, m in gt.CERT_FIELDS], "cert_note": gt.CERT_NOTE[i],
@@ -139,7 +183,7 @@ def rashi_ratna_sign(request, sign):
     hindi, i, ctx = _common(request)
     n = g.SIGN_SLUGS.index(sign)
     good, avoid, neutral = _sign_rows(n, hindi, ctx["place"])
-    ctx.update({"sign": {"slug": sign, "name": g.SIGNS[n][i], "en": g.SIGNS[n][0], "hi": g.SIGNS[n][1], "n": n},
+    ctx.update({"story": _sign_story(n, hindi), "sign": {"slug": sign, "name": g.SIGNS[n][i], "en": g.SIGNS[n][0], "hi": g.SIGNS[n][1], "n": n},
                 "good": good, "avoid": avoid, "neutral": neutral,
                 "prev": g.SIGN_SLUGS[(n - 1) % 12], "next": g.SIGN_SLUGS[(n + 1) % 12],
                 "prev_name": g.SIGNS[(n - 1) % 12][i], "next_name": g.SIGNS[(n + 1) % 12][i]})

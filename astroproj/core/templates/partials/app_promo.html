@@ -9,11 +9,11 @@ push_city defaults to Varanasi. The notification sends that city's tithi, naksha
     <strong>{% if LANGUAGE_CODE == 'hi' %}हर सुबह पंचांग, ऐप की तरह{% else %}Your panchang every morning, like an app{% endif %}</strong>
     <p class="muted">{% if LANGUAGE_CODE == 'hi' %}इसे अपने फ़ोन की होम स्क्रीन पर जोड़ें: ऐप की तरह खुलेगा, देखे हुए पेज बिना इंटरनेट भी खुलेंगे, और चाहें तो हर सुबह 5:30 बजे {{ cname }} की तिथि, नक्षत्र और राहु काल की सूचना मिलेगी। कोई ऐप डाउनलोड नहीं, कोई लॉगिन नहीं।{% else %}Add it to your phone's home screen: it opens like an app, pages you have seen open without internet, and if you like, a notification at 5:30 am brings {{ cname }}'s tithi, nakshatra and Rahu Kaal. No app download, no login.{% endif %}</p>
     <div class="ap-btns">
-      <button type="button" class="btn" data-pwa-install hidden>{% if LANGUAGE_CODE == 'hi' %}📲 ऐप इंस्टॉल करें{% else %}📲 Install app{% endif %}</button>
+      <button type="button" class="btn" data-pwa-install hidden>{% if LANGUAGE_CODE == 'hi' %}ऐप इंस्टॉल करें{% else %}Install app{% endif %}</button>
       <button type="button" class="btn alt" data-pwa-notify hidden
-        data-off-text="{% if LANGUAGE_CODE == 'hi' %}🔔 सुबह की सूचना चालू करें{% else %}🔔 Turn on morning notification{% endif %}"
+        data-off-text="{% if LANGUAGE_CODE == 'hi' %}सुबह की सूचना चालू करें{% else %}Turn on morning notification{% endif %}"
         data-on-text="{% if LANGUAGE_CODE == 'hi' %}✓ सुबह की सूचना चालू है{% else %}✓ Morning notification is on{% endif %}"
-        data-switch-text="{% if LANGUAGE_CODE == 'hi' %}🔔 {{ cname }} की सूचना पाएँ{% else %}🔔 Get {{ cname }}'s instead{% endif %}"></button>
+        data-switch-text="{% if LANGUAGE_CODE == 'hi' %}{{ cname }} की सूचना पाएँ{% else %}Get {{ cname }}'s instead{% endif %}"></button>
     </div>
     <p class="ap-note" data-pwa-done hidden>{% if LANGUAGE_CODE == 'hi' %}हो गया। कल सुबह से {{ cname }} का पंचांग मिलेगा।{% else %}Done. {{ cname }}'s panchang will arrive from tomorrow morning.{% endif %}</p>
     <p class="ap-note" data-pwa-stop hidden><a href="#">{% if LANGUAGE_CODE == 'hi' %}सूचना बंद करें{% else %}Turn notification off{% endif %}</a></p>

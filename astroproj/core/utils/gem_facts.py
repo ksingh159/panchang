@@ -28,26 +28,30 @@ VERSE_MEANING = P(
     "सूर्य के लिए उत्तम जाति का निर्दोष माणिक्य, चन्द्रमा के लिए मोती, मंगल के लिए मूंगा, बुध के लिए पन्ना, गुरु के लिए "
     "पुखराज, शुक्र के लिए हीरा, शनि के लिए निर्मल नीलम, और शेष दो (राहु, केतु) के लिए गोमेद और वैदूर्य (लहसुनिया)।")
 
+# (title, note, link to a public translation or None). Titles carry *...* so they render in italics.
 BOOKS = [
-    (P("Jataka Parijata (Vaidyanatha Dikshita), ch. 2 verse 21",
-       "जातक पारिजात (वैद्यनाथ दीक्षित), अध्याय 2 श्लोक 21"),
-     P("Names the gem of each of the nine planets and asks that it be of good birth and flawless.",
-       "नवग्रहों के रत्न बताता है और कहता है कि रत्न उत्तम जाति का और निर्दोष हो।")),
-    (P("Brihat Samhita (Varahamihira), ch. 80 to 83", "बृहत् संहिता (वराहमिहिर), अध्याय 80 से 83"),
-     P("Ratna pariksha: how to judge diamonds, pearls, rubies and emeralds. A good gem brings prosperity, a flawed "
-       "one brings trouble.",
-       "रत्न परीक्षा: हीरा, मोती, माणिक और पन्ने की परख। उत्तम रत्न समृद्धि देता है, दोषयुक्त रत्न कष्ट।")),
-    (P("Garuda Purana, Purva khanda, from ch. 68", "गरुड़ पुराण, पूर्व खण्ड, अध्याय 68 से"),
+    (P("*Jataka Parijata* (Vaidyanatha Dikshita, 15th century), chapter 2, verse 21",
+       "*जातक पारिजात* (वैद्यनाथ दीक्षित, 15वीं शताब्दी), अध्याय 2, श्लोक 21"),
+     P("The verse that assigns a gem to each of the nine planets and asks that it be of good origin and flawless.",
+       "वह श्लोक जो नवग्रहों को उनके रत्न देता है और कहता है कि रत्न उत्तम उत्पत्ति का और निर्दोष हो।"), None),
+    (P("*Brihat Samhita* (Varahamihira, 6th century), chapters 80 to 83",
+       "*बृहत् संहिता* (वराहमिहिर, छठी शताब्दी), अध्याय 80 से 83"),
+     P("Ratna pariksha, the examination of gems: how to judge diamonds, pearls, rubies and emeralds. It holds that a "
+       "good gem brings prosperity and a flawed one brings misery.",
+       "रत्न परीक्षा: हीरा, मोती, माणिक और पन्ने की परख। इसके अनुसार उत्तम रत्न समृद्धि और दोषयुक्त रत्न कष्ट देता है।"),
+     "https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229343.html"),
+    (P("*Garuda Purana*, Purva khanda, chapters 68 onward", "*गरुड़ पुराण*, पूर्व खण्ड, अध्याय 68 से"),
      P("Ratna pariksha: the origin, qualities and flaws of each gem, and the need for an expert examiner.",
-       "रत्न परीक्षा: हर रत्न की उत्पत्ति, गुण-दोष, और परखने के लिए जानकार की आवश्यकता।")),
-    (P("Brihat Parashara Hora Shastra", "बृहत् पाराशर होरा शास्त्र"),
-     P("House lordship: lords of the trikona (1, 5, 9) are good, lords of 6, 8, 12 troublesome. The Lagna-wise gem "
-       "rule comes from applying this.",
-       "भावेश का सिद्धान्त: त्रिकोण (1, 5, 9) के स्वामी शुभ, 6, 8, 12 के स्वामी कष्टकारी। लग्न अनुसार रत्न का नियम इसी से "
-       "बनता है।")),
-    (P("Mani Mala (S. M. Tagore, 1879-81)", "मणि माला (एस. एम. टैगोर, 1879-81)"),
-     P("A compilation of the Sanskrit gem texts, with the planet-gem table.",
-       "संस्कृत रत्न-ग्रन्थों का संकलन, ग्रह-रत्न सारणी सहित।")),
+       "रत्न परीक्षा: हर रत्न की उत्पत्ति, गुण-दोष, और परखने के लिए जानकार की आवश्यकता।"),
+     "https://www.wisdomlib.org/hinduism/book/the-garuda-purana-dutt/d/doc122548.html"),
+    (P("*Brihat Parashara Hora Shastra*", "*बृहत् पाराशर होरा शास्त्र*"),
+     P("House lordship: the lords of the trikona houses (the 1st, 5th and 9th, the 'trines') are favourable, and the "
+       "lords of the 6th, 8th and 12th are troublesome. The Lagna-wise gem rule comes from applying this.",
+       "भावों के स्वामी का सिद्धान्त: त्रिकोण भावों (1, 5, 9) के स्वामी शुभ, और 6, 8, 12 भाव के स्वामी कष्टकारी। लग्न अनुसार "
+       "रत्न का नियम इसी से बनता है।"), None),
+    (P("*Mani Mala* (S. M. Tagore, 1879-81)", "*मणि माला* (एस. एम. टैगोर, 1879-81)"),
+     P("A 19th-century compilation of the Sanskrit gem literature, with the planet-gem table.",
+       "संस्कृत रत्न-साहित्य का 19वीं शताब्दी का संकलन, ग्रह-रत्न सारणी सहित।"), None),
 ]
 
 # Nakshatras in Vimshottari order: the lord of nakshatra i is NAK_LORDS[i % 9].

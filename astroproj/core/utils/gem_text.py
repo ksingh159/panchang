@@ -15,6 +15,17 @@ Rules the owner set for this text:
 P = lambda en, hi: (en, hi)  # noqa: E731
 
 PRICE_DATE = P("December 2026", "दिसम्बर 2026")
+PUBLISHED = "2026-12-19"          # first publication of the gem pages
+UPDATED = "2026-12-19"            # change when the text or prices change
+PRICE_SOURCES = [
+    ("MyRatna: Pukhraj (yellow sapphire) price guide",
+     "https://myratna.com/blogs/content/astrological-benefits-of-pukhraj-stone-yellow-sapphire"),
+    ("GemPundit: Ceylon gomed prices", "https://www.gempundit.com/gemstones/ceylon-gomed"),
+    ("MyRatna: Ceylon hessonite listing", "https://myratna.com/product/ceylon-hessonite-garnet-9-63-carat-rare-quality-hg-8195.html"),
+    ("MyRatna: Ceylon cat's eye listing", "https://myratna.com/product/ceylon-cats-eye-ce-10657-prime-quality-2-65-carat.html"),
+    ("Ratna Gems: hessonite listings", "https://ratnagems.com/hessonite-gomed/"),
+    ("Muhuratam: ratti to carat conversion", "https://www.muhuratam.in/gemstone-ratti-calculator"),
+]
 PRICE_NOTE = P(
     "Approximate prices per carat for natural stones in the Indian market, as of December 2026, drawn from the price "
     "guides and listings of established Indian sellers. Two stones of the same weight and variety can differ ten times "
@@ -28,25 +39,27 @@ PRICE_NOTE = P(
 GEM_TEXT = {
     "Sun": {
         "intro": P(
-            "Manikya, the padmaraga of the Sanskrit texts, is the Sun's gem, and the books are exacting about it. Jataka "
-            "Parijata asks for a ruby that is 'sujatya' and 'amala', of good birth and without flaw, and Brihat Samhita "
-            "compares the finest padmaraga to the petal of a red lotus: a clear, glowing red, neither dull nor brown. "
-            "Ruby is corundum, the same mineral as neelam and pukhraj, which is why it is hard enough to be worn daily "
-            "for a lifetime.",
-            "माणिक्य, जिसे संस्कृत ग्रन्थ पद्मराग कहते हैं, सूर्य का रत्न है, और शास्त्र इसके बारे में बड़े सख़्त हैं। जातक पारिजात "
-            "'सुजात्य' और 'अमल' माणिक्य माँगता है, यानी उत्तम जाति का और निर्दोष; बृहत् संहिता श्रेष्ठ पद्मराग की तुलना लाल कमल "
-            "की पंखुड़ी से करती है: साफ़, दमकता लाल, न फीका, न भूरा। माणिक कोरंडम है, वही खनिज जिससे नीलम और पुखराज बनते हैं, "
-            "इसीलिए यह इतना कठोर है कि जीवन भर रोज़ पहना जा सके।"),
+            "Manikya, called padmaraga in Sanskrit, is the gem of the Sun, and the classical texts set strict standards "
+            "for its quality. *Jataka Parijata* asks for a ruby that is sujatya and amala, of good origin and free of "
+            "flaws. *Brihat Samhita*, the 6th-century encyclopaedia of the astronomer Varahamihira, likens the finest "
+            "padmaraga to the petal of a red lotus: a clear, glowing red, neither dull nor brownish. Ruby is a variety "
+            "of corundum, the mineral that also gives neelam and pukhraj, and is hard enough to wear every day for a "
+            "lifetime.",
+            "माणिक्य, जिसे संस्कृत में पद्मराग कहते हैं, सूर्य का रत्न है, और शास्त्र इसकी गुणवत्ता के कड़े मानदण्ड रखते हैं। "
+            "*जातक पारिजात* 'सुजात्य' और 'अमल' माणिक्य माँगता है, यानी उत्तम उत्पत्ति का और निर्दोष। छठी शताब्दी के खगोलविद् "
+            "वराहमिहिर का विश्वकोश *बृहत् संहिता* श्रेष्ठ पद्मराग की तुलना लाल कमल की पंखुड़ी से करता है: साफ़, दमकता लाल, न फीका, "
+            "न भूरा। माणिक कोरंडम की एक किस्म है, वही खनिज जिससे नीलम और पुखराज बनते हैं, और इतना कठोर है कि जीवन भर रोज़ "
+            "पहना जा सके।"),
         "judge": P(
-            "Colour decides most of a ruby's value. The ideal is a pure, saturated red with only a breath of blue, the "
-            "shade the trade calls 'pigeon's blood'. Pinkish stones and brownish stones are real rubies too, but they "
-            "sit lower in price. Hold the stone at arm's length: a good ruby stays lit from inside, while a weak one "
-            "goes dark in the centre. Tiny inclusions are normal in natural ruby; a large ruby that looks perfectly clean "
-            "and is cheap is the one to question.",
-            "माणिक की कीमत का बड़ा हिस्सा रंग तय करता है। आदर्श है शुद्ध, गहरा लाल जिसमें नीले की हल्की-सी झलक हो, जिसे व्यापारी "
+            "Colour decides most of a ruby's value. The ideal is a pure, saturated red with a slight bluish undertone, "
+            "the shade the trade calls 'pigeon's blood'. Pinkish and brownish stones are genuine rubies too, but are "
+            "priced lower. Viewed at arm's length, a good ruby appears bright and luminous throughout, while a weaker "
+            "one darkens towards the centre. Small inclusions are normal in natural ruby; a large, flawless-looking "
+            "ruby offered at a low price deserves closer scrutiny.",
+            "माणिक की कीमत का बड़ा हिस्सा रंग तय करता है। आदर्श है शुद्ध, गहरा लाल जिसमें हल्की नीली आभा हो, जिसे व्यापारी "
             "'पिजन ब्लड' कहते हैं। गुलाबी या भूरेपन वाले माणिक भी असली होते हैं, पर उनकी कीमत कम होती है। रत्न को हाथ भर दूर "
-            "रखकर देखें: अच्छा माणिक भीतर से जलता हुआ दिखता है, कमज़ोर माणिक बीच में काला पड़ जाता है। प्राकृतिक माणिक में "
-            "छोटे-छोटे अन्दरूनी निशान सामान्य हैं; बड़ा, बिल्कुल साफ़ और सस्ता माणिक ही संदेह के लायक है।"),
+            "रखकर देखें: अच्छा माणिक पूरा उजला और दमकता दिखता है, कमज़ोर माणिक बीच में गहरा पड़ जाता है। प्राकृतिक माणिक में "
+            "छोटे अन्दरूनी निशान सामान्य हैं; कम दाम पर मिल रहा बड़ा, बिल्कुल बेदाग़ माणिक ध्यान से जाँचने योग्य है।"),
         "varieties": [
             (P("Burmese (Mogok)", "बर्मी (मोगोक)"),
              P("Deep red with a strong glow; the benchmark, often unheated", "दमकता गहरा लाल; बाज़ार का पैमाना, अक्सर बिना गर्म किया"),
@@ -59,38 +72,38 @@ GEM_TEXT = {
              P("₹2,000 to ₹15,000", "₹2,000 से ₹15,000")),
         ],
         "fakes": P(
-            "The most common trap is lead-glass-filled ruby: low-grade, cracked corundum soaked in glass until it looks "
-            "clean and bright. It is sold cheaply as 'natural manik', and the glass can be damaged by heat or even lemon "
-            "juice. Synthetic ruby, red garnet and red spinel are also passed off as manik. The lab report should name "
+            "The most common misrepresentation is lead-glass-filled ruby: low-grade, fractured corundum filled with glass "
+            "so that it looks clean and bright. It is often sold as 'natural manik', and the glass can be damaged by heat "
+            "or even lemon juice. Synthetic ruby, red garnet and red spinel are also passed off as manik. The lab report should name "
             "the stone 'Natural Ruby' and state any treatment; the words 'lead glass filled' or 'composite ruby' mean "
             "you are not buying a ruby in the ordinary sense.",
-            "सबसे आम जाल है लेड-ग्लास भरा माणिक: घटिया, दरारों वाला कोरंडम जिसे काँच में डुबोकर साफ़ और चमकीला बना दिया जाता है। "
+            "सबसे आम गलतबयानी है लेड-ग्लास भरा माणिक: घटिया, दरारों वाला कोरंडम जिसे काँच में डुबोकर साफ़ और चमकीला बना दिया जाता है। "
             "इसे सस्ते में 'प्राकृतिक माणिक' कहकर बेचा जाता है, और इसका काँच गर्मी या नींबू के रस से भी खराब हो सकता है। कृत्रिम "
             "माणिक, लाल गार्नेट और लाल स्पिनेल भी माणिक बताकर बेचे जाते हैं। लैब रिपोर्ट में रत्न का नाम 'Natural Ruby' और हर "
             "उपचार लिखा होना चाहिए; 'lead glass filled' या 'composite ruby' लिखा हो तो समझिए आप सामान्य अर्थ में माणिक नहीं खरीद रहे।"),
     },
     "Moon": {
         "intro": P(
-            "Mukta, the pearl, is the Moon's gem, and the only one of the nine that grows inside a living creature. "
-            "Varahamihira gives pearls more verses than any other gem in Brihat Samhita, and the Garuda Purana describes "
-            "eight kinds by their sources, from Sri Lanka to Saurashtra. It then adds a line every buyer should remember: "
-            "a pearl's place of origin should not decide its price; its shape, size and lustre should.",
-            "मुक्ता, यानी मोती, चन्द्रमा का रत्न है, और नवरत्नों में अकेला ऐसा जो किसी जीवित प्राणी के भीतर बनता है। वराहमिहिर ने "
-            "बृहत् संहिता में मोतियों पर किसी भी रत्न से अधिक श्लोक लिखे हैं, और गरुड़ पुराण स्रोत के अनुसार मोतियों की आठ जातियाँ "
-            "बताता है, श्रीलंका से सौराष्ट्र तक। फिर वह एक बात कहता है जो हर खरीदार को याद रखनी चाहिए: मोती की कीमत उसकी उत्पत्ति "
-            "के स्थान से नहीं, उसके आकार, नाप और चमक से तय हो।"),
+            "Mukta, the pearl, is the gem of the Moon and the only one of the nine that grows inside a living creature. "
+            "Varahamihira devotes more verses of *Brihat Samhita* to pearls than to any other gem. The *Garuda Purana* "
+            "classifies pearls into eight kinds by source, from Sri Lanka to Saurashtra, and states plainly that a "
+            "pearl's price should rest on its shape, size and lustre, not on where it came from.",
+            "मुक्ता, यानी मोती, चन्द्रमा का रत्न है और नवरत्नों में अकेला ऐसा जो किसी जीवित प्राणी के भीतर बनता है। वराहमिहिर ने "
+            "*बृहत् संहिता* में मोतियों पर किसी भी रत्न से अधिक श्लोक लिखे हैं। *गरुड़ पुराण* स्रोत के अनुसार मोतियों की आठ जातियाँ "
+            "बताता है, श्रीलंका से सौराष्ट्र तक, और स्पष्ट कहता है कि मोती की कीमत उसके आकार, नाप और चमक से तय हो, उत्पत्ति के "
+            "स्थान से नहीं।"),
         "judge": P(
             "Lustre comes first: a good pearl shows a crisp reflection on its surface, like a soft mirror, while a poor "
             "one looks chalky. Then shape, with round the rarest, then surface, with fewer spots and dents being better, "
             "and then colour, where a clean white with a faint rosy or cream tone is the classic choice for Chandra. "
-            "Almost every pearl sold today is cultured, meaning a farmer placed the seed and the oyster grew the nacre. "
-            "Natural pearls, which formed without any help, are rare and expensive, and only a lab with X-ray can tell "
-            "the two apart.",
+            "Almost every pearl sold today is cultured: a farmer places a small nucleus inside an oyster, which coats it "
+            "with layers of nacre, the material that forms a pearl. Natural pearls formed without such help are rare and "
+            "expensive, and only a laboratory with X-ray equipment can tell the two apart.",
             "सबसे पहले चमक (लस्टर): अच्छे मोती की सतह पर कोमल आईने जैसा साफ़ प्रतिबिम्ब दिखता है, घटिया मोती खड़िया जैसा लगता है। "
             "फिर आकार, जिसमें गोल सबसे दुर्लभ है; फिर सतह, जिसमें कम धब्बे और गड्ढे बेहतर; और फिर रंग, जहाँ हल्की गुलाबी या "
-            "क्रीम आभा वाला साफ़ सफ़ेद चन्द्रमा के लिए पारम्परिक पसन्द है। आज बिकने वाले लगभग सभी मोती कल्चर्ड हैं, यानी बीज किसान "
-            "ने रखा और परत सीप ने बनाई। बिना किसी मदद के बने प्राकृतिक मोती दुर्लभ और महँगे हैं, और दोनों का अन्तर केवल एक्स-रे "
-            "वाली लैब बता सकती है।"),
+            "क्रीम आभा वाला साफ़ सफ़ेद चन्द्रमा के लिए पारम्परिक पसन्द है। आज बिकने वाले लगभग सभी मोती कल्चर्ड हैं: किसान सीप के "
+            "भीतर एक छोटा केन्द्रक (न्यूक्लियस) रखता है, और सीप उस पर नैकर की परतें चढ़ाती है, वही पदार्थ जिससे मोती बनता है। बिना "
+            "ऐसी सहायता के बने प्राकृतिक मोती दुर्लभ और महँगे हैं, और दोनों का अन्तर केवल एक्स-रे वाली लैब बता सकती है।"),
         "varieties": [
             (P("Basra (natural, Persian Gulf)", "बसरा (प्राकृतिक, फ़ारस की खाड़ी)"),
              P("The old natural pearl of Indian tradition; rare, often irregular", "भारतीय परम्परा का पुराना प्राकृतिक मोती; दुर्लभ, अक्सर बेडौल"),
@@ -103,14 +116,14 @@ GEM_TEXT = {
              P("₹50 to ₹500", "₹50 से ₹500")),
         ],
         "fakes": P(
-            "Glass and plastic beads coated with 'pearl essence' are the oldest fake: rub the pearl gently on the edge "
-            "of your teeth, and a real pearl feels slightly gritty while a fake feels glassy-smooth. That test only "
-            "separates pearls from imitations, though. The bigger cheat is calling a cultured or freshwater pearl "
-            "'Basra'. Dyed and bleached pearls are common too. The report should say 'Natural Pearl' or 'Cultured Pearl' "
+            "The simplest imitations are glass or plastic beads coated to look like pearl. Rubbed gently against the "
+            "edge of the teeth, a real pearl feels slightly gritty and an imitation feels smooth, though this only "
+            "separates pearls from imitations. A more serious form of misrepresentation is selling cultured or "
+            "freshwater pearls as 'Basra'. Dyed and bleached pearls are common too. The report should say 'Natural Pearl' or 'Cultured Pearl' "
             "in plain words, and mention any dye.",
-            "'पर्ल एसेंस' चढ़े काँच या प्लास्टिक के मनके सबसे पुरानी नकल हैं: मोती को दाँत के किनारे पर हल्के से रगड़ें, असली मोती "
-            "थोड़ा खुरदुरा लगता है और नकली काँच जैसा चिकना। पर यह परीक्षण केवल मोती और नकल का अन्तर बताता है। बड़ी धोखाधड़ी है "
-            "कल्चर्ड या मीठे पानी के मोती को 'बसरा' कहना। रंगे और ब्लीच किए मोती भी आम हैं। रिपोर्ट में साफ़ शब्दों में 'Natural "
+            "सबसे सरल नकल है मोती जैसी परत चढ़े काँच या प्लास्टिक के मनके। दाँत के किनारे पर हल्के से रगड़ने पर असली मोती थोड़ा "
+            "खुरदुरा और नकली चिकना लगता है, पर यह परीक्षण केवल मोती और नकल का अन्तर बताता है। अधिक गम्भीर गलतबयानी है कल्चर्ड "
+            "या मीठे पानी के मोती को 'बसरा' कहकर बेचना। रंगे और ब्लीच किए मोती भी आम हैं। रिपोर्ट में साफ़ शब्दों में 'Natural "
             "Pearl' या 'Cultured Pearl' लिखा हो, और रंग (dye) हो तो उसका उल्लेख हो।"),
     },
     "Mars": {
@@ -151,12 +164,12 @@ GEM_TEXT = {
     },
     "Mercury": {
         "intro": P(
-            "Marakata, the emerald, is Budh's gem. Brihat Samhita describes the best emeralds as green like a parrot's "
-            "feather, young bamboo leaves or the shirisha flower, and the Garuda Purana says a pure emerald is worth more "
+            "Marakata, the emerald, is the gem of Mercury (Budh). *Brihat Samhita* describes the best emeralds as green like a parrot's "
+            "feather, young bamboo leaves or the shirisha flower, and the *Garuda Purana* says a pure emerald is worth more "
             "than a ruby of the same weight. Emerald is beryl coloured by chromium, and nature almost never grows it "
             "clean: the inclusions inside are so typical that gem dealers call them the 'jardin', the garden.",
-            "मरकत, यानी पन्ना, बुध का रत्न है। बृहत् संहिता श्रेष्ठ पन्ने का रंग तोते के पंख, बाँस की कोमल पत्तियों या शिरीष के फूल "
-            "जैसा बताती है, और गरुड़ पुराण कहता है कि शुद्ध पन्ना उतने ही वज़न के माणिक से अधिक मूल्यवान है। पन्ना क्रोमियम से रंगा "
+            "मरकत, यानी पन्ना, बुध का रत्न है। *बृहत् संहिता* श्रेष्ठ पन्ने का रंग तोते के पंख, बाँस की कोमल पत्तियों या शिरीष के फूल "
+            "जैसा बताती है, और *गरुड़ पुराण* कहता है कि शुद्ध पन्ना उतने ही वज़न के माणिक से अधिक मूल्यवान है। पन्ना क्रोमियम से रंगा "
             "बेरिल है, और प्रकृति इसे लगभग कभी साफ़ नहीं बनाती: इसके भीतर के निशान इतने आम हैं कि जौहरी उन्हें 'जार्डिन' यानी "
             "बगीचा कहते हैं।"),
         "judge": P(
@@ -191,7 +204,7 @@ GEM_TEXT = {
     },
     "Jupiter": {
         "intro": P(
-            "Pushparaga, the pukhraj, is Guru's gem, and it is the most asked-for stone in Indian homes. In the gem "
+            "Pushparaga, the pukhraj, is the gem of Jupiter (Guru), and it is the most asked-for stone in Indian homes. In the gem "
             "trade it is yellow sapphire: corundum coloured by iron. The word to hold on to is 'sapphire', because the "
             "market is full of yellow stones that are not sapphire at all, and the tradition's pushparaga is the "
             "corundum.",
@@ -232,12 +245,12 @@ GEM_TEXT = {
     },
     "Venus": {
         "intro": P(
-            "Vajra, the diamond, is Shukra's gem, and Brihat Samhita and the Garuda Purana both open their chapters on "
-            "gems with it. The Garuda Purana calls it the most brilliant of all stones and warns that a diamond with "
-            "flaws brings misfortune rather than fortune. Diamonds are worn far smaller than the other eight gems, both "
+            "Vajra, the diamond, is the gem of Venus (Shukra). *Brihat Samhita* and the *Garuda Purana* both begin "
+            "their chapters on gems with it; the *Garuda Purana* calls it the most brilliant of all stones and warns "
+            "that a flawed diamond brings misfortune rather than fortune. Diamonds are worn far smaller than the other eight gems, both "
             "because of their price and because even a small, well-cut diamond is full of light.",
-            "वज्र, यानी हीरा, शुक्र का रत्न है, और बृहत् संहिता तथा गरुड़ पुराण दोनों रत्नों के अध्याय इसी से शुरू करते हैं। गरुड़ "
-            "पुराण इसे सबसे तेजस्वी रत्न कहता है और चेताता है कि दोषयुक्त हीरा सौभाग्य नहीं, दुर्भाग्य लाता है। हीरा बाकी आठ रत्नों से "
+            "वज्र, यानी हीरा, शुक्र का रत्न है, और *बृहत् संहिता* तथा *गरुड़ पुराण* दोनों रत्नों के अध्याय इसी से शुरू करते हैं। "
+            "*गरुड़ पुराण* इसे सबसे तेजस्वी रत्न कहता है और चेताता है कि दोषयुक्त हीरा सौभाग्य नहीं, दुर्भाग्य लाता है। हीरा बाकी आठ रत्नों से "
             "बहुत छोटा पहना जाता है, कीमत के कारण भी और इसलिए भी कि छोटा, अच्छा तराशा हीरा भी रोशनी से भरा होता है।"),
         "judge": P(
             "Diamonds are graded by the four Cs. Colour runs from D (completely colourless) down the alphabet as a yellow "
@@ -272,13 +285,14 @@ GEM_TEXT = {
     },
     "Saturn": {
         "intro": P(
-            "Indranila, the neelam, is Shani's gem, and no stone carries more caution in the tradition. Jataka Parijata "
+            "Indranila, the neelam, is the gem of Saturn (Shani), and no stone is approached with more caution in the "
+            "tradition. *Jataka Parijata* "
             "asks specifically for a 'nirmala' neelam, a spotless one. Neelam is blue sapphire, corundum coloured by "
             "iron and titanium, and the custom of keeping a new neelam close for a few days before wearing it for good "
-            "comes from the respect, and the fear, this stone commands.",
-            "इन्द्रनील, यानी नीलम, शनि का रत्न है, और परम्परा में किसी रत्न के साथ इतनी सावधानी नहीं जुड़ी। जातक पारिजात विशेष रूप "
+            "reflects the respect this stone commands.",
+            "इन्द्रनील, यानी नीलम, शनि का रत्न है, और परम्परा में किसी रत्न के साथ इतनी सावधानी नहीं जुड़ी। *जातक पारिजात* विशेष रूप "
             "से 'निर्मल' नीलम माँगता है, यानी बेदाग़। नीलम ब्लू सैफ़ायर है, लोहे और टाइटेनियम से रंगा कोरंडम, और नए नीलम को पक्का "
-            "पहनने से पहले कुछ दिन पास रखकर परखने का रिवाज़ इसी सम्मान, और भय, से आया है जो यह रत्न जगाता है।"),
+            "पहनने से पहले कुछ दिन पास रखकर परखने का रिवाज़ इसी सम्मान से आया है जो यह रत्न पाता है।"),
         "judge": P(
             "The finest neelam is a velvety, medium blue that stays blue in lamplight, the 'cornflower' of the trade. "
             "'Royal blue' is deeper and also prized. Stones that look inky or nearly black indoors, or greyish, are "
@@ -313,9 +327,9 @@ GEM_TEXT = {
     },
     "Rahu": {
         "intro": P(
-            "Gomeda, the hessonite garnet, is Rahu's gem. The tradition likes the colour of 'gomutra', a clear honey to "
+            "Gomeda, the hessonite garnet, is the gem of Rahu. The tradition likes the colour of 'gomutra', a clear honey to "
             "cognac brown, and that is exactly the colour of the finest Ceylon hessonite. It is one of the more "
-            "affordable gems of the nine, which also makes it one of the most faked.",
+            "affordable of the nine, and for the same reason one of the most often imitated.",
             "गोमेद, यानी हेसोनाइट गार्नेट, राहु का रत्न है। परम्परा में 'गोमूत्र' जैसा रंग, साफ़ शहद से कॉन्यैक जैसा भूरा, उत्तम माना "
             "गया है, और ठीक यही रंग सबसे अच्छे सीलोनी गोमेद का होता है। यह नवरत्नों में सस्ते रत्नों में से है, और इसीलिए सबसे अधिक "
             "नकल किए जाने वालों में भी।"),
@@ -342,11 +356,11 @@ GEM_TEXT = {
     },
     "Ketu": {
         "intro": P(
-            "Vaidurya, the lehsunia or cat's eye, is Ketu's gem. The Garuda Purana gives it a chapter of its own. Its "
-            "magic is a single bright line of light, the 'eye', that glides across the dome of the stone as you turn it, "
+            "Vaidurya, the lehsunia or cat's eye, is the gem of Ketu, and the *Garuda Purana* gives it a chapter of its "
+            "own. Its defining feature is a single bright line of light, the 'eye', that glides across the dome of the stone as you turn it, "
             "made by countless fine needles lying parallel inside. Only one mineral gives the true lehsunia: "
             "chrysoberyl.",
-            "वैदूर्य, यानी लहसुनिया, केतु का रत्न है। गरुड़ पुराण इसे एक पूरा अध्याय देता है। इसका जादू है रोशनी की एक चमकीली "
+            "वैदूर्य, यानी लहसुनिया, केतु का रत्न है, और *गरुड़ पुराण* इसे एक पूरा अध्याय देता है। इसकी पहचान है रोशनी की एक चमकीली "
             "धारी, 'आँख', जो रत्न घुमाने पर उसके गुम्बद पर फिसलती है, और जो भीतर समानान्तर पड़ी असंख्य महीन सुइयों से बनती है। "
             "असली लहसुनिया केवल एक खनिज से बनता है: क्राइसोबेरिल।"),
         "judge": P(
@@ -377,12 +391,12 @@ GEM_TEXT = {
 
 # ---------------------------------------------------------------- the guide's general sections
 QUALITY = P(
-    "Every text that discusses gems asks first for quality. Jataka Parijata wants each planet's gem 'flawless'. "
-    "Brihat Samhita and the Garuda Purana spend their chapters on how to examine colour, clarity, lustre and flaws, and "
+    "Every text that discusses gems asks first for quality. *Jataka Parijata* wants each planet's gem 'flawless'. "
+    "*Brihat Samhita* and the *Garuda Purana* spend their chapters on how to examine colour, clarity, lustre and flaws, and "
     "say the examination needs someone learned in the subject. What none of them asks for is size. A smaller stone of "
     "good colour and clarity is, by the books' own standard, a better ratna than a large, dull or cracked one.",
-    "रत्नों की चर्चा करने वाला हर ग्रन्थ सबसे पहले गुणवत्ता माँगता है। जातक पारिजात हर ग्रह का रत्न 'निर्दोष' चाहता है। बृहत् "
-    "संहिता और गरुड़ पुराण अपने अध्याय यह समझाने में लगाते हैं कि रंग, स्वच्छता, चमक और दोषों को कैसे परखा जाए, और कहते हैं कि "
+    "रत्नों की चर्चा करने वाला हर ग्रन्थ सबसे पहले गुणवत्ता माँगता है। *जातक पारिजात* हर ग्रह का रत्न 'निर्दोष' चाहता है। "
+    "*बृहत् संहिता* और *गरुड़ पुराण* अपने अध्याय यह समझाने में लगाते हैं कि रंग, स्वच्छता, चमक और दोषों को कैसे परखा जाए, और कहते हैं कि "
     "यह परख किसी जानकार से करानी चाहिए। उनमें से कोई भी आकार नहीं माँगता। अच्छे रंग और स्वच्छता वाला छोटा रत्न, शास्त्रों की "
     "अपनी कसौटी पर, बड़े, फीके या दरार वाले रत्न से बेहतर रत्न है।")
 
@@ -458,15 +472,16 @@ CERT_NOTE = P(
 
 WEAR = [
     P("Choose the day. The dates shown with each stone follow the usual rule: the planet's own weekday, in Shukla "
-      "paksha, avoiding the Rikta tithis (Chaturthi, Navami, Chaturdashi), Amavasya and eclipse days, and best when the "
-      "Moon is in one of the planet's own nakshatras. The time given is the first hora after sunrise, which on the "
-      "planet's own day belongs to that planet.",
+      "paksha (the waxing fortnight), avoiding the Rikta tithis (the 'empty' lunar days: Chaturthi, Navami and "
+      "Chaturdashi), Amavasya and eclipse days, and best when the Moon is in one of the planet's own nakshatras (lunar "
+      "mansions). The time given is the first hora (planetary hour) after sunrise, which on the planet's own day "
+      "belongs to that planet.",
       "दिन चुनें। हर रत्न के साथ दी गई तारीखें प्रचलित नियम से निकाली गई हैं: ग्रह का अपना वार, शुक्ल पक्ष, रिक्ता तिथियाँ "
       "(चतुर्थी, नवमी, चतुर्दशी), अमावस्या और ग्रहण के दिन छोड़कर, और सबसे अच्छा तब जब चन्द्रमा ग्रह के अपने नक्षत्र में हो। "
       "दिया गया समय सूर्योदय के बाद की पहली होरा है, जो ग्रह के अपने वार को उसी ग्रह की होती है।"),
     P("The basic puja at home: bathe, wash the ring in raw milk or panchamrit and then Gangajal, place it on a clean "
       "cloth before your deity, offer a flower, incense and a lamp, and chant the planet's mantra 108 times with a "
-      "mala. Then wear it on the given finger, and give the planet's daan the same day.",
+      "mala. Then wear it on the given finger, and give the planet's daan (charitable offering) the same day.",
       "घर पर सामान्य पूजा: स्नान करें, अंगूठी को कच्चे दूध या पंचामृत और फिर गंगाजल से धोएँ, अपने इष्ट के सामने साफ़ वस्त्र पर "
       "रखें, पुष्प, धूप और दीप अर्पित करें, और माला से ग्रह का मंत्र 108 बार जपें। फिर बताई उंगली में पहनें और उसी दिन ग्रह का "
       "दान दें।"),
@@ -480,7 +495,7 @@ AFTER = P(
     "How long before a stone shows its effect, and whether it must be 're-energised' later, are questions the "
     "classical texts do not answer. The figures you will hear, thirty days for one stone or three years for another, "
     "come from sellers and individual astrologers, not from the books. In Jyotish, results are read through the "
-    "dasha and gochar of the planet concerned. For care, keep the ring clean with mild soapy water and a soft brush, "
+    "dasha (planetary period) and gochar (transit) of the planet concerned. For care, keep the ring clean with mild soapy water and a soft brush, "
     "take it off for heavy work, and have the prongs checked once a year so the stone is never lost. Many families "
     "repeat the planet's mantra on its weekday; that is devotion, and needs no seller's kit.",
     "रत्न का असर कितने समय में दिखता है, और क्या बाद में उसे दोबारा 'ऊर्जित' करना पड़ता है, इन प्रश्नों का उत्तर शास्त्रीय ग्रन्थ "
@@ -490,9 +505,9 @@ AFTER = P(
     "नहीं। बहुत से परिवार ग्रह के वार को उसका मंत्र दोहराते हैं; यह श्रद्धा है, और इसके लिए किसी विक्रेता की किट की ज़रूरत नहीं।")
 
 FAKES = [
-    P("Glass and plastic. The cheapest imitation. Look for round gas bubbles inside, facet edges that look soft or "
+    P("Glass and plastic. The simplest imitation. Look for round gas bubbles inside, facet edges that look soft or "
       "rounded, and a stone that warms quickly in your hand.",
-      "काँच और प्लास्टिक। सबसे सस्ती नकल। भीतर गोल बुलबुले, घिसे या गोल किनारे, और हाथ में जल्दी गरम होने वाला पत्थर, ये "
+      "काँच और प्लास्टिक। सबसे सरल नकल। भीतर गोल बुलबुले, घिसे या गोल किनारे, और हाथ में जल्दी गरम होने वाला पत्थर, ये "
       "पहचान हैं।"),
     P("Synthetics. The same mineral grown in a factory, with the same hardness and much the same look. They are often "
       "too clean and too evenly coloured for their price, and only a lab can confirm them.",
@@ -502,16 +517,16 @@ FAKES = [
       "under a light and look for a join line around the middle.",
       "डबलेट और ट्रिपलेट। असली पत्थर की पतली परत काँच या सस्ते पत्थर पर चिपकी हुई। रत्न को रोशनी में बगल से घुमाकर देखें, "
       "बीच में जोड़ की रेखा दिखेगी।"),
-    P("A cheaper stone under a famous name. Topaz sold as pukhraj, garnet as manik, tanzanite as neelam, quartz as "
-      "lehsunia. The species line on a lab report ends this game.",
+    P("A cheaper stone sold under a valued name. Topaz sold as pukhraj, garnet as manik, tanzanite as neelam, quartz as "
+      "lehsunia. The species line on a lab report settles the question.",
       "प्रसिद्ध नाम से बिकता सस्ता पत्थर। टोपाज़ को पुखराज, गार्नेट को माणिक, तंज़ानाइट को नीलम, क्वार्ट्ज़ को लहसुनिया कहना। "
-      "लैब रिपोर्ट की 'प्रजाति' वाली पंक्ति यह खेल खत्म कर देती है।"),
+      "लैब रिपोर्ट की 'प्रजाति' वाली पंक्ति इसे स्पष्ट कर देती है।"),
     P("Hidden treatment. Heating is accepted if declared. Glass filling, dyeing, beryllium diffusion and heavy oiling "
       "are not, unless they are written on the report and priced accordingly.",
       "छिपाया गया उपचार। गर्म करना बताया जाए तो स्वीकार्य है। काँच भरना, रंगना, बेरिलियम डिफ़्यूज़न और भारी तेल भराई नहीं, जब तक "
       "वे रिपोर्ट में न लिखे हों और उसी हिसाब से दाम न हो।"),
     P("Fake or weak reports. A glossy certificate from a lab no one can find, or a QR code that opens the seller's own "
-      "page. Use only reports you can verify by typing the number on the lab's own website.",
+      "page. Rely only on reports you can verify by typing the number on the lab's own website.",
       "नकली या कमज़ोर रिपोर्ट। किसी ऐसी लैब का चमकदार सर्टिफ़िकेट जिसे कोई ढूँढ न पाए, या ऐसा QR कोड जो विक्रेता का ही पेज खोले। "
       "केवल वही रिपोर्ट मानें जिसका नम्बर आप लैब की अपनी वेबसाइट पर स्वयं डालकर जाँच सकें।"),
 ]

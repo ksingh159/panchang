@@ -8,14 +8,25 @@
   No seller or affiliate links: the labs are linked as references only.
 {% endcomment %}
 
-{% block title %}{% if hindi %}कौन सा रत्न धारण करना चाहिए: कुंडली और लग्न के अनुसार राशि रत्न चार्ट{% else %}Which Gemstone Should I Wear According to My Kundali: Lagna-wise Ratna Chart{% endif %} | {{ SITE_NAME }}{% endblock %}
-{% block meta_description %}{% if hindi %}लग्न और राशि के अनुसार रत्न चार्ट: जीवन रत्न, पुण्य रत्न, भाग्य रत्न और कौन सा रत्न न पहनें। कौन सा रत्न किस ग्रह का, किस उंगली और धातु में पहनें, असली रत्न की पहचान, लैब सर्टिफ़िकेट, और मुफ़्त उपाय (मंत्र, दान)। ईमानदार जानकारी, बिना डर दिखाए।{% else %}Gemstone chart by Lagna and rashi: life, punya and bhagya stones and the ones to avoid. Which gem for which planet, finger and metal, how to tell a real stone, lab certificates, and the free remedies (mantra, daan). Honest guidance, no fear selling.{% endif %}{% endblock %}
-{% block og_title %}{% if hindi %}कौन सा रत्न धारण करना चाहिए: लग्न अनुसार रत्न चार्ट{% else %}Which gemstone should I wear: Lagna-wise ratna chart{% endif %}{% endblock %}
+{% block title %}{% if hindi %}लग्न और राशि अनुसार रत्न: कौन सा रत्न धारण करना चाहिए?{% else %}Gemstone by Lagna &amp; Rashi: Which Ratna Should You Wear?{% endif %} | {{ SITE_NAME }}{% endblock %}
+{% block meta_description %}{% if hindi %}आपकी कुंडली के लिए कौन सा रत्न सही है? लग्न अनुसार रत्न चार्ट, अनुकूल और वर्जित रत्न, नवग्रह के नौ रत्न, बाज़ार के दाम, असली रत्न की पहचान, लैब रिपोर्ट और धारण विधि।{% else %}Discover which gemstone suits your Kundali. Explore the Lagna-wise ratna chart, suitable and unsuitable stones, the nine planetary gems, prices, authenticity and wearing traditions.{% endif %}{% endblock %}
+{% block og_title %}{% if hindi %}लग्न और राशि अनुसार रत्न: कौन सा रत्न धारण करना चाहिए?{% else %}Gemstone by Lagna &amp; Rashi: Which Ratna Should You Wear?{% endif %}{% endblock %}
 {% block canonical %}{{ SITE_URL }}{% url 'rashi_ratna' %}{% endblock %}
 {% block structured_data %}
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
+{"@context":"https://schema.org","@type":"Article",
+ "headline":"{% if hindi %}कौन सा रत्न धारण करना चाहिए? कुंडली और लग्न के अनुसार रत्न{% else %}Which Gemstone Should I Wear? Ratna by Kundali and Lagna{% endif %}",
+ "description":"{% if hindi %}लग्न अनुसार रत्न चार्ट, नवग्रह के नौ रत्न, दाम, असली रत्न की पहचान और धारण विधि।{% else %}The Lagna-wise ratna chart, the nine planetary gems, prices, authenticity and wearing traditions.{% endif %}",
+ "inLanguage":"{% if hindi %}hi{% else %}en{% endif %}",
+ "image":["{{ SITE_URL }}{% static 'img/gems/yellow-sapphire.jpg' %}","{{ SITE_URL }}{% static 'img/gems/ruby.jpg' %}"],
+ "datePublished":"{{ published|date:'Y-m-d' }}","dateModified":"{{ updated|date:'Y-m-d' }}",
+ "author":{"@type":"Organization","name":"{{ SITE_NAME }}","url":"{{ SITE_URL }}/"},
+ "publisher":{"@type":"Organization","name":"{{ SITE_NAME }}","logo":{"@type":"ImageObject","url":"{{ SITE_URL }}{% static 'brand/og-image-1200x630.png' %}"}},
+ "mainEntityOfPage":"{{ SITE_URL }}{{ request.path }}"}
+</script>
+<script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for q, a in faq %}{% if not forloop.first %},{% endif %}
- {"@type":"Question","name":"{{ q|escapejs }}","acceptedAnswer":{"@type":"Answer","text":"{{ a|escapejs }}"}}{% endfor %}]}
+ {"@type":"Question","name":"{{ q|cut:'*'|escapejs }}","acceptedAnswer":{"@type":"Answer","text":"{{ a|cut:'*'|escapejs }}"}}{% endfor %}]}
 </script>
 <script nonce="{{ csp_nonce }}" type="application/ld+json">
 {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -33,35 +44,59 @@
   {% else %}
   <p class="lede">In Jyotish a gemstone is chosen from your birth chart, not from your name, your birth month or a seller's advice. This page explains which gem the texts give to each planet, which stones suit your chart and which do not, how to judge a good stone, what the market sells under which name and at what price, how to read a lab report, and when and how to wear the stone.</p>
   {% endif %}
+  <p class="gem-updated">{% icon "calendar" 16 %} {% if hindi %}अद्यतन{% else %}Last updated{% endif %}: {{ updated|date:"j F Y" }}</p>
+
+  <section class="gem-answer" aria-labelledby="answer">
+    <h2 id="answer">{% if hindi %}मेरी कुंडली के अनुसार कौन सा रत्न पहनना चाहिए?{% else %}Which Gemstone Should I Wear According to My Kundali?{% endif %}</h2>
+    {% if hindi %}
+    <p>परम्परा में रत्न का चुनाव पाँच बातों से होता है: आपका <strong>लग्न</strong> (जन्म के समय पूर्व में उदित राशि), उससे बनने वाले भावों के स्वामी, वे ग्रह कुंडली में कहाँ बैठे हैं, कितने बलवान हैं, और इस समय किसकी <strong>दशा</strong> चल रही है। सामान्यतः लग्न के स्वामी का रत्न सबसे पहले माना जाता है, फिर पाँचवें और नौवें भाव के स्वामियों के रत्न। छठे, आठवें और बारहवें भाव के स्वामियों के रत्न नहीं पहने जाते।</p>
+    {% else %}
+    <p>Traditionally the choice rests on five things: your <strong>Lagna</strong> (the sign rising in the east at birth), the house lordships that follow from it, where those planets sit in your chart, how strong they are, and which planet's <strong>dasha</strong> (planetary period) is running now. As a rule, the stone of the Lagna lord comes first, followed by those of the lords of the 5th and 9th houses. Stones of the lords of the 6th, 8th and 12th houses are avoided.</p>
+    {% endif %}
+    <p><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी मुफ़्त कुंडली से रत्न देखें{% else %}See the stones for your chart with a free Kundali{% endif %}</a></p>
+  </section>
+
+  <h2 id="lagna-rashi">{% if hindi %}लग्न, राशि, नक्षत्र: अन्तर क्या है?{% else %}Lagna, Rashi and Zodiac Sign: What Is the Difference?{% endif %}</h2>
+  <p>{% if hindi %}बहुत से लोग अपनी चन्द्र राशि, लग्न और अख़बार वाली राशि को एक ही समझते हैं। रत्न के लिए लग्न सबसे महत्वपूर्ण है।{% else %}Many people confuse their Moon sign, their ascendant and the zodiac sign printed in newspapers. For gemstones, the Lagna matters most.{% endif %}</p>
+  <div class="tbl-wrap"><table class="rr-table">
+    <thead><tr><th>{% if hindi %}शब्द{% else %}Term{% endif %}</th><th>{% if hindi %}अर्थ{% else %}Meaning{% endif %}</th><th>{% if hindi %}रत्न में भूमिका{% else %}Role in choosing a gem{% endif %}</th></tr></thead>
+    <tbody>
+      <tr><td>{% if hindi %}लग्न{% else %}Lagna (ascendant){% endif %}</td><td>{% if hindi %}जन्म के क्षण पूर्व क्षितिज पर उदित राशि{% else %}The sign rising on the eastern horizon at the moment of birth{% endif %}</td><td>{% if hindi %}मुख्य आधार; इसी से भावों के स्वामी तय होते हैं{% else %}The main basis; it fixes the lord of every house{% endif %}</td></tr>
+      <tr><td>{% if hindi %}जन्म राशि{% else %}Janma Rashi (Moon sign){% endif %}</td><td>{% if hindi %}जन्म के समय चन्द्रमा जिस राशि में था{% else %}The sign the Moon occupied at birth{% endif %}</td><td>{% if hindi %}लग्न न पता हो तो सहायक; बाज़ार का "राशि रत्न" इसी से{% else %}A fallback when the Lagna is unknown; the market's "rashi ratna" uses it{% endif %}</td></tr>
+      <tr><td>{% if hindi %}नक्षत्र{% else %}Nakshatra{% endif %}</td><td>{% if hindi %}जन्म के समय चन्द्रमा का नक्षत्र (27 में से एक){% else %}The lunar mansion of the Moon at birth (one of 27){% endif %}</td><td>{% if hindi %}दशा का क्रम इसी से; धारण का मुहूर्त भी{% else %}Sets the order of dashas; also used for the wearing muhurat{% endif %}</td></tr>
+      <tr><td>{% if hindi %}पश्चिमी राशि{% else %}Western zodiac sign{% endif %}</td><td>{% if hindi %}सूर्य की स्थिति से, सायन गणना में{% else %}Based on the Sun's position, in the tropical zodiac{% endif %}</td><td>{% if hindi %}ज्योतिषीय रत्न चुनने में प्रयोग नहीं{% else %}Not used for choosing an astrological gem{% endif %}</td></tr>
+    </tbody>
+  </table></div>
+  <p><a href="{% url 'create_kundali' %}">{% if hindi %}अपना लग्न और राशि जानें{% else %}Find your Lagna and Rashi{% endif %}</a></p>
+
   <div class="gem-verse">
     <p lang="sa" class="gem-sloka">{{ verse|linebreaksbr }}</p>
-    <p>{{ verse_meaning }} <span class="muted">({% if hindi %}जातक पारिजात 2.21{% else %}Jataka Parijata 2.21{% endif %})</span></p>
+    <p>{{ verse_meaning }} <span class="muted">(<em>{% if hindi %}जातक पारिजात{% else %}Jataka Parijata{% endif %}</em> 2.21)</span></p>
   </div>
 
-  <h2 id="how">{% if hindi %}रत्न कैसे चुना जाता है: केवल लग्न नहीं{% else %}How the stone is chosen: not the Lagna alone{% endif %}</h2>
+  <h2 id="how">{% if hindi %}रत्न कैसे चुना जाता है: केवल लग्न नहीं{% else %}How the Stone Is Chosen: Not the Lagna Alone{% endif %}</h2>
   {% if hindi %}
   <ol class="gem-steps">
-    <li><strong>लग्न से भावेश:</strong> बृहत् पाराशर होरा शास्त्र के अनुसार त्रिकोण (1, 5, 9) के स्वामी शुभ और 6, 8, 12 के स्वामी कष्टकारी। इसलिए लग्नेश, पंचमेश और नवमेश के रत्न अनुकूल माने जाते हैं। नीचे का चार्ट यही पहला कदम है।</li>
+    <li><strong>लग्न से भावों के स्वामी:</strong> <em>बृहत् पाराशर होरा शास्त्र</em> के अनुसार त्रिकोण भावों (1, 5, 9) के स्वामी शुभ और 6, 8, 12 भाव के स्वामी कष्टकारी। इसलिए लग्न, पाँचवें और नौवें भाव के स्वामियों के रत्न अनुकूल माने जाते हैं; इन्हें क्रमशः जीवन रत्न, पुण्य रत्न और भाग्य रत्न कहते हैं। नीचे का चार्ट यही पहला कदम है।</li>
     <li><strong>ग्रह की स्थिति:</strong> अनुकूल ग्रह भी अगर 6, 8 या 12 भाव में बैठा है, तो कई ज्योतिषी उसका रत्न पहनने से रोकते हैं।</li>
     <li><strong>ग्रह का बल:</strong> जो ग्रह पहले से उच्च या स्वराशि में बलवान है, उसके रत्न की आवश्यकता कम; कमज़ोर शुभ ग्रह को रत्न सहारा देता है। अशुभ भाव के स्वामी को कभी बल नहीं दिया जाता।</li>
-    <li><strong>दशा:</strong> जिस शुभ ग्रह की महादशा या अन्तर्दशा चल रही है, उसका रत्न उस समय सबसे प्रासंगिक। अशुभ भावेश की दशा में रत्न नहीं, मंत्र और दान।</li>
+    <li><strong>दशा:</strong> जिस शुभ ग्रह की महादशा या अन्तर्दशा चल रही है, उसका रत्न उस समय सबसे प्रासंगिक। अशुभ भाव के स्वामी की दशा में रत्न नहीं, मंत्र और दान।</li>
     <li><strong>राहु-केतु:</strong> गोमेद और लहसुनिया केवल पूरी कुंडली देखकर।</li>
   </ol>
   <p>हमारी मुफ़्त कुंडली ये पाँचों बातें आपकी कुंडली पर जाँचती है। बाज़ार में प्रचलित "राशि रत्न" (केवल चन्द्र राशि से) सबसे सरल तरीका है; ग्रहों की स्थिति, बल और दशा देखे बिना यह अधूरा है।</p>
   {% else %}
   <ol class="gem-steps">
-    <li><strong>House lordship from the Lagna:</strong> by Brihat Parashara Hora Shastra, lords of the trikona (1, 5, 9) are good and lords of 6, 8, 12 troublesome. So the stones of the Lagna lord, 5th lord and 9th lord suit you. The chart below is this first step.</li>
-    <li><strong>Where the planet sits:</strong> even a good planet placed in the 6th, 8th or 12th house is one whose stone many astrologers hold back.</li>
-    <li><strong>Strength:</strong> a planet already strong (exalted, own sign) needs its stone less; a weak good planet is the one a stone supports. A planet ruling bad houses is never strengthened.</li>
-    <li><strong>Dasha:</strong> the stone of a good planet whose Mahadasha or Antardasha is running is the most relevant now. During a bad lord's dasha: mantra and daan, not a stone.</li>
+    <li><strong>House lordship from the Lagna:</strong> according to <em>Brihat Parashara Hora Shastra</em>, the lords of the trikona houses (the 1st, 5th and 9th, known as the trines) are favourable, while the lords of the 6th, 8th and 12th are troublesome. So the stones of the Lagna lord and of the 5th and 9th lords suit you; they are called the life stone (jeevan ratna), the merit stone (punya ratna) and the fortune stone (bhagya ratna). The chart below is this first step.</li>
+    <li><strong>Where the planet sits:</strong> if a favourable planet sits in the 6th, 8th or 12th house, many astrologers advise against strengthening it with a gemstone.</li>
+    <li><strong>Strength:</strong> a planet already strong (exalted, own sign) needs its stone less; a weak good planet is the one a stone supports. A planet that rules difficult houses is never strengthened.</li>
+    <li><strong>Dasha:</strong> the stone of a good planet whose Mahadasha or Antardasha is running is the most relevant now. During the dasha of a difficult lord, the remedy is mantra and daan (charitable giving), not a stone.</li>
     <li><strong>Rahu and Ketu:</strong> gomed and lehsunia only after a full reading.</li>
   </ol>
   <p>Our free kundali checks all five on your own chart. The market's "rashi ratna" (from the Moon sign alone) is the simplest method; without the planets' placement, strength and dasha it is incomplete.</p>
   {% endif %}
-  <p><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी कुंडली से रत्न देखें (मुफ़्त){% else %}See the stones for your own kundali (free){% endif %}</a></p>
 
-  <h2 id="lagna">{% if hindi %}लग्न के अनुसार रत्न चार्ट{% else %}Gemstone chart by Lagna{% endif %}</h2>
-  <p>{% if hindi %}लग्नेश का रत्न <strong>जीवन रत्न</strong>, पंचमेश का <strong>पुण्य रत्न</strong> और नवमेश का <strong>भाग्य रत्न</strong> कहलाता है। 6, 8 और 12 भाव के स्वामियों के रत्न सामान्यतः नहीं पहने जाते। लग्न न पता हो तो यही चार्ट चन्द्र राशि से पढ़ें, पर दोनों में अन्तर हो तो लग्न को मानें।{% else %}The Lagna lord's stone is the <strong>life stone</strong>, the 5th lord's the <strong>punya stone</strong> and the 9th lord's the <strong>bhagya stone</strong>. Stones of the 6th, 8th and 12th lords are usually avoided. If you do not know your Lagna, read the chart by your Moon sign, but when the two differ, go by the Lagna.{% endif %}</p>
+  <h2 id="lagna">{% if hindi %}लग्न के अनुसार रत्न चार्ट{% else %}Gemstone Chart According to Ascendant (Lagna){% endif %}</h2>
+  <p>{% if hindi %}लग्न के स्वामी का रत्न <strong>जीवन रत्न</strong>, पाँचवें भाव के स्वामी का <strong>पुण्य रत्न</strong> और नौवें भाव के स्वामी का <strong>भाग्य रत्न</strong> कहलाता है। 6, 8 और 12 भाव के स्वामियों के रत्न सामान्यतः नहीं पहने जाते। लग्न न पता हो तो यही चार्ट चन्द्र राशि से पढ़ें, पर दोनों में अन्तर हो तो लग्न को मानें।{% else %}The Lagna lord's stone is the <strong>life stone</strong>, the 5th lord's the <strong>punya (merit) stone</strong> and the 9th lord's the <strong>bhagya (fortune) stone</strong>. Stones of the 6th, 8th and 12th lords are usually avoided. If you do not know your Lagna, read the chart by your Moon sign, but when the two differ, go by the Lagna.{% endif %}</p>
   <div class="tbl-wrap"><table class="rr-table">
     <thead><tr><th>{% if hindi %}लग्न / राशि{% else %}Lagna / sign{% endif %}</th><th>{% if hindi %}अनुकूल रत्न{% else %}Suitable stones{% endif %}</th><th>{% if hindi %}न पहनें{% else %}Avoid{% endif %}</th></tr></thead>
     <tbody>{% for s in table %}<tr>
@@ -72,12 +107,12 @@
   </table></div>
   <p class="muted">{% if hindi %}"सावधानी": वह ग्रह 6, 8 या 12 भाव का भी स्वामी है, इसलिए पूरी कुंडली देखकर ही पहनें। राहु-केतु के रत्न (गोमेद, लहसुनिया) किसी लग्न के लिए अपने-आप नहीं सुझाए जाते।{% else %}"Care": that planet also rules the 6th, 8th or 12th house, so wear it only after a full reading. Rahu and Ketu stones (gomed, lehsunia) are not suggested for any Lagna by default.{% endif %}</p>
 
-  <h2 id="quality">{% if hindi %}गुणवत्ता पहले, आकार बाद में{% else %}Quality first, size second{% endif %}</h2>
-  <p>{{ quality }}</p>
-  <p>{{ size }}</p>
-  <p>{{ ratti }}</p>
+  <h2 id="quality">{% if hindi %}गुणवत्ता पहले, आकार बाद में{% else %}Quality First, Size Second{% endif %}</h2>
+  <p>{{ quality|em }}</p>
+  <p>{{ size|em }}</p>
+  <p>{{ ratti|em }}</p>
 
-  <h2 id="nine">{% if hindi %}नवरत्न: हर रत्न विस्तार से{% else %}The nine gems, one by one{% endif %}</h2>
+  <h2 id="nine">{% if hindi %}नवरत्न: हर रत्न विस्तार से{% else %}The Nine Planetary Gems{% endif %}</h2>
   <div class="tbl-wrap"><table class="rr-table">
     <thead><tr><th>{% if hindi %}ग्रह{% else %}Planet{% endif %}</th><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th></tr></thead>
     <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger }}</td><td>{{ x.metal }}</td></tr>{% endfor %}</tbody>
@@ -90,8 +125,8 @@
   <p class="muted">{{ price_note }}</p>
   {% for x in gems %}{% include 'partials/gem_card.html' %}{% endfor %}
 
-  <h2 id="report">{% if hindi %}लैब रिपोर्ट कैसे पढ़ें{% else %}How to read a lab report{% endif %}</h2>
-  <p>{% if hindi %}दुकान पर जाने से पहले यह समझ लें कि रिपोर्ट की हर पंक्ति क्या कहती है। सामने वाला जो भी कहे, लिखा हुआ यही मान्य है।{% else %}Before you walk into a shop, learn what each line of a report says. Whatever you are told across the counter, the printed report is what counts.{% endif %}</p>
+  <h2 id="report">{% if hindi %}लैब रिपोर्ट कैसे पढ़ें{% else %}How to Read a Gemstone Lab Report{% endif %}</h2>
+  <p>{% if hindi %}दुकान पर जाने से पहले यह समझ लें कि रिपोर्ट की हर पंक्ति क्या कहती है; विक्रेता की बात से अधिक मान्य छपी हुई रिपोर्ट है। ध्यान रहे, लैब रिपोर्ट रत्न का खनिज और उस पर हुआ उपचार बताती है; रत्न आपकी कुंडली के अनुकूल है या नहीं, यह वह नहीं बताती।{% else %}Before visiting a shop, learn what each line of a report means; the printed report carries more weight than anything said across the counter. Bear in mind that a lab report identifies the gem material and any treatment. It does not tell you whether the stone suits your chart.{% endif %}</p>
   <p class="muted">{{ cert_note }}</p>
   <div class="cert" aria-label="{% if hindi %}नमूना रिपोर्ट{% else %}Sample report{% endif %}">
     <div class="cert-band">{% if hindi %}नमूना · केवल समझाने के लिए{% else %}SAMPLE · FOR ILLUSTRATION ONLY{% endif %}</div>
@@ -102,27 +137,30 @@
     </div>
   </div>
   <ol class="cert-key">{% for f, v, m in cert %}<li><strong>{{ f }}.</strong> {{ m }}</li>{% endfor %}</ol>
-  <h3>{% if hindi %}रिपोर्ट नम्बर कहाँ जाँचें{% else %}Where to check a report number{% endif %}</h3>
+  <h3>{% if hindi %}रिपोर्ट नम्बर कहाँ जाँचें{% else %}Where to Check a Report Number{% endif %}</h3>
   <p>{% if hindi %}भारत में कोई सरकारी मंत्रालय सोने की हॉलमार्किंग की तरह रत्न-प्रमाणन नहीं करता। सबसे निकट है जयपुर की IIGJ लैब (पहले GTL), जिसे वाणिज्य मंत्रालय द्वारा स्थापित निर्यात परिषद GJEPC चलाती है। इन लैबों की वेबसाइट पर रिपोर्ट नम्बर स्वयं डालकर जाँचें:{% else %}No government ministry in India certifies gems the way BIS hallmarks gold. The closest is the IIGJ Lab in Jaipur (formerly GTL), run by GJEPC, the export council set up by the Ministry of Commerce. Check a report number yourself on the lab's own website:{% endif %}</p>
   <ul>{% for name, site in labs %}<li>{{ name }}: <a href="{{ site }}" target="_blank" rel="noopener">{% if hindi %}रिपोर्ट नम्बर जाँचें{% else %}check a report number{% endif %}</a></li>{% endfor %}</ul>
   <p class="muted">{% if hindi %}हम किसी विक्रेता से कमीशन नहीं लेते और कोई रत्न नहीं बेचते; ये लिंक केवल रिपोर्ट जाँचने के लिए हैं।{% else %}We take no commission from any seller and sell no stones; these links are only for checking a report.{% endif %}</p>
 
-  <h2 id="fakes">{% if hindi %}नकली रत्न कैसे बेचे जाते हैं{% else %}How fake and treated stones are sold{% endif %}</h2>
-  <ul class="gem-steps">{% for f in fakes %}<li>{{ f }}</li>{% endfor %}</ul>
+  <h2 id="fakes">{% if hindi %}नकली और उपचारित रत्न{% else %}Imitation, Synthetic and Treated Stones{% endif %}</h2>
+  <ul class="gem-steps">{% for f in fakes %}<li>{{ f|em }}</li>{% endfor %}</ul>
 
-  <h2 id="wear">{% if hindi %}रत्न धारण करना{% else %}Wearing the stone{% endif %}</h2>
-  {% for w in wear %}<p>{{ w }}</p>{% endfor %}
-  <h3>{% if hindi %}पहनने के बाद{% else %}After you wear it{% endif %}</h3>
-  <p>{{ after }}</p>
+  <h2 id="wear">{% if hindi %}रत्न धारण करना{% else %}Wearing the Stone: Muhurat and Puja{% endif %}</h2>
+  {% for w in wear %}<p>{{ w|em }}</p>{% endfor %}
+  <h3>{% if hindi %}पहनने के बाद{% else %}After You Wear It{% endif %}</h3>
+  <p>{{ after|em }}</p>
 
-  <h2 id="books">{% if hindi %}ये बातें कहाँ से आती हैं: ग्रन्थ{% else %}Where this comes from: the texts{% endif %}</h2>
-  <ul class="gem-steps">{% for b, d in books %}<li><strong>{{ b }}:</strong> {{ d }}</li>{% endfor %}</ul>
+  <h2 id="books">{% if hindi %}स्रोत: ग्रन्थ और सन्दर्भ{% else %}Sources: The Texts and References{% endif %}</h2>
+  <ul class="gem-steps">{% for b, d, link in books %}<li><strong>{{ b|em }}:</strong> {{ d|em }}{% if link %} <a href="{{ link }}" target="_blank" rel="noopener">{% if hindi %}अनुवाद पढ़ें{% else %}Read a translation{% endif %}</a>{% endif %}</li>{% endfor %}</ul>
+  <h3>{% if hindi %}दामों के स्रोत{% else %}Sources for Prices{% endif %}</h3>
+  <p>{% if hindi %}दाम {{ price_date }} में भारतीय विक्रेताओं की प्रकाशित मूल्य-सूचियों और लिस्टिंग से संकलित हैं, जिनमें ये शामिल हैं:{% else %}Prices were compiled in {{ price_date }} from the published price guides and listings of Indian sellers, including:{% endif %}</p>
+  <ul>{% for n, u in price_sources %}<li><a href="{{ u }}" target="_blank" rel="nofollow noopener">{{ n }}</a></li>{% endfor %}</ul>
   <p class="muted">{% if hindi %}किस्में, दाम, उपचार, रत्ती और लैब की बातें व्यापार और रत्न-विज्ञान की हैं, शास्त्र की नहीं; हमने उन्हें अलग रखा है।{% else %}Varieties, prices, treatments, ratti and labs belong to the trade and to gemmology, not to scripture; we keep the two apart.{% endif %}</p>
 
-  <h2>{% if hindi %}अपना लग्न चुनें{% else %}Choose your Lagna{% endif %}</h2>
+  <h2>{% if hindi %}अपना लग्न चुनें{% else %}Gemstone for Each Lagna{% endif %}</h2>
   <div class="rr-signs">{% for s in signs %}<a href="{% url 'rashi_ratna_sign' s.slug %}">{{ s.name }}</a>{% endfor %}</div>
 
-  <h2>{% if hindi %}अक्सर पूछे जाने वाले प्रश्न{% else %}Frequently asked questions{% endif %}</h2>
-  {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a }}</p></div>{% endfor %}
+  <h2>{% if hindi %}अक्सर पूछे जाने वाले प्रश्न{% else %}Frequently Asked Questions{% endif %}</h2>
+  {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a|em }}</p></div>{% endfor %}
 </div>
 {% endblock %}

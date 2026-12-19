@@ -110,9 +110,9 @@ LABS = [
 ]
 
 ROLE = {
-    "life": P("Life stone (Lagna lord)", "जीवन रत्न (लग्नेश)"),
-    "punya": P("Punya stone (5th lord)", "पुण्य रत्न (पंचमेश)"),
-    "bhagya": P("Bhagya stone (9th lord)", "भाग्य रत्न (नवमेश)"),
+    "life": P("Life stone (Lagna lord)", "जीवन रत्न (लग्न का स्वामी)"),
+    "punya": P("Punya (merit) stone (5th lord)", "पुण्य रत्न (पाँचवें भाव का स्वामी)"),
+    "bhagya": P("Bhagya (fortune) stone (9th lord)", "भाग्य रत्न (नौवें भाव का स्वामी)"),
 }
 
 

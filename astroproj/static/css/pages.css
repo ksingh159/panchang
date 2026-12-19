@@ -626,9 +626,10 @@ body { padding-bottom: 64px; }
 .vp-bar-btn { flex:1; max-width:140px; display:flex; flex-direction:column; align-items:center; gap:2px; min-height:52px; justify-content:center;
   background:none; border:0; color:var(--vp-maroon,#7a1f1f); font-size:12px; font-weight:600; text-decoration:none; cursor:pointer; border-radius:10px; }
 .vp-bar-btn:hover, .vp-bar-btn:focus-visible { background:#f6eee2; }
-.vp-bar-btn span[aria-hidden] { font-size:20px; line-height:20px; }
-.vp-wa { color:#128c4b; }
-.vp-aa { font-size:18px; font-weight:800; line-height:20px; }
+.vp-bar-btn .vp-ico, .vp-bar-btn svg { width:22px; height:22px; }
+.vp-ico { flex:none; vertical-align:-0.2em; }
+.vp-sheet-title { display:inline-flex; align-items:center; gap:6px; }
+.vp-sheet-row .vp-ico { margin-top:2px; color:var(--vp-maroon,#7a1f1f); }
 @media (min-width: 900px) {
   body { padding-bottom: 0; }
   .vp-bar { left:auto; right:16px; bottom:16px; border:1px solid #e8dcc8; border-radius:14px; width:auto; }
@@ -745,16 +746,22 @@ html.vp-bigger .pg { zoom:1.3; }
 .rr-signs a.on{background:var(--vp-maroon);color:#fff;border-color:var(--vp-maroon)}
 @media (max-width:600px){.gem-kv th{width:40%}}
 .gem-card h4{margin:14px 0 4px;color:var(--vp-maroon)}
-.gem-fig{margin:0;flex:none;text-align:center}
+.gem-fig{float:left;margin:4px 16px 8px 0;text-align:center;width:140px}
 .gem-fig figcaption{font-size:11px;color:#8a7a68;max-width:120px;line-height:1.3;margin-top:3px}
 .gem-fig figcaption a{color:inherit}
-.gem-photo{width:120px;height:120px}
+.gem-photo{width:140px;height:140px;border-radius:10px;object-fit:cover;display:block}
+.gem-clear{clear:both}
+.gem-card::after{content:"";display:table;clear:both}
+.gem-updated{display:flex;align-items:center;gap:6px;color:#6d5a48;font-size:.92em;margin:4px 0 10px}
+.gem-answer{background:#fffaf0;border:1px solid #ecdcc0;border-radius:10px;padding:4px 16px 12px;margin:12px 0}
+.gem-answer h2{margin-top:10px}
+.gem-fig figcaption{max-width:140px}
 .gem-thumb{width:44px;height:44px;border-radius:8px;object-fit:cover;border:1px solid #e8dcc8}
 .gem-price{width:100%;border-collapse:collapse;margin:6px 0}
 .gem-price th,.gem-price td{padding:7px 8px;border-bottom:1px solid #f0e6d6;text-align:left;vertical-align:top}
 .gem-price th{color:var(--vp-maroon)}
 .gem-rs{white-space:nowrap;font-weight:600}
-@media (max-width:600px){.gem-rs{white-space:normal}.gem-head{align-items:flex-start}}
+@media (max-width:600px){.gem-rs{white-space:normal}.gem-fig{width:104px;margin-right:12px}.gem-photo{width:104px;height:104px}}
 /* sample lab report */
 .cert{border:2px solid #b9a27f;border-radius:8px;background:#fffdf7;max-width:720px;margin:12px 0;position:relative;overflow:hidden}
 .cert-band{background:#7a1f1f;color:#fff;text-align:center;font-weight:700;letter-spacing:.08em;padding:4px;font-size:12px}
