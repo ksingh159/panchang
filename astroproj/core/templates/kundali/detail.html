@@ -802,25 +802,28 @@
         {% for n in g.notes %}<p class="gem-note">{{ n|pick }}</p>{% endfor %}
         {% for x in g.good %}
         <div class="card gem-card">
-            <h3><span class="gem-dot gem-{{ x.slug }}" aria-hidden="true"></span>{{ x.name|pick }} <span class="muted">· {{ x.planet|pick }} · {{ x.role|pick }}</span>{% if x.pick %} <span class="gem-tag good">{% if hindi %}पहली पसन्द{% else %}first choice{% endif %}</span>{% elif x.caution %} <span class="gem-tag care">{% if hindi %}सावधानी{% else %}care{% endif %}</span>{% endif %}</h3>
+            <h3><img class="gem-thumb" src="{% static x.photo %}" width="44" height="44" alt="" loading="lazy">{{ x.name|pick }} <span class="muted">· {{ x.planet|pick }} · {{ x.role|pick }}</span>{% if x.pick %} <span class="gem-tag good">{% if hindi %}पहली पसन्द{% else %}first choice{% endif %}</span>{% elif x.caution %} <span class="gem-tag care">{% if hindi %}सावधानी{% else %}care{% endif %}</span>{% endif %}</h3>
             {% for n in x.notes %}<p class="gem-note">{{ n|pick }}</p>{% endfor %}
-            <p class="gem-sk">{% if hindi %}शास्त्रीय नाम{% else %}Sanskrit name{% endif %}: <span lang="sa">{{ x.sanskrit }}</span></p>
+            <p class="gem-sk">{% if hindi %}शास्त्रीय नाम{% else %}Classical name{% endif %}: <span lang="sa">{{ x.sanskrit }}</span></p>
+            <p>{{ x.intro|pick }}</p>
             <table class="gem-kv">
-                <tr><th>{% if hindi %}वज़न{% else %}Weight{% endif %}</th><td>{{ x.weight|pick }}</td></tr>
                 <tr><th>{% if hindi %}धातु, उंगली{% else %}Metal, finger{% endif %}</th><td>{{ x.metal|pick }}, {{ x.finger|pick }}</td></tr>
-                <tr><th>{% if hindi %}कब पहनें{% else %}When{% endif %}</th><td>{{ x.day|pick }}</td></tr>
+                <tr><th>{% if hindi %}दिन और समय{% else %}Day and time{% endif %}</th><td>{{ x.day|pick }}</td></tr>
                 <tr><th>{% if hindi %}मंत्र{% else %}Mantra{% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
                 <tr><th>{% if hindi %}दान{% else %}Daan{% endif %}</th><td>{{ x.daan|pick }}</td></tr>
             </table>
             {% if x.dates %}<div class="gem-dates"><strong>{% if hindi %}पहनने की अगली शुभ तारीखें ({{ g.place.1 }}){% else %}Next good dates to wear it ({{ g.place.0 }}){% endif %}</strong>
                 <ul>{% for d in x.dates %}<li>{{ d.date|date:"j M Y, l" }}{% if d.time %} · {{ d.time }}{% endif %} · {{ d.nakshatra|pick }}{% if d.best %} <span class="gem-tag good">{% if hindi %}ग्रह का अपना नक्षत्र{% else %}planet's own nakshatra{% endif %}</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
-            <details class="gem-more"><summary>{% if hindi %}बाज़ार में क्या सुनेंगे: खान, रंग, गुणवत्ता{% else %}What you will hear in the market: mines, colours, quality{% endif %}</summary><p>{{ x.origins|pick }}</p><p>{{ x.trade|pick }}</p></details>
-            <details class="gem-more"><summary>{% if hindi %}नकली और उपचारित रत्न की पहचान{% else %}Fakes and treated stones{% endif %}</summary><p>{{ x.check|pick }}</p></details>
+            <details class="gem-more"><summary>{% if hindi %}अच्छा रत्न कैसे पहचानें, किस्में और दाम{% else %}How to judge it, varieties and prices{% endif %}</summary>
+                <p>{{ x.judge|pick }}</p>
+                <div class="tbl-wrap"><table class="gem-price"><tbody>{% for n, d, pr in x.varieties %}<tr><td>{{ n|pick }}</td><td>{{ d|pick }}</td><td class="gem-rs">{{ pr|pick }}</td></tr>{% endfor %}</tbody></table></div>
+                <p class="muted">{% if hindi %}प्रति कैरेट, दिसम्बर 2026 के अनुमानित दाम।{% else %}Approximate prices per carat, December 2026.{% endif %}</p></details>
+            <details class="gem-more"><summary>{% if hindi %}नकली और उपचारित रत्न की पहचान{% else %}Fakes and treatments{% endif %}</summary><p>{{ x.fakes|pick }}</p></details>
         </div>
         {% endfor %}
         {% if g.avoid %}<p><strong>{% if hindi %}ये रत्न न पहनें{% else %}Do not wear{% endif %}:</strong> {% for x in g.avoid %}{{ x.name|pick }} ({{ x.planet|pick }}, {{ x.houses|pick }}){% if x.now %} <span class="gem-tag care">{% if hindi %}इसकी दशा चल रही है: केवल मंत्र-दान{% else %}its dasha is running: mantra and daan only{% endif %}</span>{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}. {% if hindi %}राहु-केतु के रत्न (गोमेद, लहसुनिया) केवल पूरी कुंडली दिखाकर।{% else %}Rahu and Ketu stones (gomed, lehsunia) only after a full reading.{% endif %}</p>{% endif %}
         <div class="gem-honest">{% if hindi %}शास्त्र (जातक पारिजात) निर्दोष रत्न माँगता है। रत्न लें तो केवल स्वतंत्र लैब (GIA, IGI, GII, GTL जयपुर) की रिपोर्ट के साथ, रिपोर्ट नम्बर लैब की वेबसाइट पर जाँचें। मंत्र और दान साथ में करें।{% else %}The texts (Jataka Parijata) ask for a flawless stone. If you buy, buy only with an independent lab report (GIA, IGI, GII, GTL Jaipur) and check its number on the lab's own website. Do the mantra and daan alongside.{% endif %}</div>
-        <p style="margin-top:10px"><a class="kd-btn alt" href="{% url 'rashi_ratna' %}">{% if hindi %}पूरी रत्न गाइड: धारण विधि, वज़न, नकली की पहचान, ग्रन्थ{% else %}Full gemstone guide: wearing vidhi, weight, fakes, the texts{% endif %}</a></p>
+        <p style="margin-top:10px"><a class="kd-btn alt" href="{% url 'rashi_ratna' %}">{% if hindi %}पूरी रत्न गाइड: लैब रिपोर्ट, दाम, नकली की पहचान, ग्रन्थ{% else %}Full gemstone guide: lab reports, prices, fakes, the texts{% endif %}</a></p>
     </section>
     {% endif %}{% endwith %}
 

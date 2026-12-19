@@ -31,7 +31,7 @@ TRIKONA = (1, 5, 9)
 
 P = lambda en, hi: (en, hi)  # noqa: E731
 
-# The navaratna. "check": how the stone is commonly faked or treated, so the buyer knows what the lab report must say.
+# The navaratna: how each is worn. What each looks like, costs and how it is faked is in gem_text.GEM_TEXT.
 GEMS = {
     "Sun": {
         "slug": "ruby", "name": P("Ruby", "माणिक्य (माणिक)"), "colour": P("red", "लाल"),
@@ -39,10 +39,6 @@ GEMS = {
         "day": P("Sunday, in the first hora after sunrise", "रविवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
         "daan": P("wheat, jaggery, copper, red cloth on Sunday", "रविवार को गेहूँ, गुड़, ताँबा, लाल वस्त्र"),
-        "check": P("Many rubies on sale are lead-glass filled (they look clean but are mostly glass) or synthetic; "
-                   "heating is common. The report must say natural ruby and name any treatment.",
-                   "बाज़ार में बहुत से माणिक लेड-ग्लास भरे होते हैं (साफ़ दिखते हैं पर अधिकतर काँच) या कृत्रिम; गर्म करना (heat) "
-                   "आम है। रिपोर्ट में 'natural ruby' और हर उपचार (treatment) लिखा होना चाहिए।"),
     },
     "Moon": {
         "slug": "pearl", "name": P("Pearl", "मोती"), "colour": P("white", "सफ़ेद"),
@@ -50,10 +46,6 @@ GEMS = {
         "day": P("Monday, in the first hora after sunrise", "सोमवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः",
         "daan": P("rice, milk, white cloth on Monday", "सोमवार को चावल, दूध, सफ़ेद वस्त्र"),
-        "check": P("Almost all pearls sold are cultured; natural pearls are rare and costly. Glass and plastic imitations "
-                   "and dyed pearls are common. The report must say natural or cultured.",
-                   "बिकने वाले लगभग सभी मोती 'कल्चर्ड' होते हैं; प्राकृतिक मोती दुर्लभ और महँगे हैं। काँच-प्लास्टिक की नकल और रंगे "
-                   "मोती आम हैं। रिपोर्ट में natural या cultured साफ़ लिखा हो।"),
     },
     "Mars": {
         "slug": "red-coral", "name": P("Red coral", "मूंगा"), "colour": P("red-orange", "लाल-नारंगी"),
@@ -61,10 +53,6 @@ GEMS = {
         "day": P("Tuesday, in the first hora after sunrise", "मंगलवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
         "daan": P("red lentils (masoor), jaggery, red cloth on Tuesday", "मंगलवार को मसूर दाल, गुड़, लाल वस्त्र"),
-        "check": P("Dyed coral, 'reconstituted' (powder and resin) coral and glass or plastic imitations are common. "
-                   "The report must say natural coral, undyed.",
-                   "रंगा हुआ मूंगा, पाउडर-रेज़िन से बना 'रीकॉन्स्टिट्यूटेड' मूंगा और काँच-प्लास्टिक की नकल आम हैं। रिपोर्ट में "
-                   "natural, बिना रंग (undyed) लिखा हो।"),
     },
     "Mercury": {
         "slug": "emerald", "name": P("Emerald", "पन्ना"), "colour": P("green", "हरा"),
@@ -72,10 +60,6 @@ GEMS = {
         "day": P("Wednesday, in the first hora after sunrise", "बुधवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः",
         "daan": P("green moong, green cloth on Wednesday", "बुधवार को हरी मूंग, हरा वस्त्र"),
-        "check": P("Nearly every emerald is oiled or resin-filled to hide cracks; heavy filling lowers its worth. "
-                   "Synthetic emeralds are common. The report must say natural and the level of clarity enhancement.",
-                   "लगभग हर पन्ने में दरारें छिपाने के लिए तेल या रेज़िन भरा जाता है; ज़्यादा भराव से कीमत घटती है। कृत्रिम पन्ना आम है। "
-                   "रिपोर्ट में natural और भराव (clarity enhancement) का स्तर लिखा हो।"),
     },
     "Jupiter": {
         "slug": "yellow-sapphire", "name": P("Yellow sapphire", "पुखराज"), "colour": P("yellow", "पीला"),
@@ -83,10 +67,6 @@ GEMS = {
         "day": P("Thursday, in the first hora after sunrise", "गुरुवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः",
         "daan": P("chana dal, turmeric, yellow cloth on Thursday", "गुरुवार को चने की दाल, हल्दी, पीला वस्त्र"),
-        "check": P("Yellow topaz and citrine are often sold as pukhraj. Real yellow sapphire is often heated or "
-                   "beryllium-diffused. The report must say natural yellow sapphire (corundum) and any treatment.",
-                   "पीला टोपाज़ और सुनैला अक्सर 'पुखराज' बताकर बेचे जाते हैं। असली पीला नीलम (सैफ़ायर) भी अक्सर गर्म या "
-                   "बेरिलियम से रंगा होता है। रिपोर्ट में natural yellow sapphire (corundum) और उपचार लिखा हो।"),
     },
     "Venus": {
         "slug": "diamond", "name": P("Diamond", "हीरा"), "colour": P("white", "सफ़ेद"),
@@ -94,10 +74,6 @@ GEMS = {
         "day": P("Friday, in the first hora after sunrise", "शुक्रवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ द्रां द्रीं द्रौं सः शुक्राय नमः",
         "daan": P("rice, sugar, white cloth on Friday", "शुक्रवार को चावल, चीनी, सफ़ेद वस्त्र"),
-        "check": P("Lab-grown diamonds (CVD, HPHT) are chemically diamond and now cheap; only a lab report tells them "
-                   "apart. The report must say natural diamond.",
-                   "लैब में बने हीरे (CVD, HPHT) रासायनिक रूप से हीरा ही हैं और अब सस्ते हैं; इन्हें केवल लैब रिपोर्ट से पहचाना जा "
-                   "सकता है। रिपोर्ट में natural diamond लिखा हो।"),
     },
     "Saturn": {
         "slug": "blue-sapphire", "name": P("Blue sapphire", "नीलम"), "colour": P("blue", "नीला"),
@@ -105,10 +81,6 @@ GEMS = {
         "day": P("Saturday, in the first hora after sunrise", "शनिवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः",
         "daan": P("black sesame, mustard oil, black cloth on Saturday", "शनिवार को काले तिल, सरसों का तेल, काला वस्त्र"),
-        "check": P("Heated, diffusion-treated and glass-filled blue sapphires and synthetics are common; tanzanite, iolite "
-                   "and blue spinel are sold as neelam. The report must say natural sapphire and name any treatment.",
-                   "गर्म किया, डिफ़्यूज़न से रंगा और काँच भरा नीलम तथा कृत्रिम नीलम आम हैं; तंज़ानाइट, आयोलाइट और नीला स्पिनेल नीलम "
-                   "बताकर बिकते हैं। रिपोर्ट में natural sapphire और हर उपचार लिखा हो।"),
     },
     "Rahu": {
         "slug": "hessonite", "name": P("Hessonite", "गोमेद"), "colour": P("honey-brown", "शहद जैसा भूरा"),
@@ -116,9 +88,6 @@ GEMS = {
         "day": P("Saturday; Rahu has no hora, custom is the evening", "शनिवार; राहु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः",
         "daan": P("black sesame, blanket, coconut on Saturday", "शनिवार को काले तिल, कम्बल, नारियल"),
-        "check": P("Glass and synthetic imitations are common; real gomed is hessonite garnet. The report must say "
-                   "natural hessonite garnet.",
-                   "काँच और कृत्रिम नकल आम है; असली गोमेद 'हेसोनाइट गार्नेट' है। रिपोर्ट में natural hessonite garnet लिखा हो।"),
     },
     "Ketu": {
         "slug": "cats-eye", "name": P("Cat's eye", "लहसुनिया"), "colour": P("grey-green with a line of light", "धारी वाला हरा-भूरा"),
@@ -126,10 +95,6 @@ GEMS = {
         "day": P("Tuesday; Ketu has no hora, custom is the evening", "मंगलवार; केतु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ स्रां स्रीं स्रौं सः केतवे नमः",
         "daan": P("blanket, sesame, a multicoloured cloth on Tuesday", "मंगलवार को कम्बल, तिल, चितकबरा वस्त्र"),
-        "check": P("Fibre-optic glass imitations and quartz cat's eye are sold as lehsunia; the real one is chrysoberyl "
-                   "cat's eye. The report must say natural chrysoberyl.",
-                   "फ़ाइबर-ऑप्टिक काँच और क्वार्ट्ज़ कैट्स आई को लहसुनिया बताकर बेचा जाता है; असली 'क्राइसोबेरिल कैट्स आई' है। "
-                   "रिपोर्ट में natural chrysoberyl लिखा हो।"),
     },
 }
 ORDER = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu", "Ketu")
@@ -285,19 +250,16 @@ def _dates_pairs(planet, place):
 def page_data(res, place=None):
     """recommend()'s result as (English, Hindi) pairs for the kundali page (templates use |pick). Wearing dates are
     for `place` (a cities entry; Varanasi by default)."""
-    from . import cities
-    from .gem_facts import FACTS
+    from . import cities, gem_text
+    from .gem_facts import SANSKRIT
     place = place or cities.get(cities.DEFAULT)
 
     def row(p, extra=None):
-        x, f = GEMS[p], FACTS[p]
-        w = f["weight"]
+        x, t = GEMS[p], gem_text.GEM_TEXT[p]
         d = {"planet": PLANET[p], "name": x["name"], "slug": x["slug"], "metal": x["metal"],
-             "finger": x["finger"], "day": x["day"], "mantra": x["mantra"], "daan": x["daan"], "check": x["check"],
-             "sanskrit": f["sanskrit"], "trade": f["colour"],
-             "origins": (" · ".join(o[0] for o in f["origins"]), " · ".join(o[1] for o in f["origins"])),
-             "weight": ((f"{w[0]}-{w[1]} ratti ({w[0] * 0.91:.1f}-{w[1] * 0.91:.1f} carat)",
-                         f"{w[0]}-{w[1]} रत्ती ({w[0] * 0.91:.1f}-{w[1] * 0.91:.1f} कैरेट)") if w else f["weight_note"])}
+             "finger": x["finger"], "day": x["day"], "mantra": x["mantra"], "daan": x["daan"],
+             "sanskrit": SANSKRIT[p], "intro": t["intro"], "judge": t["judge"], "fakes": t["fakes"],
+             "varieties": t["varieties"], "photo": f"img/gems/{x['slug']}.jpg"}
         d.update(extra or {})
         return d
     good = [row(g["planet"], {"role": ROLE[g["role"]], "notes": g["notes"], "caution": g["caution"], "now": g["now"],

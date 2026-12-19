@@ -4648,16 +4648,21 @@ class GemstoneTests(TestCase):
             for a in r["avoid"]:
                 self.assertTrue(set(a["houses"]) & {6, 8, 12})
 
-    def test_every_gem_has_honest_facts(self):
-        from core.utils import gemstones as g
+    def test_every_gem_has_its_text(self):
+        from core.utils import gemstones as g, gem_text as gt, gem_facts as gf
         for p in g.ORDER:
-            x = g.GEMS[p]
+            x, t = g.GEMS[p], gt.GEM_TEXT[p]
             self.assertNotIn("upratna", x)                           # not a planetary substitute in the texts
-            for k in ("name", "metal", "finger", "day", "daan", "check"):
+            for k in ("name", "metal", "finger", "day", "daan"):
                 self.assertTrue(x[k][0] and x[k][1], (p, k))
-            self.assertIn("report", x["check"][0])
+            for k in ("intro", "judge", "fakes"):
+                self.assertGreater(len(t[k][0]), 150, (p, k))        # written out, not one-liners
+                self.assertTrue(t[k][1], (p, k))
+            self.assertTrue(t["varieties"] and all("₹" in v[2][0] for v in t["varieties"]))
+            self.assertIn(p, gf.SANSKRIT)
+            self.assertIn(x["slug"], gt.PHOTOS)
 
-    def test_wearing_dates_and_weight(self):
+    def test_wearing_dates(self):
         from datetime import date
         from core.utils import cities, gem_facts as gf
         place = cities.get("varanasi")
@@ -4668,11 +4673,6 @@ class GemstoneTests(TestCase):
                 self.assertEqual((d["date"].weekday() + 1) % 7, gf.DAY_OF[planet])
                 self.assertGreaterEqual(d["date"], date(2027, 1, 1))
                 self.assertLess(d["sunrise"], d["hora_end"])
-        self.assertEqual(gf.ratti_for(60, "Jupiter"), (5.0, 6.0))
-        self.assertEqual(gf.ratti_for(30, "Jupiter"), (3, 3))          # never below the gem's minimum
-        self.assertIsNone(gf.ratti_for(60, "Venus"))
-        for p in gf.FACTS:
-            self.assertTrue(gf.FACTS[p]["origins"] and gf.FACTS[p]["sanskrit"])
 
     def test_no_seller_links(self):
         for url in ("/rashi-ratna/", "/rashi-ratna/dhanu/"):
@@ -4687,8 +4687,12 @@ class GemstoneTests(TestCase):
         self.assertContains(res, '"@type":"FAQPage"')
         self.assertContains(res, "Jataka Parijata")
         self.assertContains(res, "माणिक्यं तरणेः")                     # the verse itself
-        self.assertContains(res, "prana pratishtha")
+        self.assertContains(res, "pandit")
         self.assertContains(res, "pakki")
+        self.assertContains(res, "SAMPLE")                                # the sample lab report, clearly marked
+        self.assertContains(res, "img/gems/ruby.jpg")
+        self.assertContains(res, "commons.wikimedia.org")
+        self.assertContains(res, "December 2026")
         self.assertNotContains(res, "scientific")
         hi = self.client.get("/hi/rashi-ratna/")
         self.assertContains(hi, "कौन सा रत्न धारण करना चाहिए")

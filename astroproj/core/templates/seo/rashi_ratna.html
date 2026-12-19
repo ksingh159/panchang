@@ -2,7 +2,7 @@
 {% load static i18n vp %}
 {% comment %}
   /rashi-ratna/: core/views/gem_views.py rashi_ratna(). The Lagna-wise gemstone chart, the nine stones, how to check a
-  stone is real, and the honest view. Titles follow Google's suggestions: "कौन सा रत्न धारण करना चाहिए", "राशि रत्न चार्ट",
+  stone is real, how to read a lab report, prices and wearing. Titles follow Google's suggestions: "कौन सा रत्न धारण करना चाहिए", "राशि रत्न चार्ट",
   "लग्न के अनुसार रत्न", "कौन सा रत्न किस उंगली में पहनना चाहिए", "which gemstone should i wear according to my kundali",
   "gemstone recommendation as per kundali", "ratna according to rashi".
   No seller or affiliate links: the labs are linked as references only.
@@ -28,8 +28,11 @@
 <div class="pg rr">
   <nav class="crumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}राशि रत्न{% else %}Rashi Ratna{% endif %}</nav>
   <h1>{% if hindi %}कौन सा रत्न धारण करना चाहिए? कुंडली और लग्न के अनुसार रत्न{% else %}Which Gemstone Should I Wear? Ratna by Kundali and Lagna{% endif %}</h1>
-  <p class="lede">{% if hindi %}ज्योतिष में रत्न लग्न से चुना जाता है, केवल नाम या जन्म-महीने से नहीं। नीचे हर लग्न के रत्न, न पहनने वाले रत्न, असली रत्न की पहचान और हर ग्रह का बिना खर्च का उपाय है।{% else %}In Jyotish a gemstone is chosen from the Lagna (ascendant), not from your name or birth month. Below are each Lagna's stones, the ones to avoid, how to tell a real stone, and every planet's free remedy.{% endif %}</p>
-
+  {% if hindi %}
+  <p class="lede">ज्योतिष में रत्न आपके नाम, जन्म-महीने या किसी विक्रेता की सलाह से नहीं, आपकी कुंडली से चुना जाता है। यह पृष्ठ बताता है कि शास्त्र किस ग्रह को कौन सा रत्न देते हैं, आपकी कुंडली में कौन सा रत्न अनुकूल है और कौन सा नहीं, अच्छा रत्न कैसे परखें, बाज़ार में किस नाम से क्या बिकता है और किस दाम पर, लैब रिपोर्ट कैसे पढ़ें, और रत्न कब और कैसे धारण करें।</p>
+  {% else %}
+  <p class="lede">In Jyotish a gemstone is chosen from your birth chart, not from your name, your birth month or a seller's advice. This page explains which gem the texts give to each planet, which stones suit your chart and which do not, how to judge a good stone, what the market sells under which name and at what price, how to read a lab report, and when and how to wear the stone.</p>
+  {% endif %}
   <div class="gem-verse">
     <p lang="sa" class="gem-sloka">{{ verse|linebreaksbr }}</p>
     <p>{{ verse_meaning }} <span class="muted">({% if hindi %}जातक पारिजात 2.21{% else %}Jataka Parijata 2.21{% endif %})</span></p>
@@ -69,69 +72,52 @@
   </table></div>
   <p class="muted">{% if hindi %}"सावधानी": वह ग्रह 6, 8 या 12 भाव का भी स्वामी है, इसलिए पूरी कुंडली देखकर ही पहनें। राहु-केतु के रत्न (गोमेद, लहसुनिया) किसी लग्न के लिए अपने-आप नहीं सुझाए जाते।{% else %}"Care": that planet also rules the 6th, 8th or 12th house, so wear it only after a full reading. Rahu and Ketu stones (gomed, lehsunia) are not suggested for any Lagna by default.{% endif %}</p>
 
-  <h2 id="nine">{% if hindi %}नवरत्न: कौन सा रत्न किस ग्रह का, किस उंगली और धातु में{% else %}The nine gems: which planet, finger and metal{% endif %}</h2>
+  <h2 id="quality">{% if hindi %}गुणवत्ता पहले, आकार बाद में{% else %}Quality first, size second{% endif %}</h2>
+  <p>{{ quality }}</p>
+  <p>{{ size }}</p>
+  <p>{{ ratti }}</p>
+
+  <h2 id="nine">{% if hindi %}नवरत्न: हर रत्न विस्तार से{% else %}The nine gems, one by one{% endif %}</h2>
   <div class="tbl-wrap"><table class="rr-table">
-    <thead><tr><th>{% if hindi %}ग्रह{% else %}Planet{% endif %}</th><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th><th>{% if hindi %}दिन{% else %}Day{% endif %}</th></tr></thead>
-    <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger }}</td><td>{{ x.metal }}</td><td>{{ x.day }}</td></tr>{% endfor %}</tbody>
+    <thead><tr><th>{% if hindi %}ग्रह{% else %}Planet{% endif %}</th><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th></tr></thead>
+    <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger }}</td><td>{{ x.metal }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <form class="gem-tools" method="get" action="#nine">
-    <label>{% if hindi %}आपका शहर (शुभ तारीखों के लिए){% else %}Your city (for the good dates){% endif %}
+    <label>{% if hindi %}आपका शहर (धारण करने की शुभ तारीखों के लिए){% else %}Your city (for the good dates to wear a stone){% endif %}
       <select name="city" onchange="this.form.submit()">{% for k, n in city_choices %}<option value="{{ k }}"{% if k == place.key %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
-    <label>{% if hindi %}आपका वज़न (किलो){% else %}Your body weight (kg){% endif %}
-      <input type="number" id="gem-kg" min="20" max="200" inputmode="numeric" placeholder="60"></label>
     <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
   </form>
-  <p class="muted">{{ weight_note }}</p>
+  <p class="muted">{{ price_note }}</p>
   {% for x in gems %}{% include 'partials/gem_card.html' %}{% endfor %}
 
-  <h2 id="vidhi">{% if hindi %}रत्न धारण विधि और प्राण प्रतिष्ठा{% else %}How to wear it: the vidhi and prana pratishtha{% endif %}</h2>
-  <ol class="gem-steps">{% for v in vidhi %}<li>{{ v }}</li>{% endfor %}</ol>
+  <h2 id="report">{% if hindi %}लैब रिपोर्ट कैसे पढ़ें{% else %}How to read a lab report{% endif %}</h2>
+  <p>{% if hindi %}दुकान पर जाने से पहले यह समझ लें कि रिपोर्ट की हर पंक्ति क्या कहती है। सामने वाला जो भी कहे, लिखा हुआ यही मान्य है।{% else %}Before you walk into a shop, learn what each line of a report says. Whatever you are told across the counter, the printed report is what counts.{% endif %}</p>
+  <p class="muted">{{ cert_note }}</p>
+  <div class="cert" aria-label="{% if hindi %}नमूना रिपोर्ट{% else %}Sample report{% endif %}">
+    <div class="cert-band">{% if hindi %}नमूना · केवल समझाने के लिए{% else %}SAMPLE · FOR ILLUSTRATION ONLY{% endif %}</div>
+    <div class="cert-title">GEMSTONE IDENTIFICATION REPORT</div>
+    <div class="cert-body">
+      <dl>{% for f, v, m in cert %}{% if v %}<dt><span class="cert-n">{{ forloop.counter }}</span>{{ f }}</dt><dd>{{ v }}</dd>{% endif %}{% endfor %}</dl>
+      <div class="cert-side"><img src="{% static 'img/gems/yellow-sapphire.jpg' %}" width="110" height="110" alt=""><div class="cert-qr" aria-hidden="true"></div><div class="cert-sig">{% if hindi %}हस्ताक्षर{% else %}Signature{% endif %}</div><span class="cert-n">{{ cert|length }}</span></div>
+    </div>
+  </div>
+  <ol class="cert-key">{% for f, v, m in cert %}<li><strong>{{ f }}.</strong> {{ m }}</li>{% endfor %}</ol>
+  <h3>{% if hindi %}रिपोर्ट नम्बर कहाँ जाँचें{% else %}Where to check a report number{% endif %}</h3>
+  <p>{% if hindi %}भारत में कोई सरकारी मंत्रालय सोने की हॉलमार्किंग की तरह रत्न-प्रमाणन नहीं करता। सबसे निकट है जयपुर की IIGJ लैब (पहले GTL), जिसे वाणिज्य मंत्रालय द्वारा स्थापित निर्यात परिषद GJEPC चलाती है। इन लैबों की वेबसाइट पर रिपोर्ट नम्बर स्वयं डालकर जाँचें:{% else %}No government ministry in India certifies gems the way BIS hallmarks gold. The closest is the IIGJ Lab in Jaipur (formerly GTL), run by GJEPC, the export council set up by the Ministry of Commerce. Check a report number yourself on the lab's own website:{% endif %}</p>
+  <ul>{% for name, site in labs %}<li>{{ name }}: <a href="{{ site }}" target="_blank" rel="noopener">{% if hindi %}रिपोर्ट नम्बर जाँचें{% else %}check a report number{% endif %}</a></li>{% endfor %}</ul>
+  <p class="muted">{% if hindi %}हम किसी विक्रेता से कमीशन नहीं लेते और कोई रत्न नहीं बेचते; ये लिंक केवल रिपोर्ट जाँचने के लिए हैं।{% else %}We take no commission from any seller and sell no stones; these links are only for checking a report.{% endif %}</p>
 
   <h2 id="fakes">{% if hindi %}नकली रत्न कैसे बेचे जाते हैं{% else %}How fake and treated stones are sold{% endif %}</h2>
   <ul class="gem-steps">{% for f in fakes %}<li>{{ f }}</li>{% endfor %}</ul>
 
-  <h2 id="real">{% if hindi %}असली रत्न की पहचान और लैब सर्टिफ़िकेट{% else %}How to tell a real stone: the lab report{% endif %}</h2>
-  {% if hindi %}
-  <p>रत्न असली है या नहीं, यह केवल लैब बता सकती है। पानी में डालना, आग पर रखना या खरोंचना जैसे घरेलू परीक्षण भरोसेमन्द नहीं और रत्न को नुकसान पहुँचा सकते हैं। खरीदने से पहले:</p>
-  <ol>
-    <li>रत्न किसी स्वतंत्र लैब की रिपोर्ट के साथ ही लें, विक्रेता के अपने "सर्टिफ़िकेट" के साथ नहीं।</li>
-    <li>रिपोर्ट नम्बर लैब की अपनी वेबसाइट पर जाँचें (विक्रेता के भेजे लिंक से नहीं) और रिपोर्ट का वज़न, नाप और फ़ोटो रत्न से मिलाएँ।</li>
-    <li>देखें कि रिपोर्ट में "natural" लिखा हो और कोई उपचार (heat, filling, dye, diffusion) हो तो उसका नाम हो।</li>
-    <li>बिल में रत्न का नाम, वज़न (कैरेट/रत्ती), रिपोर्ट नम्बर और वापसी की शर्त लिखवाएँ।</li>
-    <li>"आज ही ऑफ़र" या "बहुत सस्ता असली नीलम-माणिक" पर भरोसा न करें; अच्छे प्राकृतिक रत्न सस्ते नहीं होते।</li>
-  </ol>
-  {% else %}
-  <p>Only a laboratory can tell whether a stone is real. Home tests (water, fire, scratching) are unreliable and can damage the stone. Before you buy:</p>
-  <ol>
-    <li>Buy only with a report from an independent lab, not the seller's own "certificate".</li>
-    <li>Check the report number on the lab's own website (not a link the seller sends) and match the weight, size and photo to the stone.</li>
-    <li>The report should say "natural" and name any treatment (heat, filling, dye, diffusion).</li>
-    <li>Get a bill with the gem's name, weight (carat/ratti), report number and the return terms.</li>
-    <li>Do not trust "today only" offers or a "very cheap natural neelam or manik"; good natural stones are not cheap.</li>
-  </ol>
-  {% endif %}
-  <p><strong>{% if hindi %}कुछ मान्य लैब{% else %}Some recognised labs{% endif %}:</strong></p>
-  <ul>{% for name, site in labs %}<li>{{ name }}: <a href="{{ site }}" target="_blank" rel="noopener">{% if hindi %}रिपोर्ट नम्बर जाँचें{% else %}check a report number{% endif %}</a></li>{% endfor %}</ul>
-  <p class="muted">{% if hindi %}हम किसी विक्रेता से कमीशन नहीं लेते और कोई रत्न नहीं बेचते; ये लिंक केवल रिपोर्ट जाँचने के लिए हैं।{% else %}We take no commission from any seller and sell no stones; these links are only for checking a report.{% endif %}</p>
-
-  <h2 id="myths">{% if hindi %}आम भ्रम{% else %}Common myths{% endif %}</h2>
-  <ul>
-    {% if hindi %}
-    <li><strong>"जन्म-महीने का रत्न ही आपकी राशि का रत्न है":</strong> पश्चिमी बर्थस्टोन (जैसे जनवरी का गार्नेट) और ज्योतिष के रत्न अलग बातें हैं।</li>
-    <li><strong>"जितना बड़ा रत्न, उतना असर":</strong> शास्त्रों में वज़न का कोई एक नियम नहीं; अलग-अलग परम्पराएँ अलग वज़न बताती हैं। बड़ा रत्न केवल महँगा है।</li>
-    <li><strong>"कमज़ोर ग्रह का रत्न हमेशा पहनें":</strong> कमज़ोर ग्रह अगर 6, 8, 12 भाव का स्वामी है, तो उसका रत्न उसकी कठिनाइयाँ भी बढ़ा सकता है, ऐसा परम्परा मानती है।</li>
-    <li><strong>"नीलम सबको तुरन्त फल देता है":</strong> नीलम केवल कुछ लग्नों के लिए अनुकूल माना गया है, और उसे भी परख कर पहनने की सलाह है।</li>
-    {% else %}
-    <li><strong>"Your birth-month stone is your rashi stone":</strong> Western birthstones (such as garnet for January) and Jyotish gems are different systems.</li>
-    <li><strong>"The bigger the stone, the stronger it works":</strong> the texts give no single weight rule and traditions differ. A bigger stone is only costlier.</li>
-    <li><strong>"Always wear the stone of a weak planet":</strong> if that planet rules the 6th, 8th or 12th house, the tradition holds its stone can strengthen those troubles too.</li>
-    <li><strong>"Neelam works fast for everyone":</strong> blue sapphire is held suitable only for some Lagnas, and even then it is worn on trial first.</li>
-    {% endif %}
-  </ul>
+  <h2 id="wear">{% if hindi %}रत्न धारण करना{% else %}Wearing the stone{% endif %}</h2>
+  {% for w in wear %}<p>{{ w }}</p>{% endfor %}
+  <h3>{% if hindi %}पहनने के बाद{% else %}After you wear it{% endif %}</h3>
+  <p>{{ after }}</p>
 
   <h2 id="books">{% if hindi %}ये बातें कहाँ से आती हैं: ग्रन्थ{% else %}Where this comes from: the texts{% endif %}</h2>
   <ul class="gem-steps">{% for b, d in books %}<li><strong>{{ b }}:</strong> {{ d }}</li>{% endfor %}</ul>
-  <p class="muted">{% if hindi %}खानों, उपचार, रत्ती और लैब की बातें व्यापार और रत्न-विज्ञान की हैं, शास्त्र की नहीं; हमने उन्हें अलग रखा है।{% else %}Mines, treatments, ratti and labs are trade and gemmology, not scripture; we keep them apart.{% endif %}</p>
+  <p class="muted">{% if hindi %}किस्में, दाम, उपचार, रत्ती और लैब की बातें व्यापार और रत्न-विज्ञान की हैं, शास्त्र की नहीं; हमने उन्हें अलग रखा है।{% else %}Varieties, prices, treatments, ratti and labs belong to the trade and to gemmology, not to scripture; we keep the two apart.{% endif %}</p>
 
   <h2>{% if hindi %}अपना लग्न चुनें{% else %}Choose your Lagna{% endif %}</h2>
   <div class="rr-signs">{% for s in signs %}<a href="{% url 'rashi_ratna_sign' s.slug %}">{{ s.name }}</a>{% endfor %}</div>
@@ -139,21 +125,4 @@
   <h2>{% if hindi %}अक्सर पूछे जाने वाले प्रश्न{% else %}Frequently asked questions{% endif %}</h2>
   {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a }}</p></div>{% endfor %}
 </div>
-<script nonce="{{ csp_nonce }}">
-(function () {
-  var kg = document.getElementById("gem-kg"), hi = {{ hindi|yesno:"true,false" }};
-  if (!kg) return;
-  function show() {
-    var w = parseFloat(kg.value);
-    document.querySelectorAll(".gem-calc").forEach(function (el) {
-      if (!(w >= 20 && w <= 200)) { el.textContent = ""; return; }
-      var mn = +el.dataset.min, mx = +el.dataset.max;
-      var lo = Math.min(Math.max(mn, w / 12), mx + 2), up = Math.min(Math.max(mn, w / 10), mx + 2);
-      el.textContent = (hi ? "· आपके लिए लगभग " : "· for you about ") + lo.toFixed(1) + "–" + up.toFixed(1) +
-        (hi ? " रत्ती (" : " ratti (") + (lo * 0.91).toFixed(1) + "–" + (up * 0.91).toFixed(1) + (hi ? " कैरेट)" : " carat)");
-    });
-  }
-  kg.addEventListener("input", show);
-})();
-</script>
 {% endblock %}

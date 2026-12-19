@@ -8,7 +8,7 @@ from datetime import date
 from django.contrib.staticfiles import finders
 
 from ..pdf import i18n
-from ..utils import cities, gem_facts as gf, gemstones as g
+from ..utils import cities, gem_facts as gf, gem_text as gt, gemstones as g
 from .seo_views import _hindi
 
 __all__ = ["rashi_ratna", "rashi_ratna_sign"]
@@ -47,19 +47,28 @@ FAQ = [
       "जातक पारिजात (अध्याय 2, श्लोक 21) नौ रत्न बताता है: सूर्य का माणिक, चन्द्रमा का मोती, मंगल का मूंगा, बुध का पन्ना, "
       "गुरु का पुखराज, शुक्र का हीरा, शनि का नीलम, राहु का गोमेद और केतु का लहसुनिया, और कहता है कि रत्न निर्दोष हो। बृहत् "
       "संहिता (अध्याय 80-83) और गरुड़ पुराण (अध्याय 68 से) रत्न की परख सिखाते हैं।")),
-    (("How many ratti should I wear?", "कितने रत्ती का रत्न पहनना चाहिए?"),
-     ("The common custom is about 1 ratti for every 10 to 12 kg of body weight, not below the gem's minimum (usually "
-      "3 ratti; more for coral and gomed, much less for diamond). 1 ratti = 0.91 carat. A clean, well-coloured stone "
-      "matters more than a heavy one.",
-      "प्रचलित नियम है शरीर के हर 10 से 12 किलो पर लगभग 1 रत्ती, पर रत्न के न्यूनतम से कम नहीं (आमतौर पर 3 रत्ती; मूंगा और "
-      "गोमेद में अधिक, हीरे में बहुत कम)। 1 रत्ती = 0.91 कैरेट। भारी से अधिक ज़रूरी है साफ़ और अच्छे रंग का रत्न।")),
+    (("How many ratti or carats should the stone be?", "रत्न कितने रत्ती या कैरेट का होना चाहिए?"),
+     ("The classical texts give no rule linking a gem's weight to the wearer's body weight; they weigh gems only to "
+      "price them. Choose quality first, a stone of good colour and clarity, and let size follow your budget and "
+      "taste. The tradition does ask that the stone touch the skin, so choose an open-back setting.",
+      "शास्त्रीय ग्रन्थों में रत्न के वज़न को पहनने वाले के शरीर के वज़न से जोड़ने का कोई नियम नहीं; वे रत्न को केवल उसका मूल्य "
+      "तय करने के लिए तौलते हैं। पहले गुणवत्ता चुनें, अच्छे रंग और स्वच्छता वाला रत्न, और आकार अपने बजट और रुचि से तय करें। "
+      "परम्परा यह ज़रूर कहती है कि रत्न त्वचा को छुए, इसलिए नीचे से खुली जड़ाई चुनें।")),
+    (("How long does a gemstone take to show its effect?", "रत्न का असर कितने दिन में दिखता है?"),
+     ("The classical texts do not give a period. Figures like thirty days come from sellers and individual "
+      "astrologers. In Jyotish, results are read through the dasha and transits of the planet concerned.",
+      "शास्त्रीय ग्रन्थ कोई अवधि नहीं बताते। तीस दिन जैसी संख्याएँ विक्रेताओं और अलग-अलग ज्योतिषियों से आती हैं। ज्योतिष में फल उस "
+      "ग्रह की दशा और गोचर से पढ़ा जाता है।")),
 ]
 
 
 def _photo(slug):
-    """The gem's reference photo, when one has been added under static/img/gems/."""
+    """(static path, credit dict) for the gem's reference photo under static/img/gems/, or (None, None)."""
     name = f"img/gems/{slug}.jpg"
-    return name if finders.find(name) else None
+    if not finders.find(name):
+        return None, None
+    c = gt.PHOTOS.get(slug)
+    return name, ({"file": c[0], "author": c[1], "license": c[2], "url": c[3]} if c else None)
 
 
 def _dates(planet, place, hindi):
@@ -74,16 +83,14 @@ def _dates(planet, place, hindi):
 
 def _gem_row(planet, hindi, place=None):
     i = 1 if hindi else 0
-    x, f = g.GEMS[planet], gf.FACTS[planet]
-    w = f["weight"]
+    x, t = g.GEMS[planet], gt.GEM_TEXT[planet]
+    photo, credit = _photo(x["slug"])
     return {"planet": planet, "planet_name": g.PLANET[planet][i], "name": x["name"][i], "slug": x["slug"],
-            "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i],
-            "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i],
-            "sanskrit": f["sanskrit"], "origins": [o[i] for o in f["origins"]], "trade": f["colour"][i],
-            "weight": (f"{w[0]}–{w[1]} " + ("रत्ती" if hindi else "ratti") + f" ({w[0] * 0.91:.1f}–{w[1] * 0.91:.1f} "
-                       + ("कैरेट)" if hindi else "carat)")) if w else f["weight_note"][i],
-            "wmin": w[0] if w else None, "wmax": w[1] if w else None,
-            "photo": _photo(x["slug"]), "dates": _dates(planet, place, hindi) if place else []}
+            "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i], "mantra": x["mantra"],
+            "daan": x["daan"][i], "sanskrit": gf.SANSKRIT[planet],
+            "intro": t["intro"][i], "judge": t["judge"][i], "fakes": t["fakes"][i],
+            "varieties": [(n[i], d[i], pr[i]) for n, d, pr in t["varieties"]],
+            "photo": photo, "credit": credit, "dates": _dates(planet, place, hindi) if place else []}
 
 
 def _sign_rows(asc, hindi, place=None):
@@ -108,8 +115,10 @@ def _common(request):
     return hindi, i, {"hindi": hindi, "labs": g.LABS, "place": place, "place_name": place["name"][i],
                       "city_choices": [(c["key"], c["name"][i]) for c in cities.CITIES if c.get("tz") == "Asia/Kolkata"],
                       "books": [(b[i], d[i]) for b, d in gf.BOOKS], "verse": gf.VERSE, "verse_meaning": gf.VERSE_MEANING[i],
-                      "fakes": [x[i] for x in gf.FAKES], "vidhi": [x[i] for x in gf.VIDHI],
-                      "weight_note": gf.WEIGHT_NOTE[i],
+                      "fakes": [x[i] for x in gt.FAKES], "wear": [x[i] for x in gt.WEAR], "after": gt.AFTER[i],
+                      "quality": gt.QUALITY[i], "size": gt.SIZE[i], "ratti": gt.RATTI[i],
+                      "cert": [(f[i], v, m[i]) for f, v, m in gt.CERT_FIELDS], "cert_note": gt.CERT_NOTE[i],
+                      "price_note": gt.PRICE_NOTE[i], "price_date": gt.PRICE_DATE[i],
                       "signs": [{"slug": s, "name": g.SIGNS[n][i], "n": n} for n, s in enumerate(g.SIGN_SLUGS)]}
 
 
