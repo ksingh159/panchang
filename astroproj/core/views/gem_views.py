@@ -162,6 +162,10 @@ def _common(request):
                       "fakes": [x[i] for x in gt.FAKES], "wear": [x[i] for x in gt.WEAR], "after": gt.AFTER[i],
                       "quality": gt.QUALITY[i], "size": gt.SIZE[i], "ratti": gt.RATTI[i],
                       "cert": [(f[i], v, m[i]) for f, v, m in gt.CERT_FIELDS], "cert_note": gt.CERT_NOTE[i],
+                      "ri_sg": [(n[i], r if isinstance(r, str) else r[i], sgv if isinstance(sgv, str) else sgv[i])
+                                for n, r, sgv in gt.RI_SG],
+                      "treat_ladder": [x[i] for x in gt.TREAT_LADDER], "treat_emerald": gt.TREAT_EMERALD[i],
+                      "report_genuine": [x[i] for x in gt.REPORT_GENUINE], "other_labs": gt.OTHER_LABS[i],
                       "price_note": gt.PRICE_NOTE[i], "price_date": gt.PRICE_DATE[i],
                       "signs": [{"slug": s, "name": g.SIGNS[n][i], "n": n} for n, s in enumerate(g.SIGN_SLUGS)]}
 

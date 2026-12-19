@@ -36,6 +36,8 @@
 {% endblock %}
 
 {% block content %}
+<div class="rr-layout">
+<aside class="rr-rail" aria-label="{% if hindi %}विज्ञापन{% else %}Advertisement{% endif %}">{% include 'partials/ad_slot.html' with ad_class='ad-side' %}</aside>
 <div class="pg rr">
   <nav class="crumbs"><a href="{% url 'home' %}">{% translate "Home" %}</a> › {% if hindi %}राशि रत्न{% else %}Rashi Ratna{% endif %}</nav>
   <h1>{% if hindi %}कौन सा रत्न धारण करना चाहिए? कुंडली और लग्न के अनुसार रत्न{% else %}Which Gemstone Should I Wear? Ratna by Kundali and Lagna{% endif %}</h1>
@@ -115,7 +117,7 @@
   <h2 id="nine">{% if hindi %}नवरत्न: हर रत्न विस्तार से{% else %}The Nine Planetary Gems{% endif %}</h2>
   <div class="tbl-wrap"><table class="rr-table">
     <thead><tr><th>{% if hindi %}ग्रह{% else %}Planet{% endif %}</th><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th></tr></thead>
-    <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger }}</td><td>{{ x.metal }}</td></tr>{% endfor %}</tbody>
+    <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger|capfirst }}</td><td>{{ x.metal|capfirst }}</td></tr>{% endfor %}</tbody>
   </table></div>
   <form class="gem-tools" method="get" action="#nine">
     <label>{% if hindi %}आपका शहर (धारण करने की शुभ तारीखों के लिए){% else %}Your city (for the good dates to wear a stone){% endif %}
@@ -123,20 +125,64 @@
     <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
   </form>
   <p class="muted">{{ price_note }}</p>
-  {% for x in gems %}{% include 'partials/gem_card.html' %}{% endfor %}
+  {% for x in gems %}{% include 'partials/gem_card.html' %}{% if forloop.counter|divisibleby:3 and not forloop.last %}{% include 'partials/ad_slot.html' with ad_class='ad-inline' %}{% endif %}{% endfor %}
 
+  {% include 'partials/ad_slot.html' with ad_class='ad-inline' %}
   <h2 id="report">{% if hindi %}लैब रिपोर्ट कैसे पढ़ें{% else %}How to Read a Gemstone Lab Report{% endif %}</h2>
   <p>{% if hindi %}दुकान पर जाने से पहले यह समझ लें कि रिपोर्ट की हर पंक्ति क्या कहती है; विक्रेता की बात से अधिक मान्य छपी हुई रिपोर्ट है। ध्यान रहे, लैब रिपोर्ट रत्न का खनिज और उस पर हुआ उपचार बताती है; रत्न आपकी कुंडली के अनुकूल है या नहीं, यह वह नहीं बताती।{% else %}Before visiting a shop, learn what each line of a report means; the printed report carries more weight than anything said across the counter. Bear in mind that a lab report identifies the gem material and any treatment. It does not tell you whether the stone suits your chart.{% endif %}</p>
   <p class="muted">{{ cert_note }}</p>
-  <div class="cert" aria-label="{% if hindi %}नमूना रिपोर्ट{% else %}Sample report{% endif %}">
-    <div class="cert-band">{% if hindi %}नमूना · केवल समझाने के लिए{% else %}SAMPLE · FOR ILLUSTRATION ONLY{% endif %}</div>
-    <div class="cert-title">GEMSTONE IDENTIFICATION REPORT</div>
-    <div class="cert-body">
-      <dl>{% for f, v, m in cert %}{% if v %}<dt><span class="cert-n">{{ forloop.counter }}</span>{{ f }}</dt><dd>{{ v }}</dd>{% endif %}{% endfor %}</dl>
-      <div class="cert-side"><img src="{% static 'img/gems/yellow-sapphire.jpg' %}" width="110" height="110" alt=""><div class="cert-qr" aria-hidden="true"></div><div class="cert-sig">{% if hindi %}हस्ताक्षर{% else %}Signature{% endif %}</div><span class="cert-n">{{ cert|length }}</span></div>
+  <figure class="cert" aria-label="{% if hindi %}नमूना रिपोर्ट{% else %}Sample report{% endif %}">
+    <div class="cert-inner">
+      <div class="cert-stamp">{% if hindi %}नमूना{% else %}SAMPLE{% endif %}</div>
+      <div class="cert-lab">SAMPLE GEM TESTING LABORATORY</div>
+      <div class="cert-sub">{% if hindi %}उदाहरण के लिए · यह कोई असली लैब नहीं{% else %}For illustration · not a real laboratory{% endif %}</div>
+      <div class="cert-title">GEMSTONE IDENTIFICATION REPORT</div>
+      <div class="cert-grid">
+        <dl>
+          <dt><span class="cert-n">1</span>Report No.</dt><dd>SGL-2612-0451</dd>
+          <dt>Date</dt><dd>19-12-2026</dd>
+          <dt><span class="cert-n">2</span>Weight</dt><dd>5.12 ct</dd>
+          <dt><span class="cert-n">3</span>Mounted / Unmounted</dt><dd>Unmounted</dd>
+          <dt><span class="cert-n">4</span>Shape &amp; Cut</dt><dd>Oval, Mixed</dd>
+          <dt><span class="cert-n">5</span>Dimensions</dt><dd>11.02 × 8.95 × 5.61 mm</dd>
+          <dt><span class="cert-n">6</span>Colour</dt><dd>Yellow</dd>
+        </dl>
+        <div class="cert-photo"><img src="{% static 'img/gems/yellow-sapphire.jpg' %}" width="130" height="130" alt=""><span class="cert-n">12</span></div>
+      </div>
+      <div class="cert-id"><span class="cert-n">7</span>IDENTIFICATION<br><strong>*** NATURAL CORUNDUM · YELLOW SAPPHIRE ***</strong></div>
+      <dl class="cert-lower">
+        <dt><span class="cert-n">8</span>RI / SG</dt><dd>1.762 – 1.770 / 4.00</dd>
+        <dt><span class="cert-n">9</span>Magnification</dt><dd>Natural inclusions: silk, fingerprints</dd>
+        <dt><span class="cert-n">10</span>Comments</dt><dd>Indications of heating</dd>
+        <dt><span class="cert-n">11</span>Origin</dt><dd>Not requested</dd>
+      </dl>
+      <div class="cert-tests">Tests: <span>☑ RI</span> <span>☑ SG</span> <span>☑ Magnification</span> <span>☑ UV</span> <span>☑ FTIR</span> <span>☐ EDXRF</span></div>
+      <div class="cert-foot">
+        <div class="cert-qr" aria-hidden="true"></div>
+        <div class="cert-holo" aria-hidden="true">HOLOGRAM<br>№ 004512</div>
+        <div class="cert-sign"><span class="cert-sig">A. Sharma</span>{% if hindi %}रत्नविद्{% else %}Gemmologist{% endif %}, FGA</div>
+      </div>
+      <div class="cert-verify">{% if hindi %}लैब की वेबसाइट पर रिपोर्ट नम्बर डालकर जाँचें{% else %}Verify this report on the laboratory's website{% endif %}</div>
     </div>
-  </div>
+  </figure>
   <ol class="cert-key">{% for f, v, m in cert %}<li><strong>{{ f }}.</strong> {{ m }}</li>{% endfor %}</ol>
+
+  <h3>{% if hindi %}RI और SG: किस रत्न की क्या संख्या{% else %}RI and SG: What the Numbers Should Be{% endif %}</h3>
+  <div class="tbl-wrap"><table class="rr-table">
+    <thead><tr><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>RI</th><th>SG</th></tr></thead>
+    <tbody>{% for n, r, g in ri_sg %}<tr><td>{{ n }}</td><td>{{ r }}</td><td>{{ g }}</td></tr>{% endfor %}</tbody>
+  </table></div>
+
+  <h3>{% if hindi %}उपचार की सीढ़ी: मूल्य पर असर{% else %}The Treatment Ladder: How Each Affects Value{% endif %}</h3>
+  <ol class="gem-steps">{% for t in treat_ladder %}<li>{{ t }}</li>{% endfor %}</ol>
+  <p>{{ treat_emerald }}</p>
+
+  <h3>{% if hindi %}अगर रिपोर्ट ही नकली हो तो?{% else %}What If the Report Itself Is Fake?{% endif %}</h3>
+  <ul class="gem-steps">{% for t in report_genuine %}<li>{{ t }}</li>{% endfor %}</ul>
+
+  <h3>{% if hindi %}इन चार के अलावा किसी लैब की रिपोर्ट हो तो?{% else %}What If the Report Is From Another Lab?{% endif %}</h3>
+  <p>{{ other_labs }}</p>
+
   <h3>{% if hindi %}रिपोर्ट नम्बर कहाँ जाँचें{% else %}Where to Check a Report Number{% endif %}</h3>
   <p>{% if hindi %}भारत में कोई सरकारी मंत्रालय सोने की हॉलमार्किंग की तरह रत्न-प्रमाणन नहीं करता। सबसे निकट है जयपुर की IIGJ लैब (पहले GTL), जिसे वाणिज्य मंत्रालय द्वारा स्थापित निर्यात परिषद GJEPC चलाती है। इन लैबों की वेबसाइट पर रिपोर्ट नम्बर स्वयं डालकर जाँचें:{% else %}No government ministry in India certifies gems the way BIS hallmarks gold. The closest is the IIGJ Lab in Jaipur (formerly GTL), run by GJEPC, the export council set up by the Ministry of Commerce. Check a report number yourself on the lab's own website:{% endif %}</p>
   <ul>{% for name, site in labs %}<li>{{ name }}: <a href="{{ site }}" target="_blank" rel="noopener">{% if hindi %}रिपोर्ट नम्बर जाँचें{% else %}check a report number{% endif %}</a></li>{% endfor %}</ul>
@@ -145,6 +191,7 @@
   <h2 id="fakes">{% if hindi %}नकली और उपचारित रत्न{% else %}Imitation, Synthetic and Treated Stones{% endif %}</h2>
   <ul class="gem-steps">{% for f in fakes %}<li>{{ f|em }}</li>{% endfor %}</ul>
 
+  {% include 'partials/ad_slot.html' with ad_class='ad-inline' %}
   <h2 id="wear">{% if hindi %}रत्न धारण करना{% else %}Wearing the Stone: Muhurat and Puja{% endif %}</h2>
   {% for w in wear %}<p>{{ w|em }}</p>{% endfor %}
   <h3>{% if hindi %}पहनने के बाद{% else %}After You Wear It{% endif %}</h3>
@@ -162,5 +209,7 @@
 
   <h2>{% if hindi %}अक्सर पूछे जाने वाले प्रश्न{% else %}Frequently Asked Questions{% endif %}</h2>
   {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a|em }}</p></div>{% endfor %}
+</div>
+<aside class="rr-rail" aria-label="{% if hindi %}विज्ञापन{% else %}Advertisement{% endif %}">{% include 'partials/ad_slot.html' with ad_class='ad-side' %}</aside>
 </div>
 {% endblock %}

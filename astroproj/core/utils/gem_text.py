@@ -418,57 +418,179 @@ RATTI = P(
     "मिलीग्राम है। कुछ विक्रेता हल्की 'कच्ची' रत्ती, लगभग 0.61 कैरेट, बताते हैं जिससे रत्न असल से भारी लगता है, इसलिए वज़न हमेशा "
     "कैरेट में पूछें, जैसा लैब रिपोर्ट में छपा है।")
 
-# A sample report, field by field, with what each line means. The sample is our own illustration, not a real lab's.
-CERT_FIELDS = [
-    (P("Report number", "रिपोर्ट नम्बर"), "YS-0000-SAMPLE",
-     P("Type this on the lab's own website. The result should show the same weight, size and photo as your stone.",
-       "इसे लैब की अपनी वेबसाइट पर डालें। परिणाम में आपके रत्न जैसा ही वज़न, नाप और फ़ोटो दिखना चाहिए।")),
-    (P("Weight", "वज़न"), "5.12 ct",
-     P("Carats; 1 carat is 200 mg and about 1.1 pakki ratti. Weigh the stone at the shop and match it.",
-       "कैरेट में; 1 कैरेट 200 मिलीग्राम और लगभग 1.1 पक्की रत्ती। दुकान पर तौलकर मिलाएँ।")),
-    (P("Shape and cut", "आकार और कटाई"), "Oval, mixed cut",
-     P("Mixed or brilliant cuts have facets; a cabochon is smooth and domed (coral, cat's eye).",
-       "मिक्स्ड या ब्रिलियंट कट में पहलू होते हैं; कैबोशॉन चिकना और गुम्बदनुमा होता है (मूंगा, लहसुनिया)।")),
-    (P("Measurements", "नाप"), "11.02 × 8.95 × 5.61 mm",
-     P("Length, width and depth. Two stones can weigh the same and differ in size; this pins down yours.",
-       "लम्बाई, चौड़ाई और गहराई। दो रत्न वज़न में बराबर होकर भी आकार में अलग हो सकते हैं; यह आपके रत्न को पक्का पहचानता है।")),
-    (P("Colour", "रंग"), "Yellow",
-     P("A plain description, not a grade. Words like 'vivid' or 'canary' come from the seller, not the lab.",
-       "सादा वर्णन, ग्रेड नहीं। 'विविड' या 'कैनरी' जैसे शब्द विक्रेता के होते हैं, लैब के नहीं।")),
-    (P("Species", "प्रजाति"), "Natural Corundum",
-     P("The mineral. Corundum covers ruby, neelam and pukhraj; beryl is emerald; chrysoberyl is lehsunia; garnet is "
-       "gomed. 'Synthetic' or 'Imitation' here means not natural.",
-       "खनिज। कोरंडम में माणिक, नीलम और पुखराज आते हैं; बेरिल पन्ना है; क्राइसोबेरिल लहसुनिया; गार्नेट गोमेद। यहाँ "
-       "'Synthetic' या 'Imitation' लिखा हो तो रत्न प्राकृतिक नहीं।")),
-    (P("Variety", "किस्म"), "Yellow Sapphire",
-     P("The trade name of the stone within that mineral.", "उस खनिज के भीतर रत्न का व्यापारिक नाम।")),
-    (P("RI and SG", "RI और SG"), "RI 1.762 – 1.770 · SG 4.00",
-     P("Refractive index and specific gravity: physical measurements that identify the mineral. They are the lab's "
-       "working, not something you need to judge.",
-       "अपवर्तनांक और आपेक्षिक घनत्व: भौतिक माप जिनसे खनिज पहचाना जाता है। ये लैब का काम है, आपको इन्हें परखना नहीं।")),
-    (P("Magnification", "आवर्धन"), "Natural inclusions observed",
-     P("What the gemmologist saw under the microscope. 'Natural inclusions' supports a natural stone.",
-       "माइक्रोस्कोप में रत्नविद् ने क्या देखा। 'Natural inclusions' प्राकृतिक रत्न का समर्थन करता है।")),
-    (P("Comments (treatment)", "टिप्पणी (उपचार)"), "Indications of heating",
-     P("The most important line. 'No indications of heating' or 'unheated' commands a premium. 'Heated' is common and "
-       "acceptable. 'Lead glass filled', 'beryllium diffused', 'dyed' or 'significant clarity enhancement' change the "
-       "value completely.",
-       "सबसे ज़रूरी पंक्ति। 'No indications of heating' या 'unheated' की कीमत अधिक है। 'Heated' आम और स्वीकार्य है। 'Lead "
-       "glass filled', 'beryllium diffused', 'dyed' या 'significant clarity enhancement' मूल्य पूरी तरह बदल देते हैं।")),
-    (P("Origin", "उत्पत्ति"), "Not requested",
-     P("Only given when the buyer paid for an origin opinion. If a seller says 'Ceylon' and the report is silent, it "
-       "is the seller's word only.",
-       "केवल तब दी जाती है जब खरीदार ने उत्पत्ति की राय के लिए भुगतान किया हो। विक्रेता 'सीलोनी' कहे और रिपोर्ट चुप हो, तो यह "
-       "केवल विक्रेता की बात है।")),
-    (P("Photo, QR and signature", "फ़ोटो, QR और हस्ताक्षर"), "",
-     P("The photo should match your stone. Do not trust a QR code alone; it can open any page. Type the number yourself.",
-       "फ़ोटो आपके रत्न से मिलनी चाहिए। केवल QR कोड पर भरोसा न करें; वह कोई भी पेज खोल सकता है। नम्बर स्वयं डालें।")),
-]
+# The sample report and its explanation. The sample is our own drawing of a typical layout, not a real lab's report.
 CERT_NOTE = P(
-    "Below is a sample report drawn by us to show the layout; it is not a real report from any laboratory. Real "
-    "reports vary in design, but every reputable lab prints these same facts.",
-    "नीचे लेआउट समझाने के लिए हमारा बनाया एक नमूना है; यह किसी लैब की असली रिपोर्ट नहीं। असली रिपोर्टों का डिज़ाइन अलग होता है, "
-    "पर हर प्रतिष्ठित लैब यही जानकारी छापती है।")
+    "Below is a sample drawn by us to show what a typical Indian lab report contains; it is not a report from any real "
+    "laboratory. Some labs print less than this, some more. Whatever the design, the lines explained underneath are "
+    "the ones to read.",
+    "नीचे हमारा बनाया एक नमूना है जो दिखाता है कि भारत की एक सामान्य लैब रिपोर्ट में क्या होता है; यह किसी असली लैब की रिपोर्ट "
+    "नहीं। कुछ लैब इससे कम छापती हैं, कुछ अधिक। डिज़ाइन जो भी हो, नीचे समझाई गई पंक्तियाँ ही पढ़ने लायक हैं।")
+
+# (field label, value shown on the sample, explanation). Explanations are full paragraphs.
+CERT_FIELDS = [
+    (P("Report number and date", "रिपोर्ट नम्बर और तारीख"), "SGL-2612-0451 · 19-12-2026",
+     P("Every genuine report has a unique number. Type it yourself on the lab's own website, never through a link or QR "
+       "code the seller gives you, and check that the result shows the same weight, measurements and photo as the stone "
+       "in your hand. An old date is fine; stones do not change, though treatments discovered later may.",
+       "हर असली रिपोर्ट का एक अलग नम्बर होता है। इसे विक्रेता के दिए लिंक या QR से नहीं, स्वयं लैब की अपनी वेबसाइट पर डालें, और "
+       "देखें कि परिणाम में वही वज़न, नाप और फ़ोटो दिखे जो आपके हाथ के रत्न का है। पुरानी तारीख में कोई समस्या नहीं; रत्न नहीं "
+       "बदलता।")),
+    (P("Weight", "वज़न"), "5.12 ct",
+     P("Always in carats (1 carat = 200 mg, about 1.1 pakki ratti), usually to two decimals. Ask the shop to weigh the "
+       "stone on its scale in front of you; it should match to the second decimal. A mismatch usually means the report "
+       "belongs to a different stone.",
+       "हमेशा कैरेट में (1 कैरेट = 200 मिलीग्राम, लगभग 1.1 पक्की रत्ती), प्रायः दशमलव के दो अंकों तक। दुकान पर अपने सामने "
+       "तौलवाएँ; दूसरे दशमलव तक मिलना चाहिए। अन्तर का अर्थ प्रायः यह है कि रिपोर्ट किसी दूसरे रत्न की है।")),
+    (P("Mounted or unmounted", "जड़ा हुआ या खुला"), "Unmounted",
+     P("A loose (unmounted) stone can be tested fully. A stone already set in a ring cannot be weighed exactly and some "
+       "tests are limited, so get the report before the stone goes into the ring.",
+       "खुले रत्न की पूरी जाँच हो सकती है। अंगूठी में जड़े रत्न का ठीक वज़न नहीं हो पाता और कुछ जाँचें सीमित रहती हैं, इसलिए "
+       "रिपोर्ट अंगूठी बनवाने से पहले लें।")),
+    (P("Shape and cut", "आकार और कटाई"), "Oval, mixed cut",
+     P("Shape is the outline: oval, cushion, round, pear, octagon (emerald cut), heart, marquise or trillion. Cut is how "
+       "the facets are arranged: brilliant (many triangular facets, most sparkle), step (long rectangular facets, shows "
+       "colour and clarity plainly), mixed (brilliant top, step bottom; most common for coloured gems), or cabochon "
+       "(smooth dome, no facets). Cabochon is normal for coral, pearl and cat's eye. For ruby, neelam and pukhraj a "
+       "cabochon usually means the material was not clear enough to facet, and it costs less. Avoid stones cut very "
+       "shallow (a dull 'window' in the centre) or very deep (a heavy belly that adds weight you pay for but cannot see), "
+       "and check the edge (girdle) for chips.",
+       "आकार यानी बाहरी रूप: अण्डाकार (ओवल), कुशन, गोल, नाशपाती (पियर), अष्टकोण (एमरल्ड कट), दिल, मार्क्वीज़ या त्रिकोण। "
+       "कटाई यानी पहलुओं की बनावट: ब्रिलियंट (बहुत से त्रिकोणीय पहलू, सबसे अधिक चमक), स्टेप (लम्बे आयताकार पहलू, रंग और "
+       "स्वच्छता साफ़ दिखती है), मिक्स्ड (ऊपर ब्रिलियंट, नीचे स्टेप; रंगीन रत्नों में सबसे आम), या कैबोशॉन (चिकना गुम्बद, बिना "
+       "पहलू)। मूंगा, मोती और लहसुनिया के लिए कैबोशॉन सामान्य है। माणिक, नीलम और पुखराज में कैबोशॉन का अर्थ प्रायः यह है कि "
+       "पत्थर इतना साफ़ नहीं था कि पहलू काटे जाएँ, और वह सस्ता होता है। बहुत उथली कटाई (बीच में फीकी 'खिड़की') या बहुत गहरी "
+       "कटाई (नीचे भारी पेट, जिसका वज़न आप चुकाते हैं पर दिखता नहीं) से बचें, और किनारे (गर्डल) पर टूट-फूट देखें।")),
+    (P("Dimensions", "नाप"), "11.02 × 8.95 × 5.61 mm",
+     P("Length × width × depth. Two stones of the same weight can look very different in size; the dimensions pin down "
+       "your stone and let you check it with a simple gauge.",
+       "लम्बाई × चौड़ाई × गहराई। एक ही वज़न के दो रत्न आकार में बहुत अलग दिख सकते हैं; नाप आपके रत्न को पक्का पहचानता है और "
+       "साधारण गेज से जाँचा जा सकता है।")),
+    (P("Colour", "रंग"), "Yellow",
+     P("A plain description, not a grade. Words like 'vivid', 'canary' or 'royal blue' usually come from the seller, "
+       "not from the lab.",
+       "सादा वर्णन, ग्रेड नहीं। 'विविड', 'कैनरी' या 'रॉयल ब्लू' जैसे शब्द प्रायः विक्रेता के होते हैं, लैब के नहीं।")),
+    (P("Identification", "पहचान"), "NATURAL CORUNDUM · Yellow Sapphire",
+     P("The most important result. It names the species (the mineral: corundum, beryl, chrysoberyl, garnet, diamond) "
+       "and the variety (the trade name: ruby, emerald, yellow sapphire). The word 'natural' must be there. "
+       "'Synthetic', 'laboratory-grown', 'imitation', 'glass' or 'composite' here means it is not the natural gem.",
+       "सबसे ज़रूरी परिणाम। इसमें प्रजाति (खनिज: कोरंडम, बेरिल, क्राइसोबेरिल, गार्नेट, हीरा) और किस्म (व्यापारिक नाम: माणिक, "
+       "पन्ना, पीला सैफ़ायर) लिखी होती है। 'Natural' शब्द अवश्य होना चाहिए। यहाँ 'Synthetic', 'Laboratory-grown', "
+       "'Imitation', 'Glass' या 'Composite' लिखा हो तो रत्न प्राकृतिक नहीं।")),
+    (P("Tests performed: RI and SG", "जाँचें: RI और SG"), "RI 1.762 – 1.770 · SG 4.00",
+     P("Refractive index (how much the stone bends light) and specific gravity (how heavy it is for its size) identify "
+       "the mineral. They are not quality grades: a higher number does not mean a better or costlier stone. What matters "
+       "is that the numbers fit the gem you are buying, as in the table below. Note that a synthetic gem has the same RI "
+       "and SG as the natural one, which is why the microscope and instruments listed alongside (UV, spectroscopy, "
+       "EDXRF) are needed to call a stone natural.",
+       "अपवर्तनांक (रत्न रोशनी को कितना मोड़ता है) और आपेक्षिक घनत्व (अपने आकार के हिसाब से कितना भारी है) से खनिज पहचाना जाता "
+       "है। ये गुणवत्ता के ग्रेड नहीं: बड़ी संख्या का अर्थ बेहतर या महँगा रत्न नहीं। देखने की बात यह है कि संख्याएँ उसी रत्न से "
+       "मेल खाएँ जो आप खरीद रहे हैं, जैसा नीचे की सारणी में है। ध्यान रहे, कृत्रिम रत्न का RI और SG प्राकृतिक जैसा ही होता है, "
+       "इसीलिए प्राकृतिक कहने के लिए माइक्रोस्कोप और साथ लिखी जाँचें (UV, स्पेक्ट्रोस्कोपी, EDXRF) ज़रूरी हैं।")),
+    (P("Magnification", "आवर्धन (माइक्रोस्कोप)"), "Natural inclusions: silk, fingerprints",
+     P("What the gemmologist saw under the microscope. Expected in natural stones: fine needles called 'silk' in ruby "
+       "and sapphire, healed cracks that look like fingerprints, tiny included crystals, the 'jardin' in emerald, "
+       "parallel needles in cat's eye, growth lines in coral. Warning signs: round or flattened gas bubbles (glass or "
+       "glass filling), curved colour bands (flame-fusion synthetic), wispy flux residue (flux-grown synthetic), a "
+       "coloured 'flash' inside cracks (glass or resin filling), and dye concentrated in cracks.",
+       "माइक्रोस्कोप में रत्नविद् ने क्या देखा। प्राकृतिक रत्नों में अपेक्षित: माणिक-नीलम में 'सिल्क' कहलाने वाली महीन सुइयाँ, "
+       "उँगलियों के निशान जैसी भरी हुई दरारें, छोटे अन्दरूनी क्रिस्टल, पन्ने का 'जार्डिन', लहसुनिया की समानान्तर सुइयाँ, मूंगे की "
+       "बढ़त-रेखाएँ। खतरे के संकेत: गोल या चपटे गैस के बुलबुले (काँच या काँच भराई), घुमावदार रंग-पट्टियाँ (फ़्लेम-फ़्यूज़न "
+       "कृत्रिम), धुएँ जैसे फ़्लक्स अवशेष (फ़्लक्स से बना कृत्रिम), दरारों के भीतर रंगीन 'चमक' (काँच या रेज़िन भराई), और दरारों "
+       "में जमा रंग।")),
+    (P("Comments: treatment", "टिप्पणी: उपचार"), "Indications of heating",
+     P("This line decides the value. See the treatment ladder below: 'no indications of heating' is the most valuable, "
+       "'heated' is normal and accepted, and diffusion or glass filling cut the value drastically.",
+       "यह पंक्ति मूल्य तय करती है। नीचे उपचार की सीढ़ी देखें: 'no indications of heating' सबसे मूल्यवान, 'heated' सामान्य और "
+       "स्वीकार्य, और डिफ़्यूज़न या काँच भराई मूल्य को बहुत घटा देते हैं।")),
+    (P("Origin", "उत्पत्ति"), "Not requested",
+     P("Given only when the buyer pays for an origin opinion, and only by labs with the reference collections to judge "
+       "it. If a seller says 'Ceylon' or 'Burma' and the report is silent, that is the seller's claim alone.",
+       "केवल तब दी जाती है जब खरीदार उत्पत्ति की राय के लिए भुगतान करे, और केवल उन लैबों द्वारा जिनके पास तुलना का संग्रह हो। "
+       "विक्रेता 'सीलोनी' या 'बर्मी' कहे और रिपोर्ट चुप हो, तो यह केवल विक्रेता का दावा है।")),
+    (P("Photo, QR, hologram and signature", "फ़ोटो, QR, होलोग्राम और हस्ताक्षर"), "",
+     P("The photo should match your stone. The QR code should open a page on the lab's own website address. Many labs "
+       "add a numbered hologram sticker and an embossed seal; they help, but can be copied, so never rely on them alone. "
+       "The report should be signed by a named gemmologist with a qualification such as FGA, GG or DGA.",
+       "फ़ोटो आपके रत्न से मिलनी चाहिए। QR कोड लैब की अपनी वेबसाइट के पते पर पेज खोले। कई लैब नम्बर वाला होलोग्राम स्टिकर और "
+       "उभरी मुहर लगाती हैं; ये सहायक हैं पर नकल हो सकती है, इसलिए केवल इन पर भरोसा न करें। रिपोर्ट पर किसी नामित रत्नविद् के "
+       "हस्ताक्षर हों, FGA, GG या DGA जैसी योग्यता के साथ।")),
+]
+
+# Typical identification values (standard gemmological references). Synthetics share the natural values.
+RI_SG = [
+    (P("Ruby, neelam, pukhraj (corundum)", "माणिक, नीलम, पुखराज (कोरंडम)"), "1.762 – 1.770", "3.99 – 4.01"),
+    (P("Emerald (beryl)", "पन्ना (बेरिल)"), "1.565 – 1.590", "2.67 – 2.78"),
+    (P("Cat's eye (chrysoberyl)", "लहसुनिया (क्राइसोबेरिल)"), "1.746 – 1.755", "3.71 – 3.75"),
+    (P("Gomed (hessonite garnet)", "गोमेद (हेसोनाइट गार्नेट)"), "1.73 – 1.75", "3.57 – 3.73"),
+    (P("Diamond", "हीरा"), "2.417", "3.52"),
+    (P("Pearl", "मोती"), "1.53 – 1.69", "2.60 – 2.85"),
+    (P("Red coral", "मूंगा"), "1.48 – 1.66", "2.60 – 2.70"),
+    (P("Yellow topaz (sold as pukhraj)", "पीला टोपाज़ (पुखराज बताकर)"), "1.61 – 1.64", "3.49 – 3.57"),
+    (P("Citrine, quartz (sold as pukhraj, lehsunia)", "सुनैला, क्वार्ट्ज़ (पुखराज, लहसुनिया बताकर)"), "1.544 – 1.553", "2.65"),
+    (P("Glass (any colour)", "काँच (किसी भी रंग का)"), P("1.48 – 1.70, varies", "1.48 – 1.70, बदलता है"),
+     P("2.3 – 4.5, varies", "2.3 – 4.5, बदलता है")),
+]
+
+# Value of the common treatments, most valuable first (corundum; emerald has its own scale).
+TREAT_LADDER = [
+    P("No indications of heating (unheated): the rarest and most valuable.",
+      "No indications of heating (बिना गर्म किया): सबसे दुर्लभ और सबसे मूल्यवान।"),
+    P("Heated: the normal state of most ruby and sapphire on the market. Accepted worldwide when disclosed; priced "
+      "below unheated.",
+      "Heated (गर्म किया): बाज़ार के अधिकतर माणिक-नीलम-पुखराज की सामान्य स्थिति। बताया जाए तो दुनिया भर में स्वीकार्य; "
+      "बिना गर्म किए से कम दाम।"),
+    P("Heated with residue (flux-healed fissures): cracks partly sealed during heating; priced lower again.",
+      "Heated with residue: गर्म करते समय दरारें आंशिक रूप से भरी गईं; दाम और कम।"),
+    P("Diffusion (beryllium or titanium): colour added by heating with chemicals, sometimes only in a surface layer; "
+      "worth a small fraction of a natural-colour stone.",
+      "Diffusion (बेरिलियम या टाइटेनियम): रसायनों के साथ गर्म करके रंग डाला गया, कभी केवल ऊपरी परत में; प्राकृतिक रंग वाले "
+      "रत्न के मूल्य का छोटा-सा अंश।"),
+    P("Lead-glass filled, also called 'composite': low-grade, fractured corundum filled with glass. It is not a "
+      "synthetic, but it is not a fine natural ruby either: it is worth a tiny fraction of one, can be damaged by heat "
+      "and household chemicals, and cannot meet the texts' demand for a flawless gem.",
+      "Lead-glass filled, जिसे 'composite' भी कहते हैं: घटिया, दरारों वाला कोरंडम जिसमें काँच भरा गया। यह कृत्रिम नहीं, पर "
+      "उत्तम प्राकृतिक माणिक भी नहीं: इसका मूल्य उसका अत्यन्त छोटा अंश है, गर्मी और घरेलू रसायनों से खराब हो सकता है, और "
+      "शास्त्रों की निर्दोष रत्न की शर्त पूरी नहीं करता।"),
+]
+TREAT_EMERALD = P(
+    "Emerald is graded separately by the amount of oil or resin in its fissures: none, minor, moderate, significant. "
+    "None and minor hold their value; significant lowers it sharply.",
+    "पन्ने को उसकी दरारों में भरे तेल या रेज़िन की मात्रा से अलग परखा जाता है: none, minor, moderate, significant। None "
+    "और minor का मूल्य बना रहता है; significant उसे तेज़ी से घटाता है।")
+
+REPORT_GENUINE = [
+    P("Verify online yourself: type the lab's address in your browser and enter the report number. The weight, "
+      "dimensions and photo must match.",
+      "स्वयं ऑनलाइन जाँचें: लैब का पता अपने ब्राउज़र में टाइप करें और रिपोर्ट नम्बर डालें। वज़न, नाप और फ़ोटो मिलने चाहिए।"),
+    P("Check that the report is for this stone: some sellers reuse one report for several similar stones. Weigh and "
+      "measure the stone in front of you.",
+      "देखें कि रिपोर्ट इसी रत्न की है: कुछ विक्रेता मिलते-जुलते कई रत्नों के लिए एक ही रिपोर्ट चलाते हैं। रत्न को अपने सामने "
+      "तौलें और नापें।"),
+    P("Look at the paper: an embossed seal, a numbered hologram, a named and qualified gemmologist's signature, the "
+      "lab's address and phone, and terms printed on the back. Missing details are a warning; present details are not "
+      "proof on their own.",
+      "कागज़ देखें: उभरी मुहर, नम्बर वाला होलोग्राम, नामित और योग्य रत्नविद् के हस्ताक्षर, लैब का पता और फ़ोन, और पीछे छपी शर्तें। "
+      "इनका न होना चेतावनी है; इनका होना अपने-आप में प्रमाण नहीं।"),
+    P("If in doubt, call the lab with the number, or have the stone re-tested. A seller confident in the stone will not "
+      "object.",
+      "संदेह हो तो नम्बर लेकर लैब को फ़ोन करें, या रत्न की दोबारा जाँच कराएँ। जिस विक्रेता को अपने रत्न पर भरोसा है, उसे आपत्ति "
+      "नहीं होगी।"),
+]
+
+OTHER_LABS = P(
+    "India has many gem labs besides the four named above, and a report from another lab is not automatically "
+    "worthless. Check four things. Is the lab independent of the seller, or is it the seller's own 'certificate'? Is "
+    "it accredited: in India, testing labs are accredited by NABL to the ISO/IEC 17025 standard, and you can ask for "
+    "the accreditation number and confirm that gem testing is in its scope. Can its reports be verified online on its "
+    "own website? Does it name a qualified gemmologist and a physical address? If the answers are unclear, have the "
+    "stone re-tested at a recognised lab before you pay in full; GIA in India, for example, lists coloured stone "
+    "reports from about ₹5,400 per stone in its 2026 fee schedule.",
+    "भारत में ऊपर बताई चार लैबों के अलावा भी बहुत सी रत्न-लैब हैं, और किसी दूसरी लैब की रिपोर्ट अपने-आप बेकार नहीं। चार बातें "
+    "जाँचें। क्या लैब विक्रेता से स्वतंत्र है, या यह विक्रेता का अपना 'सर्टिफ़िकेट' है? क्या वह मान्यता प्राप्त है: भारत में जाँच "
+    "प्रयोगशालाओं को NABL, ISO/IEC 17025 मानक पर मान्यता देता है, और आप मान्यता नम्बर माँगकर देख सकते हैं कि रत्न-परीक्षण "
+    "उसके दायरे में है। क्या उसकी रिपोर्ट उसकी अपनी वेबसाइट पर ऑनलाइन जाँची जा सकती है? क्या उसमें योग्य रत्नविद् का नाम और "
+    "भौतिक पता है? उत्तर स्पष्ट न हों तो पूरा भुगतान करने से पहले किसी मान्य लैब में दोबारा जाँच कराएँ; उदाहरण के लिए GIA "
+    "भारत में अपनी 2026 की शुल्क-सूची में रंगीन रत्न की रिपोर्ट लगभग ₹5,400 प्रति रत्न से बताता है।")
 
 WEAR = [
     P("Choose the day. The dates shown with each stone follow the usual rule: the planet's own weekday, in Shukla "
@@ -531,15 +653,15 @@ FAKES = [
       "केवल वही रिपोर्ट मानें जिसका नम्बर आप लैब की अपनी वेबसाइट पर स्वयं डालकर जाँच सकें।"),
 ]
 
-# Wikimedia Commons photos, cropped square for the cards. Credit is shown under each photo.
+# Wikimedia Commons photos: cropped, background removed (rembg) and set on white. Credit is shown under each photo.
 PHOTOS = {
     "ruby": ("Ruby gem.JPG", "Humanfeather", "CC BY 3.0", "https://commons.wikimedia.org/wiki/File:Ruby_gem.JPG"),
     "pearl": ("Circle south sea pearls.JPG", "Auadtbk", "CC BY-SA 3.0",
               "https://commons.wikimedia.org/wiki/File:Circle_south_sea_pearls.JPG"),
     "red-coral": ("Corallium rubrum (polished precious red coral) 1.jpg", "James St. John", "CC BY 2.0",
                   "https://commons.wikimedia.org/wiki/File:Corallium_rubrum_(polished_precious_red_coral)_1.jpg"),
-    "emerald": ("Smaragd-G-EmpireTheWorldOfGems.jpg", "DonGuennie (G-Empire The World Of Gems)", "CC BY-SA 4.0",
-                "https://commons.wikimedia.org/wiki/File:Smaragd-G-EmpireTheWorldOfGems.jpg"),
+    "emerald": ("Natural Pear Cut Zambian Emerald Gemstone.jpg", "Gems International", "CC BY 4.0",
+                "https://commons.wikimedia.org/wiki/File:Natural_Pear_Cut_Zambian_Emerald_Gemstone.jpg"),
     "yellow-sapphire": ("Yellow sapphire oval gemstone.JPG", "Gemsphoto", "CC BY-SA 3.0",
                         "https://commons.wikimedia.org/wiki/File:Yellow_sapphire_oval_gemstone.JPG"),
     "diamond": ("Round Brilliant Cut Diamond.jpg", "Petragems", "CC BY-SA 4.0",
