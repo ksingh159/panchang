@@ -803,3 +803,4 @@ html.vp-bigger .pg { zoom:1.3; }
 .cert-n{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--vp-maroon);color:#fff;font:700 11px/1 sans-serif;flex:none}
 .cert-key li{margin-bottom:8px}
 @media (max-width:600px){.cert-grid{flex-direction:column-reverse;align-items:center}.cert{padding:6px}.cert-inner{padding:10px}.cert-stamp{font-size:44px}}
+.nav-links li[hidden]{display:none!important}

@@ -4703,6 +4703,10 @@ class GemstoneTests(TestCase):
         self.assertNotContains(res, "127.0.0.1")
         self.assertNotContains(hi, "भावेश")
         self.assertNotContains(hi, "लग्नेश")
+        home = self.client.get("/")
+        self.assertContains(home, 'href="/rashi-ratna/"')                 # in the main menu
+        self.assertContains(home, "data-nav-mera hidden")               # My Panchang shows only once customised
+        self.assertContains(self.client.get("/rashifal/mesh/"), "/rashi-ratna/mesh/")
         taurus = self.client.get("/rashi-ratna/vrishabh/")
         self.assertContains(taurus, "yogakaraka")                       # Saturn for Taurus: a paragraph unique to the sign
         sign = self.client.get("/hi/rashi-ratna/mesh/")

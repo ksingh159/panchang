@@ -88,6 +88,7 @@
   <h2>{{ T.how_h|pick }}</h2>
   <p class="muted">{{ how }}</p>
   <p class="card cta-k">{{ T.kundali_cta|pick }} <a href="{% url 'create_kundali' %}"><strong>{% translate "Create Kundali" %} ›</strong></a></p>
+  <p class="card cta-k">{% if hindi %}{{ name }} लग्न या राशि के लिए कौन सा रत्न अनुकूल है, कौन सा नहीं, और असली रत्न कैसे पहचानें:{% else %}Which gemstones suit {{ name }} Lagna or Rashi, which to avoid, and how to tell a real stone:{% endif %} <a href="{% url 'rashi_ratna_sign' r.slug %}"><strong>{% if hindi %}{{ name }} का रत्न ›{% else %}Gemstone for {{ name }} ›{% endif %}</strong></a></p>
 
   <h2>{{ T.other_signs|pick }}</h2>
   <nav class="rf-jump">{% for s in signs %}<a href="{% url 'rashifal_sign' s.slug %}"{% if s.slug == r.slug %} class="on"{% endif %}><span class="sym">{{ s.symbol }}</span>{{ s.name|pick }}</a>{% endfor %}</nav>
