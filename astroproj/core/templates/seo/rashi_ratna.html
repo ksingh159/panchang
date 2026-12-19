@@ -30,9 +30,31 @@
   <h1>{% if hindi %}कौन सा रत्न धारण करना चाहिए? कुंडली और लग्न के अनुसार रत्न{% else %}Which Gemstone Should I Wear? Ratna by Kundali and Lagna{% endif %}</h1>
   <p class="lede">{% if hindi %}ज्योतिष में रत्न लग्न से चुना जाता है, केवल नाम या जन्म-महीने से नहीं। नीचे हर लग्न के रत्न, न पहनने वाले रत्न, असली रत्न की पहचान और हर ग्रह का बिना खर्च का उपाय है।{% else %}In Jyotish a gemstone is chosen from the Lagna (ascendant), not from your name or birth month. Below are each Lagna's stones, the ones to avoid, how to tell a real stone, and every planet's free remedy.{% endif %}</p>
 
-  <div class="gem-honest"><strong>{% if hindi %}पहले ईमानदार बात{% else %}The honest part first{% endif %}:</strong>
-    {% if hindi %}ऐसा कोई वैज्ञानिक अध्ययन नहीं है जो दिखाए कि रत्न से घटनाएँ बदलती हैं। परम्परा में रत्न एक सहायक उपाय है, और शास्त्र मंत्र, दान और आचरण पर अधिक ज़ोर देते हैं। इसलिए हर रत्न के साथ उसका मुफ़्त उपाय भी दिया है। कोई "तुरन्त रत्न नहीं पहना तो नुकसान होगा" कहे, तो सावधान रहें।{% else %}No scientific study shows that a gemstone changes events. In the tradition a stone is a supporting remedy, and the texts lay more weight on mantra, daan and conduct, so every stone below comes with its free remedy. Be wary of anyone who says harm will follow unless you buy a stone now.{% endif %}</div>
+  <div class="gem-verse">
+    <p lang="sa" class="gem-sloka">{{ verse|linebreaksbr }}</p>
+    <p>{{ verse_meaning }} <span class="muted">({% if hindi %}जातक पारिजात 2.21{% else %}Jataka Parijata 2.21{% endif %})</span></p>
+  </div>
 
+  <h2 id="how">{% if hindi %}रत्न कैसे चुना जाता है: केवल लग्न नहीं{% else %}How the stone is chosen: not the Lagna alone{% endif %}</h2>
+  {% if hindi %}
+  <ol class="gem-steps">
+    <li><strong>लग्न से भावेश:</strong> बृहत् पाराशर होरा शास्त्र के अनुसार त्रिकोण (1, 5, 9) के स्वामी शुभ और 6, 8, 12 के स्वामी कष्टकारी। इसलिए लग्नेश, पंचमेश और नवमेश के रत्न अनुकूल माने जाते हैं। नीचे का चार्ट यही पहला कदम है।</li>
+    <li><strong>ग्रह की स्थिति:</strong> अनुकूल ग्रह भी अगर 6, 8 या 12 भाव में बैठा है, तो कई ज्योतिषी उसका रत्न पहनने से रोकते हैं।</li>
+    <li><strong>ग्रह का बल:</strong> जो ग्रह पहले से उच्च या स्वराशि में बलवान है, उसके रत्न की आवश्यकता कम; कमज़ोर शुभ ग्रह को रत्न सहारा देता है। अशुभ भाव के स्वामी को कभी बल नहीं दिया जाता।</li>
+    <li><strong>दशा:</strong> जिस शुभ ग्रह की महादशा या अन्तर्दशा चल रही है, उसका रत्न उस समय सबसे प्रासंगिक। अशुभ भावेश की दशा में रत्न नहीं, मंत्र और दान।</li>
+    <li><strong>राहु-केतु:</strong> गोमेद और लहसुनिया केवल पूरी कुंडली देखकर।</li>
+  </ol>
+  <p>हमारी मुफ़्त कुंडली ये पाँचों बातें आपकी कुंडली पर जाँचती है। बाज़ार में प्रचलित "राशि रत्न" (केवल चन्द्र राशि से) सबसे सरल तरीका है; ग्रहों की स्थिति, बल और दशा देखे बिना यह अधूरा है।</p>
+  {% else %}
+  <ol class="gem-steps">
+    <li><strong>House lordship from the Lagna:</strong> by Brihat Parashara Hora Shastra, lords of the trikona (1, 5, 9) are good and lords of 6, 8, 12 troublesome. So the stones of the Lagna lord, 5th lord and 9th lord suit you. The chart below is this first step.</li>
+    <li><strong>Where the planet sits:</strong> even a good planet placed in the 6th, 8th or 12th house is one whose stone many astrologers hold back.</li>
+    <li><strong>Strength:</strong> a planet already strong (exalted, own sign) needs its stone less; a weak good planet is the one a stone supports. A planet ruling bad houses is never strengthened.</li>
+    <li><strong>Dasha:</strong> the stone of a good planet whose Mahadasha or Antardasha is running is the most relevant now. During a bad lord's dasha: mantra and daan, not a stone.</li>
+    <li><strong>Rahu and Ketu:</strong> gomed and lehsunia only after a full reading.</li>
+  </ol>
+  <p>Our free kundali checks all five on your own chart. The market's "rashi ratna" (from the Moon sign alone) is the simplest method; without the planets' placement, strength and dasha it is incomplete.</p>
+  {% endif %}
   <p><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी कुंडली से रत्न देखें (मुफ़्त){% else %}See the stones for your own kundali (free){% endif %}</a></p>
 
   <h2 id="lagna">{% if hindi %}लग्न के अनुसार रत्न चार्ट{% else %}Gemstone chart by Lagna{% endif %}</h2>
@@ -52,7 +74,22 @@
     <thead><tr><th>{% if hindi %}ग्रह{% else %}Planet{% endif %}</th><th>{% if hindi %}रत्न{% else %}Gem{% endif %}</th><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th><th>{% if hindi %}दिन{% else %}Day{% endif %}</th></tr></thead>
     <tbody>{% for x in gems %}<tr><td>{{ x.planet_name }}</td><td><a href="#gem-{{ x.slug }}">{{ x.name }}</a></td><td>{{ x.finger }}</td><td>{{ x.metal }}</td><td>{{ x.day }}</td></tr>{% endfor %}</tbody>
   </table></div>
+  <form class="gem-tools" method="get" action="#nine">
+    <label>{% if hindi %}आपका शहर (शुभ तारीखों के लिए){% else %}Your city (for the good dates){% endif %}
+      <select name="city" onchange="this.form.submit()">{% for k, n in city_choices %}<option value="{{ k }}"{% if k == place.key %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <label>{% if hindi %}आपका वज़न (किलो){% else %}Your body weight (kg){% endif %}
+      <input type="number" id="gem-kg" min="20" max="200" inputmode="numeric" placeholder="60"></label>
+    <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
+  </form>
+  <p class="muted">{{ weight_note }}</p>
+  <p class="muted">{{ upratna_note }}</p>
   {% for x in gems %}{% include 'partials/gem_card.html' %}{% endfor %}
+
+  <h2 id="vidhi">{% if hindi %}रत्न धारण विधि और प्राण प्रतिष्ठा{% else %}How to wear it: the vidhi and prana pratishtha{% endif %}</h2>
+  <ol class="gem-steps">{% for v in vidhi %}<li>{{ v }}</li>{% endfor %}</ol>
+
+  <h2 id="fakes">{% if hindi %}नकली रत्न कैसे बेचे जाते हैं{% else %}How fake and treated stones are sold{% endif %}</h2>
+  <ul class="gem-steps">{% for f in fakes %}<li>{{ f }}</li>{% endfor %}</ul>
 
   <h2 id="real">{% if hindi %}असली रत्न की पहचान और लैब सर्टिफ़िकेट{% else %}How to tell a real stone: the lab report{% endif %}</h2>
   {% if hindi %}
@@ -93,10 +130,31 @@
     {% endif %}
   </ul>
 
+  <h2 id="books">{% if hindi %}ये बातें कहाँ से आती हैं: ग्रन्थ{% else %}Where this comes from: the texts{% endif %}</h2>
+  <ul class="gem-steps">{% for b, d in books %}<li><strong>{{ b }}:</strong> {{ d }}</li>{% endfor %}</ul>
+  <p class="muted">{% if hindi %}खानों, उपचार, रत्ती और लैब की बातें व्यापार और रत्न-विज्ञान की हैं, शास्त्र की नहीं; हमने उन्हें अलग रखा है।{% else %}Mines, treatments, ratti and labs are trade and gemmology, not scripture; we keep them apart.{% endif %}</p>
+
   <h2>{% if hindi %}अपना लग्न चुनें{% else %}Choose your Lagna{% endif %}</h2>
   <div class="rr-signs">{% for s in signs %}<a href="{% url 'rashi_ratna_sign' s.slug %}">{{ s.name }}</a>{% endfor %}</div>
 
   <h2>{% if hindi %}अक्सर पूछे जाने वाले प्रश्न{% else %}Frequently asked questions{% endif %}</h2>
   {% for q, a in faq %}<div class="card"><h3>{{ q }}</h3><p>{{ a }}</p></div>{% endfor %}
 </div>
+<script nonce="{{ csp_nonce }}">
+(function () {
+  var kg = document.getElementById("gem-kg"), hi = {{ hindi|yesno:"true,false" }};
+  if (!kg) return;
+  function show() {
+    var w = parseFloat(kg.value);
+    document.querySelectorAll(".gem-calc").forEach(function (el) {
+      if (!(w >= 20 && w <= 200)) { el.textContent = ""; return; }
+      var mn = +el.dataset.min, mx = +el.dataset.max;
+      var lo = Math.min(Math.max(mn, w / 12), mx + 2), up = Math.min(Math.max(mn, w / 10), mx + 2);
+      el.textContent = (hi ? "· आपके लिए लगभग " : "· for you about ") + lo.toFixed(1) + "–" + up.toFixed(1) +
+        (hi ? " रत्ती (" : " ratti (") + (lo * 0.91).toFixed(1) + "–" + (up * 0.91).toFixed(1) + (hi ? " कैरेट)" : " carat)");
+    });
+  }
+  kg.addEventListener("input", show);
+})();
+</script>
 {% endblock %}

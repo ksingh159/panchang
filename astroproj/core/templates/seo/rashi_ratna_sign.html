@@ -24,6 +24,11 @@
   <p><a class="btn" href="{% url 'create_kundali' %}">{% if hindi %}अपनी कुंडली से रत्न देखें (मुफ़्त){% else %}See the stones for your own kundali (free){% endif %}</a></p>
 
   <h2>{% if hindi %}अनुकूल रत्न{% else %}Suitable stones{% endif %}</h2>
+  <form class="gem-tools" method="get">
+    <label>{% if hindi %}आपका शहर (शुभ तारीखों के लिए){% else %}Your city (for the good dates){% endif %}
+      <select name="city" onchange="this.form.submit()">{% for k, n in city_choices %}<option value="{{ k }}"{% if k == place.key %} selected{% endif %}>{{ n }}</option>{% endfor %}</select></label>
+    <noscript><button class="btn alt" type="submit">{% if hindi %}दिखाएँ{% else %}Show{% endif %}</button></noscript>
+  </form>
   {% for x in good %}{% include 'partials/gem_card.html' %}{% endfor %}
 
   {% if avoid %}<h2>{% if hindi %}ये रत्न न पहनें{% else %}Stones to avoid{% endif %}</h2>
@@ -32,7 +37,7 @@
 
   {% if neutral %}<p class="muted">{% if hindi %}सामान्यतः आवश्यक नहीं:{% else %}Usually not needed:{% endif %} {% for x in neutral %}{{ x.name }} ({{ x.planet_name }}){% if not forloop.last %}, {% endif %}{% endfor %}. {% if hindi %}राहु-केतु के रत्न केवल पूरी कुंडली दिखाकर।{% else %}Rahu and Ketu stones only after a full reading.{% endif %}</p>{% endif %}
 
-  <div class="gem-honest">{% if hindi %}रत्न एक सहायक उपाय है, गारंटी नहीं; इसका कोई वैज्ञानिक प्रमाण नहीं कि रत्न घटनाएँ बदलता है। केवल स्वतंत्र लैब रिपोर्ट वाला रत्न लें और रिपोर्ट नम्बर लैब की वेबसाइट पर जाँचें।{% else %}A stone is a supporting remedy, not a guarantee; there is no scientific evidence that it changes events. Buy only with an independent lab report and check its number on the lab's own website.{% endif %} <a href="{% url 'rashi_ratna' %}#real">{% if hindi %}असली रत्न की पहचान{% else %}How to tell a real stone{% endif %}</a></div>
+  <div class="gem-honest">{% if hindi %}जातक पारिजात "सुजात्यममलं" कहता है: रत्न उत्तम जाति का और निर्दोष हो। इसलिए केवल स्वतंत्र लैब रिपोर्ट वाला रत्न लें, रिपोर्ट नम्बर लैब की वेबसाइट पर स्वयं जाँचें, और डर दिखाकर बेचे जा रहे रत्न से बचें।{% else %}Jataka Parijata asks for a gem "of good birth and flawless". So buy only with an independent lab report, check its number on the lab's own website yourself, and walk away from anyone selling through fear.{% endif %} <a href="{% url 'rashi_ratna' %}#fakes">{% if hindi %}नकली रत्न कैसे बिकते हैं{% else %}How fakes are sold{% endif %}</a></div>
 
   <p><a href="{% url 'rashi_ratna_sign' prev %}">← {{ prev_name }}</a> · <a href="{% url 'rashi_ratna_sign' next %}">{{ next_name }} →</a></p>
 </div>

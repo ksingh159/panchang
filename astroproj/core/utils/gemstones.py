@@ -1,6 +1,6 @@
 # core/utils/gemstones.py
 """
-Gemstones (ratna) by the chart, done honestly.
+Gemstones (ratna) by the chart: the gem per planet from Jataka Parijata 2.21, chosen by BPHS house lordship.
 
 The rule used is the common Parashari one for functional benefics, read from the Lagna:
     lagna lord          -> "life stone" (जीवन रत्न), the first choice
@@ -35,9 +35,9 @@ P = lambda en, hi: (en, hi)  # noqa: E731
 GEMS = {
     "Sun": {
         "slug": "ruby", "name": P("Ruby", "माणिक्य (माणिक)"), "colour": P("red", "लाल"),
-        "upratna": P("red garnet, red spinel", "तामड़ा (गार्नेट), लाल स्पिनेल"),
+        "upratna": P("red garnet (tamda)", "तामड़ा (लाल गार्नेट)"),
         "metal": P("gold or copper", "सोना या ताँबा"), "finger": P("ring finger", "अनामिका"),
-        "day": P("Sunday, in the first hour after sunrise", "रविवार, सूर्योदय के बाद पहले घण्टे में"),
+        "day": P("Sunday, in the first hora after sunrise", "रविवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ह्रां ह्रीं ह्रौं सः सूर्याय नमः",
         "daan": P("wheat, jaggery, copper, red cloth on Sunday", "रविवार को गेहूँ, गुड़, ताँबा, लाल वस्त्र"),
         "check": P("Many rubies on sale are lead-glass filled (they look clean but are mostly glass) or synthetic; "
@@ -47,9 +47,9 @@ GEMS = {
     },
     "Moon": {
         "slug": "pearl", "name": P("Pearl", "मोती"), "colour": P("white", "सफ़ेद"),
-        "upratna": P("moonstone", "चन्द्रकान्त मणि (मूनस्टोन)"),
+        "upratna": P("moonstone (chandrakant mani)", "चन्द्रकान्त मणि (मूनस्टोन)"),
         "metal": P("silver", "चाँदी"), "finger": P("little finger", "कनिष्ठा"),
-        "day": P("Monday evening, in Shukla paksha", "शुक्ल पक्ष के सोमवार की संध्या"),
+        "day": P("Monday, in the first hora after sunrise", "सोमवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ श्रां श्रीं श्रौं सः चन्द्रमसे नमः",
         "daan": P("rice, milk, white cloth on Monday", "सोमवार को चावल, दूध, सफ़ेद वस्त्र"),
         "check": P("Almost all pearls sold are cultured; natural pearls are rare and costly. Glass and plastic imitations "
@@ -59,9 +59,9 @@ GEMS = {
     },
     "Mars": {
         "slug": "red-coral", "name": P("Red coral", "मूंगा"), "colour": P("red-orange", "लाल-नारंगी"),
-        "upratna": P("carnelian", "कार्नेलियन (लाल अकीक)"),
+        "upratna": P("carnelian (lal akik)", "लाल अकीक (कार्नेलियन)"),
         "metal": P("gold or copper", "सोना या ताँबा"), "finger": P("ring finger", "अनामिका"),
-        "day": P("Tuesday morning", "मंगलवार की सुबह"),
+        "day": P("Tuesday, in the first hora after sunrise", "मंगलवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ क्रां क्रीं क्रौं सः भौमाय नमः",
         "daan": P("red lentils (masoor), jaggery, red cloth on Tuesday", "मंगलवार को मसूर दाल, गुड़, लाल वस्त्र"),
         "check": P("Dyed coral, 'reconstituted' (powder and resin) coral and glass or plastic imitations are common. "
@@ -71,9 +71,9 @@ GEMS = {
     },
     "Mercury": {
         "slug": "emerald", "name": P("Emerald", "पन्ना"), "colour": P("green", "हरा"),
-        "upratna": P("peridot, green tourmaline", "पेरिडॉट, हरा टूरमलीन"),
+        "upratna": P("peridot (zabarjad)", "ज़बरजद (पेरिडॉट)"),
         "metal": P("gold", "सोना"), "finger": P("little finger", "कनिष्ठा"),
-        "day": P("Wednesday morning", "बुधवार की सुबह"),
+        "day": P("Wednesday, in the first hora after sunrise", "बुधवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ब्रां ब्रीं ब्रौं सः बुधाय नमः",
         "daan": P("green moong, green cloth on Wednesday", "बुधवार को हरी मूंग, हरा वस्त्र"),
         "check": P("Nearly every emerald is oiled or resin-filled to hide cracks; heavy filling lowers its worth. "
@@ -83,9 +83,9 @@ GEMS = {
     },
     "Jupiter": {
         "slug": "yellow-sapphire", "name": P("Yellow sapphire", "पुखराज"), "colour": P("yellow", "पीला"),
-        "upratna": P("yellow topaz, citrine", "पीला टोपाज़, सुनैला (सिट्रीन)"),
+        "upratna": P("yellow topaz (sold as a topaz, not as pukhraj)", "पीला टोपाज़ (टोपाज़ के नाम से, पुखराज बताकर नहीं)"),
         "metal": P("gold", "सोना"), "finger": P("index finger", "तर्जनी"),
-        "day": P("Thursday morning", "गुरुवार की सुबह"),
+        "day": P("Thursday, in the first hora after sunrise", "गुरुवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ ग्रां ग्रीं ग्रौं सः गुरवे नमः",
         "daan": P("chana dal, turmeric, yellow cloth on Thursday", "गुरुवार को चने की दाल, हल्दी, पीला वस्त्र"),
         "check": P("Yellow topaz and citrine are often sold as pukhraj. Real yellow sapphire is often heated or "
@@ -95,9 +95,9 @@ GEMS = {
     },
     "Venus": {
         "slug": "diamond", "name": P("Diamond", "हीरा"), "colour": P("white", "सफ़ेद"),
-        "upratna": P("white sapphire, white zircon", "सफ़ेद पुखराज (व्हाइट सैफ़ायर), ज़िरकॉन"),
+        "upratna": P("white zircon (jarkan)", "जरकन (सफ़ेद ज़िरकॉन)"),
         "metal": P("silver, platinum or white gold", "चाँदी, प्लैटिनम या सफ़ेद सोना"), "finger": P("middle finger", "मध्यमा"),
-        "day": P("Friday morning", "शुक्रवार की सुबह"),
+        "day": P("Friday, in the first hora after sunrise", "शुक्रवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ द्रां द्रीं द्रौं सः शुक्राय नमः",
         "daan": P("rice, sugar, white cloth on Friday", "शुक्रवार को चावल, चीनी, सफ़ेद वस्त्र"),
         "check": P("Lab-grown diamonds (CVD, HPHT) are chemically diamond and now cheap; only a lab report tells them "
@@ -107,21 +107,21 @@ GEMS = {
     },
     "Saturn": {
         "slug": "blue-sapphire", "name": P("Blue sapphire", "नीलम"), "colour": P("blue", "नीला"),
-        "upratna": P("amethyst, iolite", "जामुनिया (एमेथिस्ट), नीली (आयोलाइट)"),
+        "upratna": P("amethyst (jamuniya)", "जामुनिया (एमेथिस्ट)"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("middle finger", "मध्यमा"),
-        "day": P("Saturday evening", "शनिवार की संध्या"),
+        "day": P("Saturday, in the first hora after sunrise", "शनिवार, सूर्योदय के बाद पहली होरा में"),
         "mantra": "ॐ प्रां प्रीं प्रौं सः शनैश्चराय नमः",
         "daan": P("black sesame, mustard oil, black cloth on Saturday", "शनिवार को काले तिल, सरसों का तेल, काला वस्त्र"),
-        "check": P("Heated, diffusion-treated and glass-filled blue sapphires and synthetics are common. Tradition advises "
-                   "wearing neelam on trial for a few days first. The report must say natural and name any treatment.",
-                   "गर्म किया, डिफ़्यूज़न से रंगा और काँच भरा नीलम तथा कृत्रिम नीलम आम हैं। परम्परा में नीलम पहले कुछ दिन परख कर "
-                   "पहनने की सलाह है। रिपोर्ट में natural और हर उपचार लिखा हो।"),
+        "check": P("Heated, diffusion-treated and glass-filled blue sapphires and synthetics are common; tanzanite, iolite "
+                   "and blue spinel are sold as neelam. The report must say natural sapphire and name any treatment.",
+                   "गर्म किया, डिफ़्यूज़न से रंगा और काँच भरा नीलम तथा कृत्रिम नीलम आम हैं; तंज़ानाइट, आयोलाइट और नीला स्पिनेल नीलम "
+                   "बताकर बिकते हैं। रिपोर्ट में natural sapphire और हर उपचार लिखा हो।"),
     },
     "Rahu": {
         "slug": "hessonite", "name": P("Hessonite", "गोमेद"), "colour": P("honey-brown", "शहद जैसा भूरा"),
         "upratna": P("none in common use: mantra and daan instead", "प्रचलित कोई नहीं: इसकी जगह मंत्र और दान"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("middle finger", "मध्यमा"),
-        "day": P("Saturday evening", "शनिवार की संध्या"),
+        "day": P("Saturday; Rahu has no hora, custom is the evening", "शनिवार; राहु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ भ्रां भ्रीं भ्रौं सः राहवे नमः",
         "daan": P("black sesame, blanket, coconut on Saturday", "शनिवार को काले तिल, कम्बल, नारियल"),
         "check": P("Glass and synthetic imitations are common; real gomed is hessonite garnet. The report must say "
@@ -132,7 +132,7 @@ GEMS = {
         "slug": "cats-eye", "name": P("Cat's eye", "लहसुनिया"), "colour": P("grey-green with a line of light", "धारी वाला हरा-भूरा"),
         "upratna": P("none in common use: mantra and daan instead", "प्रचलित कोई नहीं: इसकी जगह मंत्र और दान"),
         "metal": P("silver or panchdhatu", "चाँदी या पंचधातु"), "finger": P("little finger", "कनिष्ठा"),
-        "day": P("Tuesday evening", "मंगलवार की संध्या"),
+        "day": P("Tuesday; Ketu has no hora, custom is the evening", "मंगलवार; केतु की होरा नहीं होती, प्रचलन संध्या का"),
         "mantra": "ॐ स्रां स्रीं स्रौं सः केतवे नमः",
         "daan": P("blanket, sesame, a multicoloured cloth on Tuesday", "मंगलवार को कम्बल, तिल, चितकबरा वस्त्र"),
         "check": P("Fibre-optic glass imitations and quartz cat's eye are sold as lehsunia; the real one is chrysoberyl "
@@ -279,20 +279,43 @@ def gem(planet):
 
 
 
-def page_data(res):
-    """recommend()'s result as (English, Hindi) pairs for the kundali page (templates use |pick)."""
+def _dates_pairs(planet, place):
+    from datetime import date
+    from ..pdf import i18n
+    from .gem_facts import wearing_dates
+    out = []
+    for x in wearing_dates(planet, place, date.today()):
+        out.append({"date": x["date"], "best": x["best"],
+                    "nakshatra": (x["nakshatra"], i18n.nakshatra(x["nakshatra"], "hi")),
+                    "time": f"{x['sunrise']:%H:%M}–{x['hora_end']:%H:%M}" if planet in SEVEN else None})
+    return out
+
+
+def page_data(res, place=None):
+    """recommend()'s result as (English, Hindi) pairs for the kundali page (templates use |pick). Wearing dates are
+    for `place` (a cities entry; Varanasi by default)."""
+    from . import cities
+    from .gem_facts import FACTS
+    place = place or cities.get(cities.DEFAULT)
+
     def row(p, extra=None):
-        x = GEMS[p]
+        x, f = GEMS[p], FACTS[p]
+        w = f["weight"]
         d = {"planet": PLANET[p], "name": x["name"], "slug": x["slug"], "upratna": x["upratna"], "metal": x["metal"],
              "finger": x["finger"], "day": x["day"], "mantra": x["mantra"], "daan": x["daan"], "check": x["check"],
-             }
+             "sanskrit": f["sanskrit"], "trade": f["colour"],
+             "origins": (" · ".join(o[0] for o in f["origins"]), " · ".join(o[1] for o in f["origins"])),
+             "weight": ((f"{w[0]}-{w[1]} ratti ({w[0] * 0.91:.1f}-{w[1] * 0.91:.1f} carat)",
+                         f"{w[0]}-{w[1]} रत्ती ({w[0] * 0.91:.1f}-{w[1] * 0.91:.1f} कैरेट)") if w else f["weight_note"])}
         d.update(extra or {})
         return d
     good = [row(g["planet"], {"role": ROLE[g["role"]], "notes": g["notes"], "caution": g["caution"], "now": g["now"],
                               "houses": (houses_text(g["houses"], False), houses_text(g["houses"], True)),
                               "pick": res["pick"] is g})
             for g in res["good"]]
+    for x in good:                                    # dates only for the stones we actually suggest
+        x["dates"] = [] if x["caution"] else _dates_pairs(next(p for p in GEMS if GEMS[p]["slug"] == x["slug"]), place)
     avoid = [row(a["planet"], {"houses": (houses_text(a["houses"], False), houses_text(a["houses"], True)),
                                "now": a["now"]}) for a in res["avoid"]]
     return {"lagna": SIGNS[res["lagna"]], "lagna_slug": SIGN_SLUGS[res["lagna"]], "good": good, "avoid": avoid,
-            "pick": next((g for g in good if g["pick"]), None), "notes": res["notes"]}
+            "pick": next((g for g in good if g["pick"]), None), "notes": res["notes"], "place": place["name"]}

@@ -3,7 +3,12 @@
 from django.http import Http404
 from django.shortcuts import render
 
-from ..utils import gemstones as g
+from datetime import date
+
+from django.contrib.staticfiles import finders
+
+from ..pdf import i18n
+from ..utils import cities, gem_facts as gf, gemstones as g
 from .seo_views import _hindi
 
 __all__ = ["rashi_ratna", "rashi_ratna_sign"]
@@ -34,37 +39,77 @@ FAQ = [
       "यह केवल लैब बता सकती है। स्वतंत्र लैब (GIA, IGI, GII या GTL/IIGJ जयपुर) की रिपोर्ट के साथ खरीदें, रिपोर्ट नम्बर लैब की "
       "अपनी वेबसाइट पर जाँचें, और देखें कि उसमें natural लिखा हो और हर उपचार (treatment) बताया गया हो। पानी, आग या खरोंच "
       "वाले घरेलू परीक्षण काम नहीं करते और रत्न को नुकसान पहुँचा सकते हैं।")),
-    (("Do gemstones really work?", "क्या रत्न सच में असर करते हैं?"),
-     ("There is no scientific study showing that a gemstone changes events. In Jyotish a stone is a supporting remedy; "
-      "the classical texts lay more weight on mantra, daan and conduct. We say this plainly so that nobody spends money "
-      "under pressure.",
-      "ऐसा कोई वैज्ञानिक अध्ययन नहीं है जो दिखाए कि रत्न से घटनाएँ बदलती हैं। ज्योतिष में रत्न एक सहायक उपाय है; शास्त्र मंत्र, "
-      "दान और आचरण पर अधिक ज़ोर देते हैं। हम यह साफ़ इसलिए कहते हैं ताकि कोई दबाव में पैसा खर्च न करे।")),
+    (("Which book says which gem is for which planet?", "किस ग्रन्थ में लिखा है कि किस ग्रह का कौन सा रत्न है?"),
+     ("Jataka Parijata (chapter 2, verse 21) names the nine: ruby for the Sun, pearl for the Moon, coral for Mars, "
+      "emerald for Mercury, pukhraj for Jupiter, diamond for Venus, neelam for Saturn, gomed for Rahu and cat's eye for "
+      "Ketu, and asks that each be flawless. Brihat Samhita (ch. 80-83) and the Garuda Purana (from ch. 68) teach how "
+      "to judge a gem's quality.",
+      "जातक पारिजात (अध्याय 2, श्लोक 21) नौ रत्न बताता है: सूर्य का माणिक, चन्द्रमा का मोती, मंगल का मूंगा, बुध का पन्ना, "
+      "गुरु का पुखराज, शुक्र का हीरा, शनि का नीलम, राहु का गोमेद और केतु का लहसुनिया, और कहता है कि रत्न निर्दोष हो। बृहत् "
+      "संहिता (अध्याय 80-83) और गरुड़ पुराण (अध्याय 68 से) रत्न की परख सिखाते हैं।")),
+    (("How many ratti should I wear?", "कितने रत्ती का रत्न पहनना चाहिए?"),
+     ("The common custom is about 1 ratti for every 10 to 12 kg of body weight, not below the gem's minimum (usually "
+      "3 ratti; more for coral and gomed, much less for diamond). 1 ratti = 0.91 carat. A clean, well-coloured stone "
+      "matters more than a heavy one.",
+      "प्रचलित नियम है शरीर के हर 10 से 12 किलो पर लगभग 1 रत्ती, पर रत्न के न्यूनतम से कम नहीं (आमतौर पर 3 रत्ती; मूंगा और "
+      "गोमेद में अधिक, हीरे में बहुत कम)। 1 रत्ती = 0.91 कैरेट। भारी से अधिक ज़रूरी है साफ़ और अच्छे रंग का रत्न।")),
 ]
 
 
-def _gem_row(planet, hindi):
+def _photo(slug):
+    """The gem's reference photo, when one has been added under static/img/gems/."""
+    name = f"img/gems/{slug}.jpg"
+    return name if finders.find(name) else None
+
+
+def _dates(planet, place, hindi):
     i = 1 if hindi else 0
-    x = g.GEMS[planet]
+    out = []
+    for x in gf.wearing_dates(planet, place, date.today()):
+        out.append({"date": x["date"], "best": x["best"], "nakshatra": i18n.nakshatra(x["nakshatra"], "hi" if hindi else "en"),
+                    "tithi": i18n.terms(x["tithi"], "hi") if hindi else x["tithi"],
+                    "time": f"{x['sunrise']:%H:%M}–{x['hora_end']:%H:%M}" if planet in g.SEVEN else None})
+    return out
+
+
+def _gem_row(planet, hindi, place=None):
+    i = 1 if hindi else 0
+    x, f = g.GEMS[planet], gf.FACTS[planet]
+    w = f["weight"]
     return {"planet": planet, "planet_name": g.PLANET[planet][i], "name": x["name"][i], "slug": x["slug"],
             "upratna": x["upratna"][i], "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i],
-            "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i]}
+            "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i],
+            "sanskrit": f["sanskrit"], "origins": [o[i] for o in f["origins"]], "trade": f["colour"][i],
+            "weight": (f"{w[0]}–{w[1]} " + ("रत्ती" if hindi else "ratti") + f" ({w[0] * 0.91:.1f}–{w[1] * 0.91:.1f} "
+                       + ("कैरेट)" if hindi else "carat)")) if w else f["weight_note"][i],
+            "wmin": w[0] if w else None, "wmax": w[1] if w else None,
+            "photo": _photo(x["slug"]), "dates": _dates(planet, place, hindi) if place else []}
 
 
-def _sign_rows(asc, hindi):
+def _sign_rows(asc, hindi, place=None):
     i = 1 if hindi else 0
     res = g.for_lagna(asc)
-    good = [dict(_gem_row(x["planet"], hindi), role=g.ROLE[x["role"]][i], houses=g.houses_text(x["houses"], hindi),
+    good = [dict(_gem_row(x["planet"], hindi, place), role=g.ROLE[x["role"]][i], houses=g.houses_text(x["houses"], hindi),
                  yogakaraka=x["yogakaraka"], mixed=x["mixed"]) for x in res["good"]]
     avoid = [dict(_gem_row(x["planet"], hindi), houses=g.houses_text(x["houses"], hindi)) for x in res["avoid"]]
     neutral = [_gem_row(p, hindi) for p in res["neutral"]]
     return good, avoid, neutral
 
 
+def _place(request):
+    c = cities.get((request.GET.get("city") or "").strip().lower())
+    return c or cities.get(cities.DEFAULT)
+
+
 def _common(request):
     hindi = _hindi(request)
     i = 1 if hindi else 0
-    return hindi, i, {"hindi": hindi, "labs": g.LABS,
+    place = _place(request)
+    return hindi, i, {"hindi": hindi, "labs": g.LABS, "place": place, "place_name": place["name"][i],
+                      "city_choices": [(c["key"], c["name"][i]) for c in cities.CITIES if c.get("tz") == "Asia/Kolkata"],
+                      "books": [(b[i], d[i]) for b, d in gf.BOOKS], "verse": gf.VERSE, "verse_meaning": gf.VERSE_MEANING[i],
+                      "fakes": [x[i] for x in gf.FAKES], "vidhi": [x[i] for x in gf.VIDHI],
+                      "upratna_note": gf.UPRATNA_NOTE[i], "weight_note": gf.WEIGHT_NOTE[i],
                       "signs": [{"slug": s, "name": g.SIGNS[n][i], "n": n} for n, s in enumerate(g.SIGN_SLUGS)]}
 
 
@@ -74,7 +119,7 @@ def rashi_ratna(request):
     for n, slug in enumerate(g.SIGN_SLUGS):
         good, avoid, _ = _sign_rows(n, hindi)
         table.append({"slug": slug, "name": g.SIGNS[n][i], "good": good, "avoid": avoid})
-    ctx.update({"table": table, "gems": [_gem_row(p, hindi) for p in g.ORDER],
+    ctx.update({"table": table, "gems": [_gem_row(p, hindi, ctx["place"]) for p in g.ORDER],
                 "faq": [(q[i], a[i]) for q, a in FAQ]})
     return render(request, "seo/rashi_ratna.html", ctx)
 
@@ -84,7 +129,7 @@ def rashi_ratna_sign(request, sign):
         raise Http404("Unknown sign")
     hindi, i, ctx = _common(request)
     n = g.SIGN_SLUGS.index(sign)
-    good, avoid, neutral = _sign_rows(n, hindi)
+    good, avoid, neutral = _sign_rows(n, hindi, ctx["place"])
     ctx.update({"sign": {"slug": sign, "name": g.SIGNS[n][i], "en": g.SIGNS[n][0], "hi": g.SIGNS[n][1], "n": n},
                 "good": good, "avoid": avoid, "neutral": neutral,
                 "prev": g.SIGN_SLUGS[(n - 1) % 12], "next": g.SIGN_SLUGS[(n + 1) % 12],

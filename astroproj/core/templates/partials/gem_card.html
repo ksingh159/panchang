@@ -1,15 +1,27 @@
-{% load vp %}{% comment %}One gemstone: x = gem_views._gem_row() (+ role, houses for a sign's stones). No seller links.{% endcomment %}
+{% load vp static %}{% comment %}One gemstone: x = gem_views._gem_row() (+ role, houses for a sign's stones). No seller links.{% endcomment %}
 <div class="card gem-card" id="gem-{{ x.slug }}">
-  <h3><span class="gem-dot gem-{{ x.slug }}" aria-hidden="true"></span>{{ x.name }} <span class="muted">· {{ x.planet_name }}</span></h3>
-  {% if x.role %}<p class="gem-role"><strong>{{ x.role }}</strong>{% if x.houses %} · {% if hindi %}स्वामी: {{ x.houses }}{% else %}rules the {{ x.houses }}{% endif %}{% endif %}{% if x.yogakaraka %} · <span class="gem-tag good">{% if hindi %}योगकारक{% else %}Yogakaraka{% endif %}</span>{% endif %}{% if x.mixed %} · <span class="gem-tag care">{% if hindi %}मिश्रित: पूरी कुंडली देखकर{% else %}mixed: only after a full reading{% endif %}</span>{% endif %}</p>{% endif %}
+  <div class="gem-head">
+    {% if x.photo %}<img class="gem-photo" src="{% static x.photo %}" width="120" height="120" loading="lazy" alt="{{ x.name }}">{% else %}<span class="gem-swatch gem-{{ x.slug }}" aria-hidden="true"></span>{% endif %}
+    <div>
+      <h3>{{ x.name }} <span class="muted">· {{ x.planet_name }}</span></h3>
+      <p class="gem-sk">{% if hindi %}शास्त्रीय नाम{% else %}Sanskrit name{% endif %}: <span lang="sa">{{ x.sanskrit }}</span></p>
+      {% if x.role %}<p class="gem-role"><strong>{{ x.role }}</strong>{% if x.houses %} · {% if hindi %}स्वामी: {{ x.houses }}{% else %}rules the {{ x.houses }}{% endif %}{% endif %}{% if x.yogakaraka %} · <span class="gem-tag good">{% if hindi %}योगकारक{% else %}Yogakaraka{% endif %}</span>{% endif %}{% if x.mixed %} · <span class="gem-tag care">{% if hindi %}मिश्रित: पूरी कुंडली देखकर{% else %}mixed: only after a full reading{% endif %}</span>{% endif %}</p>{% endif %}
+    </div>
+  </div>
   {% for n in x.notes %}<p class="gem-note">{{ n|pick }}</p>{% endfor %}
   <table class="gem-kv">
-    <tr><th>{% if hindi %}उपरत्न (कम कीमत वाला विकल्प){% else %}Upratna (lower-cost option){% endif %}</th><td>{{ x.upratna }}</td></tr>
+    <tr><th>{% if hindi %}वज़न{% else %}Weight{% endif %}</th><td>{{ x.weight }}{% if x.wmin %} <span class="gem-calc" data-min="{{ x.wmin }}" data-max="{{ x.wmax }}"></span>{% endif %}</td></tr>
     <tr><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th><td>{{ x.metal }}</td></tr>
     <tr><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><td>{{ x.finger }}</td></tr>
     <tr><th>{% if hindi %}कब पहनें{% else %}When to wear{% endif %}</th><td>{{ x.day }}</td></tr>
-    <tr><th>{% if hindi %}मंत्र (पहनते समय 108 बार){% else %}Mantra (108 times while wearing){% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
-    <tr><th>{% if hindi %}बिना खर्च का उपाय: दान{% else %}Free remedy: daan{% endif %}</th><td>{{ x.daan }}</td></tr>
+    <tr><th>{% if hindi %}मंत्र{% else %}Mantra{% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
+    <tr><th>{% if hindi %}दान{% else %}Daan{% endif %}</th><td>{{ x.daan }}</td></tr>
+    <tr><th>{% if hindi %}उपरत्न{% else %}Upratna{% endif %}</th><td>{{ x.upratna }}</td></tr>
   </table>
-  <details class="gem-check"><summary>{% if hindi %}असली की पहचान: खरीदने से पहले{% else %}Is it real? Before you buy{% endif %}</summary><p>{{ x.check }}</p></details>
+  {% if x.dates %}<div class="gem-dates"><strong>{% if hindi %}पहनने की अगली शुभ तारीखें ({{ place_name }}){% else %}Next good dates to wear it ({{ place_name }}){% endif %}</strong>
+    <ul>{% for d in x.dates %}<li>{{ d.date|date:"j M Y, l" }}{% if d.time %} · {{ d.time }}{% endif %} · {{ d.tithi }}, {{ d.nakshatra }}{% if d.best %} <span class="gem-tag good">{% if hindi %}ग्रह का अपना नक्षत्र{% else %}planet's own nakshatra{% endif %}</span>{% endif %}</li>{% endfor %}</ul></div>{% endif %}
+  <details class="gem-more"><summary>{% if hindi %}बाज़ार में क्या सुनेंगे: खान, रंग, गुणवत्ता{% else %}What you will hear in the market: mines, colours, quality{% endif %}</summary>
+    <ul>{% for o in x.origins %}<li>{{ o }}</li>{% endfor %}</ul>
+    <p>{{ x.trade }}</p></details>
+  <details class="gem-more"><summary>{% if hindi %}नकली और उपचारित रत्न की पहचान{% else %}Fakes and treated stones{% endif %}</summary><p>{{ x.check }}</p></details>
 </div>

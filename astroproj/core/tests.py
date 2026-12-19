@@ -4656,6 +4656,23 @@ class GemstoneTests(TestCase):
                 self.assertTrue(x[k][0] and x[k][1], (p, k))
             self.assertIn("report", x["check"][0])
 
+    def test_wearing_dates_and_weight(self):
+        from datetime import date
+        from core.utils import cities, gem_facts as gf
+        place = cities.get("varanasi")
+        for planet in ("Jupiter", "Saturn", "Moon"):
+            ds = gf.wearing_dates(planet, place, date(2027, 1, 1))
+            self.assertTrue(ds, planet)
+            for d in ds:
+                self.assertEqual((d["date"].weekday() + 1) % 7, gf.DAY_OF[planet])
+                self.assertGreaterEqual(d["date"], date(2027, 1, 1))
+                self.assertLess(d["sunrise"], d["hora_end"])
+        self.assertEqual(gf.ratti_for(60, "Jupiter"), (5.0, 6.0))
+        self.assertEqual(gf.ratti_for(30, "Jupiter"), (3, 3))          # never below the gem's minimum
+        self.assertIsNone(gf.ratti_for(60, "Venus"))
+        for p in gf.FACTS:
+            self.assertTrue(gf.FACTS[p]["origins"] and gf.FACTS[p]["sanskrit"])
+
     def test_no_seller_links(self):
         for url in ("/rashi-ratna/", "/rashi-ratna/dhanu/"):
             res = self.client.get(url)
@@ -4667,7 +4684,11 @@ class GemstoneTests(TestCase):
         res = self.client.get("/rashi-ratna/")
         self.assertContains(res, "Which Gemstone Should I Wear According to My Kundali")
         self.assertContains(res, '"@type":"FAQPage"')
-        self.assertContains(res, "no scientific")
+        self.assertContains(res, "Jataka Parijata")
+        self.assertContains(res, "माणिक्यं तरणेः")                     # the verse itself
+        self.assertContains(res, "prana pratishtha")
+        self.assertContains(res, "pakki")
+        self.assertNotContains(res, "scientific")
         hi = self.client.get("/hi/rashi-ratna/")
         self.assertContains(hi, "कौन सा रत्न धारण करना चाहिए")
         self.assertContains(hi, "Varanasi Panchang")
