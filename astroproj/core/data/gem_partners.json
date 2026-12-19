@@ -1,6 +1,0 @@
-{
- "_note": "Gem sellers we link to. A partner is shown only when active is true. Add one only after checking: natural stones with a report from an independent lab (GIA, IGI, GII, GTL/IIGJ Jaipur) whose number can be verified on the lab's own site, a written return policy, and the report sent with the stone. url: the partner's page for one gem; {slug} becomes ruby, pearl, red-coral, emerald, yellow-sapphire, diamond, blue-sapphire, hessonite, cats-eye. Put the affiliate code in the url as the partner gives it.",
- "partners": [
-  {"key": "example", "name": "Example Gems", "url": "https://example.com/{slug}?ref=VARANASIPANCHANG", "labs": "GII, IGI", "returns": "7 days", "active": false}
- ]
-}

@@ -812,7 +812,6 @@
                 <tr><th>{% if hindi %}मुफ़्त उपाय: दान{% else %}Free remedy: daan{% endif %}</th><td>{{ x.daan|pick }}</td></tr>
             </table>
             <details class="gem-check"><summary>{% if hindi %}असली की पहचान{% else %}Is it real?{% endif %}</summary><p>{{ x.check|pick }}</p></details>
-            {% if x.buy and not x.caution %}<div class="gem-buy">{% for b in x.buy %}<a class="btn alt" href="{{ b.url }}" rel="sponsored nofollow noopener" target="_blank">{% if hindi %}प्रमाणित {{ x.name.1 }} देखें{% else %}See certified {{ x.name.0 }}{% endif %}: {{ b.name }}</a>{% endfor %}<p class="gem-disclose">{% include 'partials/gem_disclosure.html' %}</p></div>{% endif %}
         </div>
         {% endfor %}
         {% if g.avoid %}<p><strong>{% if hindi %}ये रत्न न पहनें{% else %}Do not wear{% endif %}:</strong> {% for x in g.avoid %}{{ x.name|pick }} ({{ x.planet|pick }}, {{ x.houses|pick }}){% if x.now %} <span class="gem-tag care">{% if hindi %}इसकी दशा चल रही है: केवल मंत्र-दान{% else %}its dasha is running: mantra and daan only{% endif %}</span>{% endif %}{% if not forloop.last %}; {% endif %}{% endfor %}. {% if hindi %}राहु-केतु के रत्न (गोमेद, लहसुनिया) केवल पूरी कुंडली दिखाकर।{% else %}Rahu and Ketu stones (gomed, lehsunia) only after a full reading.{% endif %}</p>{% endif %}

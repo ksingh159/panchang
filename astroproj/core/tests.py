@@ -4656,16 +4656,12 @@ class GemstoneTests(TestCase):
                 self.assertTrue(x[k][0] and x[k][1], (p, k))
             self.assertIn("report", x["check"][0])
 
-    def test_no_buy_links_until_a_partner_is_active(self):
-        from core.utils import gemstones as g
-        self.assertEqual(g.buy_links("Jupiter"), [])
-        with mock.patch.object(g, "_partners", return_value=[{"name": "Shop", "url": "https://s.example/{slug}?r=1"}]):
-            self.assertEqual(g.buy_links("Jupiter")[0]["url"], "https://s.example/yellow-sapphire?r=1")
-            res = self.client.get("/rashi-ratna/dhanu/")
-            self.assertContains(res, 'rel="sponsored nofollow noopener"')
-            self.assertContains(res, "Affiliate disclosure")
-        res = self.client.get("/rashi-ratna/dhanu/")
-        self.assertNotContains(res, "sponsored")
+    def test_no_seller_links(self):
+        for url in ("/rashi-ratna/", "/rashi-ratna/dhanu/"):
+            res = self.client.get(url)
+            self.assertNotContains(res, "sponsored")
+            self.assertNotContains(res, "affiliate", status_code=200)
+        self.assertContains(self.client.get("/rashi-ratna/"), 'href="https://www.gia.edu/"')
 
     def test_guide_pages(self):
         res = self.client.get("/rashi-ratna/")

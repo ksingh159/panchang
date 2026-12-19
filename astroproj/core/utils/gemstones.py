@@ -13,7 +13,7 @@ On a person's own chart (recommend()) it then checks where each candidate sits (
 is (strong: less need; weak: the tradition uses the stone to support it) and the running Mahadasha/Antardasha.
 
 What this module never does: promise results, push a costly stone where a free remedy (mantra, daan) is the classical
-answer, or suggest an uncertified stone. Every gem carries what to check before buying and how it is faked or treated.
+answer, suggest an uncertified stone, or link to a seller (no affiliate links: the owner chose not to earn from gems). Every gem carries what to check before buying and how it is faked or treated.
 """
 from .kundali_yogas import LORD
 
@@ -145,11 +145,12 @@ ORDER = ("Sun", "Moon", "Mars", "Mercury", "Jupiter", "Venus", "Saturn", "Rahu",
 BY_SLUG = {g["slug"]: p for p, g in GEMS.items()}
 
 # Independent labs whose reports can be checked online by report number.
+# (name, homepage or None). Plain reference links so a reader can check a report number at the lab itself.
 LABS = [
-    ("GIA (Gemological Institute of America)", "gia.edu"),
-    ("IGI (International Gemological Institute)", "igi.org"),
-    ("GII (Gemmological Institute of India), Mumbai", "giigemlab.com"),
-    ("GTL / IIGJ Lab, Jaipur (run by GJEPC, the government-backed export council)", None),
+    ("GIA (Gemological Institute of America), Mumbai", "https://www.gia.edu/"),
+    ("IGI (International Gemological Institute), Mumbai", "https://www.igi.org/"),
+    ("GII (Gemmological Institute of India), Mumbai", "https://www.giionline.com/"),
+    ("GTL Jaipur (Gem Testing Laboratory, run by GJEPC)", None),
 ]
 
 ROLE = {
@@ -277,27 +278,6 @@ def gem(planet):
     return GEMS[planet]
 
 
-# ----------------------------------------------------------------- sellers (affiliate partners)
-def _partners():
-    import json
-    from pathlib import Path
-    try:
-        data = json.loads((Path(__file__).resolve().parent.parent / "data" / "gem_partners.json").read_text("utf-8"))
-    except (OSError, ValueError):
-        return []
-    return [p for p in data.get("partners", []) if p.get("active") and p.get("url")]
-
-
-def buy_links(planet):
-    """[{"name", "url", "labs", "returns"}] for one planet's gem from the active partners (empty when none)."""
-    slug = GEMS[planet]["slug"]
-    return [{"name": p["name"], "url": p["url"].replace("{slug}", slug), "labs": p.get("labs", ""),
-             "returns": p.get("returns", "")} for p in _partners()]
-
-
-def has_partners():
-    return bool(_partners())
-
 
 def page_data(res):
     """recommend()'s result as (English, Hindi) pairs for the kundali page (templates use |pick)."""
@@ -305,7 +285,7 @@ def page_data(res):
         x = GEMS[p]
         d = {"planet": PLANET[p], "name": x["name"], "slug": x["slug"], "upratna": x["upratna"], "metal": x["metal"],
              "finger": x["finger"], "day": x["day"], "mantra": x["mantra"], "daan": x["daan"], "check": x["check"],
-             "buy": buy_links(p)}
+             }
         d.update(extra or {})
         return d
     good = [row(g["planet"], {"role": ROLE[g["role"]], "notes": g["notes"], "caution": g["caution"], "now": g["now"],
@@ -315,4 +295,4 @@ def page_data(res):
     avoid = [row(a["planet"], {"houses": (houses_text(a["houses"], False), houses_text(a["houses"], True)),
                                "now": a["now"]}) for a in res["avoid"]]
     return {"lagna": SIGNS[res["lagna"]], "lagna_slug": SIGN_SLUGS[res["lagna"]], "good": good, "avoid": avoid,
-            "pick": next((g for g in good if g["pick"]), None), "notes": res["notes"], "partners": has_partners()}
+            "pick": next((g for g in good if g["pick"]), None), "notes": res["notes"]}

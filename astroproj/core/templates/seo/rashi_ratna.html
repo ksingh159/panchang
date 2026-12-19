@@ -5,7 +5,7 @@
   stone is real, and the honest view. Titles follow Google's suggestions: "कौन सा रत्न धारण करना चाहिए", "राशि रत्न चार्ट",
   "लग्न के अनुसार रत्न", "कौन सा रत्न किस उंगली में पहनना चाहिए", "which gemstone should i wear according to my kundali",
   "gemstone recommendation as per kundali", "ratna according to rashi".
-  Seller links appear only for partners marked active in core/data/gem_partners.json, always with the disclosure.
+  No seller or affiliate links: the labs are linked as references only.
 {% endcomment %}
 
 {% block title %}{% if hindi %}कौन सा रत्न धारण करना चाहिए: कुंडली और लग्न के अनुसार राशि रत्न चार्ट{% else %}Which Gemstone Should I Wear According to My Kundali: Lagna-wise Ratna Chart{% endif %} | {{ SITE_NAME }}{% endblock %}
@@ -75,7 +75,8 @@
   </ol>
   {% endif %}
   <p><strong>{% if hindi %}कुछ मान्य लैब{% else %}Some recognised labs{% endif %}:</strong></p>
-  <ul>{% for name, site in labs %}<li>{{ name }}{% if site %} · {{ site }}{% endif %}</li>{% endfor %}</ul>
+  <ul>{% for name, site in labs %}<li>{% if site %}<a href="{{ site }}" target="_blank" rel="noopener">{{ name }}</a>{% else %}{{ name }}{% endif %}</li>{% endfor %}</ul>
+  <p class="muted">{% if hindi %}हम किसी विक्रेता से कमीशन नहीं लेते और कोई रत्न नहीं बेचते; ये लिंक केवल रिपोर्ट जाँचने के लिए हैं।{% else %}We take no commission from any seller and sell no stones; these links are only for checking a report.{% endif %}</p>
 
   <h2 id="myths">{% if hindi %}आम भ्रम{% else %}Common myths{% endif %}</h2>
   <ul>
@@ -91,8 +92,6 @@
     <li><strong>"Neelam works fast for everyone":</strong> blue sapphire is held suitable only for some Lagnas, and even then it is worn on trial first.</li>
     {% endif %}
   </ul>
-
-  {% if partners %}<p class="gem-disclose">{% include 'partials/gem_disclosure.html' %}</p>{% endif %}
 
   <h2>{% if hindi %}अपना लग्न चुनें{% else %}Choose your Lagna{% endif %}</h2>
   <div class="rr-signs">{% for s in signs %}<a href="{% url 'rashi_ratna_sign' s.slug %}">{{ s.name }}</a>{% endfor %}</div>

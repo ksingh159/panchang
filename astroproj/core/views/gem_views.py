@@ -48,8 +48,7 @@ def _gem_row(planet, hindi):
     x = g.GEMS[planet]
     return {"planet": planet, "planet_name": g.PLANET[planet][i], "name": x["name"][i], "slug": x["slug"],
             "upratna": x["upratna"][i], "metal": x["metal"][i], "finger": x["finger"][i], "day": x["day"][i],
-            "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i],
-            "buy": g.buy_links(planet)}
+            "mantra": x["mantra"], "daan": x["daan"][i], "check": x["check"][i], "colour": x["colour"][i]}
 
 
 def _sign_rows(asc, hindi):
@@ -65,7 +64,7 @@ def _sign_rows(asc, hindi):
 def _common(request):
     hindi = _hindi(request)
     i = 1 if hindi else 0
-    return hindi, i, {"hindi": hindi, "labs": g.LABS, "partners": g.has_partners(),
+    return hindi, i, {"hindi": hindi, "labs": g.LABS,
                       "signs": [{"slug": s, "name": g.SIGNS[n][i], "n": n} for n, s in enumerate(g.SIGN_SLUGS)]}
 
 

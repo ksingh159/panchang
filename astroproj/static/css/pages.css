@@ -713,9 +713,7 @@ html.vp-bigger .pg { zoom:1.3; }
 .gem-kv th{text-align:left;font-weight:600;color:#6d4b2f;width:38%;padding:5px 8px 5px 0;vertical-align:top}
 .gem-kv td{padding:5px 0;border-bottom:1px solid #f2e8d8}
 .gem-check summary{cursor:pointer;font-weight:600;color:var(--vp-maroon)}
-.gem-buy{margin-top:8px;display:flex;flex-direction:column;gap:6px}
-.gem-buy-facts{font-size:.85rem}
-.gem-disclose,.gem-honest{font-size:.85rem;color:#6d5a48;background:#f8f4ec;padding:8px 10px;border-radius:6px;margin:6px 0}
+.gem-honest{font-size:.85rem;color:#6d5a48;background:#f8f4ec;padding:8px 10px;border-radius:6px;margin:6px 0}
 .gem-avoid{border-left:4px solid #c0392b}
 .rr-table{width:100%;border-collapse:collapse;font-size:.95rem}
 .rr-table th,.rr-table td{padding:7px 8px;border-bottom:1px solid #f0e6d6;text-align:left;vertical-align:top}
