@@ -369,7 +369,8 @@ def chart_yogas_doshas(kundali, structured_dashas=()):
                                    lambda planets: _dasha_windows(planets, structured_dashas))
     life = _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses, structured_dashas)
     return {"yogas": yogas, "doshas": doshas, "overview": ky.overview(signs, lons, asc, yogas, retro=retro), "houses": houses,
-            "answers": life["topics"], "top10": life["top10"], "question": life.get("question")}
+            "answers": life["topics"], "top10": life["top10"], "question": life.get("question"),
+            "gems": life.get("gems")}
 
 
 def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, doshas, houses, structured_dashas):
@@ -392,8 +393,13 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
         )
     except Exception:
         logger.exception("Life answers failed for kundali %s", kundali.id)
-        return {"topics": [], "top10": [], "question": None}
-    top10, asked = [], None
+        return {"topics": [], "top10": [], "question": None, "gems": None}
+    top10, asked, gems = [], None, None
+    try:
+        from .utils import gemstones
+        gems = gemstones.page_data(gemstones.recommend(life["_reading"]))
+    except Exception:
+        logger.exception("Gemstones failed for kundali %s", kundali.id)
     concerns = kundali.concern_list() if hasattr(kundali, "concern_list") else []
     if not historical:
         try:
@@ -406,7 +412,7 @@ def _life_topics(kundali, signs, lons, asc, asc_lon, retro, yogas, mangal, dosha
         asked = your_question(life, getattr(kundali, "question", ""), concerns)
     except Exception:
         logger.exception("Your question failed for kundali %s", kundali.id)
-    return {"topics": life["topics"], "top10": top10, "question": asked}
+    return {"topics": life["topics"], "top10": top10, "question": asked, "gems": gems}
 
 
 def shani_periods(kundali):
@@ -533,6 +539,7 @@ def _free_view(ctx):
             "answers": answers[:FREE_ANSWERS],
             "locked_questions": [_locked_question(t) for t in answers[FREE_ANSWERS:]],
             "top10": _free_top10(yogas.get("top10") or [], answers[:FREE_ANSWERS]),
+            "gems": yogas.get("gems"),           # gemstones are free: honest advice should not sit behind a lock
             "question": ({k: v for k, v in yogas["question"].items() if k != "answers"} | {"answers": []}
                          if yogas.get("question") else None),         # the answer itself is the report's
             "yogas": [{"name": y["name"], "strength": y.get("strength"), "good": y.get("good")}

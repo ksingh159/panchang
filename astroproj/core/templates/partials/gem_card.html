@@ -1,0 +1,18 @@
+{% load vp %}{% comment %}One gemstone: x = gem_views._gem_row() (+ role, houses for a sign's stones). Buy links show only for active
+partners (core/data/gem_partners.json) and always with the disclosure.{% endcomment %}
+<div class="card gem-card" id="gem-{{ x.slug }}">
+  <h3><span class="gem-dot gem-{{ x.slug }}" aria-hidden="true"></span>{{ x.name }} <span class="muted">· {{ x.planet_name }}</span></h3>
+  {% if x.role %}<p class="gem-role"><strong>{{ x.role }}</strong>{% if x.houses %} · {% if hindi %}स्वामी: {{ x.houses }}{% else %}rules the {{ x.houses }}{% endif %}{% endif %}{% if x.yogakaraka %} · <span class="gem-tag good">{% if hindi %}योगकारक{% else %}Yogakaraka{% endif %}</span>{% endif %}{% if x.mixed %} · <span class="gem-tag care">{% if hindi %}मिश्रित: पूरी कुंडली देखकर{% else %}mixed: only after a full reading{% endif %}</span>{% endif %}</p>{% endif %}
+  {% for n in x.notes %}<p class="gem-note">{{ n|pick }}</p>{% endfor %}
+  <table class="gem-kv">
+    <tr><th>{% if hindi %}उपरत्न (कम कीमत वाला विकल्प){% else %}Upratna (lower-cost option){% endif %}</th><td>{{ x.upratna }}</td></tr>
+    <tr><th>{% if hindi %}धातु{% else %}Metal{% endif %}</th><td>{{ x.metal }}</td></tr>
+    <tr><th>{% if hindi %}उंगली{% else %}Finger{% endif %}</th><td>{{ x.finger }}</td></tr>
+    <tr><th>{% if hindi %}कब पहनें{% else %}When to wear{% endif %}</th><td>{{ x.day }}</td></tr>
+    <tr><th>{% if hindi %}मंत्र (पहनते समय 108 बार){% else %}Mantra (108 times while wearing){% endif %}</th><td lang="sa">{{ x.mantra }}</td></tr>
+    <tr><th>{% if hindi %}बिना खर्च का उपाय: दान{% else %}Free remedy: daan{% endif %}</th><td>{{ x.daan }}</td></tr>
+  </table>
+  <details class="gem-check"><summary>{% if hindi %}असली की पहचान: खरीदने से पहले{% else %}Is it real? Before you buy{% endif %}</summary><p>{{ x.check }}</p></details>
+  {% if x.buy %}<div class="gem-buy">{% for b in x.buy %}<a class="btn alt" href="{{ b.url }}" rel="sponsored nofollow noopener" target="_blank">{% if hindi %}प्रमाणित {{ x.name }} देखें{% else %}See certified {{ x.name }}{% endif %}: {{ b.name }}</a>{% if b.labs or b.returns %}<span class="muted gem-buy-facts">{% if b.labs %}{% if hindi %}लैब{% else %}Lab{% endif %}: {{ b.labs }}{% endif %}{% if b.returns %} · {% if hindi %}वापसी{% else %}Returns{% endif %}: {{ b.returns }}{% endif %}</span>{% endif %}{% endfor %}
+    <p class="gem-disclose">{% include 'partials/gem_disclosure.html' %}</p></div>{% endif %}
+</div>

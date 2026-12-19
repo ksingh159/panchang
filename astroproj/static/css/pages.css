@@ -698,3 +698,29 @@ html.vp-bigger .pg { zoom:1.3; }
 .hc-pdf-marks{border:1px solid #e2d2ba;border-radius:8px;padding:6px 10px 8px;margin:10px 0;display:flex;flex-wrap:wrap;gap:6px 14px}
 .hc-pdf-marks legend{font-size:.88rem;font-weight:600;padding:0 4px}
 .hc-pdf-marks label{font-size:.92rem;display:flex;align-items:center;gap:4px;white-space:nowrap}
+
+/* gemstones (rashi ratna pages, kundali) */
+.gem-card h3{margin:0 0 6px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.gem-dot{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.gem-ruby{background:#c0182f}.gem-pearl{background:#f4f1ea}.gem-red-coral{background:#e2573b}.gem-emerald{background:#159a5b}
+.gem-yellow-sapphire{background:#f2c230}.gem-diamond{background:#eaf3f8}.gem-blue-sapphire{background:#1f3fa8}
+.gem-hessonite{background:#b5651d}.gem-cats-eye{background:#9a9a5c}
+.gem-role{margin:0 0 6px;font-size:.95rem}
+.gem-tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:.8rem;font-weight:600}
+.gem-tag.good{background:#e3f2e1;color:#22662f}.gem-tag.care{background:#fdeeda;color:#8a4b00}
+.gem-note{margin:4px 0;padding:6px 9px;background:#fff8ea;border-left:3px solid #e0a43a;border-radius:4px;font-size:.93rem}
+.gem-kv{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+.gem-kv th{text-align:left;font-weight:600;color:#6d4b2f;width:38%;padding:5px 8px 5px 0;vertical-align:top}
+.gem-kv td{padding:5px 0;border-bottom:1px solid #f2e8d8}
+.gem-check summary{cursor:pointer;font-weight:600;color:var(--vp-maroon)}
+.gem-buy{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.gem-buy-facts{font-size:.85rem}
+.gem-disclose,.gem-honest{font-size:.85rem;color:#6d5a48;background:#f8f4ec;padding:8px 10px;border-radius:6px;margin:6px 0}
+.gem-avoid{border-left:4px solid #c0392b}
+.rr-table{width:100%;border-collapse:collapse;font-size:.95rem}
+.rr-table th,.rr-table td{padding:7px 8px;border-bottom:1px solid #f0e6d6;text-align:left;vertical-align:top}
+.rr-table th{color:var(--vp-maroon)}
+.rr-signs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.rr-signs a{padding:5px 10px;border:1px solid #e2d2ba;border-radius:16px;text-decoration:none;background:#fffaf0;font-size:.95rem}
+.rr-signs a.on{background:var(--vp-maroon);color:#fff;border-color:var(--vp-maroon)}
+.gem-pick{font-size:1.05rem;margin:6px 0}

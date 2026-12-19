@@ -4622,3 +4622,73 @@ class AbhiAndToolsTests(TestCase):
         j = self.client.get("/api/naam-rashi/?name=Rahul").json()
         self.assertTrue(j["ok"])
         self.assertEqual((j["rashi"], j["nak"]), (6, 13))            # Tula, Chitra
+
+
+from unittest import mock  # noqa: E402
+
+
+class GemstoneTests(TestCase):
+    """Gemstones by the chart (core/utils/gemstones.py), the free kundali section and the /rashi-ratna/ pages."""
+
+    def test_lagna_rule(self):
+        from core.utils import gemstones as g
+        aries = g.for_lagna(0)
+        self.assertEqual([(x["planet"], x["role"]) for x in aries["good"]],
+                         [("Mars", "life"), ("Sun", "punya"), ("Jupiter", "bhagya")])
+        self.assertTrue(aries["good"][2]["mixed"])                  # Jupiter also rules the 12th for Aries
+        self.assertEqual([x["planet"] for x in aries["avoid"]], ["Mercury"])
+        taurus = g.for_lagna(1)
+        self.assertTrue(next(x for x in taurus["good"] if x["planet"] == "Saturn")["yogakaraka"])
+        for asc in range(12):
+            r = g.for_lagna(asc)
+            names = [x["planet"] for x in r["good"]] + [x["planet"] for x in r["avoid"]] + r["neutral"]
+            self.assertEqual(sorted(names), sorted(g.SEVEN))       # every planet in exactly one group
+            self.assertNotIn("Rahu", names)
+            self.assertEqual(r["good"][0]["role"], "life")
+            for a in r["avoid"]:
+                self.assertTrue(set(a["houses"]) & {6, 8, 12})
+
+    def test_every_gem_has_honest_facts(self):
+        from core.utils import gemstones as g
+        for p in g.ORDER:
+            x = g.GEMS[p]
+            for k in ("name", "upratna", "metal", "finger", "day", "daan", "check"):
+                self.assertTrue(x[k][0] and x[k][1], (p, k))
+            self.assertIn("report", x["check"][0])
+
+    def test_no_buy_links_until_a_partner_is_active(self):
+        from core.utils import gemstones as g
+        self.assertEqual(g.buy_links("Jupiter"), [])
+        with mock.patch.object(g, "_partners", return_value=[{"name": "Shop", "url": "https://s.example/{slug}?r=1"}]):
+            self.assertEqual(g.buy_links("Jupiter")[0]["url"], "https://s.example/yellow-sapphire?r=1")
+            res = self.client.get("/rashi-ratna/dhanu/")
+            self.assertContains(res, 'rel="sponsored nofollow noopener"')
+            self.assertContains(res, "Affiliate disclosure")
+        res = self.client.get("/rashi-ratna/dhanu/")
+        self.assertNotContains(res, "sponsored")
+
+    def test_guide_pages(self):
+        res = self.client.get("/rashi-ratna/")
+        self.assertContains(res, "Which Gemstone Should I Wear According to My Kundali")
+        self.assertContains(res, '"@type":"FAQPage"')
+        self.assertContains(res, "no scientific")
+        hi = self.client.get("/hi/rashi-ratna/")
+        self.assertContains(hi, "कौन सा रत्न धारण करना चाहिए")
+        self.assertContains(hi, "Varanasi Panchang")
+        sign = self.client.get("/hi/rashi-ratna/mesh/")
+        self.assertContains(sign, "मेष लग्न का रत्न")
+        self.assertContains(sign, "मूंगा")
+        self.assertEqual(self.client.get("/rashi-ratna/nosuch/").status_code, 404)
+        self.assertContains(self.client.get("/sitemap-rashi-ratna.xml"), "/rashi-ratna/meen/")
+
+    def test_kundali_page_shows_gems_free(self):
+        user = User.objects.create_user("gem1", "g@example.com", "x-pass-12345")
+        k = _kundali(user)
+        self.client.force_login(user)
+        res = self.client.get(f"/kundali/{k.id}/")
+        self.assertFalse(res.context["unlocked"])
+        gems = res.context["chart_yogas"]["gems"]
+        self.assertTrue(gems and gems["good"])
+        self.assertContains(res, 'id="gemstones"')
+        self.assertContains(res, "Gemstones for your kundali")
+        self.assertContains(self.client.get(f"/hi/kundali/{k.id}/"), "आपकी कुंडली के अनुसार रत्न")
