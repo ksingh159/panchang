@@ -5,6 +5,7 @@
   times from core/utils/day_periods.py. The running choghadiya is marked in the browser (data-s / data-e, epoch ms).
 {% endcomment %}
 
+{% block robots %}{% if noindex_page %}noindex, follow{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block title %}{% if hindi %}आज का चौघड़िया {{ city_name }} {{ d_label }} - शुभ, लाभ, अमृत चौघड़िया का समय{% else %}Aaj Ka Choghadiya {{ city_name }} {{ d_label }} - Today's Shubh, Labh, Amrit Choghadiya{% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% if hindi %}{{ city_name }} का आज का चौघड़िया, {{ weekday_hi }} {{ d_label }}: दिन और रात के 16 चौघड़िये, अमृत, शुभ, लाभ और चर का समय, राहुकाल और अभी कौन सा चौघड़िया चल रहा है।{% else %}Today's choghadiya for {{ city_name }}, {{ d|date:"l" }} {{ d_label }}: all 16 day and night choghadiyas with Amrit, Shubh, Labh and Char timings, Rahu Kaal, and which choghadiya is running now.{% endif %}{% endblock %}
 {% block og_title %}{{ T.chog_h1|pick }} {{ city_name }} {{ d_label }}{% endblock %}

@@ -448,6 +448,7 @@ def _periods_page(request, city, template, url_name):
     from ..utils import aaj_panchang as ap
     from ..utils import cities as cl
     from ..utils import day_periods as dp
+    from ..utils import seo_years
     if city is not None and city == cl.DEFAULT:
         return redirect(url_name, permanent=True)
     place = cl.get(city or cl.DEFAULT)
@@ -472,6 +473,7 @@ def _periods_page(request, city, template, url_name):
         "p": data, "d": d, "d_label": _day_label(d, hindi), "place": place, "custom": custom, "lede": lede,
         "city_name": name, "cities": cl.CITIES, "here": place["key"], "default_city": cl.DEFAULT,
         "url_name": url_name, "T": PERIOD_TEXT, "year": d.year,
+        "noindex_page": city is not None and not seo_years.INDEX_CITY_PERIODS,   # city copies stay out (seo_years.py)
         "city": place["name"][0], "timezone": place["tz"],       # the location box shows the H1's city
         "weekday_hi": ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"][data["weekday_index"]],
         "panchang_url": (reverse("aaj_ka_panchang") if place["key"] in cl.ON_PANCHANG_INDEX or custom

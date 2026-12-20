@@ -5,6 +5,7 @@
   The running hora is marked in the browser (data-s / data-e, epoch ms).
 {% endcomment %}
 
+{% block robots %}{% if noindex_page %}noindex, follow{% else %}{{ block.super }}{% endif %}{% endblock %}
 {% block title %}{% if hindi %}आज की होरा {{ city_name }} {{ d_label }} - ग्रह होरा का समय और शुभ कार्य{% else %}Aaj Ki Hora {{ city_name }} {{ d_label }} - Today's Planetary Hora Timings{% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% if hindi %}{{ city_name }} की आज की होरा, {{ weekday_hi }} {{ d_label }}: दिन और रात की 24 होरा, हर ग्रह की होरा का समय, किस होरा में कौन सा काम करें और अभी कौन सी होरा चल रही है।{% else %}Today's hora for {{ city_name }}, {{ d|date:"l" }} {{ d_label }}: all 24 day and night planetary horas, what each hora is good for, and which hora is running now.{% endif %}{% endblock %}
 {% block og_title %}{{ T.hora_h1|pick }} {{ city_name }} {{ d_label }}{% endblock %}
