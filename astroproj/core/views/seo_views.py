@@ -838,9 +838,11 @@ ROBOTS_QUERY_ONLY = ["/contact/?", "/shubh-muhurat/?", "/aahaar/?", "/sade-sati/
 ROBOTS_PRIVATE += ROBOTS_QUERY_ONLY + ["/hi" + p for p in ROBOTS_QUERY_ONLY]
 
 # Owner's rule (2026-11-18): AI assistants may open pages when a person asks them to (ChatGPT, Claude), but their
-# crawlers that gather pages for training or for their own search index are kept out.
-AI_USER_AGENTS = ["ChatGPT-User", "Claude-User"]
-AI_CRAWLERS = ["GPTBot", "OAI-SearchBot", "ClaudeBot", "Claude-SearchBot", "Claude-Web", "anthropic-ai",
+# crawlers that gather pages for training are kept out.
+# Owner's rule (2026-12-20): ChatGPT search (OAI-SearchBot) may index the site, so ChatGPT answers can show and link
+# our pages; GPTBot (training) stays out.
+AI_USER_AGENTS = ["ChatGPT-User", "Claude-User", "OAI-SearchBot"]
+AI_CRAWLERS = ["GPTBot", "ClaudeBot", "Claude-SearchBot", "Claude-Web", "anthropic-ai",
                "DeepSeekBot"]
 
 
