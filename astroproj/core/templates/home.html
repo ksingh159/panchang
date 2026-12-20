@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load i18n vp %}
 {% load static %}
+{% block robots %}{% if request.panchang_date and not request.panchang_date|indexable_day %}noindex, follow{% else %}{{ block.super }}{% endif %}{% endblock %}
 
 {% block title %}{% if request.panchang_date %}{% with d=request.panchang_date|date:"j F Y" wd=request.panchang_date|date:"l" tithi=paksha_tithi|t %}{% blocktranslate trimmed %}{{ d }} Panchang: {{ tithi }}, {{ wd }} - Tithi, Nakshatra, Rahu Kaal{% endblocktranslate %}{% endwith %}{% else %}{% blocktranslate trimmed with city=city|t %}Today's Panchang {{ city }} - Tithi, Nakshatra, Rahu Kaal, Choghadiya{% endblocktranslate %}{% endif %} | {{ SITE_NAME }}{% endblock %}
 {% block meta_description %}{% if request.panchang_date %}{% with d=request.panchang_date|date:"l, j F Y" tithi=paksha_tithi|t nak=nakshatra|t yog=yoga|t %}{% blocktranslate trimmed with city=city|t %}Panchang for {{ d }} ({{ city }}): {{ tithi }}, {{ nak }} nakshatra, {{ yog }} yoga, sunrise {{ sunrise }}, Rahu Kaal {{ rahukaalstart }}-{{ rahukaalend }}, choghadiya and festivals of the day.{% endblocktranslate %}{% endwith %}{% else %}{% with tithi=paksha_tithi|t nak=nakshatra|t yog=yoga|t %}{% blocktranslate trimmed with city=city|t %}Aaj ka panchang for {{ city }}: {{ tithi }}, {{ nak }} nakshatra, {{ yog }} yoga, sunrise {{ sunrise }}, Rahu Kaal {{ rahukaalstart }}-{{ rahukaalend }}, choghadiya, hora and festivals.{% endblocktranslate %}{% endwith %}{% endif %}{% endblock %}

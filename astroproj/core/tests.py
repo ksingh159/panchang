@@ -4726,3 +4726,27 @@ class GemstoneTests(TestCase):
         self.assertContains(res, 'id="gemstones"')
         self.assertContains(res, "Gemstones for your kundali")
         self.assertContains(self.client.get(f"/hi/kundali/{k.id}/"), "आपकी कुंडली के अनुसार रत्न")
+
+
+class ThinPageIndexTests(TestCase):
+    """AdSense "low value content" (20 Dec 2026): far-off day pages and the per-city choghadiya / hora copies stay
+    usable but out of the index and the sitemap (utils/seo_years.py)."""
+
+    def test_day_pages(self):
+        from datetime import timedelta
+        from django.utils import timezone as djtz
+        today = djtz.now().date()
+        near = self.client.get(f"/panchang/date/{(today + timedelta(days=10)).isoformat()}/")
+        far = self.client.get(f"/panchang/date/{(today + timedelta(days=200)).isoformat()}/")
+        self.assertNotContains(near, "noindex")
+        self.assertContains(far, 'content="noindex, follow"')
+
+    def test_city_periods(self):
+        self.assertNotContains(self.client.get("/aaj-ka-choghadiya/"), "noindex")
+        self.assertContains(self.client.get("/aaj-ka-choghadiya/delhi/"), 'content="noindex, follow"')
+        self.assertContains(self.client.get("/aaj-ki-hora/delhi/"), 'content="noindex, follow"')
+
+    def test_sitemaps_trimmed(self):
+        from core.sitemaps import DailyPanchangSitemap, DayPeriodsSitemap
+        self.assertLessEqual(len(DailyPanchangSitemap().items()), 70)
+        self.assertEqual(len(DayPeriodsSitemap().items()), 2)
