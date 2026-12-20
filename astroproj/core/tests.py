@@ -1701,10 +1701,12 @@ class RobotsAiAgentsTests(TestCase):
         groups = [g for g in txt.split("\n\n") if g.strip()]
         users = next(g for g in groups if "User-agent: ChatGPT-User" in g)
         self.assertIn("User-agent: Claude-User", users)
+        self.assertIn("User-agent: OAI-SearchBot", users)     # ChatGPT search may index (owner, 2026-12-20)
         self.assertNotIn("Disallow: /\n", users + "\n")
         self.assertIn("Disallow: /admin/", users)
         bots = next(g for g in groups if "User-agent: GPTBot" in g)
-        for ua in ("ClaudeBot", "OAI-SearchBot", "Claude-SearchBot", "DeepSeekBot"):
+        self.assertNotIn("OAI-SearchBot", bots)
+        for ua in ("ClaudeBot", "Claude-SearchBot", "DeepSeekBot"):
             self.assertIn(f"User-agent: {ua}", bots)
         self.assertIn("Disallow: /", bots)
 
