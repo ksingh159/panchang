@@ -128,10 +128,15 @@
     Varanasi ({{ lat }}°N, {{ lon }}°E) with the Swiss Ephemeris.
   {% endblocktranslate %}{% endwith %}</p>
 
+  {% if about_body %}
+  <div class="article-body festival-body">{{ about_body|safe }}</div>
+  {% include "partials/article_body_style.html" %}
+  {% else %}
   {% for h, p in about.sections %}
   <h2>{{ h|pick }}</h2>
   <p class="lede">{{ p|pick }}</p>
   {% endfor %}
+  {% endif %}
 
   {% if muhurat_links %}
   <h2>{% blocktranslate trimmed %}Muhurat dates in {{ year }}{% endblocktranslate %}</h2>
@@ -142,7 +147,7 @@
   </div>
   {% endif %}
 
-  {% if about.faq %}
+  {% if about.faq and not about_body %}
   <h2>{% translate "Frequently asked questions" %}</h2>
   {% for q, a in about.faq %}
   <div class="card"><h3>{{ q|pick }}</h3><p>{{ a|pick }}</p></div>

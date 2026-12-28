@@ -78,8 +78,9 @@ class DayPeriodsSitemap(BilingualSitemap):
     priority = 0.8
 
     def items(self):
-        from core.utils import cities
-        return [(page, c["key"]) for page in ("choghadiya", "hora") for c in cities.CITIES]
+        from core.utils import cities, seo_years
+        keys = [c["key"] for c in cities.CITIES] if seo_years.INDEX_CITY_PERIODS else [cities.DEFAULT]
+        return [(page, k) for page in ("choghadiya", "hora") for k in keys]
 
     def location(self, item):
         from core.utils import cities
@@ -162,8 +163,9 @@ class DailyPanchangSitemap(BilingualSitemap):
     priority = 0.7
 
     def items(self):
+        from core.utils import seo_years
         today = timezone.now().date()
-        return [today + timedelta(days=i) for i in range(-30, 366)]
+        return [today + timedelta(days=i) for i in range(-seo_years.DAYS_BACK, seo_years.DAYS_AHEAD + 1)]
 
     def location(self, d):
         return reverse("panchang_on_date", args=[d.isoformat()])

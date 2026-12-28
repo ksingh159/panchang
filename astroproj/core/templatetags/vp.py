@@ -21,6 +21,13 @@ def indexable_year(year):
     from ..utils.seo_years import indexable
     return indexable(year)
 
+@register.filter
+def indexable_day(d):
+    """{% if day|indexable_day %}: whether a /panchang/date/<day>/ page is inside the indexed window (utils/seo_years.py)."""
+    from ..utils.seo_years import indexable_day as ok
+    return ok(d)
+
+
 # Spellings the calculators use that the PDF tables do not cover
 EXTRA_HI = {
     "Mesh": "मेष", "Mesha": "मेष", "Vrishabh": "वृषभ", "Vrishabha": "वृषभ", "Mithun": "मिथुन", "Mithuna": "मिथुन",

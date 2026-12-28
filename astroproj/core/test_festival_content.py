@@ -1,0 +1,72 @@
+"""Bilingual festival content, routing and calculated-year regression checks."""
+
+import json
+import re
+from datetime import date
+from pathlib import Path
+from unittest.mock import patch
+
+from django.test import SimpleTestCase, TestCase
+from django.urls import reverse
+from django.utils import translation
+
+from scripts.audit_festival_articles import source_slugs
+from core.utils import festival_about as about
+from core.utils import festival_calculations as festivals
+
+
+class FestivalArticleTests(SimpleTestCase):
+    def test_every_registry_slug_has_both_rendered_articles_and_existing_images(self):
+        root = Path(__file__).resolve().parents[1]
+        for slug in source_slugs():
+            for hindi in (False, True):
+                with self.subTest(slug=slug, hindi=hindi):
+                    html = about.body_html(slug, hindi)
+                    self.assertTrue(html and len(html) > 500)
+                    self.assertIn("<h2>", html)
+                    self.assertIn("<img", html)
+                    for image in re.findall(r'src="(/static/images/festivals/[^"]+)"', html):
+                        self.assertTrue((root / image.removeprefix("/")).is_file(), image)
+
+
+class FestivalPageTests(TestCase):
+    def test_all_calculated_slugs_have_bilingual_pages_in_adhik_and_regular_years(self):
+        pages = {}
+        for year in (2026, 2027):
+            pages[year] = {row["slug"] for row in festivals.get_festivals_for_year(year)}
+        self.assertEqual(pages[2026] | pages[2027], source_slugs())
+        self.assertIn("adhik-maas", pages[2026])
+        self.assertNotIn("adhik-maas", pages[2027])
+        for slug in sorted(source_slugs()):
+            year = 2026 if slug in pages[2026] else 2027
+            for language in ("en", "hi"):
+                with self.subTest(slug=slug, language=language):
+                    with translation.override(language):
+                        url = reverse("festival_detail", args=[year, slug])
+                        response = self.client.get(url)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertTrue(response.context["about_body"])
+                    self.assertContains(response, 'application/ld+json')
+                    html = response.content.decode("utf-8")
+                    self.assertIn(f'rel="canonical" href="{response.context["SITE_URL"]}{url}"', html)
+                    self.assertIn('hreflang="en"', html)
+                    self.assertIn('hreflang="hi"', html)
+                    self.assertIn('hreflang="x-default"', html)
+                    scripts = [json.loads(item) for item in re.findall(
+                        r'<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S)]
+                    types = {item.get("@type") for item in scripts}
+                    self.assertIn("FAQPage", types)
+                    self.assertIn("BreadcrumbList", types)
+                    self.assertContains(response, '<img')
+
+    def test_adhik_ekadashi_pages_exist_only_when_calculated(self):
+        for slug in ("padmini-ekadashi", "parama-ekadashi"):
+            self.assertTrue(festivals.get_festival_by_slug(slug, 2026))
+            self.assertFalse(festivals.get_festival_by_slug(slug, 2027))
+
+    def test_rare_festival_next_links_find_a_later_adhik_year(self):
+        with patch("core.utils.aaj_panchang.today_ist", return_value=date(2027, 1, 1)):
+            for slug in ("padmini-ekadashi", "parama-ekadashi"):
+                response = self.client.get(reverse("festival_next", args=[slug]))
+                self.assertEqual(response.status_code, 302)
+                self.assertRegex(response["Location"], rf"/festivals/20\d{{2}}/{slug}/$")

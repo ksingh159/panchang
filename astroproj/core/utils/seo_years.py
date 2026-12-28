@@ -16,6 +16,23 @@ YEARS_BACK = 2     # last year and the year before stay indexed (people still lo
 YEARS_AHEAD = 10   # wedding / upanayan muhurat searches reach about a decade ahead
 
 
+# Day pages (/panchang/date/<day>/) work for every day from 1900 to 2200. Only the coming weeks are worth a search
+# result; the rest stay reachable for visitors but say "noindex, follow" (AdSense "low value content", 20 Dec 2026).
+DAYS_BACK = 7
+DAYS_AHEAD = 60
+
+# /aaj-ka-choghadiya/<city>/ and /aaj-ki-hora/<city>/ repeat one table per city. Until AdSense approves the site only
+# the plain pages (Varanasi) are indexed; set True to put the city pages back in the sitemap and the index.
+INDEX_CITY_PERIODS = False
+
+
+def indexable_day(d, today=None):
+    """True when the panchang page for date d should be indexed."""
+    from datetime import date, timedelta
+    t = today or datetime.now(pytz.timezone("Asia/Kolkata")).date()
+    return isinstance(d, date) and t - timedelta(days=DAYS_BACK) <= d <= t + timedelta(days=DAYS_AHEAD)
+
+
 def this_year():
     return datetime.now(pytz.timezone("Asia/Kolkata")).year
 

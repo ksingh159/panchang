@@ -275,3 +275,35 @@ for _extra in (festival_about_winter.ABOUT, festival_about_spring.ABOUT, festiva
     _dup = ABOUT.keys() & _extra.keys()
     assert not _dup, f"festival_about: duplicate slugs {_dup}"
     ABOUT.update(_extra)
+
+
+# Long reading text kept as Markdown, one file per festival (core/content/festivals/<slug>.md; a Hindi file, when
+# written, as <slug>.hi.md). It takes the place of ABOUT's short sections; ABOUT's Hindi stays until a Hindi file exists.
+_BODY_DIR = __import__("pathlib").Path(__file__).resolve().parent.parent / "content" / "festivals"
+_BODY_CACHE = {}
+
+
+def _festival_static_urls(markdown_text):
+    """Resolve archive image references through Django's static storage.
+
+    The editorial Markdown uses logical /static/ paths. Manifest storage can
+    then supply its hashed filename or a configured CDN URL at render time.
+    """
+    import re
+    from django.templatetags.static import static
+
+    image = re.compile(r"(!\[[^\]\n]*\]\()(/static/)(images/festivals/[a-z0-9-]+/[a-z0-9-]+\.(?:webp|svg))(\))")
+    return image.sub(lambda m: m.group(1) + static(m.group(3)) + m.group(4), markdown_text)
+
+
+def body_html(slug, hindi=False):
+    """Rendered reading text for ``slug`` in the asked language, or None when there is no file for it."""
+    key = (slug, hindi)
+    if key not in _BODY_CACHE:
+        path = _BODY_DIR / (f"{slug}.hi.md" if hindi else f"{slug}.md")
+        html = None
+        if path.is_file():
+            from .articles import render_markdown
+            html = render_markdown(_festival_static_urls(path.read_text(encoding="utf-8")))
+        _BODY_CACHE[key] = html
+    return _BODY_CACHE[key]

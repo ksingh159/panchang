@@ -176,7 +176,7 @@ def festival_detail(request, year, slug):
     today = _today("Asia/Kolkata")
     upcoming = None
     if (rows[-1].get("end_date") or rows[-1]["date"]) < today:
-        for y in (today.year, today.year + 1):
+        for y in range(today.year, today.year + 6):
             nxt = next((f for f in fc.get_festival_by_slug(slug, y) if f["date"] >= today), None)
             if nxt:
                 upcoming = (y, nxt)
@@ -207,6 +207,11 @@ def festival_detail(request, year, slug):
     carried = [dict(e, ends_at=fa.parse_moment(e["details"].get("ends_at")))
                for e in fc.get_carryover_periods(year) if e["slug"] == slug]
     about = fa.ABOUT.get(slug)
+    hindi_page = _hindi(request)
+    # The Markdown reading text replaces ABOUT's short sections; a Hindi page keeps ABOUT's Hindi until a Hindi file exists.
+    about_body = fa.body_html(slug, hindi=True) if hindi_page else None
+    if about_body is None and not (hindi_page and about):
+        about_body = fa.body_html(slug)
     from ..utils import kumbh
     kumbh_snans = kumbh.snans_on(slug, first["date"])
     muhurat_links = [(p, mu.PURPOSES[p]) for p in (about or {}).get("muhurat", [])]
@@ -231,7 +236,7 @@ def festival_detail(request, year, slug):
         "year": year, "slug": slug, "rows": rows, "festival": first,
         "other_years": other_years, "upcoming": upcoming, "related": related, "varanasi": fc.VARANASI,
         "puja": puja, "city": city, "timezone": tz, "month_label": month_label,
-        "carried": carried, "about": about, "muhurat_links": muhurat_links, "kumbh_snans": kumbh_snans,
+        "carried": carried, "about": about, "about_body": about_body, "muhurat_links": muhurat_links, "kumbh_snans": kumbh_snans,
     })
 
 
@@ -448,6 +453,7 @@ def _periods_page(request, city, template, url_name):
     from ..utils import aaj_panchang as ap
     from ..utils import cities as cl
     from ..utils import day_periods as dp
+    from ..utils import seo_years
     if city is not None and city == cl.DEFAULT:
         return redirect(url_name, permanent=True)
     place = cl.get(city or cl.DEFAULT)
@@ -472,6 +478,7 @@ def _periods_page(request, city, template, url_name):
         "p": data, "d": d, "d_label": _day_label(d, hindi), "place": place, "custom": custom, "lede": lede,
         "city_name": name, "cities": cl.CITIES, "here": place["key"], "default_city": cl.DEFAULT,
         "url_name": url_name, "T": PERIOD_TEXT, "year": d.year,
+        "noindex_page": city is not None and not seo_years.INDEX_CITY_PERIODS,   # city copies stay out (seo_years.py)
         "city": place["name"][0], "timezone": place["tz"],       # the location box shows the H1's city
         "weekday_hi": ["रविवार", "सोमवार", "मंगलवार", "बुधवार", "गुरुवार", "शुक्रवार", "शनिवार"][data["weekday_index"]],
         "panchang_url": (reverse("aaj_ka_panchang") if place["key"] in cl.ON_PANCHANG_INDEX or custom
