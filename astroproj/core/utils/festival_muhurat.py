@@ -34,6 +34,16 @@ def T(paksha, n):
 
 # slug: (tithi, [(label, recipe, best)], note). Recipes are described in _window().
 RECIPES = {
+    "gangaur": (T("S", 3), [("Gauri puja", "purvahna", True)], "Tritiya in the morning."),
+    "gudi-padwa": (T("S", 1), [("Gudi puja", "pratah", True)], "Raise the Gudi after sunrise."),
+    "ugadi": (T("S", 1), [("Ugadi puja", "pratah", True)], "Chaitra Shukla Pratipada in the morning."),
+    "shani-jayanti": (T("K", 15), [("Shani puja", "pratah", True)], "Morning worship during Amavasya."),
+    "sheetala-ashtami": (T("K", 8), [("Sheetala puja", "purvahna", True)], "Morning worship during Ashtami."),
+    "sakat-chauth": (T("K", 4), [("Chandra arghya", "moon_to_midnight", True)], "Offer arghya at moonrise."),
+    "radha-ashtami": (T("S", 8), [("Radha puja", "madhyahna", True)], "Midday worship on Ashtami."),
+    "varalakshmi-vrat": (None, [("Lakshmi puja", "morning", True)], "Friday morning before Shravana Purnima."),
+    "vishwakarma-puja": (None, [("Vishwakarma puja", "morning", True)], "Morning worship on Kanya Sankranti."),
+    "dattatreya-jayanti": (T("S", 15), [("Datta puja", "pradosh", True)], "Evening worship during Purnima."),
     "diwali": (T("K", 15), [
         ("Lakshmi Puja: Pradosh with sthira Vrishabha lagna", "pradosh+lagna:1", True),
         ("Pradosh kaal", "pradosh", False),
@@ -213,7 +223,7 @@ def puja_muhurats(slug, d, lat, lon, tz_name):
     if not recipe:
         return None
     from .muhurat import _cached
-    return _cached("fest-puja1", lambda: _compute(slug, recipe, d, float(lat), float(lon), tz_name),
+    return _cached("fest-puja2", lambda: _compute(slug, recipe, d, float(lat), float(lon), tz_name),
                    slug, d, float(lat), float(lon), tz_name)
 
 
@@ -277,7 +287,7 @@ def _compute(slug, recipe, d, lat, lon, tz_name):
             windows.append({"label": label, "best": best, "spans": [{"start": s, "end": e} for s, e in spans]})
 
     moments = [("Sunrise", sr), ("Sunset", ss)]
-    if slug in ("karwa-chauth", "sharad-purnima", "ganesh-chaturthi") and moonrise:
+    if slug in ("sakat-chauth", "karwa-chauth", "sharad-purnima", "ganesh-chaturthi") and moonrise:
         moments.append(("Moonrise", moonrise))
     if slug in ("krishna-janmashtami", "maha-shivaratri"):
         moments.append(("Madhya ratri (midnight point)", ss + night / 2))

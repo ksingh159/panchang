@@ -42,17 +42,14 @@ ALL = None
 
 # (en, hi, region, purnimanta month, paksha, tithi 1-15, kaal, both, none)
 TITHI = [
-    P("Nav Samvatsar / Gudi Padwa / Ugadi", "नव संवत्सर / गुड़ी पड़वा / उगादि") + (P("Maharashtra, Karnataka, AP, Telangana", "महाराष्ट्र, कर्नाटक, आंध्र, तेलंगाना"), "Chaitra", "S", 1, "udaya", "first", "first"),
+    P("Nav Samvatsar", "नव संवत्सर") + (ALL, "Chaitra", "S", 1, "udaya", "first", "first"),
     P("Cheti Chand", "चेटी चण्ड") + (P("Sindhi", "सिन्धी समाज"), "Chaitra", "S", 2, "udaya", "first", "first"),
-    P("Gangaur", "गणगौर") + (RAJ, "Chaitra", "S", 3, "udaya", "first", "first"),
     P("Chaiti Chhath (Sandhya Arghya)", "चैती छठ (सन्ध्या अर्घ्य)") + (BIHAR, "Chaitra", "S", 6, "pradosh", "first", "first"),
     P("Mahavir Jayanti", "महावीर जयन्ती") + (P("Jain", "जैन समाज"), "Chaitra", "S", 13, "udaya", "first", "first"),
     P("Rang Panchami", "रंग पंचमी") + (P("MP, Maharashtra", "मध्य प्रदेश, महाराष्ट्र"), "Chaitra", "K", 5, "udaya", "first", "first"),
-    P("Sheetala Ashtami (Basoda)", "शीतला अष्टमी (बसौड़ा)") + (P("UP, Rajasthan", "उत्तर प्रदेश, राजस्थान"), "Chaitra", "K", 8, "udaya", "first", "first"),
     P("Parshuram Jayanti", "परशुराम जयन्ती") + (ALL, "Vaishakha", "S", 3, "pradosh", "first", "first"),
     P("Basava Jayanti", "बसव जयन्ती") + (P("Karnataka", "कर्नाटक"), "Vaishakha", "S", 3, "udaya", "first", "first"),
     P("Shankaracharya Jayanti", "शंकराचार्य जयन्ती") + (ALL, "Vaishakha", "S", 5, "madhyahna", "first", "first"),
-    P("Shani Jayanti", "शनि जयन्ती") + (ALL, "Jyeshtha", "K", 15, "udaya", "first", "first"),
     P("Vat Purnima Vrat", "वट पूर्णिमा व्रत") + (P("Maharashtra, Gujarat", "महाराष्ट्र, गुजरात"), "Jyeshtha", "S", 15, "udaya", "first", "first"),
     P("Kabir Jayanti", "कबीर जयन्ती") + (ALL, "Jyeshtha", "S", 15, "udaya", "first", "first"),
     P("Bahuda Yatra", "बाहुड़ा यात्रा") + (ODISHA, "Ashadha", "S", 10, "udaya", "first", "first"),
@@ -100,7 +97,6 @@ SOLAR = [
     P("Raja Parba begins", "रज पर्व आरम्भ") + (ODISHA, "Mithun", -1),
     P("Ambubachi Mela (Kamakhya) begins", "अम्बुबाची मेला (कामाख्या) आरम्भ") + (ASSAM, "Mithun", 7),
     P("Aadi Perukku", "आडि पेरुक्कु") + (TAMIL, "Kark", 17),
-    P("Vishwakarma Puja", "विश्वकर्मा पूजा") + (P("East India, industry", "पूर्वी भारत, कारखाने"), "Kanya", 0),
     P("Kati Bihu", "काति बिहू") + (ASSAM, "Tula", 0),
 ]
 
@@ -111,7 +107,6 @@ NAKSHATRA_DAYS = [
     P("Panguni Uthiram", "पंगुनी उत्तिरम") + (TAMIL, "Meen", 11),
     P("Thrissur Pooram", "त्रिशूर पूरम") + (KERALA, "Mesh", 10),
     P("Vaikasi Visakam", "वैकासि विशाखम") + (TAMIL, "Vrishabh", 15),
-    P("Onam (Thiruvonam)", "ओणम (तिरुवोणम)") + (KERALA, "Simha", 21),
     P("Karthigai Deepam", "कार्तिगै दीपम") + (TAMIL, "Vrishchik", 2),
     P("Arudra Darshan", "आरुद्रा दर्शन") + (TAMIL, "Dhanu", 5),
 ]
@@ -265,11 +260,6 @@ def regional(year):
             out.append(_row(d, (en, hi), region))
     for m, dd, en, hi, region in FIXED_REGIONAL:
         out.append(_row(date(year, m, dd), (en, hi), region))
-    # Varalakshmi Vratam: the Friday before Shravana Purnima
-    for p in _tithi_date(table, "Shravana", "S", 15):
-        d = p - timedelta(days=(p.weekday() - 4) % 7 or 7)
-        if d.year == year:
-            out.append(_row(d, P("Varalakshmi Vratam", "वरलक्ष्मी व्रतम्"), SOUTH))
     out += _kumbh(year)
     return sorted(out, key=lambda r: r["date"])
 

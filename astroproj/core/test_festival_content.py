@@ -15,10 +15,25 @@ from core.utils import festival_about as about
 from core.utils import festival_calculations as festivals
 
 
+DATED_FESTIVALS = (
+    'gangaur',
+    'gudi-padwa',
+    'ugadi',
+    'shani-jayanti',
+    'sheetala-ashtami',
+    'sakat-chauth',
+    'onam',
+    'radha-ashtami',
+    'varalakshmi-vrat',
+    'vishwakarma-puja',
+    'dattatreya-jayanti',
+)
+
+
 class FestivalArticleTests(SimpleTestCase):
     def test_every_registry_slug_has_both_rendered_articles_and_existing_images(self):
         root = Path(__file__).resolve().parents[1]
-        for slug in source_slugs() | set(festivals.SUPPLEMENTARY_ARTICLES):
+        for slug in source_slugs():
             for hindi in (False, True):
                 with self.subTest(slug=slug, hindi=hindi):
                     html = about.body_html(slug, hindi)
@@ -47,6 +62,14 @@ class FestivalPageTests(TestCase):
                         response = self.client.get(url)
                     self.assertEqual(response.status_code, 200)
                     self.assertTrue(response.context["about_body"])
+                    if slug in DATED_FESTIVALS:
+                        self.assertTemplateUsed(response, "seo/festival_detail.html")
+                        self.assertTrue(response.context["other_years"])
+                        self.assertTrue(response.context["related"])
+                        if slug == "onam":
+                            self.assertTrue(response.context["festival"]["details"]["star_start"])
+                        else:
+                            self.assertTrue(response.context["puja"]["windows"], slug)
                     self.assertContains(response, 'application/ld+json')
                     html = response.content.decode("utf-8")
                     self.assertIn(f'rel="canonical" href="{response.context["SITE_URL"]}{url}"', html)
@@ -88,7 +111,18 @@ class FestivalPageTests(TestCase):
                         response = self.client.get(url)
                         self.assertEqual(response.status_code, 200)
                         self.assertTrue(response.context['about_body'])
-                for slug in festivals.SUPPLEMENTARY_ARTICLES:
-                    response = self.client.get(reverse('festival_next', args=[slug]))
-                    self.assertEqual(response.status_code, 200)
-                    self.assertTrue(response.context['body'])
+                with patch("core.utils.aaj_panchang.today_ist", return_value=date(2027, 1, 1)):
+                    for slug in DATED_FESTIVALS:
+                        response = self.client.get(reverse("festival_next", args=[slug]))
+                        self.assertRedirects(response, reverse("festival_detail", args=[2027, slug]),
+                                             fetch_redirect_response=False)
+
+    def test_regional_dates(self):
+        for year, expected in ((2024, (9, 15)), (2031, (8, 30)), (2032, (8, 20))):
+            self.assertEqual(festivals._onam_observance(year)[0], date(year, *expected))
+        for year in (2026, 2027):
+            rows = festivals.get_festivals_for_year(year)
+            for slug in DATED_FESTIVALS:
+                dates = [row['date'] for row in rows if row['slug'] == slug]
+                self.assertEqual(len(dates), 1, (year, slug))
+            self.assertEqual(next(row['date'] for row in rows if row['slug'] == 'varalakshmi-vrat').weekday(), 4)

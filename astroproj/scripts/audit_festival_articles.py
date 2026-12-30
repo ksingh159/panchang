@@ -37,10 +37,6 @@ def source_slugs():
 
 
 def article_slugs():
-    tree = ast.parse(SOURCE.read_text(encoding='utf8'))
-    for node in tree.body:
-        if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'SUPPLEMENTARY_ARTICLES':
-            return source_slugs() | set(ast.literal_eval(node.value))
     return source_slugs()
 
 

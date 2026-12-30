@@ -6,6 +6,18 @@ import re
 from ..pdf.i18n import TERMS_HI
 
 NOTES = {
+    'Rajasthan': 'राजस्थान',
+    'Maharashtra': 'महाराष्ट्र',
+    'Karnataka, Andhra Pradesh and Telangana': 'कर्नाटक, आंध्र प्रदेश और तेलंगाना',
+    'North Indian Jyeshtha Amavasya': 'उत्तर भारत की ज्येष्ठ अमावस्या',
+    'Basoda after Holi': 'होली के बाद बसौड़ा',
+    'Magha Krishna Chaturthi at moonrise': 'चन्द्रोदय पर माघ कृष्ण चतुर्थी',
+    'Radha birth at midday': 'मध्याह्न में राधा जन्म',
+    'Margashirsha Purnima at twilight': 'प्रदोष में मार्गशीर्ष पूर्णिमा',
+    'South Indian Lakshmi vrat.': 'दक्षिण भारत का लक्ष्मी व्रत।',
+    'Kerala solar calendar.': 'केरल का सौर पंचांग।',
+    'Solar observance in eastern India.': 'पूर्वी भारत का सौर पर्व।',
+
     "Shiva puja at twilight.": "सन्ध्या के समय शिव पूजा।",
     "Vishnu puja and upvas.": "विष्णु पूजा और उपवास।",
     "Durga puja.": "दुर्गा पूजा।",
@@ -84,6 +96,26 @@ NOTES = {
 }
 
 PUJA = {
+    'Datta puja': 'दत्तात्रेय पूजा',
+    'Evening worship during Purnima.': 'पूर्णिमा में सायंकाल पूजा।',
+    'Vishwakarma puja': 'विश्वकर्मा पूजा',
+    'Morning worship on Kanya Sankranti.': 'कन्या संक्रान्ति के दिन प्रातः पूजा।',
+    'Lakshmi puja': 'लक्ष्मी पूजा',
+    'Friday morning before Shravana Purnima.': 'श्रावण पूर्णिमा से पहले शुक्रवार की सुबह।',
+    'Radha puja': 'राधा पूजा',
+    'Midday worship on Ashtami.': 'अष्टमी में मध्याह्न पूजा।',
+    'Chandra arghya': 'चन्द्र अर्घ्य',
+    'Offer arghya at moonrise.': 'चन्द्रोदय पर अर्घ्य दें।',
+    'Sheetala puja': 'शीतला पूजा',
+    'Morning worship during Ashtami.': 'अष्टमी में प्रातः पूजा।',
+    'Shani puja': 'शनि पूजा',
+    'Morning worship during Amavasya.': 'अमावस्या में प्रातः पूजा।',
+    'Ugadi puja': 'उगादि पूजा',
+    'Chaitra Shukla Pratipada in the morning.': 'प्रातःकाल चैत्र शुक्ल प्रतिपदा।',
+    'Gudi puja': 'गुड़ी पूजा',
+    'Raise the Gudi after sunrise.': 'सूर्योदय के बाद गुड़ी उठाएँ।',
+    'Gauri puja': 'गौरी पूजा',
+    'Tritiya in the morning.': 'प्रातःकाल तृतीया।',
     "Abhyang snan (before sunrise)": "अभ्यंग स्नान (सूर्योदय से पहले)",
     "After Bhadra ends (before madhya ratri)": "भद्रा समाप्त होने के बाद (मध्यरात्रि से पहले)",
     "Aparahna puja (Shami, Aparajita)": "अपराह्न पूजा (शमी, अपराजिता)",
@@ -154,6 +186,10 @@ PUJA = {
 }
 
 RULES = {
+    "Kanya Sankranti": "कन्या संक्रान्ति",
+    'Thiruvonam in Chingam': 'चिंगम मास में तिरुवोणम',
+    'Friday before Shravana Purnima': 'श्रावण पूर्णिमा से पहले का शुक्रवार',
+
     "Amavasya at sunrise": "सूर्योदय पर अमावस्या", "Ekadashi at sunrise (Smarta)": "सूर्योदय पर एकादशी (स्मार्त)",
     "Purnima at sunrise (snan-daan)": "सूर्योदय पर पूर्णिमा (स्नान-दान)", "Shukla Ashtami at sunrise": "सूर्योदय पर शुक्ल अष्टमी",
     "Shukla Chaturthi in Madhyahna": "मध्याह्न में शुक्ल चतुर्थी", "Krishna Chaturdashi at Nishita": "निशीथ में कृष्ण चतुर्दशी",

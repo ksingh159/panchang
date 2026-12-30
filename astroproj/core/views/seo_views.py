@@ -223,7 +223,11 @@ def festival_detail(request, year, slug):
     hindi = _hindi(request)
     remind_label = (f"{fa_name_hi(remind['name'])} {remind['date']:%d-%m-%Y}: कैलेंडर में जोड़ें" if hindi
                     else f"Add {remind['name']} ({remind['date']:%d %b %Y}) to your calendar")
+    date_basis = "काशी की गणना से" if hindi else "by Kashi (Varanasi) rules"
+    if slug == "onam":
+        date_basis = "केरल के पंचांग के अनुसार" if hindi else "by the Kerala calendar"
     return render(request, "seo/festival_detail.html", {
+        "date_basis": date_basis,
         "remind_url": reverse("festival_ics", args=[remind_year, slug]) + ("?lang=hi" if hindi else ""),
         "remind_label": remind_label,
         "span_text": span_text, "date_count": len(rows),

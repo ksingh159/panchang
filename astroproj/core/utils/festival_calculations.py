@@ -35,7 +35,7 @@ from django.utils.text import slugify
 from . import panchang_engine as pe
 from . import panchang_store as ps
 
-ENGINE_VERSION = 5
+ENGINE_VERSION = 6
 
 VARANASI = {
     "name": "Varanasi",
@@ -55,6 +55,15 @@ def T(paksha, n):
 
 # (name, purnimanta month, paksha, tithi 1-15, kaal, both, none, category, importance, note)
 TITHI_FESTIVALS = [
+    ('Gangaur', 'Chaitra', 'S', 3, 'udaya', 'first', 'first', 'Regional Festival', 'high', 'Rajasthan'),
+    ('Gudi Padwa', 'Chaitra', 'S', 1, 'udaya', 'first', 'first', 'Regional Festival', 'high', 'Maharashtra'),
+    ('Ugadi', 'Chaitra', 'S', 1, 'udaya', 'first', 'first', 'Regional Festival', 'high', 'Karnataka, Andhra Pradesh and Telangana'),
+    ('Shani Jayanti', 'Jyeshtha', 'K', 15, 'udaya', 'first', 'first', 'Regional Festival', 'high', 'North Indian Jyeshtha Amavasya'),
+    ('Sheetala Ashtami', 'Chaitra', 'K', 8, 'udaya', 'first', 'first', 'Regional Festival', 'high', 'Basoda after Holi'),
+    ('Sakat Chauth', 'Magha', 'K', 4, 'moonrise', 'first', 'second', 'Vrat', 'high', 'Magha Krishna Chaturthi at moonrise'),
+    ('Radha Ashtami', 'Bhadrapada', 'S', 8, 'madhyahna', 'first', 'second', 'Regional Festival', 'high', 'Radha birth at midday'),
+    ('Dattatreya Jayanti', 'Margashirsha', 'S', 15, 'pradosh', 'first', 'first', 'Regional Festival', 'high', 'Margashirsha Purnima at twilight'),
+
     ("Vasant Panchami", "Magha", "S", 5, "purvahna", "first", "second", "Major Festival", "high",
      "Saraswati puja; Panchami must prevail in Purvahna."),
     ("Ratha Saptami", "Magha", "S", 7, "udaya", "first", "first", "Festival", "normal",
@@ -182,31 +191,6 @@ SANKRANTI_NAMES = {
 }
 
 # Published annual yatra windows (official temple / shrine board announcements).
-SUPPLEMENTARY_HINDI = {'gangaur': 'गणगौर',
-    'gudi-padwa': 'गुड़ी पड़वा',
-    'ugadi': 'उगादी',
-    'shani-jayanti': 'शनि जयंती',
-    'sheetala-ashtami': 'शीतला अष्टमी',
-    'sakat-chauth': 'सकट चौथ',
-    'onam': 'ओणम',
-    'radha-ashtami': 'राधा अष्टमी',
-    'varalakshmi-vrat': 'वरलक्ष्मी व्रत',
-    'vishwakarma-puja': 'विश्वकर्मा पूजा',
-    'dattatreya-jayanti': 'दत्तात्रेय जयंती'}
-
-SUPPLEMENTARY_ARTICLES = {'gangaur': 'Gangaur',
-    'gudi-padwa': 'Gudi Padwa',
-    'ugadi': 'Ugadi',
-    'shani-jayanti': 'Shani Jayanti',
-    'sheetala-ashtami': 'Sheetala Ashtami',
-    'sakat-chauth': 'Sakat Chauth',
-    'onam': 'Onam',
-    'radha-ashtami': 'Radha Ashtami',
-    'varalakshmi-vrat': 'Varalakshmi Vrat',
-    'vishwakarma-puja': 'Vishwakarma Puja',
-    'dattatreya-jayanti': 'Dattatreya Jayanti'}
-
-
 PILGRIMAGE_WINDOWS = {
     2026: [
         ("Yamunotri Dham Kapat", "2026-04-19", "2026-11-11", "Char Dham", "Yamunotri Dham open season."),
@@ -392,6 +376,30 @@ def _fmt(dt):
     return dt.strftime("%d %b %Y, %I:%M %p") if dt else None
 
 
+def _onam_observance(year):
+    """Kerala Chingam uses the later Thiruvonam if two occur in Simha."""
+    start, end = date(year, 8, 1), date(year, 10, 1)
+    signs = ps.find_events("sun_sign", start, end, tz=TZ)
+    simha = next((sign for sign in signs if sign.name == "Simha"), None)
+    if not simha:
+        return None
+
+    # Prefer a complete transit over one cut short by Kanya Sankranti.
+    stars = [star for star in ps.find_events("nakshatra", start, end, tz=TZ, number=21)
+             if simha.start_utc <= star.start_utc < simha.end_utc]
+    if not stars:
+        return None
+    star = next((event for event in reversed(stars) if event.end_utc <= simha.end_utc), stars[-1])
+    start_time, end_time = _local(star.start_utc), _local(star.end_utc)
+    d = start_time.date()
+    # If Thiruvonam misses both sunrises, keep its starting day.
+    for day in (d, d + timedelta(days=1)):
+        sunrise, _ = pe.sun_times(day, 9.93, 76.27, TZ)
+        if start_time <= sunrise < end_time:
+            return day, star
+    return d, star
+
+
 def compute_festivals(year):
     """All festivals observed in ``year`` (local dates, Varanasi rules)."""
     table = _tithi_table(year)
@@ -407,9 +415,28 @@ def compute_festivals(year):
             if t["n"] == idx and t["masa"] == masa and not t["adhik"]:
                 d = resolve_day(t["start"], t["end"], kaal, both, none)
                 if in_year(d):
+                    details = dict(tithi_start=_fmt(t["start"]), tithi_end=_fmt(t["end"]), masa=masa)
+                    if kaal == "moonrise":
+                        details["moonrise"] = _fmt(day_info(d)["moonrise"])
                     out.append(_fest(slugify(name.split("/")[0]), name, d, cat, imp,
                                      f"{masa} {'Shukla' if pak == 'S' else 'Krishna'} {n} - {kaal.replace('_', ' ')} vyapini",
-                                     note, tithi_start=_fmt(t["start"]), tithi_end=_fmt(t["end"]), masa=masa))
+                                     note, **details))
+
+    # Use sunrise Purnima, independent of Raksha Bandhan's Bhadra restrictions.
+    for t in table:
+        if t['masa'] == 'Shravana' and t['n'] == T('S', 15) and not t['adhik']:
+            full = resolve_day(t['start'], t['end'], 'udaya')
+            friday = full - timedelta(days=(full.weekday() - 4) % 7 or 7)
+            if in_year(friday):
+                out.append(_fest("varalakshmi-vrat", 'Varalakshmi Vrat', friday, 'Vrat', 'high',
+                                 'Friday before Shravana Purnima', 'South Indian Lakshmi vrat.'))
+
+    observance = _onam_observance(year)
+    if observance:
+        onam, star = observance
+        out.append(_fest("onam", "Onam", onam, "Regional Festival", "high",
+                         "Thiruvonam in Chingam", "Kerala solar calendar.",
+                         star_start=_fmt(_local(star.start_utc)), star_end=_fmt(_local(star.end_utc))))
 
     # Derived festivals
     by_slug = {f["slug"]: f for f in out}
@@ -540,6 +567,9 @@ def compute_festivals(year):
         out.append(_fest(slugify(name), name, d, "Sankranti", imp,
                          "Sun's sidereal ingress; punya kaal next day if after sunset",
                          f"Sun enters {s.name} at {_fmt(at)}.", ingress=_fmt(at)))
+        if s.name == 'Kanya':
+            out.append(_fest("vishwakarma-puja", 'Vishwakarma Puja', d, 'Regional Festival', 'high',
+                             'Kanya Sankranti', 'Solar observance in eastern India.', ingress=_fmt(at)))
         if s.name == "Makar":
             out.append(_fest("lohri", "Lohri", d - timedelta(days=1), "Regional Festival", "normal",
                              "Eve of Makar Sankranti", "Punjab harvest bonfire."))

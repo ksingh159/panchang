@@ -4,6 +4,18 @@ appear only in some years (Adhik Shravana Purnima, Somvati Pausha Amavasya ...) 
 import re
 
 PHRASES = {
+    'Gangaur': 'गणगौर',
+    'Gudi Padwa': 'गुड़ी पड़वा',
+    'Ugadi': 'उगादी',
+    'Shani Jayanti': 'शनि जयंती',
+    'Sheetala Ashtami': 'शीतला अष्टमी',
+    'Sakat Chauth': 'सकट चौथ',
+    'Onam': 'ओणम',
+    'Radha Ashtami': 'राधा अष्टमी',
+    'Varalakshmi Vrat': 'वरलक्ष्मी व्रत',
+    'Vishwakarma Puja': 'विश्वकर्मा पूजा',
+    'Dattatreya Jayanti': 'दत्तात्रेय जयंती',
+
     "Purushottam Maas": "पुरुषोत्तम मास", "Bhai Dooj": "भाई दूज", "Yama Dwitiya": "यम द्वितीया",
     "Nahay Khay": "नहाय खाय", "Usha Arghya": "उषा अर्घ्य", "Sandhya Arghya": "सन्ध्या अर्घ्य",
     "Dev Deepawali": "देव दीपावली", "Lakshmi Puja": "लक्ष्मी पूजा", "Ganesh Chaturthi": "गणेश चतुर्थी",

@@ -56,7 +56,6 @@
           <td class="fdate">{% if hindi %}{{ e.date|date:"j F" }}{% if e.end_date and e.end_date != e.date %} – {{ e.end_date|date:"j F" }}{% endif %}{% else %}{{ e.date_display }}{% endif %}<br><span class="muted fwd">{{ e.weekday|t }}</span></td>
           <td>
             {% if e.url_name %}<a href="{% url e.url_name %}{% if e.anchor %}#{{ e.anchor }}{% endif %}"><strong>{{ e.name|fest }}</strong></a>{% elif not e.no_page %}<a href="{% url 'festival_detail' e.date.year e.slug %}"><strong>{{ e.name|fest }}</strong></a>{% else %}<strong>{{ e.name|fest }}</strong>{% endif %}
-            {% if e.slug == 'annapurna-jayanti' %}<a href="{% url 'festival_next' 'dattatreya-jayanti' %}">{% if LANGUAGE_CODE == 'hi' %}दत्तात्रेय जयंती{% else %}Dattatreya Jayanti{% endif %}</a>{% endif %}
             {% if e.importance == 'high' %}<span class="pill high">{{ e.category|fest }}</span>{% else %}<span class="pill">{{ e.category|fest }}</span>{% endif %}
             {% if e.puja %}<div class="puja-chip">🪔 {{ e.puja.label|fnote }}: <strong>{{ e.puja.start|time:"H:i" }}–{{ e.puja.end|time:"H:i" }}</strong></div>{% endif %}
             <div class="muted">{{ e.note|fnote }}</div>
@@ -74,12 +73,6 @@
   <p class="card">{% translate "No festivals matched this filter." %}</p>
   {% endfor %}
 
-  <section class='card'>
-    <h2>{% if hindi %}पर्व और व्रत{% else %}Festival and vrat guides{% endif %}</h2>
-    {% for slug, title in reading.items %}
-      <a href='{% url 'festival_next' slug %}'>{{ title }}</a>{% if not forloop.last %} · {% endif %}
-    {% endfor %}
-  </section>
   <p class="muted" style="margin-top:20px">
     {% translate "Times are IST at Varanasi (25.32°N, 82.97°E). Char Dham / Amarnath windows are from official shrine board announcements." %}
     {% if hindi %}कुम्भ की तिथियाँ मेला आयोजकों की घोषणा से हैं; देखें <a href="{% url 'kumbh_mela' %}">कुम्भ मेला</a>।{% else %}Kumbh dates are from the mela organisers; see <a href="{% url 'kumbh_mela' %}">Kumbh Mela</a>.{% endif %}
