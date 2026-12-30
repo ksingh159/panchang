@@ -5,7 +5,6 @@ from datetime import datetime, timedelta
 import pytz
 from astral import LocationInfo
 from astral.sun import sun
-import pandas as pd
 from django.utils import timezone
 from datetime import timedelta
 from core.models import AuspiciousYoga
@@ -678,6 +677,12 @@ def parse_end_datetime(end_str, reference_date, tz):
             return None
     return tz.localize(dt)
 
+def _yoga_frame(rows):
+    # Only the legacy yoga reports need a DataFrame.
+    from pandas import DataFrame
+    return DataFrame(rows)
+
+
 def calculate_sarvarth_sidhi(year, month, user=None):
     lat=28.6139
     lon=77.2090
@@ -762,7 +767,7 @@ def calculate_sarvarth_sidhi(year, month, user=None):
             else:
                 merged_results.append(current)
 
-    return pd.DataFrame(merged_results) if merged_results else None
+    return _yoga_frame(merged_results) if merged_results else None
 
 def calculate_amrit_sidhi(year, month, user=None):
     lat = 28.6139
@@ -856,7 +861,7 @@ def calculate_amrit_sidhi(year, month, user=None):
             else:
                 merged_results.append(current)
 
-    return pd.DataFrame(merged_results) if merged_results else None
+    return _yoga_frame(merged_results) if merged_results else None
 
 def calculate_pushkar_yoga(year, month, user=None):
     lat = 28.6139
@@ -977,7 +982,7 @@ def calculate_pushkar_yoga(year, month, user=None):
             else:
                 merged_results.append(current)
 
-    return pd.DataFrame(merged_results) if merged_results else None
+    return _yoga_frame(merged_results) if merged_results else None
 
 def calculate_all_pushkar_yog(year, month, user=None):
     """Calculate both Dwipushkar and Tripushkar yogas"""
@@ -1103,7 +1108,7 @@ def calculate_ravi_yoga(year, month, user=None):
     if iteration_count >= max_iterations:
         pass
     
-    return pd.DataFrame(results) if results else None
+    return _yoga_frame(results) if results else None
 
 def calculate_guru_pushya(year, month, user=None):
     lat = 28.6139
@@ -1197,7 +1202,7 @@ def calculate_guru_pushya(year, month, user=None):
             else:
                 merged_results.append(current)
 
-    return pd.DataFrame(merged_results) if merged_results else None
+    return _yoga_frame(merged_results) if merged_results else None
 
 def calculate_ravi_pushya(year, month, user=None):
     lat = 28.6139
@@ -1291,7 +1296,7 @@ def calculate_ravi_pushya(year, month, user=None):
             else:
                 merged_results.append(current)
 
-    return pd.DataFrame(merged_results) if merged_results else None
+    return _yoga_frame(merged_results) if merged_results else None
 
 def get_nakshatra_difference(sun_nakshatra, moon_nakshatra):
     """
@@ -2018,7 +2023,7 @@ def process_yoga_results_efficient(all_results):
     for yoga_type, results in all_results.items():
         if results:
             # Simple deduplication and conversion to DataFrame
-            df = pd.DataFrame(results)
+            df = _yoga_frame(results)
             df = df.drop_duplicates()
             final_results[yoga_type] = df
         else:

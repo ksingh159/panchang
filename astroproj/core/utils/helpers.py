@@ -6,7 +6,6 @@ import time
 import pytz
 from astral import LocationInfo
 from astral.moon import moonrise, moonset, phase
-from timezonefinderL import TimezoneFinder
 
 from . import panchang_engine as _engine  # noqa: F401  (sets the Swiss Ephemeris data path)
 from .constants import (
@@ -804,6 +803,7 @@ def get_chandratarabalam(currentmoonsign, currentnakshatra, user, target_date):
         birth_dt_naive = datetime.combine(birthdate, birthtime)
         
         # Get timezone from coordinates or use provided timezone
+        from timezonefinderL import TimezoneFinder
         tf = TimezoneFinder()
         detected_tz = tf.timezone_at(lat=birthlat, lng=birthlon)
         timezone_str = detected_tz or birthtimezone or 'Asia/Kolkata'

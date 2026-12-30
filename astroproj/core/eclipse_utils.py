@@ -1,8 +1,6 @@
 import swisseph as swe
 import math, json
 from datetime import datetime, timedelta, timezone
-import geojson
-from shapely.geometry import Point, Polygon
 import os
 from .models import Eclipse
 

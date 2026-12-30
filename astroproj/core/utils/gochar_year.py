@@ -541,7 +541,9 @@ def house(sign, rashi):
     return (sign - rashi) % 12 + 1
 
 
-@lru_cache(maxsize=16)
+# Each year holds 365 days of detailed scores for 12 signs (~3 MiB).
+# Keep the adjacent years hot; older reports can reuse the smaller monthly summaries.
+@lru_cache(maxsize=3)
 def _daily(year):
     """Noon IST of every day of the year: the slow grahas' signs (Lahiri, mean node) and the daily rashifal's
     score for each rashi without the Moon's share."""

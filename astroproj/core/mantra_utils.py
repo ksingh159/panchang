@@ -1,6 +1,3 @@
-import speech_recognition as sr
-import numpy as np
-from pydub import AudioSegment
 import tempfile
 import os
 
@@ -8,8 +5,11 @@ def analyze_mantra_prunciation(audio_file, expected_mantra):
     """
     Analyze mantra pronunciation using speech recognition
     """
+    import speech_recognition as sr
+
     # Convert audio to WAV format if needed
     if audio_file.name.endswith('.mp3'):
+        from pydub import AudioSegment
         audio = AudioSegment.from_mp3(audio_file)
         wav_path = tempfile.mktemp(suffix='.wav')
         audio.export(wav_path, format='wav')

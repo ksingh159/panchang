@@ -1,7 +1,5 @@
 # core/user_settings.py
 import pytz
-from timezonefinderL import TimezoneFinder
-from geopy.geocoders import Nominatim
 import logging
 
 logger = logging.getLogger(__name__)
@@ -46,6 +44,8 @@ class UserSettingsManager:
     def geocode_location(location_name):
         """Geocode location name to coordinates and timezone"""
         try:
+            from geopy.geocoders import Nominatim
+            from timezonefinderL import TimezoneFinder
             geolocator = Nominatim(user_agent="vedic_astro_app")
             location = geolocator.geocode(location_name)
             if location:
@@ -59,6 +59,7 @@ class UserSettingsManager:
     @staticmethod
     def get_timezone(lat, lon):
         """Get timezone from coordinates"""
+        from timezonefinderL import TimezoneFinder
         try:
             tf = TimezoneFinder()
             return tf.timezone_at(lat=lat, lng=lon) or 'UTC'
