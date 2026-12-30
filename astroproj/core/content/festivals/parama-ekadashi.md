@@ -1,27 +1,26 @@
-Parama Ekadashi is the **Krishna Paksha Ekadashi of Adhik Maas**. It has an existing festival slug in the Panchang engine and appears only when the extra lunar month occurs. Its observed fast date and Dwadashi parana are calculated for the actual tithi; do not reuse a date from a previous Adhik Maas.
+Parama Ekadashi is observed on **Adhik Maas Krishna Ekadashi** in honour of Bhagavan Vishnu. Following the bright-half Padmini Ekadashi, it is the second exceptional Ekadashi of the additional lunar month. Neither occurs in a year without Adhik Maas.
 
-## How Parama differs from Padmini
+## The vrata katha of Sumedha
+The devotional narrative tells of Sumedha and his wife, a couple living in hardship in Kampilya. Despite their limited resources, they welcomed the sage Kaundinya with hospitality. They sought his guidance, and he explained the importance of Parama Ekadashi and a longer devotional observance called Pancharatri.
 
-An [Adhik Maas](/festivals/adhik-maas/) is a lunar month with no sidereal solar ingress between its two new moons. The bright-fortnight [Padmini Ekadashi](/festivals/padmini-ekadashi/) and dark-fortnight Parama are different days with separate parana windows. Both honour Vishnu. “Malmas” can also mean Kharmas in North India, so check which period a calendar is describing.
+The couple worshipped with sincerity. The tale ends with a prince providing them with a home and means of livelihood. The episode highlights hospitality, mutual support and the value of generosity. Its miraculous conclusion is a matter of devotional belief, not an explanation of poverty or a guarantee of material wealth.
 
-![A lunar cycle without an intervening solar ingress](/static/images/festivals/adhik-maas/lunar-solar-cycle.svg)
+## Pancharatri and the meaning of service
+Some mahatmya accounts associate this Ekadashi with a five-night vow. This need not mean prolonged abstinence from food or water. A safe expression of the tradition is a series of daily prayers, readings and acts of charity. Do not undertake multi-day fasting or withhold essential nutrition and medicine in the name of this practice.
 
-*Original schematic illustration; the site's Panchang engine computes the actual event.*
+## Puja and parana
+Offer tulsi, a lamp, flowers and suitable prasad to Vishnu. Read the katha, recite Vishnu Sahasranama or chant Hari's name. Share a meal with someone in need if you can. Complete the ordinary Ekadashi vow during the calculated Dwadashi parana window, following your tradition's Hari Vasara and sunrise rules.
 
-## The vrata-katha
+## Regional devotional practice
+Purushottam Maas is honoured through temple visits, collective readings and kirtan in many Vaishnava communities. The sacred name of Narayana or the mantra **Om Namo Bhagavate Vasudevaya** may be recited. A distinct traditional folk-song mukhda for this particular Ekadashi has not been established here.
 
-In the Parama Ekadashi katha, the poor but hospitable brahmin Sumedha and his wife Pavitra welcome sage Kaundinya. He teaches them the observance of the dark-fortnight Ekadashi in Adhik Maas. The story praises generosity even in hardship and trust in Vishnu. As a vrata-mahatmya it expresses a religious ideal; it should not be presented as a verified historical event or a promise of material wealth. [A published version of the katha](https://www.drikpanchang.com/ekadashis/parama/legends/parama-ekadashi-vrat-katha.html?lang=en) gives the full narrative.
+## FAQs
+**Which paksha is Parama Ekadashi?** Krishna Paksha of Adhik Maas.
 
-## Simple observance and parana
+**Which sage appears in the katha?** Kaundinya.
 
-On Dashami, many devotees eat a light sattvik meal and prepare for the vow. On Ekadashi, bathe, worship Vishnu or Krishna with a lamp, flowers, fruit and tulsi where used, then read the katha, chant or give food. Some traditions describe a longer five-day discipline, but this is not a universal obligation. Choose fasting appropriate to health; a person who cannot fast can still participate through prayer and service.
+**Is Pancharatri compulsory?** No universal requirement is asserted; a safe devotional observance is appropriate.
 
-Break the fast on Dwadashi after Hari Vasara and within the **local parana window**. The timing displayed above is based on Varanasi (IST); it should not be taken as a universal time for another city. Smarta and Vaishnava observance days may differ when their tithi rules differ.
-
-## Frequently asked questions
-
-**Does Parama occur every year?** No. It occurs only in an Adhik Maas year.
-
-**Is Parama the same as Padmini?** No. Parama is the dark-fortnight Ekadashi; Padmini is the bright-fortnight one.
-
-**Must I keep a five-day fast?** No. That is a particular vrata tradition. A simple Ekadashi puja, suitable fast and Dwadashi parana are common alternatives.
+## Sources
+- [Drik Panchang — Parama Ekadashi katha](https://www.drikpanchang.com/ekadashis/parama/legends/parama-ekadashi-vrat-katha.html).
+- [Drik Panchang — Purushottam Maas](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).

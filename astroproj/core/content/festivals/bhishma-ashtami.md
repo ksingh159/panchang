@@ -1,25 +1,28 @@
-Bhishma Ashtami remembers Bhishma Pitamah of the *Mahabharata* on Magha Shukla Ashtami. The date on this page is selected by the site's Madhyahna tithi rule. In households that keep the observance, people offer water in his memory and reflect on his difficult vow, his counsel and the duties of care across generations.
+Bhishma Ashtami commemorates the departure of Bhishma Pitamaha, the revered elder of the Kuru family in the Mahabharata. It is observed on **Magha Shukla Ashtami**, a tithi associated particularly with remembrance, gratitude and tarpan. Unlike Durga Ashtami, this observance centres on the memory of a person whose life embodied difficult vows and questions of dharma.
 
-## Bhishma's story and the day
+## The story of Bhishma
+Devavrata was the son of King Shantanu and Goddess Ganga. When his father wished to marry Satyavati, Devavrata relinquished his claim to the throne, and vowed never to marry so that his descendants would not challenge her children. The formidable vow gave him the name Bhishma. Shantanu granted him the boon of choosing the time of his departure from the world, known as ichchha-mrityu.
 
-Born Devavrata, the son of Ganga and King Shantanu, Bhishma relinquished the throne and vowed lifelong celibacy so his father could marry Satyavati. After the Kurukshetra war he lay on a bed of arrows and, according to the epic tradition, waited for an auspicious time to leave his body. Later calendrical tradition marks Magha Shukla Ashtami as **Bhishma Ashtami**. The *Mahabharata* account and the annual observance should be distinguished: not every retelling fixes every event to the same civil date.
+In the Kurukshetra war, Bhishma fought on the Kaurava side, although he loved the Pandavas. After falling in battle, he remained on a bed of arrows. Krishna and the Pandavas came to him, and Yudhishthira received extensive instruction on kingship, ethics and liberation. Bhishma waited for Uttarayana before departing. The customary commemoration on Magha Shukla Ashtami belongs to the ritual tradition.
 
-![A simple water offering for Bhishma beside the Ganga](/static/images/festivals/bhishma-ashtami/water-offering.svg)
+## What does Uttarayana mean?
+Uttarayana is the northward course of the Sun. In traditional festival reckoning, Makar Sankranti marks its commencement; the modern astronomical northward motion begins at the December solstice. These are distinct definitions. Bhishma Ashtami is a lunar observance, not an annual event fixed by a number of civil days after Makar Sankranti.
 
-*Original symbolic illustration, not a scene from an historical record.*
+## Tarpan and remembrance
+After bathing, devotees may offer water in remembrance of Bhishma, recite Vishnu Sahasranama or read passages on dharma. Sesame-water offerings are customary in many traditions, but the precise procedure, direction and eligibility differ. Follow the instructions of your family or officiating priest rather than treating all ancestral rites as identical.
 
-Bhishma's instructions to Yudhishthira occupy major parts of the *Shanti* and *Anushasana Parvas*. The Vishnu Sahasranama is transmitted within the *Anushasana Parva*. These teachings make the day one for listening, reflection and remembrance as well as ritual. A [traditional Bhishma-tarpana account](https://www.smsosabha.org/book/24/Feb-24.pdf#page=31) confirms the Magha Shukla Ashtami observance while showing that the precise procedure is maintained differently by different lineages.
+Bhishma's contribution to the Mahabharata also invites reflection on the tension between loyalty and justice. His resolve and knowledge are honoured without assuming that every decision made by the epic's characters was beyond criticism.
 
-## Tarpan and a home alternative
+## Regional customs and devotional recitation
+In several Madhva households, Bhishmashtami tarpan is an established observance. In Kashi, Magha is already a season of sacred bathing and remembrance by the Ganga. Devotees unable to travel can remember Bhishma at home. The Vishnu Sahasranama, taught by Bhishma to Yudhishthira in the epic, is especially appropriate. No separate festival-specific folk-song mukhda is asserted.
 
-Those whose family custom includes Bhishma tarpan can bathe, make a sankalpa naming Bhishma and offer water, often with sesame, at the prescribed time. The direction, hand position, sacred-thread position and whether rice or sesame is used vary by sampradaya; follow a knowledgeable family priest for the full rite. Do not automatically copy the steps of an ancestor's annual shraddha, because Bhishma's memorial offering has its own rule in several traditions.
+## FAQs
+**Which tithi is Bhishma Ashtami?** Magha Shukla Ashtami.
 
-At home, a simple remembrance can be a clean-water offering, a reading from the *Mahabharata* or Vishnu Sahasranama, and food or water given to someone in need. Some families combine the day with Magha snan and charity. Participation does not require a severe fast, and traditions differ about who performs the formal tarpan.
+**Why is tarpan offered?** To honour the memory of Bhishma Pitamaha.
 
-## Frequently asked questions
+**Is it mandatory to fast?** No universal fasting requirement is asserted; remembrance and worship are customary.
 
-**Is Bhishma Ashtami the same as Ratha Saptami?** No. Ratha Saptami is the preceding Shukla Saptami; Bhishma Ashtami is the Ashtami observance.
-
-**When should the water be offered?** The festival date uses the Madhyahna tithi rule here. Ask your family priest for the appropriate local tarpan period and method.
-
-**Can I observe without a formal tarpan?** Yes. Remembrance, reading and charity are simple alternatives.
+## Sources
+- Mahabharata, Shanti Parva and Anushasana Parva: the teachings and departure of Bhishma.
+- [Sumadhwa Seva — Bheeshmastami ritual tradition](https://www.sumadhwaseva.com/festivals/maagha/bheeshmastami/).

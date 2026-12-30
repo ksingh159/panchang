@@ -182,6 +182,31 @@ SANKRANTI_NAMES = {
 }
 
 # Published annual yatra windows (official temple / shrine board announcements).
+SUPPLEMENTARY_HINDI = {'gangaur': 'गणगौर',
+    'gudi-padwa': 'गुड़ी पड़वा',
+    'ugadi': 'उगादी',
+    'shani-jayanti': 'शनि जयंती',
+    'sheetala-ashtami': 'शीतला अष्टमी',
+    'sakat-chauth': 'सकट चौथ',
+    'onam': 'ओणम',
+    'radha-ashtami': 'राधा अष्टमी',
+    'varalakshmi-vrat': 'वरलक्ष्मी व्रत',
+    'vishwakarma-puja': 'विश्वकर्मा पूजा',
+    'dattatreya-jayanti': 'दत्तात्रेय जयंती'}
+
+SUPPLEMENTARY_ARTICLES = {'gangaur': 'Gangaur',
+    'gudi-padwa': 'Gudi Padwa',
+    'ugadi': 'Ugadi',
+    'shani-jayanti': 'Shani Jayanti',
+    'sheetala-ashtami': 'Sheetala Ashtami',
+    'sakat-chauth': 'Sakat Chauth',
+    'onam': 'Onam',
+    'radha-ashtami': 'Radha Ashtami',
+    'varalakshmi-vrat': 'Varalakshmi Vrat',
+    'vishwakarma-puja': 'Vishwakarma Puja',
+    'dattatreya-jayanti': 'Dattatreya Jayanti'}
+
+
 PILGRIMAGE_WINDOWS = {
     2026: [
         ("Yamunotri Dham Kapat", "2026-04-19", "2026-11-11", "Char Dham", "Yamunotri Dham open season."),
@@ -667,7 +692,10 @@ def get_festivals_for_day(target, panchang_data=None):
 def get_festival_by_slug(slug, year):
     from core.models import FestivalDate
     ensure_festivals(year)
-    return [_row_to_event(r) for r in FestivalDate.objects.filter(slug=slug, year=year).order_by("date")]
+    rows = FestivalDate.objects.filter(slug=slug, year=year).order_by('date')
+    return [_row_to_event(r) for r in rows] or [
+        event for event in get_pilgrimage_windows_for_year(year) if event['slug'] == slug
+    ]
 
 
 def get_pilgrimage_windows_for_year(year, tz=None):
@@ -679,6 +707,6 @@ def get_pilgrimage_windows_for_year(year, tz=None):
             "slug": slugify(name), "date": start, "end_date": end,
             "date_display": _format_event_range(start, end), "name": name, "category": category,
             "month": "", "tithi": "", "rule": "Official shrine board announcement", "note": note,
-            "importance": "high", "weekday": WEEKDAY_NAMES[start.weekday()], "details": {}, "no_page": True,
+            "importance": "high", "weekday": WEEKDAY_NAMES[start.weekday()], "details": {},
         })
     return events

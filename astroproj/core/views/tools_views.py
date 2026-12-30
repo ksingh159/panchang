@@ -228,8 +228,16 @@ def festival_next(request, slug):
     from django.shortcuts import redirect
     from ..utils import aaj_panchang as ap
     from ..utils import festival_calculations as fc
+    if slug in fc.SUPPLEMENTARY_ARTICLES:
+        from ..utils.festival_about import body_html
+        return render(request, 'seo/festival_article.html', {
+            'title': (fc.SUPPLEMENTARY_HINDI if request.LANGUAGE_CODE.startswith('hi') else fc.SUPPLEMENTARY_ARTICLES)[slug],
+            'body': body_html(slug, request.LANGUAGE_CODE.startswith('hi')),
+        })
     today = ap.today_ist()
-    for y in (today.year, today.year + 1):
+    if any(event['slug'] == slug for event in fc.get_pilgrimage_windows_for_year(today.year)):
+        return redirect('festival_detail', today.year, slug)
+    for y in range(today.year, min(today.year + 6, 2201)):
         for f in fc.get_festival_by_slug(slug, y):
             if (f.get("end_date") or f["date"]) >= today:
                 return redirect("festival_detail", y, slug)

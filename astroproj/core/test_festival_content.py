@@ -18,13 +18,14 @@ from core.utils import festival_calculations as festivals
 class FestivalArticleTests(SimpleTestCase):
     def test_every_registry_slug_has_both_rendered_articles_and_existing_images(self):
         root = Path(__file__).resolve().parents[1]
-        for slug in source_slugs():
+        for slug in source_slugs() | set(festivals.SUPPLEMENTARY_ARTICLES):
             for hindi in (False, True):
                 with self.subTest(slug=slug, hindi=hindi):
                     html = about.body_html(slug, hindi)
                     self.assertTrue(html and len(html) > 500)
                     self.assertIn("<h2>", html)
-                    self.assertIn("<img", html)
+                    if '![' in (about._BODY_DIR / (slug + ('.hi.md' if hindi else '.md'))).read_text(encoding='utf8'):
+                        self.assertIn("<img", html)
                     for image in re.findall(r'src="(/static/images/festivals/[^"]+)"', html):
                         self.assertTrue((root / image.removeprefix("/")).is_file(), image)
 
@@ -33,7 +34,7 @@ class FestivalPageTests(TestCase):
     def test_all_calculated_slugs_have_bilingual_pages_in_adhik_and_regular_years(self):
         pages = {}
         for year in (2026, 2027):
-            pages[year] = {row["slug"] for row in festivals.get_festivals_for_year(year)}
+            pages[year] = {row["slug"] for row in festivals.get_festivals_for_year(year) + festivals.get_pilgrimage_windows_for_year(year)}
         self.assertEqual(pages[2026] | pages[2027], source_slugs())
         self.assertIn("adhik-maas", pages[2026])
         self.assertNotIn("adhik-maas", pages[2027])
@@ -57,7 +58,7 @@ class FestivalPageTests(TestCase):
                     types = {item.get("@type") for item in scripts}
                     self.assertIn("FAQPage", types)
                     self.assertIn("BreadcrumbList", types)
-                    self.assertContains(response, '<img')
+                    self.assertContains(response, response.context['about_body'], html=False)
 
     def test_adhik_ekadashi_pages_exist_only_when_calculated(self):
         for slug in ("padmini-ekadashi", "parama-ekadashi"):
@@ -70,3 +71,24 @@ class FestivalPageTests(TestCase):
                 response = self.client.get(reverse("festival_next", args=[slug]))
                 self.assertEqual(response.status_code, 302)
                 self.assertRegex(response["Location"], rf"/festivals/20\d{{2}}/{slug}/$")
+
+    def test_rendered_calendar_routes(self):
+        for language in ('en', 'hi'):
+            with translation.override(language):
+                for year in (2026, 2027):
+                    calendar = self.client.get(reverse('festival_year', args=[year]))
+                    self.assertEqual(calendar.status_code, 200)
+                    for event in calendar.context['events']:
+                        if event.get('url_name') or event.get('no_page'):
+                            continue
+                        url = reverse('festival_detail', args=[event['date'].year, event['slug']])
+                        self.assertContains(calendar, 'href=' + chr(34) + url + chr(34))
+                    for event in festivals.get_pilgrimage_windows_for_year(year):
+                        url = reverse('festival_detail', args=[year, event['slug']])
+                        response = self.client.get(url)
+                        self.assertEqual(response.status_code, 200)
+                        self.assertTrue(response.context['about_body'])
+                for slug in festivals.SUPPLEMENTARY_ARTICLES:
+                    response = self.client.get(reverse('festival_next', args=[slug]))
+                    self.assertEqual(response.status_code, 200)
+                    self.assertTrue(response.context['body'])

@@ -18,13 +18,13 @@ django.setup()
 
 from django.contrib.staticfiles.storage import staticfiles_storage  # noqa: E402
 from core.utils import festival_about  # noqa: E402
-from scripts.audit_festival_articles import source_slugs  # noqa: E402
+from scripts.audit_festival_articles import article_slugs  # noqa: E402
 
 
 def verify():
     errors = []
     checked = 0
-    for slug in sorted(source_slugs()):
+    for slug in sorted(article_slugs()):
         for hindi in (False, True):
             body = festival_about.body_html(slug, hindi)
             path = ROOT / "core" / "content" / "festivals" / (slug + (".hi" if hindi else "") + ".md")
@@ -34,7 +34,7 @@ def verify():
                 if url not in body:
                     errors.append(f"Rendered image URL mismatch: {path.name}: {asset}")
                 checked += 1
-    print(f"Rendered {len(source_slugs()) * 2} language pages; checked {checked} image URLs; issues: {len(errors)}")
+    print(f"Rendered {len(article_slugs()) * 2} language pages; checked {checked} image URLs; issues: {len(errors)}")
     for error in errors:
         print("FAIL", error)
     return not errors

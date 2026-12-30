@@ -1,27 +1,30 @@
-Annapurna Jayanti honours the Mother as **Annapurna**, the giver of food and nourishment. On this site it shares the Margashirsha Purnima page with **Datta Jayanti**; the two observances should not be confused. The date and Purnima timings above come from the Kashi Panchang engine for the selected year.
+Annapurna Jayanti celebrates the Divine Mother as the giver of nourishment. Many North Indian calendars place it on **Margashirsha Shukla Purnima**, the same tithi on which Datta Jayanti is widely observed. The two festivals honour different deities and have different traditions. Annapurna has particular significance in Kashi, where food offered freely is regarded as sacred service.
 
-## Annapurna and Kashi
+## Who is Maa Annapurna?
+Annapurna is a form of Parvati. Her name joins anna, food, with purna, fullness. In devotional art she is shown with a vessel of food and a ladle, sometimes feeding Shiva. Her image reminds the worshipper that even the deepest meditation depends upon the sustenance of life.
 
-Annapurna is a form of Parvati. A much-loved Kashi story tells that Shiva called the material world *maya* and that Parvati withdrew food to show that embodied life cannot be sustained without it. Shiva came with a begging bowl to Kashi, where Annapurna filled it. The story teaches reverence for food and the duty to feed others; it is a devotional account, not a historical event. The [Kashi government temple directory](https://www.darshan.kashi.gov.in/listing-details/annapurna-bhavani-temple) describes Annapurna Bhavani beside the Kashi Vishwanath area and the tradition of *annadan*, food donation.
+## The katha of Shiva and Annapurna
+A beloved Kashi tradition tells that Shiva once spoke of the world, including food, as maya. Parvati withdrew, and the world experienced hunger. Recognising the importance of nourishment, Shiva sought the Mother. She appeared as Annapurna in Kashi and served food, even to Shiva himself.
 
-![A bowl of grain offered in gratitude](/static/images/festivals/annapurna-jayanti/food-offering.svg)
+The point of the story is not that spiritual knowledge is unimportant, but that reverence for life and care for the hungry belong alongside it. The divine couple are portrayed as complementary.
 
-*Original symbolic illustration; it does not depict a particular temple idol.*
+## Puja and annadaan
+Clean the kitchen or worship area, light a diya and offer flowers, rice or a freshly prepared meal to the Mother. Express gratitude for those who cultivate, carry and prepare food. Distribute prasad and, where possible, offer a wholesome meal to someone who needs it. Avoid food waste. Annapurna worship is an especially fitting occasion for feeding people; it does not require self-denial.
 
-Annapurna's name joins *anna* (food) and *purna* (full or complete). In the household, her worship is a reminder to prepare food carefully, avoid waste and share a meal with someone who needs it. Temple schedules and special darshan change; the celebrated golden Annapurna darshan in Kashi is associated with the Kartika Diwali period, so do not assume it takes place on this Jayanti.
+## Kashi and regional observances
+The Annapurna temple near Kashi Vishwanath is a major centre of the Mother's worship. The local temple tradition also celebrates Annakut and special Diwali-season darshan; these must not be confused with Margashirsha Purnima Jayanti. In other regions, Annapurna is honoured through household kitchen worship and different festival calendars. Bengali Annapurna Puja is commonly associated with Chaitra Shukla Ashtami, a separate regional observance.
 
-## A simple home observance
+A well-known traditional invocation from the Annapurna Stotra begins **Annapurne sadapurne, Shankara-prana-vallabhe** (अन्नपूर्णे सदापूर्णे शङ्करप्राणवल्लभे). It is a Sanskrit prayer rather than a regional folk-song claim.
 
-Clean the kitchen and food storage area, place a lamp before an image of Annapurna or Parvati, and offer cooked food, fruit or grain according to family custom. After the prayer, share the *prasad* and arrange a meal or grain donation. Families may also bathe in the Ganga or offer water at home, and many keep the usual Purnima Satyanarayan worship. The emphasis is gratitude and feeding people, not an expensive offering.
+## FAQs
+**Is Annapurna Jayanti the same as Datta Jayanti?** They can fall on the same Purnima but celebrate distinct devotional traditions.
 
-## Datta Jayanti on the same Purnima
+**What is the best offering?** Fresh food and sincere service; annadaan is especially meaningful.
 
-Dattatreya, associated with the sage Atri and Anasuya, is especially revered in Maharashtra, Karnataka and Gujarat. Devotional images often show three heads, a cow and four dogs; traditions interpret these symbols in different ways. His teaching of learning from the world around us is remembered through the account of twenty-four teachers in the *Bhagavata Purana* (Book 11). Families keeping Datta Jayanti may worship him, read his life and give food. The shared page title preserves both observances without creating a duplicate date page.
+**Why is Annapurna worship important in Kashi?** The city is closely associated with the story of Shiva receiving nourishment from the Mother.
 
-## Frequently asked questions
-
-**What is the best gift on Annapurna Jayanti?** Food: cooked meals, grain or support for a local kitchen, given with dignity.
-
-**Does Annapurna Jayanti always fall on the same civil date?** No. Margashirsha Purnima and its applicable observance rule determine the date each year.
-
-**Is this the golden Annapurna darshan day?** Do not assume so. Check the Kashi temple's current announcement for any special darshan.
+## Sources
+- [Kashi official portal — Annapurna Mandir](https://kashi.gov.in/listing-details/annapurna-mandir).
+- [Kashi Annapurna Annakshetra Trust](https://kashiannapurnaannakshetratrust.org/?page=aboutus).
+- [Drik Panchang — Annapurna Jayanti](https://www.drikpanchang.com/hindu-goddesses/annapurna/annapurna-jayanti-date-time.html).
+- Traditional Annapurna Stotra, a Sanskrit devotional hymn.

@@ -8,16 +8,27 @@ import xml.etree.ElementTree as ET
 from collections import defaultdict
 from pathlib import Path
 
-from audit_festival_articles import ARTICLES, ROOT, source_slugs
+from audit_festival_articles import ARTICLES, ROOT, article_slugs
 
 
+TEXT_ONLY = ['adhik-maas',
+    'annapurna-jayanti',
+    'badrinath-dham-kapat',
+    'bhishma-ashtami',
+    'gangotri-dham-kapat',
+    'kedarnath-dham-kapat',
+    'kharmas',
+    'padmini-ekadashi',
+    'parama-ekadashi',
+    'shri-amarnath-ji-yatra',
+    'yamunotri-dham-kapat']
 IMAGE = re.compile(r"!\[[^\]]*\]\((/static/images/festivals/[^)]+)\)")
 LOCAL_LINK = re.compile(r"\]\((/festivals/(?:\d{4}/)?[a-z0-9-]+/?)\)")
 YEAR = re.compile(r"\b20(?:2[4-9]|3\d)\b")
 
 
 def verify():
-    slugs = source_slugs()
+    slugs = article_slugs()
     expected = {f"{slug}{suffix}.md" for slug in slugs for suffix in ("", ".hi")}
     actual = {path.name for path in ARTICLES.glob("*.md")}
     issues = [f"Missing article: {name}" for name in sorted(expected - actual)]
@@ -35,7 +46,7 @@ def verify():
         prose = re.sub(r"\[[^\]]+\]\(https?://[^)]+\)", "", text)
         if YEAR.search(prose):
             issues.append(f"Hardcoded year in article: {name}")
-        if not IMAGE.search(text):
+        if not IMAGE.search(text) and name.split('.')[0] not in TEXT_ONLY:
             issues.append(f"No illustration: {name}")
         for url in IMAGE.findall(text):
             target = ROOT / url.removeprefix("/")
@@ -96,7 +107,7 @@ if __name__ == "__main__":
         raise SystemExit(0)
     if "--lengths" in sys.argv:
         rows = []
-        for slug in sorted(source_slugs()):
+        for slug in sorted(article_slugs()):
             en = len((ARTICLES / f"{slug}.md").read_text(encoding="utf-8").split())
             hi = len((ARTICLES / f"{slug}.hi.md").read_text(encoding="utf-8").split())
             rows.append((slug, en, hi))

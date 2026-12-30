@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
 
-from audit_festival_articles import ARTICLES, ROOT, source_slugs
+from audit_festival_articles import ARTICLES, ROOT, article_slugs
 
 
 ARCHIVES = [
@@ -15,6 +15,7 @@ ARCHIVES = [
     "varanasipanchang-festivals-jul-sep-2027.zip",
     "varanasipanchang-festivals-oct-dec-2027.zip",
     "varanasipanchang-festivals-recurring-batch5.zip",
+    "varanasipanchang-festivals-supplement-batch6.zip",
 ]
 PRESERVE_ENGLISH = {
     "amavasya", "devutthana-ekadashi", "diwali", "durga-ashtami",
@@ -22,21 +23,33 @@ PRESERVE_ENGLISH = {
     "pitru-paksha", "purnima", "saphala-ekadashi", "sawan-somvar",
     "sharad-purnima", "tulsi-vivah", "vijaya-dashami",
 }
+ALIASES = {'amarnath-yatra': 'shri-amarnath-ji-yatra',
+    'badrinath-dham': 'badrinath-dham-kapat',
+    'gangotri-dham': 'gangotri-dham-kapat',
+    'kedarnath-dham': 'kedarnath-dham-kapat',
+    'yamunotri-dham': 'yamunotri-dham-kapat'}
 IMAGE = re.compile(r"!\[([^\]]+)\]\((/static/images/festivals/[a-z0-9-]+/[a-z0-9-]+\.webp)\)")
+
+
+def evergreen(body):
+    # These archive FAQs give a single fixed date for a recurring observance.
+    return re.sub(r'(?m)^\*\*(?:When is [^?]+ in 2027|2027 [^?]+)\?\*\*[^\n]*\n\n?', '', body)
 
 
 def archive_content():
     data = {}
     origins = {}
     for archive_name in ARCHIVES:
-        with ZipFile(ROOT / archive_name) as archive:
+        with ZipFile(ROOT / archive_name if (ROOT / archive_name).exists() else ROOT / 'owner-private' / archive_name) as archive:
             for name in archive.namelist():
                 if name.startswith("core/content/festivals/") and name.endswith(".md"):
                     filename = Path(name).name
+                    slug, suffix = filename.split('.', 1)
+                    filename = ALIASES.get(slug, slug) + '.' + suffix
                     # The standalone Ahoi package is substantially richer than batch 4.
                     if filename.startswith("ahoi-ashtami.") and filename in data:
                         continue
-                    data[filename] = archive.read(name).decode("utf-8-sig")
+                    data[filename] = evergreen(archive.read(name).decode("utf-8-sig"))
                     origins[filename] = archive_name
     return data, origins
 
@@ -44,7 +57,7 @@ def archive_content():
 def archive_images():
     data = {}
     for archive_name in ARCHIVES:
-        with ZipFile(ROOT / archive_name) as archive:
+        with ZipFile(ROOT / archive_name if (ROOT / archive_name).exists() else ROOT / 'owner-private' / archive_name) as archive:
             bad = archive.testzip()
             if bad:
                 raise ValueError(f"Corrupt ZIP member: {archive_name}: {bad}")
@@ -63,7 +76,7 @@ def words(text):
 
 
 def main():
-    registry = source_slugs()
+    registry = article_slugs()
     data, origins = archive_content()
     print("REGISTRY", len(registry), "ARCHIVE PAIRS", len(data) // 2)
     for slug in sorted(registry):

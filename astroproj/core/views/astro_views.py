@@ -302,7 +302,8 @@ def festival_calendar(request, year=None):
         from django.http import Http404
         raise Http404("Year out of range")
 
-    category = request.GET.get("category", "")
+    from ..utils.festival_calculations import SUPPLEMENTARY_ARTICLES, SUPPLEMENTARY_HINDI
+    category = request.GET.get('category', '')
     events = get_carryover_periods(year) + get_festivals_for_year(year)
     events.extend(get_pilgrimage_windows_for_year(year))
     from ..utils import kumbh
@@ -342,7 +343,8 @@ def festival_calendar(request, year=None):
         "kashi_city": VARANASI["name"],
         "city": user_city, "user_city": user_city, "timezone": tz_name,
     }
-    return render(request, "festival_calendar.html", context)
+    context['reading'] = SUPPLEMENTARY_HINDI if request.LANGUAGE_CODE.startswith('hi') else SUPPLEMENTARY_ARTICLES
+    return render(request, 'festival_calendar.html', context)
 
 # ---------------------
 # Panchang Views

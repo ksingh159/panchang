@@ -1,33 +1,39 @@
-Adhik Maas is the extra lunar month that occasionally keeps the Hindu lunisolar calendar aligned with the seasons. It is also called **Purushottam Maas**, a name used in Vishnu and Krishna devotion. The month shown above is calculated from the Sun and Moon for the selected year; it does not occur every year.
+Adhik Maas, also called Purushottam Maas or Adhika Masa, is the additional lunar month of the Hindu lunisolar calendar. It is especially devoted to Bhagavan Vishnu as Purushottama. It is not an interruption of religious life; it is regarded in devotional traditions as an opportunity to deepen worship, charity and self-reflection.
 
-## Why an extra month appears
+## Why is an extra month needed?
+Twelve synodic lunar months total approximately 354 civil days, while a solar year is roughly 365 days. The difference accumulates. To keep lunar festivals aligned with their seasonal context, Hindu lunisolar reckoning periodically inserts an extra month.
 
-Twelve lunar months are shorter than a solar year by about eleven days. That difference accumulates. In the traditional astronomical rule, a lunar month from one new moon to the next that contains **no sidereal solar ingress (Sankranti)** is an *adhika* month. The following regular month bears the same name and is called *nija* or *shuddha*. This is an astronomical relationship, not a fixed rule such as “every third year.” The [Calendar Reform Committee's historical account](https://ignca.gov.in/Asi_data/34958.pdf) explains the lunisolar adjustment; [NASA's calendar overview](https://eclipse.gsfc.nasa.gov/SEhelp/calendars.html) also describes the repeated month name.
+The operational rule is astronomical: in the Amanta reckoning, if there is **no sidereal solar Sankranti between two successive new moons**, that lunar month is identified as Adhik Maas. It usually arises every two to three years, not on a fixed three-year schedule. The extra month bears the name of its corresponding regular month, which is distinguished as Nija or Shuddha Maas. Purnimanta calendars label the surrounding halves differently; consult the calendar convention displayed on this site.
 
-![The extra lunar cycle between solar sign changes](/static/images/festivals/adhik-maas/lunar-solar-cycle.svg)
+## The story of Purushottam Maas
+A devotional story personifies the additional month as distressed because other months possess their own deities and festivals. The neglected month approaches Vishnu for refuge. The Lord accepts it as his own and gives it the honour of his name Purushottama. In this telling, a period thought unsuitable for certain outward celebrations becomes a cherished season of inner devotion.
 
-*Original schematic illustration; the Panchang engine calculates the actual ingress and new-moon moments.*
+This story belongs to the Purushottam Maas mahatmya tradition. Its versions vary, and the calendrical rule does not depend on the narrative.
 
-Kashi commonly names the displayed civil month by the **Purnimanta** convention, while the ingress test is made across an **Amanta** new-moon-to-new-moon interval. This is why month names in different regional calendars can appear to shift during a dark fortnight. Use the dated range and the “Begins” and “Ends” moments on this page for the actual occurrence, rather than a date copied from an earlier year.
+## How the month is observed
+Devotees may establish a daily sankalp, offer a lamp and tulsi to Vishnu, read the Bhagavad Gita or Bhagavata Purana, chant the divine name and practise annadaan. Households sometimes set aside a daily act of service for the entire month. Charity should remain within one's means.
 
-## Why it is called Purushottam Maas
+Many muhurta traditions defer selected ceremonies, such as weddings, during the extra month. Regular worship, livelihood, health care and existing responsibilities continue.
 
-In devotional literature the extra month is not treated as spiritually empty. The *Skanda Purana*, Avanti Khanda, chapter 60, discusses the month without a solar transit and worship of Vasudeva. Vaishnava retellings personify a neglected month that receives protection and the name of Purushottama, a name of Vishnu or Krishna. That is a **religious narrative about its value**, separate from the astronomical rule that creates it. See the [Skanda Purana passage](https://eternalraga.com/en/scriptures/puranas/skanda-purana/5/60) for the scriptural context.
+## Two special Ekadashis
+- **Padmini Ekadashi:** Adhik Maas Shukla Ekadashi.
+- **Parama Ekadashi:** Adhik Maas Krishna Ekadashi.
 
-## Worship and household practice
+These additional observances occur only when the intercalary month occurs. Their dates and Dwadashi parana must be calculated locally and according to the relevant sampradaya. A regular lunar year has the usual named Ekadashis, while the extra month introduces these two.
 
-Families may choose daily prayer, recitation of the Bhagavad Gita or Bhagavata Purana, Vishnu Sahasranama, nama-japa, a simple lamp before Vishnu, charity and feeding people in need. In Kashi, some add a Ganga bath or a visit to a Vishnu shrine. A home alternative is a clean-water bath, a lamp, a short reading and food donated within one's means. These are ways to observe the month, not a requirement that every household perform every rite.
+## Regional traditions and devotional singing
+In Gujarat and Maharashtra, the names Adhik Maas, Purushottam Maas and Lond Maas are familiar. Some households arrange collective katha, devotional readings or food offerings. In Braj, visits to Krishna temples and kirtan are common expressions of devotion. In Kashi, worship and service by the Ganga are also natural forms of observance. The invocation **Om Namo Bhagavate Vasudevaya** is appropriate; it is a mantra, not a distinct folk-song mukhda.
 
-Many North Indian families defer weddings, griha pravesh and some other new *samskaras* until the regular month. That custom does not stop ordinary work, education, medical care, travel or existing worship. **Adhik Maas and Kharmas are different:** Adhik Maas is an occasional extra lunar month; Kharmas is the solar period when the Sun is in Dhanu or Meena and can come twice in a year.
+## FAQs
+**Is Adhik Maas the same as Kharmas?** No. Adhik Maas is a lunar intercalation; Kharmas is associated with solar transits.
 
-## Padmini and Parama Ekadashi
+**Which deity is worshipped?** Vishnu or Krishna as Purushottama.
 
-The extra month has its own two Ekadashis. [Padmini Ekadashi](/festivals/padmini-ekadashi/) is in the bright (*Shukla*) fortnight; [Parama Ekadashi](/festivals/parama-ekadashi/) is in the dark (*Krishna*) fortnight. Their fast dates and Dwadashi *parana* times must be calculated for the actual tithi and local sunrise. Vaishnava and Smarta observances can differ. The two existing pages show their calculated dates when an Adhik Maas occurs. [Drik Panchang's Ekadashi overview](https://www.drikpanchang.com/ekadashis/mahatmya/ekadashi-vrat-mahatmya.html) identifies both names.
+**Can I follow my usual daily puja?** Yes.
 
-## Frequently asked questions
+**Does it occur every year?** No; its occurrence is determined by the lunar and solar cycles.
 
-**Does Adhik Maas occur every year?** No. It appears when a lunar month has no solar ingress. The interval is variable.
-
-**Is Adhik Maas the same as Kharmas?** No. The former is a lunisolar calendar adjustment; the latter follows the Sun's stay in Dhanu or Meena.
-
-**Is the month inauspicious?** Many families postpone selected ceremonies, while treating prayer, study and charity as especially valuable. Follow your family's practice without fear.
+## Sources
+- [Drik Panchang — Purushottam Maas and calendrical rule](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).
+- [ISKCON Mumbai — Padmini Ekadashi and Purushottama month tradition](https://www.iskconmumbai.com/blog/hare-krishna-blogs-1/glories-of-purushottam-maas-padmini-ekadashi-23).
+- Bhagavad Gita, chapter 15: the designation Purushottama.

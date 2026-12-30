@@ -24,18 +24,28 @@ def source_slugs():
     values = {}
     for node in tree.body:
         if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name):
-            if node.targets[0].id in {"TITHI_FESTIVALS", "EKADASHI_NAMES", "ADHIK_EKADASHI", "SANKRANTI_NAMES"}:
+            if node.targets[0].id in {"PILGRIMAGE_WINDOWS", "TITHI_FESTIVALS", "EKADASHI_NAMES", "ADHIK_EKADASHI", "SANKRANTI_NAMES"}:
                 values[node.targets[0].id] = ast.literal_eval(node.value)
     slugs = {slugify(row[0].split("/")[0]) for row in values["TITHI_FESTIVALS"]}
     slugs.update(slugify(name) for name in values["EKADASHI_NAMES"].values())
     slugs.update(slugify(name) for name in values["ADHIK_EKADASHI"].values())
     slugs.update(slugify(name) for name in values["SANKRANTI_NAMES"].values())
     slugs.update(re.findall(r'_fest\("([a-z][a-z0-9-]+)"', source))
+    for entries in values['PILGRIMAGE_WINDOWS'].values():
+        slugs.update(slugify(row[0]) for row in entries)
     return slugs
 
 
+def article_slugs():
+    tree = ast.parse(SOURCE.read_text(encoding='utf8'))
+    for node in tree.body:
+        if isinstance(node, ast.Assign) and getattr(node.targets[0], 'id', '') == 'SUPPLEMENTARY_ARTICLES':
+            return source_slugs() | set(ast.literal_eval(node.value))
+    return source_slugs()
+
+
 def main():
-    pages = source_slugs()
+    pages = article_slugs()
     files = sorted(ARTICLES.glob("*.md"))
     english = [p for p in files if not p.stem.endswith(".hi")]
     hindi = [p for p in files if p.stem.endswith(".hi")]
