@@ -27,6 +27,12 @@ LOCAL_LINK = re.compile(r"\]\((/festivals/(?:\d{4}/)?[a-z0-9-]+/?)\)")
 YEAR = re.compile(r"\b20(?:2[4-9]|3\d)\b")
 
 
+COMPETITOR = re.compile(
+    r"https?://(?:[a-z0-9-]+\.)*(?:drikpanchang\.com|mypanchang\.com|hinducalendar\.today|"
+    r"panchangusa\.com)(?=[:/?#)\s]|$)", re.I,
+)
+
+
 def verify():
     slugs = article_slugs()
     expected = {f"{slug}{suffix}.md" for slug in slugs for suffix in ("", ".hi")}
@@ -43,6 +49,8 @@ def verify():
             issues.append(f"Short article ({len(text.split())} words): {name}")
         if "## " not in text:
             issues.append(f"No sections: {name}")
+        for link in COMPETITOR.findall(text):
+            issues.append(f"Competitor link: {name}: {link}")
         prose = re.sub(r"\[[^\]]+\]\(https?://[^)]+\)", "", text)
         if YEAR.search(prose):
             issues.append(f"Hardcoded year in article: {name}")

@@ -48,5 +48,3 @@ Traditional donations include sesame, oil, clothing and food, according to recip
 
 - [Shri Shaneshwar Devasthan: festival occasions](https://www.shanidev.com/festivals-occasions/)
 - [Maharashtra Tourism: Shani Shinganapur](https://maharashtratourism.gov.in/temple/shani-shinganapur/)
-- [Shani Jayanti: regional calendar rule](https://www.drikpanchang.com/festivals/shani-jayanti/shani-jayanti-date-time.html?year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

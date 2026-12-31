@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [श्रावण पुत्रदा व्रत कथा](https://www.drikpanchang.com/ekadashis/putrada/legends/shravana-putrada-ekadashi-vrat-katha.html)
 - [पुत्रदा एकादशी का भक्तिपरक वर्णन](https://harekrishnamandir.org/blogs/glories-of-putrada-ekadashi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

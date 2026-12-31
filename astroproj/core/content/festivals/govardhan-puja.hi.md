@@ -37,4 +37,3 @@
 - [भागवत 10.24 — गोवर्धन पूजा](https://vedabase.io/en/library/sb/10/24/)
 - [भागवत 10.25 — गोवर्धन धारण](https://vedabase.io/en/library/sb/10/25/)
 - [भागवत 10.27 — इन्द्र और सुरभि](https://vedabase.io/en/library/sb/10/27/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

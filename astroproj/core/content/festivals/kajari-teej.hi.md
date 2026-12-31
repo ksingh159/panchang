@@ -37,5 +37,4 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [इन्दिरा गांधी राष्ट्रीय कला केन्द्र — बनारस की गायन परम्पराएँ](https://ignca.gov.in/PDF_data/Banaras_Ang_Ki_Ati_Mahattvapurna_Tatha_Lokpriya_Gayan_Shaili_Thumari_Chaiti_Hori_Par_Vishleshana.pdf#page=89)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [संस्कृति मन्त्रालय, संस्कृति पत्रिका — मिर्जापुर की कजरी परम्परा](https://www.indiaculture.gov.in/sites/default/files/sanskriti/%E0%A4%85%E0%A4%82%E0%A4%95-27_24012025.pdf#page=117)

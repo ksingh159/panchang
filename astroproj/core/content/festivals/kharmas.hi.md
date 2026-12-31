@@ -27,6 +27,4 @@
 **क्या सभी काम रोक देने चाहिए?** नहीं। परंपरा कुछ मांगलिक संस्कारों के मुहूर्त से संबंधित है।
 
 ## स्रोत
-- [पंचांग यूएसए — खरमास](https://panchangusa.com/festivals/kharmas/).
-- [दृक् पंचांग — पुरुषोत्तम मास](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).
 - तमिल वैष्णव परंपरा: आंडाल का तिरुप्पावै।

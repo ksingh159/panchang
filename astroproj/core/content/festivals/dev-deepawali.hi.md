@@ -38,6 +38,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [2027 वाराणसी देव दीपावली — प्रदोष गणना](https://www.drikpanchang.com/diwali/dev-diwali/dev-deepawali-date-time.html?geoname-id=1253405&year=2027)
 - [अतुल्य भारत पर उत्तर प्रदेश पर्यटन — देव दीपावली](https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/illuminating-the-eternal-spirit-of-kashi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

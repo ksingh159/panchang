@@ -40,4 +40,3 @@ In the Ganesh festival sequence, Anant Chaturdashi is the major community farewe
 
 - [Historical vrata and festival literature](https://www.australiancouncilofhinduclergy.com/uploads/5/5/4/9/5549439/hindu_vratas_and_utsavas.pdf#page=74)
 - [IGNCA vrata resource](https://ignca.gov.in/Asi_data/19776.pdf#page=64)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

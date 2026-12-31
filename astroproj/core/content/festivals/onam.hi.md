@@ -38,5 +38,4 @@
 - [त्रिक्काकरा अप्पन् अनुष्ठान](https://www.keralatourism.org/onam/onam-rituals/thrikkakkara-appan-rituals)
 - [त्रिक्काकरा सद्या](https://www.keralatourism.org/onam/ona-sadya/thrikkakkara-sadya)
 - [भागवत 8.18](https://vedabase.io/en/library/sb/8/18/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [केरल पर्यटन — महाबलि की कथा और लोकगीत](https://www.keralatourism.org/onam/history/mahabali-legend)

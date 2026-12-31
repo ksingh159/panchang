@@ -54,4 +54,3 @@ The well-known refuge formula begins **“Buddhaṃ saraṇaṃ gacchāmi”** (
 - [Incredible India: Buddha Purnima](https://www.incredibleindia.gov.in/en/festivals-and-events/bihar/buddha-purnima)
 - [UNESCO: Mahabodhi Temple complex](https://whc.unesco.org/en/list/1056/)
 - [Dhammacakkappavattana Sutta, SN 56.11](https://suttacentral.net/sn56.11)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

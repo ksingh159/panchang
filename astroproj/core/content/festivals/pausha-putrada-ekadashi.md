@@ -95,7 +95,3 @@ Keep the puja, read or hear the katha together and eat only sattvik food without
 ![Parents and children lighting a lamp](/static/images/festivals/pausha-putrada-ekadashi/child-blessing.webp)
 
 *Original editorial illustration; not a documentary photograph.*
-
-## Editorial source references
-
-- [Traditional Ekadashi katha collection (secondary retellings)](https://www.drikpanchang.com/legends/ekadashi/ekadashi-vrat-katha.html?lang=en)

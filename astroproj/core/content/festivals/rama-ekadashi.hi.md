@@ -36,4 +36,3 @@
 
 - [रमा एकादशी की प्रचलित कथा](https://www.iskcondelhi.com/rama-ekadashi/)
 - [रमा एकादशी कथा और ग्रन्थ परम्परा](https://harekrishnamandir.org/blog/post/glories-of-rama-ekadashi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

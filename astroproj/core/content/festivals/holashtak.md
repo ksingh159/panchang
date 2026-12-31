@@ -42,9 +42,7 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 1. [Bhagavata Purana 7.5.43–44](https://vedabase.io/en/library/sb/7/5/43-44/)
 
-2. [Holashtak calendar reference (location dependent)](https://www.mypanchang.com/newsite/holashtak.php?locid=1273294)
-
-3. [Living festival account, Holashtak](https://www.bhaktibharat.com/en/festival/holashtak)
+2. [Living festival account, Holashtak](https://www.bhaktibharat.com/en/festival/holashtak)
 
 ## Frequently asked questions
 

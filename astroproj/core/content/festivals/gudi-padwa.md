@@ -47,4 +47,3 @@ Ugadi is observed on the same lunar New Year tithi in Telugu and Kannada regions
 ## Sources and further reading
 
 - [Maharashtra Tourism: Gudi Padwa](https://maharashtratourism.gov.in/festivals/gudi-padwa/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

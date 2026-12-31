@@ -48,5 +48,4 @@
 
 - [केरल पर्यटन: विषु](https://www.keralatourism.org/vishu/)
 - [ब्रिटानिका: बैसाखी](https://www.britannica.com/topic/Baisakhi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [पर्यटन मंत्रालय: बैसाखी और खालसा परम्परा](https://utsav.gov.in/view-event/baisakhi)

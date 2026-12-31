@@ -48,6 +48,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [निर्जला एकादशी सामान्य पंचांग, नई दिल्ली 2027](https://www.drikpanchang.com/ekadashis/nirjala/nirjala-ekadashi-date-time.html?year=2027)
 - [इस्कॉन दिल्ली, पाण्डव निर्जला एकादशी 2027 और प्रचलित कथा](https://www.iskcondelhi.com/events/pandava-nirjala-ekadashi-2027/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

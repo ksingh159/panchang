@@ -44,8 +44,4 @@ A traditional Vishnu worship invocation is **Om Namo Bhagavate Vasudevaya**. It 
 
 ## Sources and further reading
 
-- [Traditional Ekadashi katha collection (secondary retellings)](https://www.drikpanchang.com/legends/ekadashi/ekadashi-vrat-katha.html?lang=en)
-- [2027 Ekadashi observance calendar](https://www.drikpanchang.com/vrats/ekadashidates.html?geoname-id=1261481&year=2027)
-- [Varuthini mahatmya (Krishna–Yudhishthira dialogue)](https://www.drikpanchang.com/ekadashis/varuthini/legends/varuthini-ekadashi-vrat-katha.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [Popular Hindi folk retelling of Mandhata and the bear](https://dharmsutra.org/hindi/varuthini-ekadashi/)

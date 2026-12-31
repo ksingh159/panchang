@@ -34,6 +34,4 @@ Bengali pandals celebrate with pushpanjali, bhoga, dhak drumming and devotional 
 
 ## Sources and further reading
 
-- [Durga Saptashati](https://www.drikpanchang.com/navratri/info/durga-saptashati.html)
 - [UNESCO — Indian heritage including Durga Puja](https://ich.unesco.org/en/state/india-IN)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

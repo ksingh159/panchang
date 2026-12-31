@@ -40,4 +40,3 @@
 
 - [व्रत-उत्सव साहित्य](https://www.australiancouncilofhinduclergy.com/uploads/5/5/4/9/5549439/hindu_vratas_and_utsavas.pdf#page=74)
 - [इन्दिरा गांधी राष्ट्रीय कला केन्द्र की व्रत सामग्री](https://ignca.gov.in/Asi_data/19776.pdf#page=64)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

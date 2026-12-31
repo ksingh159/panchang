@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [हरतालिका व्रत कथा](https://www.drikpanchang.com/festivals/teej/legends/hartalika-vrat-legend.html)
 - [ललितपुर अमूर्त विरासत रिपोर्ट](https://www.lmc.gov.np/sites/lalitpurmun.gov.np/files/documents/Report%20On%20Intangible%20Heritage%20of%20Lalitpur.pdf#page=37)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

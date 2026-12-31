@@ -54,4 +54,3 @@
 - [अतुल्य भारत: बुद्ध पूर्णिमा](https://www.incredibleindia.gov.in/en/festivals-and-events/bihar/buddha-purnima)
 - [यूनेस्को: महाबोधि मन्दिर परिसर](https://whc.unesco.org/en/list/1056/)
 - [धम्मचक्कप्पवत्तन सुत्त, संयुत्त निकाय 56.11](https://suttacentral.net/sn56.11)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

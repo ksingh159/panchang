@@ -57,15 +57,11 @@
 
 1. [ऋग्वेद 1.3.10–12, संस्कृत एवं टिप्पणी](https://sri-aurobindo.co.in/workings/matherials/rigveda/01/rigveda_1_eng.pdf#page=97)
 
-2. [दृक् पंचांग: वसन्त पंचमी](https://www.drikpanchang.com/festivals/vasant-panchami/info/vasant-panchami.html)
+2. [भारत जनगणना, हुगली जिला पुस्तिका, पृ. 125](https://censusindia.gov.in/nada/index.php/catalog/1350/download/4414/DH_2011_1912_PART_A_DCHB_HUGLI.pdf#page=125)
 
-3. [भारत जनगणना, हुगली जिला पुस्तिका, पृ. 125](https://censusindia.gov.in/nada/index.php/catalog/1350/download/4414/DH_2011_1912_PART_A_DCHB_HUGLI.pdf#page=125)
+3. [बीएचयू आधिकारिक विवरण, पृ. 31](https://bhu.ac.in/Images/files/MANUAL-1%20%282025-2026%29.pdf#page=31)
 
-4. [बीएचयू आधिकारिक विवरण, पृ. 31](https://bhu.ac.in/Images/files/MANUAL-1%20%282025-2026%29.pdf#page=31)
-
-5. [आयी बसंत: श्रेय सहित आधुनिक प्रस्तुति](https://www.youtube.com/watch?v=22R8Tnxh0Uc)
-
-6. [हिन्दू पंचांग 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
+4. [आयी बसंत: श्रेय सहित आधुनिक प्रस्तुति](https://www.youtube.com/watch?v=22R8Tnxh0Uc)
 
 ## प्रायः पूछे जाने वाले प्रश्न
 

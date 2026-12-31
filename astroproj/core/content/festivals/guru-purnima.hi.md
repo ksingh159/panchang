@@ -40,4 +40,3 @@
 
 - [महाराष्ट्र पर्यटन — गुरु पूर्णिमा](https://maharashtratourism.gov.in/festivals/guru-purnima/)
 - [धम्मचक्कप्पवत्तन सुत्त](https://suttacentral.net/sn56.11)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

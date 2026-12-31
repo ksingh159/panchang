@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [पापांकुशा महात्म्य और कथा](https://www.drikpanchang.com/ekadashis/papankusha/legends/papankusha-ekadashi-vrat-katha.html?lang=en)
 - [क्रोधन कथान्तर का स्रोत विवेचन](https://sanatanbodh.in/en/ekadashi/papankusha/katha/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

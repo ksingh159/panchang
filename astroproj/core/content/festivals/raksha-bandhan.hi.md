@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [रक्षा बन्धन की विभिन्न कथाएँ](https://www.drikpanchang.com/festivals/raksha-bandhan/legends/raksha-bandhan-legends.html)
 - [प्राचीन व्रत साहित्य](https://www.rarebooksocietyofindia.org/book_archive/196174216674_10151586675571675.pdf#page=138)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

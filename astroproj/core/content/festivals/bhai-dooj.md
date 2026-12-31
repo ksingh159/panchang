@@ -35,5 +35,3 @@ In Maharashtra, Bhau Beej is a home gathering and festive meal. Bengali Bhai Pho
 ## Sources and further reading
 
 - [Bhai Phonta customs and traditional rhyme](https://www.telegraphindia.com/feeds/my-kolkata/lifestyle/mantras-rhymes-and-legends-behind-bhai-phonta-or-bhai-dooj/cid/1979758)
-- [Yama Dwitiya katha](https://www.hinducalendar.today/hi/vrat-katha/yama-dwitiya/yama-dwitiya-vrat-katha)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

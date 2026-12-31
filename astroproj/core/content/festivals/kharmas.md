@@ -27,6 +27,4 @@ In Tamil Vaishnava tradition, the overlapping solar Dhanurmasa or Margazhi is ch
 **Does Kharmas mean every activity must stop?** No; restrictions relate to selected ceremonial muhurta customs.
 
 ## Sources
-- [Panchang USA — Kharmas solar periods](https://panchangusa.com/festivals/kharmas/).
-- [Drik Panchang — Purushottam Maas, the distinct lunar intercalation](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).
 - Tamil Vaishnava tradition: Andal's Tiruppavai.

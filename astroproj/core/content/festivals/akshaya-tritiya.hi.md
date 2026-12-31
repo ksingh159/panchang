@@ -49,4 +49,3 @@
 - [जैनपीडिया: अक्षय तृतीया](https://jainpedia.org/article/themes/practices/festivals/aksaya-trtiya/)
 - [श्रीमद्भागवत स्कन्ध 9 अध्याय 15](https://vedabase.io/en/library/sb/9/15/)
 - [श्रीमद्भागवत स्कन्ध 10 अध्याय 80](https://vedabase.io/en/library/sb/10/80/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

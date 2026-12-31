@@ -31,8 +31,3 @@ Gaya, Kashi and Prayagraj are important pilgrimage centres for ancestral rites. 
 **Which day for my relative?** Use the recorded death tithi and local shraddha rules.
 
 **Can I remember ancestors at home?** Yes. Formal rites have their own procedure, but remembrance and charity can take place anywhere.
-
-## Sources and further reading
-
-- [Calendar and local timing reference](https://www.drikpanchang.com/shraddha/pitru-paksha-shraddha-dates.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

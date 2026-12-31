@@ -49,5 +49,3 @@ Worshippers sing local Savitri-Satyavan vrat geet, narration songs and in Mahara
 ## Sources and further reading
 
 - [Mahabharata, Vana Parva, Ganguli translation](https://rarebooksocietyofindia.org/book_archive/Mahabharata%20-%20Vana%20Parva.pdf#page=381)
-- [2027 Marathi festival calendar: Vat Purnima](https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

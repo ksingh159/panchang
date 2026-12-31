@@ -71,11 +71,7 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 4. [Mathura district plan, p. 15: Braj celebrations](https://exporthubs.gov.in/resources/docs/DEPC-872618fc-f1bd-4bee-99e7-f7b62a81d26b-DISTRICT-EXPORT-PLAN--Mathura-1-converted.pdf#page=15)
 
-5. [Braj Rasiya opening: Aaj Biraj Mein Hori Re Rasiya](https://www.drikpanchang.com/lyrics/festivals/holi/aaj-biraj-mein-hori-re-rasiya.html)
-
-6. [Recorded Awadh-themed Holi rendition](https://www.youtube.com/watch?v=qyLJ11YMR0U)
-
-7. [Hindu calendar 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
+5. [Recorded Awadh-themed Holi rendition](https://www.youtube.com/watch?v=qyLJ11YMR0U)
 
 ## Frequently asked questions
 

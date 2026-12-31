@@ -56,9 +56,7 @@ Gujarati Garba celebrates the life-giving Goddess through circular dance around 
 
 ## Sources and further reading
 
-- [2027 Shardiya Navratri ghatasthapana](https://www.drikpanchang.com/navratri/shardiya-navratri-ghatasthapana.html?year=2027)
 - [Devi Mahatmya reference](https://satishsanthanam.bitbucket.io/datafiles/B03/C26/3.26.html)
 - [IGNCA regional Navratri songs](https://ignca.gov.in/coilnet/ruh0015.htm)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [UNESCO — Garba of Gujarat](https://ich.unesco.org/en/RL/garba-of-gujarat-01962)
 - [UNESCO — India’s inscribed traditions including Durga Puja in Kolkata](https://ich.unesco.org/en/state/india-IN)

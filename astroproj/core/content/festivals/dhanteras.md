@@ -35,5 +35,3 @@ A folk legend tells of a young prince whose fate foretold an early death. His wi
 ## Sources and further reading
 
 - [Bhagavata Purana 8.8 — churning](https://vedabase.io/en/library/sb/8/8/)
-- [Dhanteras legends](https://www.drikpanchang.com/festivals/dhanteras/legends/dhanteras-legends.html?lang=en)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -24,4 +24,3 @@ Vaishnava households and temples may hold additional Vishnu or Krishna bhajan an
 
 ## Sources
 - [ISKCON Mumbai — Glories of Purushottam Maas Padmini Ekadashi](https://www.iskconmumbai.com/blog/hare-krishna-blogs-1/glories-of-purushottam-maas-padmini-ekadashi-23).
-- [Drik Panchang — Padmini Ekadashi vrata-katha variant](https://www.drikpanchang.com/ekadashis/padmini/legends/padmini-ekadashi-vrat-katha.html).

@@ -35,5 +35,3 @@ In Goa, Narakasura effigies are a visible part of local celebration. Tamil Deepa
 ## Sources and further reading
 
 - [Bhagavata Purana 10.59](https://vedabase.io/en/library/sb/10/59/)
-- [Traditional Naraka Chaturdashi puja](https://www.drikpanchang.com/festivals/abhyangsnan/puja-vidhi/naraka-chaturdashi-puja-vidhi.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

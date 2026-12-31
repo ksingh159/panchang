@@ -31,8 +31,3 @@
 **उत्पन्ना क्यों कहलाती है?** एकादशी देवी के प्राकट्य की कथा का स्मरण है।
 
 **क्या यह देवउठनी एकादशी है?** नहीं; देवउठनी कार्तिक शुक्ल एकादशी है।
-
-## संदर्भ एवं आगे का अध्ययन
-
-- [उत्पन्ना एकादशी महात्म्य और कथा](https://www.drikpanchang.com/ekadashis/utpanna/utpanna-ekadashi-vrat-katha.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

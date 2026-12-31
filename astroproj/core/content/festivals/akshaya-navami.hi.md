@@ -35,9 +35,3 @@
 **आँवले की पूजा क्यों?** धात्री रूप में पोषण और दैवी धारणशक्ति का प्रतीक है।
 
 **क्या आँवला नवमी और अक्षय तृतीया एक हैं?** नहीं; दोनों अलग मास और तिथियों पर हैं।
-
-## संदर्भ एवं आगे का अध्ययन
-
-- [अक्षय नवमी — तारीख और परम्परा](https://www.drikpanchang.com/festivals/akshaya-navami/akshaya-navami-date-time.html?year=2027)
-- [किशोरी व्रत कथा](https://www.drikpanchang.com/vrat-katha/akshaya-navami/akshaya-navami-vrat-katha.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

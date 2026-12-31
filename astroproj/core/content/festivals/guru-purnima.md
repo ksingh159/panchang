@@ -40,4 +40,3 @@ A simple observance is to greet a teacher, offer flowers, read a passage from a 
 
 - [Maharashtra Tourism — Guru Purnima](https://maharashtratourism.gov.in/festivals/guru-purnima/)
 - [Dhammacakkappavattana Sutta](https://suttacentral.net/sn56.11)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

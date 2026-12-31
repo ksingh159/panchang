@@ -49,4 +49,3 @@
 - [श्रीमद्भागवत 7.8](https://eternalraga.com/en/scriptures/puranas/bhagavata-purana/7/8)
 - [श्रीमद्भागवत 7.9](https://vedabase.io/en/library/sb/7/9/)
 - [अहोबिलम् की स्थल-कथाओं का अकादमिक अध्ययन](https://ruj.uj.edu.pl/bitstreams/44347b22-fd69-483e-bd85-24b707ab5a11/download#page=11)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

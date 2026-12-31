@@ -48,4 +48,3 @@
 
 - [वाल्मीकि रामायण बालकाण्ड 43](https://valmiki-ramayanam.com/en/bala-kanda/sarga-043.html)
 - [वाल्मीकि रामायण सर्ग 43 का सार](https://srivalmikiramayana.com/en/1/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -39,6 +39,4 @@ In Mithila, Bhojpur, Magadh, eastern Uttar Pradesh and the Terai, women and fami
 ## Sources and further reading
 
 - [Bihar Tourism — Chhath](https://tourism.bihar.gov.in/en/experiences/festivals-and-fairs/festivals/chhath-puja)
-- [2027 Chhath calendar in Varanasi](https://www.drikpanchang.com/chhath/chhath-puja-calendar.html?geoname-id=1253405&year=2027)
 - [Doordarshan — Chhath cultural traditions](https://ddnews.gov.in/chhath-mahaparv-a-unique-confluence-of-sun-worship-spirituality-folk-faith-and-nature-conservation/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

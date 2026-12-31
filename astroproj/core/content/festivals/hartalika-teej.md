@@ -34,6 +34,4 @@ Create a clean altar with clay or other Shiva-Parvati images, offer flowers, bil
 
 ## Sources and further reading
 
-- [Hartalika vrata legend](https://www.drikpanchang.com/festivals/teej/legends/hartalika-vrat-legend.html)
 - [Lalitpur intangible heritage report](https://www.lmc.gov.np/sites/lalitpurmun.gov.np/files/documents/Report%20On%20Intangible%20Heritage%20of%20Lalitpur.pdf#page=37)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

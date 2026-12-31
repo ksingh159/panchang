@@ -38,4 +38,3 @@
 
 - [तिरुमला तिरुपति देवस्थानम् पत्रिका, जुलाई 2020](https://ebooks.tirumala.org/downloads/English%20July-2020.pdf#page=13)
 - [तिरुचानूर वरलक्ष्मी उत्सव](https://news.tirumala.org/varalakshmi-vratham-performed-at-pat/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

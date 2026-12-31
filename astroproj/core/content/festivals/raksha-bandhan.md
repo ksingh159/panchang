@@ -34,6 +34,4 @@ On the western coast, fishing communities observe Narali Purnima by offering coc
 
 ## Sources and further reading
 
-- [Raksha Bandhan legend variants](https://www.drikpanchang.com/festivals/raksha-bandhan/legends/raksha-bandhan-legends.html)
 - [Historical vrata literature](https://www.rarebooksocietyofindia.org/book_archive/196174216674_10151586675571675.pdf#page=138)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -35,8 +35,3 @@ A Monday occurrence is Soma Pradosh, a Tuesday occurrence Bhauma Pradosh and a S
 **What decides the date?** The relevant Trayodashi in the local Pradosha period.
 
 **Is Pradosh the same as Shivaratri?** No. Pradosh is Trayodashi, monthly Shivaratri Krishna Chaturdashi.
-
-## Sources and further reading
-
-- [Calendar and local timing reference](https://www.drikpanchang.com/vrats/pradoshdates.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

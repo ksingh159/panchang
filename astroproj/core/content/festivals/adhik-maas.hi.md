@@ -34,6 +34,5 @@
 **क्या यह हर वर्ष आता है?** नहीं, इसका निर्धारण चंद्र और सूर्य के चक्रों से होता है।
 
 ## स्रोत
-- [दृक् पंचांग — पुरुषोत्तम मास की गणना](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).
 - [इस्कॉन मुंबई — पद्मिनी एकादशी और पुरुषोत्तम मास](https://www.iskconmumbai.com/blog/hare-krishna-blogs-1/glories-of-purushottam-maas-padmini-ekadashi-23).
 - भगवद्गीता, अध्याय 15: पुरुषोत्तम का निरूपण।

@@ -38,4 +38,3 @@ Women invite neighbours and relatives for haldi-kumkum, distribute tambulam and 
 
 - [TTD devotional magazine, July 2020](https://ebooks.tirumala.org/downloads/English%20July-2020.pdf#page=13)
 - [TTD — Tiruchanur Varalakshmi observance](https://news.tirumala.org/varalakshmi-vratham-performed-at-pat/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

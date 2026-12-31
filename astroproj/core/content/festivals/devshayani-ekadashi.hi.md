@@ -38,6 +38,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [एकादशी कथा परम्परा](https://test.drikpanchang.com/ekadashis/devshayani/legends/devshayani-ekadashi-vrat-katha.html)
 - [इन्दिरा गांधी राष्ट्रीय कला केन्द्र की व्रत सामग्री](https://ignca.gov.in/Asi_data/19776.pdf#page=84)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

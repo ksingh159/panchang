@@ -39,6 +39,4 @@ The public festival grew into a major community celebration in Maharashtra, espe
 ## Sources and further reading
 
 - [Maharashtra Tourism — Ganesh Chaturthi](https://maharashtratourism.gov.in/festivals/ganesh-chaturthi/)
-- [2027 Ganesh Chaturthi](https://www.drikpanchang.com/festivals/ganesh-chaturthi/ganesh-chaturthi-date-time.html?year=2027)
 - [Bhagavata Syamantaka narrative](https://vedabase.io/en/library/sb/10/56/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

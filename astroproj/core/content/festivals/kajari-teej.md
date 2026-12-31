@@ -37,5 +37,4 @@ A cultural account in the Ministry of Culture’s Sanskriti magazine also record
 ## Sources and further reading
 
 - [IGNCA — Banaras musical traditions, kajri discussion](https://ignca.gov.in/PDF_data/Banaras_Ang_Ki_Ati_Mahattvapurna_Tatha_Lokpriya_Gayan_Shaili_Thumari_Chaiti_Hori_Par_Vishleshana.pdf#page=89)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [Ministry of Culture, Sanskriti magazine — Mirzapur kajri tradition](https://www.indiaculture.gov.in/sites/default/files/sanskriti/%E0%A4%85%E0%A4%82%E0%A4%95-27_24012025.pdf#page=117)

@@ -82,8 +82,6 @@
 
 4. [काशी आधिकारिक पोर्टल: विश्वनाथ और महाशिवरात्रि](https://www.darshan.kashi.gov.in/listing-details/shri-kashi-vishwanath?type=mobile)
 
-5. [हिन्दू पंचांग 2027 संदर्भ तिथि](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **महाशिवरात्रि कौन-सी तिथि है?** पूर्णिमान्त में फाल्गुन कृष्ण और अमान्त में माघ कृष्ण चतुर्दशी।

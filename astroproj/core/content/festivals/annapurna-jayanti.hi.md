@@ -26,5 +26,4 @@
 ## स्रोत
 - [काशी आधिकारिक पोर्टल — अन्नपूर्णा मंदिर](https://kashi.gov.in/listing-details/annapurna-mandir).
 - [काशी अन्नपूर्णा अन्नक्षेत्र ट्रस्ट](https://kashiannapurnaannakshetratrust.org/?page=aboutus).
-- [दृक् पंचांग — अन्नपूर्णा जयंती](https://www.drikpanchang.com/hindu-goddesses/annapurna/annapurna-jayanti-date-time.html).
 - पारंपरिक संस्कृत अन्नपूर्णा स्तोत्र।

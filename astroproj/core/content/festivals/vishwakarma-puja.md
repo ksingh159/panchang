@@ -32,6 +32,4 @@ Place a Vishwakarma image, clean the tools safely, offer flowers, fruit and a la
 
 ## Sources and further reading
 
-- [Vishwakarma Puja date calculation](https://www.drikpanchang.com/sankranti/vishwakarma-puja-date-time.html?year=2027)
 - [Vishwakarma and devotional traditions](https://devmarg.in/deities/lord-vishwakarma)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

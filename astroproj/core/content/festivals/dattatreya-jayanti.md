@@ -35,4 +35,3 @@ Ganagapur in Karnataka, Narsobachi Wadi and Audumbar in Maharashtra, Pithapuram 
 - [Bhagavata 4.1 — Atri and Anasuya](https://vedabase.io/en/library/sb/4/1/)
 - [Bhagavata 11.7 — the avadhuta](https://vedabase.io/en/library/sb/11/7/)
 - [Dattatreya scholarship overview](https://academic.oup.com/reference/62357/reference-article-abstract/554513311)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

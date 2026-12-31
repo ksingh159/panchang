@@ -74,6 +74,5 @@ The Indira Gandhi National Centre for the Arts (IGNCA) records the Rohilkhand Na
 
 - [Devi Bhagavata, Book 3 chapter 26](https://satishsanthanam.bitbucket.io/datafiles/B03/C26/3.26.html)
 - [Devi Mahatmyam, traditional text collection](https://sanskritdocuments.org/doc_devii/durgaasaptashatii.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: Navratri songs of Rohilkhand](https://www.ignca.gov.in/coilnet/ruh0015.htm)
 - [IGNCA: Chhattisgarh musical traditions](https://ignca.gov.in/coilnet/chgr0032.htm)

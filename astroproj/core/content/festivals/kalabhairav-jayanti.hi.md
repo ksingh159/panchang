@@ -36,4 +36,3 @@
 
 - [शिवपुराण — शतरुद्र संहिता अध्याय 8](https://www.hinduhistory.in/granth/shiva-purana/read/shatarudra-samhita/8/)
 - [भैरव रक्षक स्वरूप सहित काशी पर शोध](https://www.mdpi.com/2077-1444/13/6/569)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

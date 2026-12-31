@@ -35,5 +35,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [भगवद्गीता 2.47](https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=2&field_nsutra_value=47)
-- [मोक्षदा एकादशी व्रत परम्परा](https://www.drikpanchang.com/ekadashis/mokshada/legends/mokshada-ekadashi-vrat-katha.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

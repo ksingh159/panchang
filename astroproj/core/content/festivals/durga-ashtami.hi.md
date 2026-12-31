@@ -34,7 +34,5 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [देवीमाहात्म्य एवं दुर्गा सप्तशती](https://www.drikpanchang.com/navratri/info/durga-saptashati.html)
 - [कला केन्द्र — देवी लोकगीत](https://ignca.gov.in/coilnet/ruh0015.htm)
 - [यूनेस्को की भारतीय सांस्कृतिक विरासत सूची](https://ich.unesco.org/en/state/india-IN)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

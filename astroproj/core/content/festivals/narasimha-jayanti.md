@@ -49,4 +49,3 @@ A familiar Sanskrit devotional invocation begins **“उग्रं वीर�
 - [Bhagavata Purana 7.8](https://eternalraga.com/en/scriptures/puranas/bhagavata-purana/7/8)
 - [Bhagavata Purana 7.9](https://vedabase.io/en/library/sb/7/9/)
 - [Academic study of Ahobilam regional narratives](https://ruj.uj.edu.pl/bitstreams/44347b22-fd69-483e-bd85-24b707ab5a11/download#page=11)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

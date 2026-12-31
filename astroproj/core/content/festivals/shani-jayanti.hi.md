@@ -48,5 +48,3 @@
 
 - [श्री शनैश्वर देवस्थान: उत्सव](https://www.shanidev.com/festivals-occasions/)
 - [महाराष्ट्र पर्यटन: शनि शिंगणापुर](https://maharashtratourism.gov.in/temple/shani-shinganapur/)
-- [शनि जयन्ती: क्षेत्रीय पंचांग विधान](https://www.drikpanchang.com/festivals/shani-jayanti/shani-jayanti-date-time.html?year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

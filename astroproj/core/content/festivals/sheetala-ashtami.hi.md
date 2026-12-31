@@ -51,9 +51,7 @@ IGNCA पर उपलब्ध भोजपुरी लोकसाहित�
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [शीतला अष्टमी का विधान और तिथि](https://www.drikpanchang.com/festivals/sheetala-ashtami/sheetala-ashtami-puja-date.html?year=2027)
 - [गुरुग्राम का शीतला माता मन्दिर](https://gurugram.gov.in/tourist-place/sheetla-mata-mandir/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: भोजपुरी लोक परम्परा, पृ. 26](https://ignca.gov.in/Asi_data/17219.pdf#page=26)
 - [राष्ट्रीय संग्रहालय: बंगाल की शीतला पूजा](https://nationalmuseumindia.gov.in/uploads/events/1612263408_Bengal%20On%20Frames%20-%2014.3%20MB.pdf#page=33)
 - [IGNCA: विहंगम, सागर का बधाई नृत्य](https://ignca.gov.in/vihangam/Vihangama_July_August2017.pdf#page=19)

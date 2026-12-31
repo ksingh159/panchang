@@ -55,8 +55,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 3. [Padma Purana, chapter 129, Magha bath at Prayaga](https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365708.html)
 
-4. [New Delhi Hindu calendar 2027, reference date](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## Frequently asked questions
 
 **Which tithi is Mauni Amavasya?** Magha Krishna Amavasya in the Purnimanta system.

@@ -57,6 +57,5 @@ The traditional Bagheli sohar opening **“धन्य धन्य नगर �
 - [Valmiki Ramayana, Bala Kanda 18](https://valmikiramayan.net/utf8/baala/sarga18/balaroman18.htm)
 - [Valmiki Ramayana, Bala Kanda chapter index](https://srivalmikiramayana.com/en/1/)
 - [Ramcharitmanas, Bala Kanda (traditional text)](https://www.ramcharitmanas.iitk.ac.in/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: religious sohar](https://ignca.gov.in/coilnet/mg018.htm)
 - [Bagheli sohar collection: Dhanya Dhanya Nagar Ayodhya](https://www.bhagwatkathanak.in/2020/10/bagheli-sohar-geet-lyrics-dhanya-dhanya.html)

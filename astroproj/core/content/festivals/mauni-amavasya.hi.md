@@ -55,8 +55,6 @@
 
 3. [पद्म पुराण, अध्याय 129, प्रयाग माघ स्नान](https://www.wisdomlib.org/hinduism/book/the-padma-purana/d/doc365708.html)
 
-4. [नई दिल्ली हिन्दू पंचांग 2027, संदर्भ तिथि](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **मौनी अमावस्या कौन-सी तिथि है?** पूर्णिमान्त में माघ कृष्ण अमावस्या।

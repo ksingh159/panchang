@@ -39,5 +39,3 @@ Bathe comfortably, offer clean water toward the Sun without directly staring at 
 ## Sources and further reading
 
 - [Odisha Dhanu Sankranti cultural tradition](https://odishatv.in/news/festivals-events/dhanu-sankranti-know-significance-and-culture-associated-with-this-auspicious-day-192431)
-- [Dhanu Sankranti solar date](https://www.drikpanchang.com/sankranti/sankranti.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -44,8 +44,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 2. [Centre for Contemporary Folklore: Dulla Bhatti’s Lohri](https://centreforcontemporaryfolklore.org/2024/09/10/dulla-bhattis-lohri-punjab/)
 
-3. [2027 solar festival reference](https://www.drikpanchang.com/calendars/indian/sikh-festivals/lohri/lohri-date-time.html?lang=en&year=2027)
-
 ## Frequently asked questions
 
 **Is Lohri always on 13 January?** No; the solar calendar relationship can shift the date.

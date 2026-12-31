@@ -55,4 +55,3 @@ Worshippers often sing the Chalisa opening line **“जय हनुमान �
 - [Valmiki Ramayana, Kishkindha Kanda 66](https://ramayana.hindbiswas.com/sarga/337)
 - [TTD publication on Anjanadri traditions](https://ebooks.tirumala.org/download.php?id=24956#page=245)
 - [Ramcharitmanas, Sundara Kanda](https://www.ramcharitmanas.iitk.ac.in/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

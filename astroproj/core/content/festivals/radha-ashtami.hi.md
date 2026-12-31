@@ -33,6 +33,4 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [बाँके बिहारी मन्दिर — राधा अष्टमी](https://bihariji.org/public/RadhaAshtami.aspx?f=MTA%3D)
-- [राधा अष्टमी पूजा](https://www.drikpanchang.com/festivals/radha-ashtami/info/radha-ashtami.html)
 - [भागवत रास प्रसंग](https://vedabase.io/en/library/sb/10/29/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

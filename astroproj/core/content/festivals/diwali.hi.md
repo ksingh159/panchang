@@ -49,6 +49,4 @@
 
 - [भागवत 8.8](https://vedabase.io/en/library/sb/8/8/)
 - [भारतीय विरासत केन्द्र — जैन और सिख परम्पराओं में दीपावली](https://www.indianheritage.gov.sg/en/-/media/ihc2023/education/downloadable-resources/pdf/deepavali-resources-for-primary-school-final.pdf#page=7)
-- [2027 लक्ष्मी पूजा गणना (मुम्बई तुलना)](https://www.drikpanchang.com/festivals/lakshmipuja/festivals-lakshmipuja-timings.html?geoname-id=1275339&year=2027)
 - [अतुल्य भारत — काशी की देव दीपावली](https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/illuminating-the-eternal-spirit-of-kashi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

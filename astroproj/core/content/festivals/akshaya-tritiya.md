@@ -49,4 +49,3 @@ Odisha’s Jagannath tradition begins preparations for the chariots of the annua
 - [Jainpedia: Akshaya Tritiya](https://jainpedia.org/article/themes/practices/festivals/aksaya-trtiya/)
 - [Bhagavata Purana book 9, chapter 15](https://vedabase.io/en/library/sb/9/15/)
 - [Bhagavata Purana book 10, chapter 80](https://vedabase.io/en/library/sb/10/80/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

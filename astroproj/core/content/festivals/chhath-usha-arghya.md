@@ -36,5 +36,3 @@ Chhath is particularly cherished in Bihar, Jharkhand, Purvanchal and Nepal’s T
 
 - [Doordarshan — Chhath and traditional songs](https://ddnews.gov.in/chhath-mahaparv-a-unique-confluence-of-sun-worship-spirituality-folk-faith-and-nature-conservation/)
 - [Bihar Tourism — Chhath](https://tourism.bihar.gov.in/en/experiences/festivals-and-fairs/festivals/chhath-puja)
-- [2027 Chhath timing for Kashi](https://www.drikpanchang.com/chhath/chhath-puja-calendar.html?geoname-id=1253405&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

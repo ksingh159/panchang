@@ -34,6 +34,5 @@ In Gujarat and Maharashtra, the names Adhik Maas, Purushottam Maas and Lond Maas
 **Does it occur every year?** No; its occurrence is determined by the lunar and solar cycles.
 
 ## Sources
-- [Drik Panchang — Purushottam Maas and calendrical rule](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).
 - [ISKCON Mumbai — Padmini Ekadashi and Purushottama month tradition](https://www.iskconmumbai.com/blog/hare-krishna-blogs-1/glories-of-purushottam-maas-padmini-ekadashi-23).
 - Bhagavad Gita, chapter 15: the designation Purushottama.

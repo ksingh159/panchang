@@ -208,17 +208,14 @@ Ahoi Ashtami's familiar household kathas are best identified as **folk vrat narr
 
 Our retellings draw on the traditional narratives and the cultural documentation below, rewritten in original language.
 
-1. [Drik Panchang — Ahoi Ashtami and Puja Vidhi](https://www.drikpanchang.com/festivals/ahoi-ashtami/info/ahoi-ashtami-puja-vidhi.html): calendar nomenclature and documented worship variants.
-2. [Drik Panchang — Ahoi Ashtami legend](https://www.drikpanchang.com/festivals/ahoi-ashtami/legends/ahoi-ashtami-vrat-katha.html): the seven-sons narrative.
-3. [Devkatha — Ahoi Ashtami Vrat Katha](https://devkatha.com/ahoi-ashtami-vrat-katha/): the Surahi, Garuda and Syahu narrative, as one living oral variant.
-4. [INTACH / NMCG — Ganga Cultural Documentation: Intangible Cultural Heritage of Prayagraj, p. 133](https://cdn.s3waas.gov.in/s3cd00692c3bfe59267d5ecfac5310286c/uploads/2026/03/17727753489235.pdf#page=133): documented lion-cub variation.
-5. [Aadivart Museum, Khajuraho — Ahoi Ashtami mural](https://www.aadivartmuseum.in/ahoi-ashtami.html): Bundelkhand visual tradition.
-6. [National Museum of Mankind — Veethi-Sankul exhibition guide, p. 28](https://indiantribalheritage.org/wp-content/uploads/Bhopal_National_Museum_of_Mankind_Guidebook_Veethi-Sankul.pdf#page=28): Baimata wall-painting tradition.
-7. [Times of India — Ahoi paintings, Lippan art attract connoisseurs](https://timesofindia.indiatimes.com/city/lucknow/ahoi-paintings-lippan-art-attract-connoisseurs/articleshow/104930884.cms): exhibition of western UP folk art.
-8. [Bundeli Jhalak — Ahoi Ashtami](https://bundeliijhalak.com/ahoee-ashtami/): local story of the Mother writing a child's fortune; its mixed calendar statements are not relied upon.
-9. [Drik Panchang — Radha Kund Snan](https://www.drikpanchang.com/festivals/ahoi-ashtami/radhakunda-snan-date-time.html): Braj bathing and kushmanda offering.
-10. [Ruchika Singh — study of folk songs, festival-song list, p. 3](https://subharti.org/documents/finearts/arts/2021/1/20.%20Ruchika%20Singh.pdf#page=3): documentation of Ahoi Aathe as a festival-song tradition.
-11. [Hindi Kunj — Ahoi Ashtami and Ujman](https://www.hindikunj.com/2018/09/ahoi-ashtami-puja-vidhi.html): household thanksgiving and bayana customs.
+1. [Devkatha — Ahoi Ashtami Vrat Katha](https://devkatha.com/ahoi-ashtami-vrat-katha/): the Surahi, Garuda and Syahu narrative, as one living oral variant.
+2. [INTACH / NMCG — Ganga Cultural Documentation: Intangible Cultural Heritage of Prayagraj, p. 133](https://cdn.s3waas.gov.in/s3cd00692c3bfe59267d5ecfac5310286c/uploads/2026/03/17727753489235.pdf#page=133): documented lion-cub variation.
+3. [Aadivart Museum, Khajuraho — Ahoi Ashtami mural](https://www.aadivartmuseum.in/ahoi-ashtami.html): Bundelkhand visual tradition.
+4. [National Museum of Mankind — Veethi-Sankul exhibition guide, p. 28](https://indiantribalheritage.org/wp-content/uploads/Bhopal_National_Museum_of_Mankind_Guidebook_Veethi-Sankul.pdf#page=28): Baimata wall-painting tradition.
+5. [Times of India — Ahoi paintings, Lippan art attract connoisseurs](https://timesofindia.indiatimes.com/city/lucknow/ahoi-paintings-lippan-art-attract-connoisseurs/articleshow/104930884.cms): exhibition of western UP folk art.
+6. [Bundeli Jhalak — Ahoi Ashtami](https://bundeliijhalak.com/ahoee-ashtami/): local story of the Mother writing a child's fortune; its mixed calendar statements are not relied upon.
+7. [Ruchika Singh — study of folk songs, festival-song list, p. 3](https://subharti.org/documents/finearts/arts/2021/1/20.%20Ruchika%20Singh.pdf#page=3): documentation of Ahoi Aathe as a festival-song tradition.
+8. [Hindi Kunj — Ahoi Ashtami and Ujman](https://www.hindikunj.com/2018/09/ahoi-ashtami-puja-vidhi.html): household thanksgiving and bayana customs.
 
 ## Frequently asked questions
 

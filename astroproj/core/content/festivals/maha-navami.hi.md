@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [दुर्गा सप्तशती](https://www.drikpanchang.com/navratri/info/durga-saptashati.html)
 - [यूनेस्को — दुर्गापूजा सहित भारतीय विरासत](https://ich.unesco.org/en/state/india-IN)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

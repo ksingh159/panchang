@@ -39,4 +39,3 @@ Rath Yatra is also celebrated in Ahmedabad and in Jagannath temples across India
 ## Sources and further reading
 
 - [Puri Rath Jatra — chariots](https://rathjatra.nic.in/chariots.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -74,6 +74,5 @@
 
 - [देवीभागवत, स्कन्ध 3 अध्याय 26](https://satishsanthanam.bitbucket.io/datafiles/B03/C26/3.26.html)
 - [देवीमाहात्म्य, पारम्परिक पाठ](https://sanskritdocuments.org/doc_devii/durgaasaptashatii.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: रुहेलखण्ड के नवरात्र गीत](https://www.ignca.gov.in/coilnet/ruh0015.htm)
 - [IGNCA: छत्तीसगढ़ की संगीत परम्परा](https://ignca.gov.in/coilnet/chgr0032.htm)

@@ -42,8 +42,5 @@ The traditional Surya invocation **Om Suryaya Namah** is appropriate for this ob
 
 ## Sources and further reading
 
-- [2027 Sankranti calendar](https://www.drikpanchang.com/sankranti/sankranti.html?geoname-id=1261481&year=2027)
-- [Traditional classification of Sankrantis](https://www.drikpanchang.com/sankranti/info/sankranti.html)
 - [Indian solar calendar, IMD Positional Astronomy Centre](https://packolkata.imd.gov.in/INDIAN_CALADAR_PAC.pdf)
 - [Karnataka Tourism: Kaveri Sankramana](https://karnatakatourism.org/en/events/kaveri-sankramana/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

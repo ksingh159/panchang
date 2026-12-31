@@ -36,4 +36,3 @@
 
 - [बीएपीएस — प्रबोधिनी और चातुर्मास](https://download.baps.org/Data/Sites/1/Media/DownloadableFile/ExamBooks/2025-08-29-Kishore%20Satsang%20Pravesh.pdf#page=62)
 - [देवउठनी व्रत कथा](https://laladham.com/vrat-katha/devutthani-ekadashi)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

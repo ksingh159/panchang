@@ -67,8 +67,6 @@
 
 3. [IGNCA अभिलेख, ऐतिहासिक ग्रामीण उत्सव, पृ. 340](https://ignca.gov.in/Asi_data/13683.pdf#page=340)
 
-4. [दृक् पंचांग: होलिका नियम और बनारस विकल्प](https://www.drikpanchang.com/festivals/holi/festivals-holika-dahan-timings.html)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **होलिका दहन किस तिथि को है?** फाल्गुन शुक्ल पूर्णिमा।

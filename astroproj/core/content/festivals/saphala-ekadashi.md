@@ -110,5 +110,4 @@ On Dwadashi morning, after sunrise and within the local parana window. The timin
 
 ## Editorial source references
 
-- [Saphala Ekadashi katha](https://www.drikpanchang.com/ekadashis/saphala/legends/saphala-ekadashi-vrat-katha.html?lang=en)
 - [ISKCON — Saphala narrative](https://iskconcongregation.com/saphala-ek/)

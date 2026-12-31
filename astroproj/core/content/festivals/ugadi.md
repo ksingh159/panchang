@@ -58,4 +58,3 @@ The opening tithi is shared with Maharashtra’s Gudi Padwa and the spring Navra
 ## Sources and further reading
 
 - [Ministry of Tourism: Ugadi traditions](https://www.utsav.gov.in/public/view-event/ugadi-1)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

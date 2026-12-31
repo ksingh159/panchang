@@ -26,5 +26,4 @@ A well-known traditional invocation from the Annapurna Stotra begins **Annapurne
 ## Sources
 - [Kashi official portal — Annapurna Mandir](https://kashi.gov.in/listing-details/annapurna-mandir).
 - [Kashi Annapurna Annakshetra Trust](https://kashiannapurnaannakshetratrust.org/?page=aboutus).
-- [Drik Panchang — Annapurna Jayanti](https://www.drikpanchang.com/hindu-goddesses/annapurna/annapurna-jayanti-date-time.html).
 - Traditional Annapurna Stotra, a Sanskrit devotional hymn.

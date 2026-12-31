@@ -36,4 +36,3 @@ Janakpurdham in Nepal celebrates a multi-stage symbolic wedding festival at the 
 
 - [Janakpur Vivah Panchami and Ram Kalewa](https://www.risingnepaldaily.com/news/89841)
 - [Maithili wedding song tradition](https://www.jagran.com/bihar/muzaffarpur-mithila-vivah-panchami-wedding-songs-gaali-geet-bidai-tradition-40466209.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -35,8 +35,3 @@ Shaiva temples in Kashi, Ujjain and across India receive worshippers; some commu
 **Must puja be exactly at midnight?** Use the locally calculated Nishita interval.
 
 **Is dry fasting necessary?** No; prayer and safe observance are appropriate.
-
-## Sources and further reading
-
-- [Calendar and local timing reference](https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

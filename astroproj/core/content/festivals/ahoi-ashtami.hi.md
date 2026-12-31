@@ -208,17 +208,14 @@
 
 परंपरागत कथानकों और नीचे दिए सांस्कृतिक संदर्भों के आधार पर कथाएँ मौलिक भाषा में लिखी गई हैं।
 
-1. [दृक् पंचांग — अहोई अष्टमी पूजा विधि](https://www.drikpanchang.com/festivals/ahoi-ashtami/info/ahoi-ashtami-puja-vidhi.html): पूर्णिमान्त-अमान्त मास और पूजन की प्रचलित रीतियाँ।
-2. [दृक् पंचांग — अहोई अष्टमी की कथा](https://www.drikpanchang.com/festivals/ahoi-ashtami/legends/ahoi-ashtami-vrat-katha.html): सात पुत्रों वाली कथा।
-3. [देवकथा — अहोई अष्टमी व्रत कथा](https://devkatha.com/ahoi-ashtami-vrat-katha/): सुरही, गरुड़ पंखनी और स्याहू की एक प्रचलित कथा।
-4. [INTACH / NMCG — प्रयागराज की अमूर्त सांस्कृतिक धरोहर, पृष्ठ 133](https://cdn.s3waas.gov.in/s3cd00692c3bfe59267d5ecfac5310286c/uploads/2026/03/17727753489235.pdf#page=133): सिंह के बच्चे वाली लोककथा।
-5. [आदिवर्त संग्रहालय, खजुराहो — अहोई अष्टमी भित्तिचित्र](https://www.aadivartmuseum.in/ahoi-ashtami.html): बुंदेलखंड की लोकचित्र परंपरा।
-6. [राष्ट्रीय मानव संग्रहालय — वीथि-संकुल प्रदर्शनी मार्गदर्शिका, पृष्ठ 28](https://indiantribalheritage.org/wp-content/uploads/Bhopal_National_Museum_of_Mankind_Guidebook_Veethi-Sankul.pdf#page=28): बाईमाता की चित्रकला परंपरा।
-7. [टाइम्स ऑफ इंडिया — अहोई चित्रकला की प्रदर्शनी](https://timesofindia.indiatimes.com/city/lucknow/ahoi-paintings-lippan-art-attract-connoisseurs/articleshow/104930884.cms): पश्चिमी उत्तर प्रदेश की लोकचित्र शैली।
-8. [बुंदेली झलक — अहोई अष्टमी](https://bundeliijhalak.com/ahoee-ashtami/): बच्चे के भाग्य लेखन से संबंधित स्थानीय कथा। इस लेख की मिश्रित तिथि-सूचना को आधार नहीं बनाया गया है।
-9. [दृक् पंचांग — राधाकुण्ड स्नान](https://www.drikpanchang.com/festivals/ahoi-ashtami/radhakunda-snan-date-time.html): ब्रज स्नान और कूष्माण्ड अर्पण।
-10. [रुचिका सिंह — लोकगीत संबंधी अध्ययन, पर्वगीतों की सूची, पृष्ठ 3](https://subharti.org/documents/finearts/arts/2021/1/20.%20Ruchika%20Singh.pdf#page=3): अहोई आठें के लोकगीतों का उल्लेख।
-11. [हिन्दीकुंज — अहोई अष्टमी और उजमन](https://www.hindikunj.com/2018/09/ahoi-ashtami-puja-vidhi.html): उद्यापन और बायने की घरेलू प्रथा।
+1. [देवकथा — अहोई अष्टमी व्रत कथा](https://devkatha.com/ahoi-ashtami-vrat-katha/): सुरही, गरुड़ पंखनी और स्याहू की एक प्रचलित कथा।
+2. [INTACH / NMCG — प्रयागराज की अमूर्त सांस्कृतिक धरोहर, पृष्ठ 133](https://cdn.s3waas.gov.in/s3cd00692c3bfe59267d5ecfac5310286c/uploads/2026/03/17727753489235.pdf#page=133): सिंह के बच्चे वाली लोककथा।
+3. [आदिवर्त संग्रहालय, खजुराहो — अहोई अष्टमी भित्तिचित्र](https://www.aadivartmuseum.in/ahoi-ashtami.html): बुंदेलखंड की लोकचित्र परंपरा।
+4. [राष्ट्रीय मानव संग्रहालय — वीथि-संकुल प्रदर्शनी मार्गदर्शिका, पृष्ठ 28](https://indiantribalheritage.org/wp-content/uploads/Bhopal_National_Museum_of_Mankind_Guidebook_Veethi-Sankul.pdf#page=28): बाईमाता की चित्रकला परंपरा।
+5. [टाइम्स ऑफ इंडिया — अहोई चित्रकला की प्रदर्शनी](https://timesofindia.indiatimes.com/city/lucknow/ahoi-paintings-lippan-art-attract-connoisseurs/articleshow/104930884.cms): पश्चिमी उत्तर प्रदेश की लोकचित्र शैली।
+6. [बुंदेली झलक — अहोई अष्टमी](https://bundeliijhalak.com/ahoee-ashtami/): बच्चे के भाग्य लेखन से संबंधित स्थानीय कथा। इस लेख की मिश्रित तिथि-सूचना को आधार नहीं बनाया गया है।
+7. [रुचिका सिंह — लोकगीत संबंधी अध्ययन, पर्वगीतों की सूची, पृष्ठ 3](https://subharti.org/documents/finearts/arts/2021/1/20.%20Ruchika%20Singh.pdf#page=3): अहोई आठें के लोकगीतों का उल्लेख।
+8. [हिन्दीकुंज — अहोई अष्टमी और उजमन](https://www.hindikunj.com/2018/09/ahoi-ashtami-puja-vidhi.html): उद्यापन और बायने की घरेलू प्रथा।
 
 ## प्रायः पूछे जाने वाले प्रश्न
 

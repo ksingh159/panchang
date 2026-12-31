@@ -39,6 +39,4 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [महाराष्ट्र पर्यटन — गणेश चतुर्थी](https://maharashtratourism.gov.in/festivals/ganesh-chaturthi/)
-- [2027 गणेश चतुर्थी पंचांग](https://www.drikpanchang.com/festivals/ganesh-chaturthi/ganesh-chaturthi-date-time.html?year=2027)
 - [भागवत स्यमन्तक प्रसंग](https://vedabase.io/en/library/sb/10/56/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

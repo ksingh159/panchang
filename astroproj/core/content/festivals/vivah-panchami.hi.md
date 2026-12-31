@@ -36,4 +36,3 @@
 
 - [जनकपुर विवाह पंचमी और राम कलेवा](https://www.risingnepaldaily.com/news/89841)
 - [मैथिली विवाह गीत परम्परा](https://www.jagran.com/bihar/muzaffarpur-mithila-vivah-panchami-wedding-songs-gaali-geet-bidai-tradition-40466209.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

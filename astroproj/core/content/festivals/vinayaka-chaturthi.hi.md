@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [पंचांग और स्थानीय समय का संदर्भ](https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html?geoname-id=1261481&year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [परम्परागत मराठी गणेश आरती एवं समर्थ रामदास का सम्बन्ध](https://en.wikipedia.org/wiki/Sukhakarta_Dukhaharta)

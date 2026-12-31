@@ -49,5 +49,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [महाभारत वनपर्व, गांगुली अनुवाद](https://rarebooksocietyofindia.org/book_archive/Mahabharata%20-%20Vana%20Parva.pdf#page=381)
-- [2027 मराठी पर्व पंचांग: वट पूर्णिमा](https://www.drikpanchang.com/marathi/calendar/marathi-calendar.html?year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

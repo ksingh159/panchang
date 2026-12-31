@@ -41,9 +41,3 @@
 **क्या आमलकी और आँवला नवमी एक ही हैं?** नहीं; दोनों अलग मासों और तिथियों में आते हैं।
 
 **पारण कब करें?** अपने सम्प्रदाय के स्थानीय द्वादशी पारण समय के अनुसार।
-
-## संदर्भ एवं आगे का अध्ययन
-
-- [परम्परागत एकादशी कथा संग्रह (पुनर्कथन)](https://www.drikpanchang.com/legends/ekadashi/ekadashi-vrat-katha.html?lang=en)
-- [2027 एकादशी व्रत पंचांग](https://www.drikpanchang.com/vrats/ekadashidates.html?geoname-id=1261481&year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

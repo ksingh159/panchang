@@ -35,5 +35,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [भागवत 8.8 — समुद्रमन्थन](https://vedabase.io/en/library/sb/8/8/)
-- [धनतेरस की कथाएँ](https://www.drikpanchang.com/festivals/dhanteras/legends/dhanteras-legends.html?lang=en)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

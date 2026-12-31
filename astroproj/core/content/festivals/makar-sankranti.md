@@ -74,8 +74,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 5. [Valmiki Ramayana, Yuddha Kanda 105](https://www.valmikiramayan.net/yuddha/sarga105/yuddhasans105.htm)
 
-6. [Hindu calendar 2027, for reference only](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## Frequently asked questions
 
 **Is Makar Sankranti a tithi?** No. It is a solar ingress.

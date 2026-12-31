@@ -55,4 +55,3 @@
 - [वाल्मीकि रामायण, किश्किन्धाकाण्ड 66](https://ramayana.hindbiswas.com/sarga/337)
 - [तिरुमला तिरुपति देवस्थानम् का अञ्जनाद्रि प्रकाशन](https://ebooks.tirumala.org/download.php?id=24956#page=245)
 - [रामचरितमानस, सुन्दरकाण्ड](https://www.ramcharitmanas.iitk.ac.in/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

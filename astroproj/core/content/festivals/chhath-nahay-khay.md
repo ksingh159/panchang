@@ -39,5 +39,3 @@ The folk katha traditions relate Chhath to Surya’s benevolence, Shashthi Devi 
 ## Sources and further reading
 
 - [Bihar Tourism — Chhath Puja](https://tourism.bihar.gov.in/en/experiences/festivals-and-fairs/festivals/chhath-puja)
-- [2027 Varanasi Chhath calendar](https://www.drikpanchang.com/chhath/chhath-puja-calendar.html?geoname-id=1253405&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

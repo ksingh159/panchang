@@ -36,4 +36,3 @@
 
 - [अतुल्य भारत — नाग पंचमी](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/nagpanchami)
 - [भागवत पुराण 10.16](https://vedabase.io/en/library/sb/10/16/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

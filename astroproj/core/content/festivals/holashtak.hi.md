@@ -42,9 +42,7 @@
 
 1. [भागवत पुराण 7.5.43–44](https://vedabase.io/en/library/sb/7/5/43-44/)
 
-2. [स्थानानुसार होलाष्टक पंचांग](https://www.mypanchang.com/newsite/holashtak.php?locid=1273294)
-
-3. [जीवित पर्व परंपरा: होलाष्टक](https://www.bhaktibharat.com/en/festival/holashtak)
+2. [जीवित पर्व परंपरा: होलाष्टक](https://www.bhaktibharat.com/en/festival/holashtak)
 
 ## प्रायः पूछे जाने वाले प्रश्न
 

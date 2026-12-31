@@ -35,5 +35,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [भागवत 10.59](https://vedabase.io/en/library/sb/10/59/)
-- [परम्परागत नरक चतुर्दशी पूजा](https://www.drikpanchang.com/festivals/abhyangsnan/puja-vidhi/naraka-chaturdashi-puja-vidhi.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

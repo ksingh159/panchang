@@ -71,11 +71,7 @@
 
 4. [मथुरा जिला योजना, पृ. 15: ब्रज उत्सव](https://exporthubs.gov.in/resources/docs/DEPC-872618fc-f1bd-4bee-99e7-f7b62a81d26b-DISTRICT-EXPORT-PLAN--Mathura-1-converted.pdf#page=15)
 
-5. [ब्रज रसिया मुखड़ा: आज बिरज में होरी रे रसिया](https://www.drikpanchang.com/lyrics/festivals/holi/aaj-biraj-mein-hori-re-rasiya.html)
-
-6. [अवध भाव का होली गायन](https://www.youtube.com/watch?v=qyLJ11YMR0U)
-
-7. [हिन्दू पंचांग 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
+5. [अवध भाव का होली गायन](https://www.youtube.com/watch?v=qyLJ11YMR0U)
 
 ## प्रायः पूछे जाने वाले प्रश्न
 

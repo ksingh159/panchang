@@ -56,8 +56,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 5. [Valmiki Ramayana, Yuddha Kanda 105](https://www.valmikiramayan.net/yuddha/sarga105/yuddhasans105.htm)
 
-6. [Hindu calendar 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## Frequently asked questions
 
 **What is Ratha Saptami?** A festival of Surya on Magha Shukla Saptami.

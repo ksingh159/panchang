@@ -36,4 +36,3 @@ Draw or install a naga image, light a lamp and offer flowers, rice or other cust
 
 - [Incredible India — Nag Panchami](https://www.incredibleindia.gov.in/en/festivals-and-events/maharashtra/nagpanchami)
 - [Bhagavata Purana 10.16](https://vedabase.io/en/library/sb/10/16/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

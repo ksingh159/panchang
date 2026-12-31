@@ -41,5 +41,3 @@ Some households perform Kosi Bharna, a thanksgiving vow using sugarcane and eart
 - [Bihar Tourism — Chhath Puja](https://tourism.bihar.gov.in/en/experiences/festivals-and-fairs/festivals/chhath-puja)
 - [Bihar Tourism — Thekua](https://tourism.bihar.gov.in/en/experiences/food-and-cuisine/sweet/thekua)
 - [Doordarshan — documented Chhath folk songs](https://ddnews.gov.in/chhath-mahaparv-a-unique-confluence-of-sun-worship-spirituality-folk-faith-and-nature-conservation/)
-- [2027 Varanasi Chhath calendar](https://www.drikpanchang.com/chhath/chhath-puja-calendar.html?geoname-id=1253405&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

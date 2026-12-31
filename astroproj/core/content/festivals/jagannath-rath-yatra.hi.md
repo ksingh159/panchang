@@ -39,4 +39,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [पुरी रथयात्रा — रथ](https://rathjatra.nic.in/chariots.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

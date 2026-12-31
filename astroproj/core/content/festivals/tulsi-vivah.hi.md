@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [तुलसी विवाह व्रत कथाएँ](https://www.drikpanchang.com/vrat-katha/tulasi-vivah/tulasi-vivah-vrat-katha.html)
 - [प्रबोधिनी धार्मिक परम्परा](https://download.baps.org/Data/Sites/1/Media/DownloadableFile/ExamBooks/2025-08-29-Kishore%20Satsang%20Pravesh.pdf#page=62)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

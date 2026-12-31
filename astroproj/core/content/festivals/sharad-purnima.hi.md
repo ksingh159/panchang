@@ -35,5 +35,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [भागवत 10.29 — रास का आरम्भ](https://vedabase.io/en/library/sb/10/29/)
-- [कोजागरी पंचांग और परम्परा](https://www.drikpanchang.com/festivals/kojagara/kojagara-puja-date-time.html?year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

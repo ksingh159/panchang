@@ -41,9 +41,3 @@ A traditional Vishnu worship invocation is **Om Namo Bhagavate Vasudevaya**. It 
 **Why is tulsi important?** The mahatmya honours even a single leaf offered lovingly to Vishnu.
 
 **When is parana performed?** Use the local Dwadashi parana shown by your tradition, not a fixed clock time.
-
-## Sources and further reading
-
-- [Traditional Ekadashi katha collection (secondary retellings)](https://www.drikpanchang.com/legends/ekadashi/ekadashi-vrat-katha.html?lang=en)
-- [2027 Ekadashi observance calendar](https://www.drikpanchang.com/vrats/ekadashidates.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

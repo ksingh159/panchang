@@ -50,8 +50,6 @@
 
 5. [अतुल्य भारत: माघ मेला 2027](https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/magh-mela-2027)
 
-6. [हिन्दू पंचांग 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **माघ पूर्णिमा कौन-सी तिथि है?** माघ शुक्ल पूर्णिमा।

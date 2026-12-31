@@ -40,4 +40,3 @@ A person may light a lamp, remember family history, donate a meal or support eld
 
 - [Sarvapitri observance](https://aartis.dharmasthan.in/festivals/sarvapitri-amavasya/why-is-sarvapitri-amavasya-observed)
 - [Kamakoti — Kala Chakra](https://www.kamakoti.org/kamakoti/books/essence-of-kala-chakra.pdf#page=80)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

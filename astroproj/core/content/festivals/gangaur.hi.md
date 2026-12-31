@@ -49,4 +49,3 @@
 - [राजस्थान पर्यटन: गणगौर](https://www.utsav.gov.in/public/view-event/gangaur-festival)
 - [डी-सोर्स: गणगौर की लोककथाएँ और गीत](https://dsource.in/resource/gangaur-festival-rajasthan/folk-stories-and-songs)
 - [राजस्थान शिक्षा बोर्ड, उत्सव एवं पर्व](https://rajeduboard.rajasthan.gov.in/books-2019/books-2022/cls10/HistorynCulture.pdf#page=58)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

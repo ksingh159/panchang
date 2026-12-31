@@ -48,5 +48,4 @@ Punjabi boliyan and bhangra, Assamese Bihu naam/songs with dhol and pepa, Bengal
 
 - [Kerala Tourism: Vishu traditions](https://www.keralatourism.org/vishu/)
 - [Britannica: Vaisakhi](https://www.britannica.com/topic/Baisakhi)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [Ministry of Tourism: Vaisakhi and Khalsa tradition](https://utsav.gov.in/view-event/baisakhi)

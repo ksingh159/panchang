@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [करवा चौथ की विभिन्न व्रत कथाएँ](https://www.drikpanchang.com/festivals/karwa-chauth/legends/karwa-chauth-legends.html)
 - [पंजाबी पूजा लोकगीत का उल्लेख](https://www.timesnowhindi.com/spirituality/veera-kudiye-karwada-sarv-suhagan-karwada-lyrics-full-in-hindi-karwa-chauth-geet-complete-with-meaning-article-156429458)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

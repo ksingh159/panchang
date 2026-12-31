@@ -35,8 +35,3 @@ North Indian Devi shrines often honour the Ashtami vrat; Bengal’s Maha Ashtami
 **Is it the same as Maha Ashtami?** Maha Ashtami is the major Navratri observance; Masik recurs.
 
 **Is Kanya Puja mandatory?** No, follow the family tradition.
-
-## Sources and further reading
-
-- [Calendar and local timing reference](https://www.drikpanchang.com/vrats/masik-durgashtami-dates.html?year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

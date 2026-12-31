@@ -31,8 +31,3 @@ Decorate the worship space with tulsi, flowers, a lamp and seasonal fruit. Recit
 **Why is it called Utpanna?** The katha remembers the emergence of Ekadashi Devi.
 
 **Is this Devutthana Ekadashi?** No; Devutthana is Kartika Shukla Ekadashi.
-
-## Sources and further reading
-
-- [Utpanna Ekadashi mahatmya and katha](https://www.drikpanchang.com/ekadashis/utpanna/utpanna-ekadashi-vrat-katha.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

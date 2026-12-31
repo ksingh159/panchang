@@ -40,5 +40,3 @@
 
 - [भागवत 10.3 — जन्म](https://vedabase.io/en/library/sb/10/3/)
 - [भागवत 10.5 — नन्दोत्सव](https://vedabase.io/en/library/sb/10/5/)
-- [जन्माष्टमी व्रत कथा](https://www.drikpanchang.com/vrat-katha/krishna-janmashtami/krishna-janmashtami-vrat-katha.html?lang=en)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

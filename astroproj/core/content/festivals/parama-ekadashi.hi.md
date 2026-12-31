@@ -20,7 +20,3 @@
 **कथा में कौन से ऋषि आते हैं?** कौंडिन्य ऋषि।
 
 **क्या पंचरात्रि व्रत अनिवार्य है?** सबके लिए अनिवार्य नहीं माना गया है; स्वास्थ्य-सुरक्षित भक्ति अपनाएँ।
-
-## स्रोत
-- [दृक् पंचांग — परमा एकादशी की व्रत कथा](https://www.drikpanchang.com/ekadashis/parama/legends/parama-ekadashi-vrat-katha.html).
-- [दृक् पंचांग — पुरुषोत्तम मास](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).

@@ -35,5 +35,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [भाई फोंटा परम्परा और लोकछन्द](https://www.telegraphindia.com/feeds/my-kolkata/lifestyle/mantras-rhymes-and-legends-behind-bhai-phonta-or-bhai-dooj/cid/1979758)
-- [यम द्वितीया कथा](https://www.hinducalendar.today/hi/vrat-katha/yama-dwitiya/yama-dwitiya-vrat-katha)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

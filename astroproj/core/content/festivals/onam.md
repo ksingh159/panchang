@@ -38,5 +38,4 @@ The folk song opening **“Maveli nadu vaneedum kalam”** is identified by Kera
 - [Thrikkakara Appan ritual](https://www.keralatourism.org/onam/onam-rituals/thrikkakkara-appan-rituals)
 - [Thrikkakara sadya](https://www.keralatourism.org/onam/ona-sadya/thrikkakkara-sadya)
 - [Bhagavata 8.18](https://vedabase.io/en/library/sb/8/18/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [Kerala Tourism — Mahabali legend and traditional song](https://www.keralatourism.org/onam/history/mahabali-legend)

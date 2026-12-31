@@ -38,6 +38,4 @@ Studying an ancient text, supporting education, honouring teachers or caring for
 
 ## Sources and further reading
 
-- [Rishi Panchami date and timing](https://www.drikpanchang.com/festivals/rishi-panchami/rishi-panchami-date-time.html?year=2027)
 - [Lalitpur intangible heritage report](https://www.lmc.gov.np/sites/lalitpurmun.gov.np/files/documents/Report%20On%20Intangible%20Heritage%20of%20Lalitpur.pdf#page=37)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

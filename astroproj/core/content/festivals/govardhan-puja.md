@@ -37,4 +37,3 @@ At Govardhan in Braj, devotees perform parikrama according to local arrangements
 - [Bhagavata Purana 10.24 — worship of Govardhan](https://vedabase.io/en/library/sb/10/24/)
 - [Bhagavata 10.25 — lifting Govardhan](https://vedabase.io/en/library/sb/10/25/)
 - [Bhagavata 10.27 — Indra and Surabhi](https://vedabase.io/en/library/sb/10/27/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

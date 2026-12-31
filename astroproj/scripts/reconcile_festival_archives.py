@@ -89,6 +89,10 @@ def main():
         print(f"{slug:30} old={old_words:5} new={new_words:5} hi={'old+' if old_hi else ''}{'new' if hi in data else 'NO'} {origins.get(en, '')}")
     if "--apply" not in sys.argv:
         return
+    from verify_festival_content import COMPETITOR
+    for filename, body in data.items():
+        if COMPETITOR.search(body):
+            raise ValueError(f"Remove competitor links before importing {filename}")
     images = archive_images()
     for slug in sorted(registry):
         en, hi = f"{slug}.md", f"{slug}.hi.md"

@@ -44,5 +44,4 @@ The Puranas tell the stories; the wedding ceremony itself, with its songs and ph
 
 ## Editorial source references
 
-- [Tulasi Vivah vrata stories](https://www.drikpanchang.com/vrat-katha/tulasi-vivah/tulasi-vivah-vrat-katha.html)
 - [Prabodhini religious tradition](https://download.baps.org/Data/Sites/1/Media/DownloadableFile/ExamBooks/2025-08-29-Kishore%20Satsang%20Pravesh.pdf#page=62)

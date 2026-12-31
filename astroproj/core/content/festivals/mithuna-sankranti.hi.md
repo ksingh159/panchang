@@ -42,9 +42,6 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [2027 संक्रान्ति पंचांग](https://www.drikpanchang.com/sankranti/sankranti.html?geoname-id=1261481&year=2027)
-- [संक्रान्तियों का परम्परागत वर्गीकरण](https://www.drikpanchang.com/sankranti/info/sankranti.html)
 - [भारतीय सौर पंचांग, मौसम विभाग स्थितीय खगोल केन्द्र](https://packolkata.imd.gov.in/INDIAN_CALADAR_PAC.pdf)
 - [ओडिशा पर्यटन: राजा पर्व](https://odishatourism.gov.in/en/center-odisha)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [ओडिशा सोसाइटी ऑफ द अमेरिकाज़, ऊर्मि 2015, सुचित्रा जी. दास: राजा लोकगीत परम्परा (मुद्रित पृ. 164)](https://archive.odishasociety.org/media/souvenirs/souvenir2015.pdf#page=167)

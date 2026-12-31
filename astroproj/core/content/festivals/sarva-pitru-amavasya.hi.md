@@ -40,4 +40,3 @@
 
 - [सर्वपितृ अमावस्या की परम्परा](https://aartis.dharmasthan.in/festivals/sarvapitri-amavasya/why-is-sarvapitri-amavasya-observed)
 - [कामकोटि — कालचक्र](https://www.kamakoti.org/kamakoti/books/essence-of-kala-chakra.pdf#page=80)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

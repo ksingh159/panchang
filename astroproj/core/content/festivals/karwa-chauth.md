@@ -34,6 +34,4 @@ The moonrise ritual is based on the actual local moonrise; cloud and buildings a
 
 ## Sources and further reading
 
-- [Karwa Chauth katha variants](https://www.drikpanchang.com/festivals/karwa-chauth/legends/karwa-chauth-legends.html)
 - [Traditional Punjabi puja song documentation](https://www.timesnowhindi.com/spirituality/veera-kudiye-karwada-sarv-suhagan-karwada-lyrics-full-in-hindi-karwa-chauth-geet-complete-with-meaning-article-156429458)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -35,5 +35,3 @@ The transmitted Mokshada Ekadashi katha recounts King Vaikhanasa troubled by a d
 ## Sources and further reading
 
 - [Bhagavad Gita 2.47](https://www.gitasupersite.iitk.ac.in/srimad?language=dv&field_chapter_value=2&field_nsutra_value=47)
-- [Mokshada Ekadashi vrata tradition](https://www.drikpanchang.com/ekadashis/mokshada/legends/mokshada-ekadashi-vrat-katha.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

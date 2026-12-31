@@ -82,8 +82,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 4. [Kashi official portal: Shiva Vishwanath and Maha Shivaratri](https://www.darshan.kashi.gov.in/listing-details/shri-kashi-vishwanath?type=mobile)
 
-5. [Hindu calendar 2027, reference date](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## Frequently asked questions
 
 **Which tithi is Maha Shivaratri?** Phalguna Krishna Chaturdashi in Purnimanta and Magha Krishna Chaturdashi in Amanta.

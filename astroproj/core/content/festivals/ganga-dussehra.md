@@ -54,6 +54,4 @@ The medieval Maithili poet Vidyapati’s Ganga song opens **“बड़ सु�
 
 - [Valmiki Ramayana, Bala Kanda 43](https://valmiki-ramayanam.com/en/bala-kanda/sarga-043.html)
 - [Narada Purana part 4, chapter 119](https://www.explorehinduheritage.in/public/pdf/Narada%20Purana/Narada%20Purana.%20Vol.4%20%5BTagare%5D.pdf#page=152)
-- [Ganga Dussehra Stotra, traditional text](https://www.drikpanchang.com/lyrics/stotram/ganga-mata/ganga-dussehra-stotram.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: Vidyapati, Ganga devotional song](https://ignca.gov.in/coilnet/vp001.htm)

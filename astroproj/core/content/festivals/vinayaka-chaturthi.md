@@ -34,6 +34,4 @@ Bhadrapada Shukla Chaturthi is the great Ganesh Chaturthi festival, with install
 
 ## Sources and further reading
 
-- [Calendar and local timing reference](https://www.drikpanchang.com/vrats/vinayaka-chaturthi-dates.html?geoname-id=1261481&year=2027)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [Traditional Marathi Ganesha arati and attribution to Samarth Ramdas](https://en.wikipedia.org/wiki/Sukhakarta_Dukhaharta)

@@ -74,8 +74,6 @@
 
 5. [वाल्मीकि रामायण, युद्धकाण्ड 105](https://www.valmikiramayan.net/yuddha/sarga105/yuddhasans105.htm)
 
-6. [हिन्दू पंचांग 2027, संदर्भ हेतु](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **क्या मकर संक्रान्ति तिथि है?** नहीं, यह सौर राशि प्रवेश है।

@@ -50,5 +50,4 @@ The chapter names many gifts for a brahmin: gold, sesame, land, a cow, food, wat
 
 ## Editorial source references
 
-- [Papankusha mahatmya and transmitted katha](https://www.drikpanchang.com/ekadashis/papankusha/legends/papankusha-ekadashi-vrat-katha.html?lang=en)
 - [Krodhana variant and attribution discussion](https://sanatanbodh.in/en/ekadashi/papankusha/katha/)

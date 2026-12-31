@@ -38,6 +38,4 @@ Kartika Purnima also marks sacred bathing, Pushkar’s seasonal festivities, and
 
 ## Sources and further reading
 
-- [2027 Dev Deepawali Varanasi — Pradosha timing](https://www.drikpanchang.com/diwali/dev-diwali/dev-deepawali-date-time.html?geoname-id=1253405&year=2027)
 - [Uttar Pradesh Tourism via Incredible India — Dev Deepawali](https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/illuminating-the-eternal-spirit-of-kashi)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

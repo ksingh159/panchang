@@ -57,6 +57,5 @@ For Bengal, Maha Ashtami is the heart of Durga Puja: the **Ashtami pushpanjali**
 
 ## Editorial source references
 
-- [Devi Mahatmya and Durga Saptashati](https://www.drikpanchang.com/navratri/info/durga-saptashati.html)
 - [IGNCA regional Devi songs](https://ignca.gov.in/coilnet/ruh0015.htm)
 - [UNESCO Indian heritage listings](https://ich.unesco.org/en/state/india-IN)

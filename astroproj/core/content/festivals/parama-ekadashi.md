@@ -20,7 +20,3 @@ Purushottam Maas is honoured through temple visits, collective readings and kirt
 **Which sage appears in the katha?** Kaundinya.
 
 **Is Pancharatri compulsory?** No universal requirement is asserted; a safe devotional observance is appropriate.
-
-## Sources
-- [Drik Panchang — Parama Ekadashi katha](https://www.drikpanchang.com/ekadashis/parama/legends/parama-ekadashi-vrat-katha.html).
-- [Drik Panchang — Purushottam Maas](https://www.drikpanchang.com/calendars/hindu/months/purushottam/hindu-calendar-adhik-maas.html).

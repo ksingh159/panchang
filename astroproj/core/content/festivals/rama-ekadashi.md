@@ -36,4 +36,3 @@ Clean the altar, offer tulsi, lamps, flowers and sweet fruits to Vishnu and Laks
 
 - [Rama Ekadashi transmitted katha](https://www.iskcondelhi.com/rama-ekadashi/)
 - [Rama Ekadashi narrative and attribution](https://harekrishnamandir.org/blog/post/glories-of-rama-ekadashi)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

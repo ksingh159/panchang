@@ -41,5 +41,3 @@
 - [बिहार पर्यटन — छठ पूजा](https://tourism.bihar.gov.in/en/experiences/festivals-and-fairs/festivals/chhath-puja)
 - [बिहार पर्यटन — ठेकुआ](https://tourism.bihar.gov.in/en/experiences/food-and-cuisine/sweet/thekua)
 - [दूरदर्शन — प्रलेखित छठ लोकगीत](https://ddnews.gov.in/chhath-mahaparv-a-unique-confluence-of-sun-worship-spirituality-folk-faith-and-nature-conservation/)
-- [2027 काशी छठ पंचांग](https://www.drikpanchang.com/chhath/chhath-puja-calendar.html?geoname-id=1253405&year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

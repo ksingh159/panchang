@@ -106,4 +106,3 @@ Margashirsha’s full moon is **Dattatreya Jayanti**, the birth of Dattatreya, s
 ## Further reading and sources
 
 - [NASA: Moon phases and the full Moon](https://science.nasa.gov/moon/moon-phases/)
-- [Drik Panchang: Purnima tithi and fasting conventions](https://www.drikpanchang.com/vrats/purnimasidates.html)

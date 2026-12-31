@@ -38,6 +38,4 @@ In Maharashtra, the Warkari pilgrimage reaches Pandharpur for the worship of Vit
 
 ## Sources and further reading
 
-- [Ekadashi katha tradition](https://test.drikpanchang.com/ekadashis/devshayani/legends/devshayani-ekadashi-vrat-katha.html)
 - [IGNCA vrata literature](https://ignca.gov.in/Asi_data/19776.pdf#page=84)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

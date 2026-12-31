@@ -35,9 +35,3 @@ Mathura-Vrindavan traditions particularly value parikrama on Kartika Shukla Nava
 **Why worship amla?** It is revered as Dhatri, a symbolic source of nourishment and divine sustenance.
 
 **Is Amla Navami the same as Akshaya Tritiya?** No; they occur on different tithis and months.
-
-## Sources and further reading
-
-- [Akshaya Navami — date and tradition](https://www.drikpanchang.com/festivals/akshaya-navami/akshaya-navami-date-time.html?year=2027)
-- [Kishori katha](https://www.drikpanchang.com/vrat-katha/akshaya-navami/akshaya-navami-vrat-katha.html)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -24,4 +24,3 @@
 
 ## स्रोत
 - [इस्कॉन मुंबई — पुरुषोत्तम मास की पद्मिनी एकादशी](https://www.iskconmumbai.com/blog/hare-krishna-blogs-1/glories-of-purushottam-maas-padmini-ekadashi-23).
-- [दृक् पंचांग — पद्मिनी एकादशी व्रत कथा का अन्य रूप](https://www.drikpanchang.com/ekadashis/padmini/legends/padmini-ekadashi-vrat-katha.html).

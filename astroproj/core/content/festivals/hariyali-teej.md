@@ -40,4 +40,3 @@ Hariyali Teej is Shravana Shukla Tritiya. Kajari Teej is the following dark-half
 
 - [IGNCA — Hariyali Teej](https://ignca.gov.in/haryali-teej-in-ignca/)
 - [IGNCA — Rohilkhand folk songs](https://www.ignca.gov.in/coilnet/ruh0014.htm)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

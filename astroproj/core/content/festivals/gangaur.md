@@ -49,4 +49,3 @@ The design archive D’Source documents **“Gaur Gaur Gomati”** (गौर �
 - [Rajasthan Tourism: Gangaur](https://www.utsav.gov.in/public/view-event/gangaur-festival)
 - [D’Source: Gangaur folk stories and songs](https://dsource.in/resource/gangaur-festival-rajasthan/folk-stories-and-songs)
 - [Rajasthan school textbook, celebrations and festivals](https://rajeduboard.rajasthan.gov.in/books-2019/books-2022/cls10/HistorynCulture.pdf#page=58)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

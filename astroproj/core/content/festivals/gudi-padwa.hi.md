@@ -47,4 +47,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [महाराष्ट्र पर्यटन: गुड़ी पड़वा](https://maharashtratourism.gov.in/festivals/gudi-padwa/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

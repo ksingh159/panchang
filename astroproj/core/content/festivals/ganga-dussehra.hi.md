@@ -54,6 +54,4 @@
 
 - [वाल्मीकि रामायण बालकाण्ड 43](https://valmiki-ramayanam.com/en/bala-kanda/sarga-043.html)
 - [नारद पुराण उत्तरभाग अध्याय 119](https://www.explorehinduheritage.in/public/pdf/Narada%20Purana/Narada%20Purana.%20Vol.4%20%5BTagare%5D.pdf#page=152)
-- [गंगा दशहरा स्तोत्र, पारम्परिक पाठ](https://www.drikpanchang.com/lyrics/stotram/ganga-mata/ganga-dussehra-stotram.html)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: विद्यापति का गंगागीत](https://ignca.gov.in/coilnet/vp001.htm)

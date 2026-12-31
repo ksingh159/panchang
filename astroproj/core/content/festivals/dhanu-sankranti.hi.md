@@ -39,5 +39,3 @@
 ## संदर्भ एवं आगे का अध्ययन
 
 - [ओडिशा की धनु संक्रान्ति परम्परा](https://odishatv.in/news/festivals-events/dhanu-sankranti-know-significance-and-culture-associated-with-this-auspicious-day-192431)
-- [धनु संक्रान्ति सौर तारीख](https://www.drikpanchang.com/sankranti/sankranti.html?geoname-id=1261481&year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -57,15 +57,11 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 1. [Rigveda 1.3.10–12, Sanskrit and commentary](https://sri-aurobindo.co.in/workings/matherials/rigveda/01/rigveda_1_eng.pdf#page=97)
 
-2. [Drik Panchang: Vasant Panchami](https://www.drikpanchang.com/festivals/vasant-panchami/info/vasant-panchami.html)
+2. [Census of India, Hugli district handbook, p. 125](https://censusindia.gov.in/nada/index.php/catalog/1350/download/4414/DH_2011_1912_PART_A_DCHB_HUGLI.pdf#page=125)
 
-3. [Census of India, Hugli district handbook, p. 125](https://censusindia.gov.in/nada/index.php/catalog/1350/download/4414/DH_2011_1912_PART_A_DCHB_HUGLI.pdf#page=125)
+3. [BHU official manual, p. 31: foundation ceremony](https://bhu.ac.in/Images/files/MANUAL-1%20%282025-2026%29.pdf#page=31)
 
-4. [BHU official manual, p. 31: foundation ceremony](https://bhu.ac.in/Images/files/MANUAL-1%20%282025-2026%29.pdf#page=31)
-
-5. [Aayi Basant: credited contemporary performance](https://www.youtube.com/watch?v=22R8Tnxh0Uc)
-
-6. [Hindu calendar 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
+4. [Aayi Basant: credited contemporary performance](https://www.youtube.com/watch?v=22R8Tnxh0Uc)
 
 ## Frequently asked questions
 

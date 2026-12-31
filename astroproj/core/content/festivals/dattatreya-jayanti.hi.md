@@ -35,4 +35,3 @@
 - [भागवत 4.1 — अत्रि और अनसूया](https://vedabase.io/en/library/sb/4/1/)
 - [भागवत 11.7 — अवधूत](https://vedabase.io/en/library/sb/11/7/)
 - [दत्तात्रेय पर शोध परिचय](https://academic.oup.com/reference/62357/reference-article-abstract/554513311)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

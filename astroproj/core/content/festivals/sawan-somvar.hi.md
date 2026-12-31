@@ -37,7 +37,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [सावन सोमवार — क्षेत्रीय गणना](https://www.drikpanchang.com/festivals/sawan/sawan-somwar-vrat-dates.html?year=2027)
-- [सावन शिवरात्रि पंचांग](https://www.drikpanchang.com/festivals/sawan/sawan-shivaratri-date-time.html?year=2027)
 - [भागवत पुराण 8.7](https://vedabase.io/en/library/sb/8/7/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -40,4 +40,3 @@
 
 - [इन्दिरा गांधी राष्ट्रीय कला केन्द्र — हरियाली तीज](https://ignca.gov.in/haryali-teej-in-ignca/)
 - [रोहिलखण्ड लोकगीत संग्रह](https://www.ignca.gov.in/coilnet/ruh0014.htm)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

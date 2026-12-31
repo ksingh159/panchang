@@ -57,6 +57,5 @@
 - [वाल्मीकि रामायण, बालकाण्ड 18](https://valmikiramayan.net/utf8/baala/sarga18/balaroman18.htm)
 - [वाल्मीकि रामायण, बालकाण्ड सूची](https://srivalmikiramayana.com/en/1/)
 - [रामचरितमानस बालकाण्ड, पारम्परिक पाठ](https://www.ramcharitmanas.iitk.ac.in/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: धार्मिक सोहर](https://ignca.gov.in/coilnet/mg018.htm)
 - [बघेली सोहर संग्रह: धन्य धन्य नगर अयोध्या](https://www.bhagwatkathanak.in/2020/10/bagheli-sohar-geet-lyrics-dhanya-dhanya.html)

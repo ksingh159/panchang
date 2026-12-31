@@ -34,6 +34,4 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [सफला एकादशी व्रत कथा](https://www.drikpanchang.com/ekadashis/saphala/legends/saphala-ekadashi-vrat-katha.html?lang=en)
 - [इस्कॉन — सफला कथा](https://iskconcongregation.com/saphala-ek/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

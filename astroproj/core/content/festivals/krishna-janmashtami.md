@@ -40,5 +40,3 @@ A devotional observance may involve a simplified meal or abstention from customa
 
 - [Bhagavata Purana 10.3 — birth](https://vedabase.io/en/library/sb/10/3/)
 - [Bhagavata 10.5 — Nanda’s celebration](https://vedabase.io/en/library/sb/10/5/)
-- [Janmashtami vrata katha](https://www.drikpanchang.com/vrat-katha/krishna-janmashtami/krishna-janmashtami-vrat-katha.html?lang=en)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

@@ -44,8 +44,6 @@
 
 2. [सेंटर फॉर कंटेम्पररी फोकलोर: दुल्ला भट्टी की लोहड़ी](https://centreforcontemporaryfolklore.org/2024/09/10/dulla-bhattis-lohri-punjab/)
 
-3. [2027 सौर पर्व संदर्भ](https://www.drikpanchang.com/calendars/indian/sikh-festivals/lohri/lohri-date-time.html?lang=en&year=2027)
-
 ## प्रायः पूछे जाने वाले प्रश्न
 
 **क्या लोहड़ी हमेशा 13 जनवरी को होती है?** नहीं; सौर पंचांग के अनुसार तारीख बदल सकती है।

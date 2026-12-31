@@ -33,6 +33,4 @@ Worship is generally associated with Madhyahna Ashtami. Decorate a Radha-Krishna
 ## Sources and further reading
 
 - [Banke Bihari temple — Radha Ashtami](https://bihariji.org/public/RadhaAshtami.aspx?f=MTA%3D)
-- [Radha Ashtami observance](https://www.drikpanchang.com/festivals/radha-ashtami/info/radha-ashtami.html)
 - [Bhagavata rasa narrative](https://vedabase.io/en/library/sb/10/29/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

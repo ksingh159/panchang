@@ -56,9 +56,7 @@
 
 ## संदर्भ एवं आगे का अध्ययन
 
-- [2027 शारदीय नवरात्र घटस्थापना](https://www.drikpanchang.com/navratri/shardiya-navratri-ghatasthapana.html?year=2027)
 - [देवीमाहात्म्य संदर्भ](https://satishsanthanam.bitbucket.io/datafiles/B03/C26/3.26.html)
 - [क्षेत्रीय नवरात्र लोकगीत](https://ignca.gov.in/coilnet/ruh0015.htm)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [यूनेस्को — गुजरात का गरबा](https://ich.unesco.org/en/RL/garba-of-gujarat-01962)
 - [यूनेस्को — कोलकाता की दुर्गापूजा सहित भारत की सूचीबद्ध परम्पराएँ](https://ich.unesco.org/en/state/india-IN)

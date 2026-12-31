@@ -48,8 +48,6 @@ IGNCA’s Mithila documentation includes the udasi song tradition associated wit
 
 ## Sources and further reading
 
-- [Sita Navami calendar and worship rule](https://www.drikpanchang.com/festivals/sita-navami/sita-navami-date-time.html?year=2027)
 - [Valmiki Ramayana Bala Kanda chapter index](https://srivalmikiramayana.com/en/1/)
 - [IGNOU: Mithila and folk literary traditions](https://egyankosh.ac.in/bitstream/123456789/84069/1/Unit-1.pdf)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
 - [IGNCA: folk music of Mithila](https://ignca.gov.in/coilnet/mithila.htm)

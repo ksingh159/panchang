@@ -50,8 +50,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 5. [Incredible India: Magh Mela 2027](https://www.incredibleindia.gov.in/en/festivals-and-events/uttar-pradesh/magh-mela-2027)
 
-6. [Hindu calendar 2027](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)
-
 ## Frequently asked questions
 
 **Which tithi is Magha Purnima?** Magha Shukla Purnima.

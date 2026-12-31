@@ -48,6 +48,4 @@ Vaishnava worship often includes the familiar name remembrance **“ॐ नम�
 
 ## Sources and further reading
 
-- [Nirjala Ekadashi general calendar, New Delhi 2027](https://www.drikpanchang.com/ekadashis/nirjala/nirjala-ekadashi-date-time.html?year=2027)
 - [ISKCON Delhi, Pandava Nirjala Ekadashi 2027 and traditional katha](https://www.iskcondelhi.com/events/pandava-nirjala-ekadashi-2027/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

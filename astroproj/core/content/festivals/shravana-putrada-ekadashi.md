@@ -34,6 +34,4 @@ Take a sankalp for family welfare, offer Vishnu flowers, tulsi, fruit and a lamp
 
 ## Sources and further reading
 
-- [Shravana Putrada katha](https://www.drikpanchang.com/ekadashis/putrada/legends/shravana-putrada-ekadashi-vrat-katha.html)
 - [Putrada devotional account](https://harekrishnamandir.org/blogs/glories-of-putrada-ekadashi)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

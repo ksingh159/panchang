@@ -35,8 +35,3 @@
 **क्या ठीक बारह बजे पूजा जरूरी है?** स्थानीय गणना का निशीथ काल देखें।
 
 **क्या निर्जल व्रत जरूरी है?** नहीं; प्रार्थना और सुरक्षित उपासना उचित है।
-
-## संदर्भ एवं आगे का अध्ययन
-
-- [पंचांग और स्थानीय समय का संदर्भ](https://www.drikpanchang.com/vrats/masik-shivaratri-dates.html?geoname-id=1261481&year=2027)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

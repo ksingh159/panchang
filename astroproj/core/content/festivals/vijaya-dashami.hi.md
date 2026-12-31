@@ -36,4 +36,3 @@
 
 - [यूनेस्को — रामलीला](https://ich.unesco.org/en/RL/ramlila-the-traditional-performance-of-the-ramayana-00110)
 - [कुल्लू दशहरा — आधिकारिक परम्पराएँ](https://kulludussehra.hp.gov.in/kullu-rituals-and-traditions/)
-- [2027 हिन्दू पर्व पंचांग (दिल्ली संदर्भ)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

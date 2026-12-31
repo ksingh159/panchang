@@ -48,4 +48,3 @@ Traditional Ganga stotras include the widely attributed Shankaracharya Ganga Sto
 
 - [Valmiki Ramayana, Bala Kanda 43](https://valmiki-ramayanam.com/en/bala-kanda/sarga-043.html)
 - [Valmiki Ramayana chapter 43 summary](https://srivalmikiramayana.com/en/1/)
-- [2027 Hindu festival calendar (Delhi reference)](https://www.drikpanchang.com/calendars/hindu/hinducalendar.html?year=2027)

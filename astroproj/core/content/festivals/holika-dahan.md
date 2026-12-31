@@ -67,8 +67,6 @@ The sources below identify the textual and living traditions discussed here. Sto
 
 3. [Historical rural festival account, IGNCA archive, p. 340](https://ignca.gov.in/Asi_data/13683.pdf#page=340)
 
-4. [Drik Panchang: Holika Dahan rules and Banaras alternate](https://www.drikpanchang.com/festivals/holi/festivals-holika-dahan-timings.html)
-
 ## Frequently asked questions
 
 **What tithi is Holika Dahan?** Phalguna Shukla Purnima.

@@ -104,4 +104,3 @@ Margashirsha is the month Krishna names as his own in the Gita (“among months 
 ## Further reading and sources
 
 - [NASA: Moon phases and the new Moon](https://science.nasa.gov/moon/moon-phases/)
-- [Drik Panchang: Amavasya tithi and observances](https://www.drikpanchang.com/vrats/amavasyadates.html?lang=en)
