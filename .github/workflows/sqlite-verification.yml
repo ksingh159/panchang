@@ -45,8 +45,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.10'
-      - name: Install database test dependencies
-        run: pip install Django==5.2.19 django-allauth==65.19.7 dj-database-url==2.3.0 psycopg2-binary==2.9.10 pytz==2025.2
+          cache: pip
+          cache-dependency-path: astroproj/requirements.txt
+      - name: Install application dependencies
+        run: pip install -r requirements.txt
       - name: SQLite source regression
         run: python scripts/test_sqlite_transfer.py
       - name: PostgreSQL 17 source regression
