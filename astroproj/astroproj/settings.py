@@ -88,12 +88,29 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'astroproj.wsgi.application'
 
-# Database: SQLite on this machine; on Railway the Postgres service sets DATABASE_URL and that is used instead
-# (Railway's disk is wiped on every deploy, so SQLite there would lose all users and orders).
+# Keep auto/PostgreSQL as the default until a verified SQLite copy is ready.
+# Explicit SQLite ignores DATABASE_URL so the old PostgreSQL service can remain available.
+from django.core.exceptions import ImproperlyConfigured
 import dj_database_url
-DATABASES = {
-    'default': dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600)
-}
+from astroproj.database import sqlite_config, sqlite_path
+
+PANCHANG_DB_ENGINE = config('PANCHANG_DB_ENGINE', default='auto').lower()
+if PANCHANG_DB_ENGINE not in ('auto', 'postgresql', 'sqlite'):
+    raise ImproperlyConfigured('PANCHANG_DB_ENGINE must be auto, postgresql, or sqlite.')
+if PANCHANG_DB_ENGINE == 'sqlite':
+    PANCHANG_SQLITE_PATH = sqlite_path(config('PANCHANG_SQLITE_PATH', default=''))
+    DATABASES = {'default': sqlite_config(PANCHANG_SQLITE_PATH)}
+else:
+    DATABASES = {
+        'default': dj_database_url.config(default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}", conn_max_age=600)
+    }
+    if PANCHANG_DB_ENGINE == 'postgresql' and DATABASES['default']['ENGINE'] != 'django.db.backends.postgresql':
+        raise ImproperlyConfigured('PANCHANG_DB_ENGINE=postgresql requires a PostgreSQL DATABASE_URL.')
+
+# Used only during the planned migration window; health checks remain available.
+if config('PANCHANG_MAINTENANCE_MODE', default=False, cast=bool):
+    MIDDLEWARE.remove('core.middleware.DailyHousekeepingMiddleware')
+    MIDDLEWARE.insert(0, 'astroproj.database.MaintenanceMiddleware')
 
 if not DEBUG and SECRET_KEY == 'dev-only-insecure-key-change-me':
     from django.core.exceptions import ImproperlyConfigured
@@ -256,11 +273,12 @@ CACHES = {
     }
 }
 if CACHES['default']['BACKEND'].endswith('DatabaseCache'):
-    # The default of 300 entries would make every rate-limit key push a cached panchang or muhurat out.
-    # The limit is set far above what the table reaches so Django's in-request cull (a COUNT plus tens of thousands
-    # of DELETEs) never runs: two workers culling at once deadlocked Postgres on 6 Dec 2026. Expired rows are
-    # deleted instead by the nightly `manage.py daily` (purge_expired_cache).
+    # Keep a shared persistent cache, with its own SQLite writer lock. Never mix
+    # transient cache writes with payment, session and user transactions.
     CACHES['default']['OPTIONS'] = {'MAX_ENTRIES': 5_000_000, 'CULL_FREQUENCY': 4}
+    if PANCHANG_DB_ENGINE == 'sqlite':
+        DATABASES['cache'] = sqlite_config(PANCHANG_SQLITE_PATH.with_name('panchang-cache.sqlite3'))
+        DATABASE_ROUTERS = ['astroproj.database.CacheRouter']
 
 if not DEBUG:
     SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')

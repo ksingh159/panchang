@@ -6,6 +6,8 @@ then does the housekeeping.
 Expired order PDFs are not purged here: they live on the web service's volume, which a cron service cannot see.
 The web service purges them itself once a day (core/utils/pdf_store.py, DailyHousekeepingMiddleware).
 """
+import os
+
 from django.conf import settings
 from django.core.management import call_command
 from django.core.management.base import BaseCommand
@@ -33,6 +35,12 @@ class Command(BaseCommand):
     help = "Build today's Aaj Ka Panchang (all cities, choghadiya, hora), delete expired sessions and unclaimed guest kundalis, refill the grahan cache."
 
     def handle(self, *args, **options):
+        if os.environ.get("PANCHANG_MAINTENANCE_MODE", "").lower() in ("true", "1", "yes"):
+            self.stdout.write("Daily job paused for maintenance.")
+            return
+        if getattr(settings, "PANCHANG_DB_ENGINE", "auto") == "sqlite":
+            from astroproj.database import require_volume
+            require_volume(settings.DATABASES["default"]["NAME"])
         from core.utils import aaj_panchang
         snap = aaj_panchang.build_all()
         self.stdout.write(f"Aaj Ka Panchang for {snap['date']} built at {snap['computed_at']:%H:%M} IST")
@@ -54,3 +62,4 @@ class Command(BaseCommand):
         # 1 January; refilling nightly means a visitor never pays for the calculation.
         call_command("precompute_grahan")
         self.stdout.write(self.style.SUCCESS("Daily housekeeping done."))
+
