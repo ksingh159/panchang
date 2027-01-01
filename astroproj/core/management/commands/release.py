@@ -10,7 +10,9 @@ class Command(BaseCommand):
 
     def handle(self, *args, **options):
         call_command("migrate", interactive=False)
-        call_command("createcachetable")
+        from django.conf import settings
+        if settings.CACHES["default"]["BACKEND"].endswith("DatabaseCache"):
+            call_command("createcachetable", database="cache" if "cache" in settings.DATABASES else "default")
         call_command("compile_translations")
         from core.models import City
         if not City.objects.exists():
@@ -45,3 +47,4 @@ class Command(BaseCommand):
         if domain:
             Site.objects.update_or_create(id=settings.SITE_ID, defaults={"domain": domain, "name": settings.SITE_NAME})
             self.stdout.write(f"Site domain: {domain}")
+
